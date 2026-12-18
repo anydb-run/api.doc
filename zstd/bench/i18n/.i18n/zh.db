@@ -1,0 +1,30 @@
+$fDme38-UUNhhEbQMF6svZA
+m26ZQFHhwId9NX3dMDdT2w # zstd/bench
+j8JqHFyL1deRNPMQIYBfsQ Zstandard 压缩与解压性能基准套件，在多种典型 HTTP/RPC 载荷语料与压缩级别下测量 [zstd](https://github.com/anydb-run/api/tree/main/zstd) 的压缩率与 Native 吞吐量。
+LlzJqNDG7qLFGF4UJCsnrA 运行前自动校验每次压缩/解压往返字节一致性，并在输出 JSON 中附带检测到的 CPU 指令集特性（`@zstd.cpu_features()`）。
+ApWoN7zEQ8LUiQJViX-Ssg # 运行方式
+PkdGOvXq3TW2oo-UuVAmAQ 本基准仅支持 Native 目标，运行 release 评测输出压缩率与吞吐指标：
+84MNbPqybBXcVFq6tDEmOA ```bash
+yMT6_znf3o9-y8fRLNH_XQ moon run --release --target native zstd/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+By7mejWVhq5ZtW6QdwNgyg # 评测语料与维度
+8m_6pwte49e6p0DZbJ6V2g 分别在压缩级别 `1`、`3` 与 `6` 下测试 `Compressor::compress_into` 与 `Decompressor::decompress_into`（使用 `ZstdConfig::http_buffered` 配置）：
+qunt0AFsQaZaVdryMVochA `json_64k` / `json_1m`：结构化 JSON 接口响应载荷
+ZiMehl6WRfL3NX0Q--tx_w `html_256k`：高冗余度 HTML 页面片段
+dNvWDWfp99lJjIHUZy88yw `rpc_256k`：模拟二进制 RPC 帧混合载荷
+0qh97ioi95BF-c1bMzDz0Q `rand_128k`：不可压缩的伪随机字节流，用于衡量高熵回退开销
+@README.md/en/fDme38-UUNhhEbQMF6svZA
+m26ZQFHhwId9NX3dMDdT2w # zstd/bench
+j8JqHFyL1deRNPMQIYBfsQ Zstandard compression and decompression performance benchmark suite that measures compression ratio and Native throughput of [zstd](https://github.com/anydb-run/api/tree/main/zstd) across various typical HTTP/RPC payload corpora and compression levels.
+LlzJqNDG7qLFGF4UJCsnrA Automatically validates byte-level round-trip consistency for every compression/decompression cycle before running, and includes detected CPU instruction-set features in the output JSON (`@zstd.cpu_features()`).
+ApWoN7zEQ8LUiQJViX-Ssg # How to Run
+PkdGOvXq3TW2oo-UuVAmAQ This benchmark supports Native targets only. Run the release evaluation to output compression ratio and throughput metrics:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yMT6_znf3o9-y8fRLNH_XQ moon run --release --target native zstd/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+By7mejWVhq5ZtW6QdwNgyg # Benchmark Corpora and Dimensions
+8m_6pwte49e6p0DZbJ6V2g Tests `Compressor::compress_into` and `Decompressor::decompress_into` at compression levels `1`, `3`, and `6` respectively (using `ZstdConfig::http_buffered` configuration):
+qunt0AFsQaZaVdryMVochA `json_64k` / `json_1m`: Structured JSON API response payloads
+ZiMehl6WRfL3NX0Q--tx_w `html_256k`: Highly redundant HTML page snippets
+dNvWDWfp99lJjIHUZy88yw `rpc_256k`: Simulated binary RPC frame mixed payloads
+0qh97ioi95BF-c1bMzDz0Q `rand_128k`: Incompressible pseudo-random byte stream, used to measure high-entropy fallback overhead

@@ -1,0 +1,1494 @@
+$n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg 跨 `native`、`wasm`、`wasm-gc` 目标的数据库与缓存探测适配库，用于消除命令行本地服务与边缘函数入口之间的重复连接代码。
+uICZzN22Tvng5T6RVU8V3Q 它将 PostgreSQL 与 Valkey 的对等端建连及探测实现注册到 [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe)，让核心业务包保持零数据库客户端依赖。
+BXoO_HU2cZBOVow1rNM8zA # 使用与接口
+lGVqrU64PoVNNbBXXKAeRA 在宿主入口包的 `moon.pkg` 引入后，于服务启动阶段注册一次即可：
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // 在服务初始化时注册数据库与缓存探测钩子
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // 也可直接传入连接串（支持逗号分隔的多对等节点地址）执行探测
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q 接口返回值约定如下：
+9Ec1YZ4uMMkIxvmA3ZyZkg 输入为空或全为空白项时返回 `"skipped"`
+p-v1gyUqIzXtF7fd7mlZzQ 依次解析所有对等节点并调用 `@pg.PeerClient::connect`（执行 `SELECT version()`）或 `@vk.PeerClient::connect`（执行 `@vk.ping`），首节点不可达时自动顺延切换到后续节点
+lnXP0oSr7rD1xsj_w5aUrg 探测成功返回 `"ok: <服务端返回文本>"`，失败则返回 `"err: <错误消息>"`
+7hjoJwfRRT7JdBguVzZ6aQ 更多连接参数（如 TLS、超时与鉴权）复用自 [pg](https://atomgit.com/anydb/api/tree/main/pg) 与 [vk](https://atomgit.com/anydb/api/tree/main/vk) 的 URI 解析器。
+@README.md/af/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg 'n Databasis- en kashoeveelhede-detectie-aanpassingsbibliotheek oor `native`, `wasm` en `wasm-gc`-teikens, gebruik om gedupliseerde verbindingskode tussen die kommandoreël se plaaslike diens en die randfunksie-invoerpunte uit te skakel.
+uICZzN22Tvng5T6RVU8V3Q Dit registreer die peerverbindings- en detectie-implementerings vir PostgreSQL en Valkey by [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe), sodat die kernbesigheidspakket sonder enige databasiskliënt-afhanklikheid bly.
+BXoO_HU2cZBOVow1rNM8zA # Gebruik en koppelvlak
+lGVqrU64PoVNNbBXXKAeRA Nadat dit in die gasheer-invoerpakket se `moon.pkg` ingevoer is, hoef dit slegs een keer tydens die diens se opstartfase geregistreer te word:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Registreer die databasis- en kashoeveelhede-detectiehaakpunte tydens diensinitialisering
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // Jy kan ook direk 'n verbindingsstring oordra (komma-geskeide adresse van verskeie peernode word ondersteun) om detectie uit te voer
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q Die koppelvlak se teruggawe-ooreenkoms is soos volg:
+9Ec1YZ4uMMkIxvmA3ZyZkg Wanneer die invoer leeg is of slegs uit leë items bestaan, word `"skipped"` teruggegee
+p-v1gyUqIzXtF7fd7mlZzQ Ontleed alle peernode opgevolg en roep `@pg.PeerClient::connect` (voer `SELECT version()` uit) of `@vk.PeerClient::connect` (voer `@vk.ping` uit) aan; indien die eerste node onbereikbaar is, word outomaties na die volgende node oorgeskakel
+lnXP0oSr7rD1xsj_w5aUrg Wanneer detectie suksesvol is, word `"ok: <teruggaweteks van die bediener>"` teruggegee; indien dit misluk, word `"err: <foutboodskap>"` teruggegee
+7hjoJwfRRT7JdBguVzZ6aQ Verdere verbindingsparameters (soos TLS, tydperk en outentifikasie) word hergebruik uit die URI-ontleders van [pg](https://atomgit.com/anydb/api/tree/main/pg) en [vk](https://atomgit.com/anydb/api/tree/main/vk).
+@README.md/am/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg `native`፣ `wasm` እና `wasm-gc` ግብያትን የሚሸፈኝ የዳታቤዝ እና የካሽ ምርመራ ማላምት ላይብረሪ፤ በኮማንድ ላይን አካባቢያዊ አገልጋይ እና በዳር ፋንክሽን መግቢያዎች መካከል ያለውን የሚደጋገም የማያያዝ ኮድ ለማስወገድ ያገለግላል።
+uICZzN22Tvng5T6RVU8V3Q የ PostgreSQL እና Valkey የተጋጣሚ ማያያዝ እና ምርመራ አፈጻጸቶችን በ [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe) ውስጥ ይመዝግባል፤ ዋናውን የንግድ ፓኬጅ ዜሮ የዳታቤዝ ደንበኛ ጥገኝነት እንዲኖረው ያደርጋል።
+BXoO_HU2cZBOVow1rNM8zA # አጠቃቀም እና መገናኛዎች
+lGVqrU64PoVNNbBXXKAeRA በአስተናጋጅ መግቢያ ፓኬጅ `moon.pkg` ውስጥ ከተካተተ በኋላ፣ በአገልጋይ መነሻ ምዕራፍ ውስጥ አንድ ጊዜ መመዝገብ ብቻ ይበቃል፦
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // በአገልጋይ መነሻ ጊዜ የዳታቤዝ እና የካሽ ምርመራ ሆክዎችን ይመዝገቡ
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // የማያያዝ ሕረትን በቀጥታ ማስገባትም ይቻላል (በኮማ የተለዩ ብዙ የተጋጣሚ ኖዶች አድራሻዎችን ይደግፋል) ምርመራውን ለማከናወን
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q የመገናኛው የመመለሻ ዋጋ ስምምነት እንደሚከተለው ነው፦
+9Ec1YZ4uMMkIxvmA3ZyZkg እታዎቹ ባዶ ከሆኑ ወይም ሁሉም ነጥቦች ባዶ ከሆኑ `"skipped"` ይመለሳል
+p-v1gyUqIzXtF7fd7mlZzQ ሁሉንም የተጋጣሚ ኖዶች በቅደም ተከተል በመተንተን `@pg.PeerClient::connect` (የ `SELECT version()`ን ያስፈጽማል) ወይም `@vk.PeerClient::connect` (የ `@vk.ping`ን ያስፈጽማል) ይጠራል፤ የመጀመሪያው ኖድ ሊደረስ ሲያቅት በራሱ ወደ ቀጣዩ ኖድ ይተላለፋል
+lnXP0oSr7rD1xsj_w5aUrg ምርመራው ሲሳካ `"ok: <በአገልጋይ የተመለሰው ጽሑፍ>"` ይመለሳል፤ ሲከሸፍ ደግሞ `"err: <የስህተት መልእክት>"` ይመለሳል
+7hjoJwfRRT7JdBguVzZ6aQ ተጨማሪ የማያያዝ መለኪያዎች (እንደ TLS፣ የጊዜ ገደብ እና ማረጋገጫ) ከ [pg](https://atomgit.com/anydb/api/tree/main/pg) እና [vk](https://atomgit.com/anydb/api/tree/main/vk) የ URI ትንታኞች ይወሰዳሉ።
+@README.md/ar/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg مكتبة تكيف لاكتشاف قواعد البيانات وذاكرة التخزين المؤقت عبر أهداف `native` و`wasm` و`wasm-gc`، تُستخدم لإزالة أكواد الاتصال المكررة بين الخدمات المحلية عبر سطر الأوامر ونقاط دخول الدوال الطرفية.
+uICZzN22Tvng5T6RVU8V3Q تُسجّل تنفيذات إنشاء اتصال واستكشاف نظراء PostgreSQL وValkey في [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe)، مما يحافظ على حزمة الأعمال الأساسية خاليةً من أي تبعيات لعميل قاعدة بيانات.
+BXoO_HU2cZBOVow1rNM8zA # الاستخدام والواجهات
+lGVqrU64PoVNNbBXXKAeRA بعد استيرادها في `moon.pkg` لحزمة نقطة دخول المضيف، يكفي تسجيلها مرة واحدة أثناء مرحلة بدء الخدمة:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // تسجيل خطافات استكشاف قاعدة البيانات وذاكرة التخزين المؤقت عند تهيئة الخدمة
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // يمكن أيضًا تمرير سلسلة الاتصال مباشرةً (تدعم عناوين عقد نظراء متعددة مفصولة بفواصل) لإجراء الاستكشاف
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q تُعَرَّف قيم الإرجاع للواجهة على النحو التالي:
+9Ec1YZ4uMMkIxvmA3ZyZkg عند ورود إدخال فارغ أو كل عناصره فراغات، تُرجع `"skipped"`
+p-v1gyUqIzXtF7fd7mlZzQ تُحلَّل جميع عقد النظراء بالتتابع ويُستدعى `@pg.PeerClient::connect` (ينفّذ `SELECT version()`) أو `@vk.PeerClient::connect` (ينفّذ `@vk.ping`)؛ وعند تعذّر الوصول إلى العقدة الأولى، يُنتقل تلقائيًا إلى العقد التالية
+lnXP0oSr7rD1xsj_w5aUrg عند نجاح الاستكشاف تُرجع `"ok: <نصّ الإرجاع من الخادم>"`، وعند الفشل تُرجع `"err: <رسالة الخطأ>"`
+7hjoJwfRRT7JdBguVzZ6aQ تُعاد استخدام معلمات اتصال إضافية (مثل TLS ومهلة الانتظار والتحقق من الهوية) من محللات URI الخاصة بـ [pg](https://atomgit.com/anydb/api/tree/main/pg) و[vk](https://atomgit.com/anydb/api/tree/main/vk).
+@README.md/as/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg `native`, `wasm` আৰু `wasm-gc` লক্ষ্যৰ মাজত ডেটাবেছ আৰু কেছ পৰীক্ষাৰ বাবে অভিযোজিত লাইব্ৰেৰী, যিয়ে কমাণ্ড-লাইন স্থানীয় সেৱা আৰু এজ ফাংচন এণ্ট্ৰিৰ মাজৰ পুনৰাবৃত্ত সংযোগ কোড আঁতৰায়।
+uICZzN22Tvng5T6RVU8V3Q ই PostgreSQL আৰু Valkey-ৰ পিয়াৰ-টু-পিয়াৰ সংযোগ স্থাপন আৰু পৰীক্ষাৰ কাৰ্যান্বয়নক [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe)-ত পঞ্জীয়ন কৰে, যাতে মূল ব্যৱসায়িক পেকেজটো ডেটাবেছ ক্লায়েণ্ট নিৰ্ভৰতাৰ পৰা মুক্ত থাকে।
+BXoO_HU2cZBOVow1rNM8zA # ব্যৱহাৰ আৰু ইণ্টাৰফেচ
+lGVqrU64PoVNNbBXXKAeRA হোষ্ট এণ্ট্ৰি পেকেজৰ `moon.pkg`-ত ইম্প’ৰ্ট কৰাৰ পিছত, সেৱা আৰম্ভ হোৱাৰ সময়ত এবাৰ পঞ্জীয়ন কৰিলেই হ’ব:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // সেৱা আৰম্ভণিৰ সময়ত ডেটাবেছ আৰু কেছ পৰীক্ষা হুক পঞ্জীয়ন কৰক
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // পৰীক্ষা চলাবলৈ সংযোগ ষ্ট্ৰিং (কমা বাৰে বিভক্ত একাধিক পিয়াৰ ন’ড ঠিকনা সমৰ্থন কৰে) পোনপটীয়াকৈও পাৰিব পাৰি
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q ইণ্টাৰফেচৰ ৰিটাৰ্ন মানৰ নিয়ম তলত দিয়া হ’ল:
+9Ec1YZ4uMMkIxvmA3ZyZkg ইনপুট খালী হ’লে বা সকলো আইটেমেই খালী হ’লে `"skipped"` ৰিটাৰ্ন কৰে
+p-v1gyUqIzXtF7fd7mlZzQ সকলো পিয়াৰ ন’ড ক্ৰমানুসৰি পাৰ্স কৰি `@pg.PeerClient::connect` (`SELECT version()` কাৰ্যান্বয়ন কৰে) বা `@vk.PeerClient::connect` (`@vk.ping` কাৰ্যান্বয়ন কৰে) কল কৰে; প্ৰথম ন’ডটো অগ্ৰহণযোগ্য নহ’লে স্বয়ংক্ৰিয়ভাৱে পৰৱৰ্তী ন’ডলৈ সলনি কৰে
+lnXP0oSr7rD1xsj_w5aUrg পৰীক্ষা সফল হ’লে `"ok: <ছাৰ্ভাৰৰ ৰিটাৰ্ন কৰা পাঠ>"` ৰিটাৰ্ন কৰে, ব্যৰ্থ হ’লে `"err: <ত্ৰুটিৰ বাৰ্তা>"` ৰিটাৰ্ন কৰে
+7hjoJwfRRT7JdBguVzZ6aQ TLS, টাইমআউট আৰু প্ৰামাণীকৰণৰ দৰে অধিক সংযোগ পেৰামিটাৰ [pg](https://atomgit.com/anydb/api/tree/main/pg) আৰু [vk](https://atomgit.com/anydb/api/tree/main/vk)-ৰ URI পাৰ্সাৰবোৰৰ পৰা পুনৰ ব্যৱহাৰ কৰা হয়।
+@README.md/az/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg `native`, `wasm` və `wasm-gc` hədəfləri üçün verilənlər bazası və keş aşkarlaması uyğunlaşdırma kitabxanası; komanda sətiri yerli xidməti ilə kənar funksiya giriş nöqtəsi arasındakı təkrarlanan qoşulma kodunu aradan qaldırmaq üçün nəzərdə tutulub.
+uICZzN22Tvng5T6RVU8V3Q O, PostgreSQL və Valkey üçün qarşı tərəf qoşulma və aşkarlama reallaşdırılmalarını [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe) yoluna qeydiyyata alır, beləliklə əsas biznes paketi heç bir verilənlər bazası müştəri asılılığı saxlamır.
+BXoO_HU2cZBOVow1rNM8zA # İstifadə və interfeys
+lGVqrU64PoVNNbBXXKAeRA Host giriş paketinin `moon.pkg` faylına daxil edildikdən sonra xidmətin başladılması mərhələsində bir dəfə qeydiyyata almaq kifayətdir:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Xidmətin ilkinləşdirilməsi zamanı verilənlər bazası və keş aşkarlama qarmaqlarını qeydiyyata alın
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // Aşkarlamaya başlamaq üçün qoşulma zəncirini birbaşa ötürə bilərsiniz (virgül ilə ayrılmış bir neçə qarşı tərəf düyün ünvanı dəstəklənir)
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q Interfeysin qaytardığı qiymətlər aşağıdakı qaydada formalaşır:
+9Ec1YZ4uMMkIxvmA3ZyZkg Giriş boş olduqda və ya yalnız boş elementlərdən ibarət olduqda `"skipped"` qaytarılır
+p-v1gyUqIzXtF7fd7mlZzQ Bütün qarşı tərəf düyünləri ardıcıl şəkildə təhlil edilir və `@pg.PeerClient::connect` (`SELECT version()` sorğusunu icra edir) və ya `@vk.PeerClient::connect` (`@vk.ping` sorğusunu icra edir) çağırılır; ilk düyün əlçatmaz olduqda avtomatik olaraq növbəti düyünə keçilir
+lnXP0oSr7rD1xsj_w5aUrg Aşkarlama uğurlu olduqda `"ok: <serverdən qaytarılan mətn>"`, uğursuz olduqda isə `"err: <səhv mesajı>"` qaytarılır
+7hjoJwfRRT7JdBguVzZ6aQ Daha çox qoşulma parametri (məsələn, TLS, vaxt həddi və autentifikasiya) [pg](https://atomgit.com/anydb/api/tree/main/pg) və [vk](https://atomgit.com/anydb/api/tree/main/vk) paketlərinin URI təhlilçilərindən istifadə olunur.
+@README.md/be/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg Бібліятэка адаптацыі для выяўлення баз даных і кэшаў для цэляў `native`, `wasm` і `wasm-gc`, якая вымаўляе паўторны код падключэння паміж лакальным сэрвісам каманднага радка і кропкамі ўваходу гранічных функцый.
+uICZzN22Tvng5T6RVU8V3Q Яна рэгіструе рэалізацыю ўстанаўлення сувязі і выяўлення аднакласнікаў для PostgreSQL і Valkey у [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe), дзякуючы чаму асноўны пакет бізнес-логікі застаецца без залежнасцей ад кліентаў баз даных.
+BXoO_HU2cZBOVow1rNM8zA # Выкарыстанне і інтэрфейс
+lGVqrU64PoVNNbBXXKAeRA Пасля падключэння ў `moon.pkg` пакета кропкі ўваходу хасця дастаткова адзін раз зарэгістраваць на этапе запуску сэрвісу:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Падчас ініцыялізацыі сэрвісу зарэгістраваць хукі выяўлення баз даных і кэшаў
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // Таксама можна непасрэдна перадаць радок падключэння (падтрымліваюцца раздзеленыя коскамі адрасы некалькіх аднакласнікаў) для выканання выяўлення
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q Значэнні, якія вяртае інтэрфейс, маюць наступныя правілы:
+9Ec1YZ4uMMkIxvmA3ZyZkg Калі ўводныя даныя пустыя або ўсе элементы змяшчаюць толькі прабелы, вяртаецца `"skipped"`
+p-v1gyUqIzXtF7fd7mlZzQ Усе аднакласнікі разбіраюцца па чарзе, пасля чаго выклікаецца `@pg.PeerClient::connect` (выконваецца `SELECT version()`) або `@vk.PeerClient::connect` (выконваецца `@vk.ping`); калі першы вузел недаступны, сістэма аўтаматычна пераключаецца на наступныя вузлы
+lnXP0oSr7rD1xsj_w5aUrg Пры паспяховым выяўленні вяртаецца `"ok: <тэкст, вярнуты серверам>"`, а пры няўдачы — `"err: <паведамленне аб памылцы>"`
+7hjoJwfRRT7JdBguVzZ6aQ Для іншых параметраў падключэння (напрыклад TLS, таймаўту і аўтэнтыфікацыі) паўторна выкарыстоўваюцца парсэры URI з [pg](https://atomgit.com/anydb/api/tree/main/pg) і [vk](https://atomgit.com/anydb/api/tree/main/vk).
+@README.md/bg/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg Адаптивна библиотека за откриване на бази данни и кешове за целевите платформи `native`, `wasm` и `wasm-gc`, предназначена да премахне дублиращия се код за свързване между локалните услуги на командния ред и входните точки за гранични функции.
+uICZzN22Tvng5T6RVU8V3Q Тя регистрира реализациите за установяване на връзка и откриване на връзките между PostgreSQL и Valkey в [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe), така че основният бизнес пакет да остане без никакви зависимости от клиенти на бази данни.
+BXoO_HU2cZBOVow1rNM8zA # Използване и интерфейс
+lGVqrU64PoVNNbBXXKAeRA След включването в пакета на входната точка на хоста чрез `moon.pkg`, достатъчно е да се регистрира веднъж по време на стартирането на услугата:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Регистрира хукoвете за откриване на базата данни и кеша при инициализацията на услугата
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // Можете също директно да предадете верига за свързване (поддържа се списък от адреси на връстници, разделени със запетаи) за извършване на откриването
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q Споразумението за връщаните стойности на интерфейса е следното:
+9Ec1YZ4uMMkIxvmA3ZyZkg Когато входът е празен или съдържа само празни елементи, се връща `"skipped"`
+p-v1gyUqIzXtF7fd7mlZzQ Всички връстници се обработват последователно и се извиква `@pg.PeerClient::connect` (изпълнява `SELECT version()`) или `@vk.PeerClient::connect` (изпълнява `@vk.ping`); ако първият възел е недостъпен, автоматично се преминава към следващия
+lnXP0oSr7rD1xsj_w5aUrg При успешно откриване се връща `"ok: <текст, върнат от сървъра>"`, а при неуспех — `"err: <съобщение за грешка>"`
+7hjoJwfRRT7JdBguVzZ6aQ Допълнителни параметри за свързване (като TLS, време за изчакване и удостоверяване) се наследяват от парсерите на URI в [pg](https://atomgit.com/anydb/api/tree/main/pg) и [vk](https://atomgit.com/anydb/api/tree/main/vk).
+@README.md/bn/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg `native`, `wasm` এবং `wasm-gc` টার্গেটজুড়ে ডেটাবেস ও ক্যাশ ডিটেকশনের অ্যাডাপ্টেশন লাইব্রেরি, যা কমান্ড-লাইন লোকাল সার্ভিস এবং এজ ফাংশন এন্ট্রির মধ্যকার পুনরাবৃত্ত সংযোগ কোড দূর করে।
+uICZzN22Tvng5T6RVU8V3Q এটি PostgreSQL ও Valkey-এর পিয়ার-টু-পিয়ার সংযোগ ও ডিটেকশন বাস্তবায়ন [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe)-এ নিবন্ধন করে, ফলে মূল ব্যবসায়িক প্যাকেজটি ডেটাবেস ক্লায়েন্টের ওপর কোনো নির্ভরতা ছাড়াই থাকে।
+BXoO_HU2cZBOVow1rNM8zA # ব্যবহার ও ইন্টারফেস
+lGVqrU64PoVNNbBXXKAeRA হোস্ট এন্ট্রি প্যাকেজের `moon.pkg`-এ ইমপোর্ট করার পর, সার্ভিস চালুর সময় একবার নিবন্ধন করলেই যথেষ্ট:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // সার্ভিস ইনিশিয়ালাইজেশনের সময় ডেটাবেস ও ক্যাশ ডিটেকশন হুক নিবন্ধন করুন
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // ডিটেকশন চালানোর জন্য সংযোগ স্ট্রিংও সরাসরি পাঠানো যায় (কমা দ্বারা পৃথক করা একাধিক পিয়ার নোডের ঠিকানা সমর্থিত)
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q ইন্টারফেসের রিটার্ন মানের নিয়ম নিম্নরূপ:
+9Ec1YZ4uMMkIxvmA3ZyZkg ইনপুট শূন্য বা সম্পূর্ণ খালি আইটেম হলে `"skipped"` ফেরত দেওয়া হয়
+p-v1gyUqIzXtF7fd7mlZzQ সমস্ত পিয়ার নোড একে একে বিশ্লেষণ করে `@pg.PeerClient::connect` (`SELECT version()` চালানো) বা `@vk.PeerClient::connect` (`@vk.ping` চালানো) কল করা হয়; প্রথম নোড অ্যাক্সেসযোগ্য না হলে স্বয়ংক্রিয়ভাবে পরবর্তী নোডে স্যুইচ করা হয়
+lnXP0oSr7rD1xsj_w5aUrg ডিটেকশন সফল হলে `"ok: <সার্ভারের প্রতিক্রিয়ার টেক্সট>"` ফেরত দেওয়া হয়; ব্যর্থ হলে `"err: <ত্রুটির বার্তা>"` ফেরত দেওয়া হয়
+7hjoJwfRRT7JdBguVzZ6aQ TLS, টাইমআউট ও অথেন্টিকেশনসহ অধিক সংযোগ প্যারামিটার [pg](https://atomgit.com/anydb/api/tree/main/pg) এবং [vk](https://atomgit.com/anydb/api/tree/main/vk)-এর URI পার্সার থেকে পুনঃব্যবহৃত হয়।
+@README.md/ca/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg Biblioteca d'adaptació de detecció de bases de dades i memòries cau per a objectius `native`, `wasm` i `wasm-gc`, destinada a eliminar el codi de connexió duplicat entre els serveis locals de línia d'ordres i els punts d'entrada de funcions perimetral.
+uICZzN22Tvng5T6RVU8V3Q Registra les implementacions de connexió i detecció de contraparts de PostgreSQL i Valkey a [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe), de manera que el paquet de negoci principal mantingui zero dependències de clients de bases de dades.
+BXoO_HU2cZBOVow1rNM8zA # Ús i interfície
+lGVqrU64PoVNNbBXXKAeRA Un cop importat al `moon.pkg` del paquet d'entrada amfitrió, n'hi ha prou de registrar-lo una vegada durant la fase d'inici del servei:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Registra els ganxos de detecció de bases de dades i memòries cau durant la inicialització del servei
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // També es poden passar directament cadenes de connexió (admet adreces de múltiples contraparts separades per comes) per executar la detecció
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q La convenció dels valors retornats per la interfície és la següent:
+9Ec1YZ4uMMkIxvmA3ZyZkg Si l'entrada és buida o tots els elements són en blanc, retorna `"skipped"`
+p-v1gyUqIzXtF7fd7mlZzQ Analitza successivament totes les contraparts i crida `@pg.PeerClient::connect` (executa `SELECT version()`) o `@vk.PeerClient::connect` (executa `@vk.ping`); si la primera contrapart no és accessible, passa automàticament a les contraparts següents
+lnXP0oSr7rD1xsj_w5aUrg Si la detecció té èxit, retorna `"ok: <text retornat pel servidor>"`; si falla, retorna `"err: <missatge d'error>"`
+7hjoJwfRRT7JdBguVzZ6aQ Altres paràmetres de connexió (com ara TLS, temps d'espera i autenticació) es reutilitzen dels analitzadors d'URI de [pg](https://atomgit.com/anydb/api/tree/main/pg) i [vk](https://atomgit.com/anydb/api/tree/main/vk).
+@README.md/ckb/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg کتێبگەڵەیەکی گونجاندن بۆ دۆزینەوەی داتابەیس و کاش بە درێژایی ئامانجەکانی `native`، `wasm` و `wasm-gc`، کە بۆ لابردنی کۆدی دووبارەی پەیوەندی لە نێوان خزمەتگوزارییەکانی ناوخۆیی هێڵی فەرمان و خاڵەکانی دەستپێکی فانکشنە کەناراوەییەکان بەکاردێت.
+uICZzN22Tvng5T6RVU8V3Q ئەمە جێبەجێکردنی پێکەوەبەستنی هاوتاکان و دۆزینەوەی PostgreSQL و Valkey تۆمار دەکات لە [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe)، بۆ ئەوەی پاکێتی سەرەکیی بازرگانی بەبێ هیچ وابەستەییەکی کڕیاری داتابەیس بمێنێتەوە.
+BXoO_HU2cZBOVow1rNM8zA # بەکارهێنان و ڕووکار
+lGVqrU64PoVNNbBXXKAeRA دوای هێنانەوەی لە `moon.pkg`ی پاکێتی خاڵی دەستپێکی میواندار، تەنها پێویستە جارێک لە قۆناغی دەستپێکردنی خزمەتگوزاری تۆمار بکرێت:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // تۆمارکردنی هۆکەکانی دۆزینەوەی داتابەیس و کاش لە کاتی سەپاندنی خزمەتگوزاری
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // دەتوانرێت ڕاستەوخۆ زنجیرەی پەیوەندی بنێردرێت (پشتگیری لە ناونیشانی هاوتاکان بە کۆما جیاکراو) بۆ ئەنجامدانی دۆزینەوە
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q ڕێکخستنەکانی بەهای گەڕێندراوی ڕووکار بەم شێوەیەن:
+9Ec1YZ4uMMkIxvmA3ZyZkg کاتێک هەڵبەستەکان بەتاڵن یان هەموویان تەنها بۆشاییە، `"skipped"` دەگەڕێنێتەوە
+p-v1gyUqIzXtF7fd7mlZzQ بە ڕیز شیکاری هەموو ناونیشانی هاوتاکان دەکات و `@pg.PeerClient::connect` (بە جێبەجێکردنی `SELECT version()`) یان `@vk.PeerClient::connect` (بە جێبەجێکردنی `@vk.ping`) بانگ دەکات؛ کاتێک یەکەم گرێ نەگەیشتووە، بە شێوەی خۆکار دەگوازرێتەوە بۆ گرێکانی دواتر
+lnXP0oSr7rD1xsj_w5aUrg کاتێک دۆزینەوە سەرکەوتوو بێت `"ok: <دەقی گەڕێندراو لەلایەن سێرڤەرەوە>"` دەگەڕێنێتەوە، کاتێک شکست هێنرا `"err: <پەیامی هەڵە>"` دەگەڕێنێتەوە
+7hjoJwfRRT7JdBguVzZ6aQ پارامەتەرەکانی زۆردیکەی پەیوەندی (وەک TLS، کاتی چاوەڕوانی و پشتڕاستکردنەوە) لە شیکەرەوەکانی URIی [pg](https://atomgit.com/anydb/api/tree/main/pg) و [vk](https://atomgit.com/anydb/api/tree/main/vk) وەرگیراون.
+@README.md/cs/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg Přizpůsobovací knihovna pro detekci databází a mezipamětí napříč cíli `native`, `wasm` a `wasm-gc`, sloužící k odstranění duplicitního kódu pro vytváření spojení mezi místními službami z příkazového řádku a vstupními body okrajových funkcí.
+uICZzN22Tvng5T6RVU8V3Q Implementaci vytváření spojení a detekce protějšků pro PostgreSQL a Valkey registruje do [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe), díky čemuž zůstává hlavní balíček podnikové logiky zcela bez závislosti na klientovi databáze.
+BXoO_HU2cZBOVow1rNM8zA # Použití a rozhraní
+lGVqrU64PoVNNbBXXKAeRA Po importování do hostitelského vstupního balíčku prostřednictvím `moon.pkg` stačí registraci provést jednou během fáze spouštění služby:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Při inicializaci služby zaregistrujte háčky pro detekci databáze a mezipaměti
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // Detekci lze spustit i přímým zadáním řetězce připojení (podporuje se více protějšků oddělených čárkami)
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q Vrácené hodnoty rozhraní mají následující pravidla:
+9Ec1YZ4uMMkIxvmA3ZyZkg Je-li vstup prázdný nebo obsahují pouze prázdné položky, vrátí se `"skipped"`
+p-v1gyUqIzXtF7fd7mlZzQ Všechny protějšky se zpracují postupně a zavolá se `@pg.PeerClient::connect` (provede se `SELECT version()`) nebo `@vk.PeerClient::connect` (provede se `@vk.ping`); není-li dostupný první protějšek, systém automaticky přejde na další
+lnXP0oSr7rD1xsj_w5aUrg Úspěšná detekce vrátí `"ok: <text vrácený serverem>"`, neúspěšná vrátí `"err: <zpráva o chybě>"`
+7hjoJwfRRT7JdBguVzZ6aQ Další parametry připojení (například TLS, časový limit a ověřování) se přebírají z parserů URI knihoven [pg](https://atomgit.com/anydb/api/tree/main/pg) a [vk](https://atomgit.com/anydb/api/tree/main/vk).
+@README.md/cy/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg Llyfrgell addasu canfod cadwyni data a chach ar draws y nodau `native`, `wasm` a `wasm-gc`, a ddefnyddir i ddileu cod cysylltu ailadroddol rhwng gwasanaethau lleol llinell orchymyn a phwyntiau mynediad ffwythiannau ymyl.
+uICZzN22Tvng5T6RVU8V3Q Mae'n cofrestru gweithrediadau cysylltu a chanfod cyfatebwyr PostgreSQL a Valkey yn [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe), gan gadw pecyn busnes craidd rhydd o ddibyniaethau cleient cadwyni data.
+BXoO_HU2cZBOVow1rNM8zA # Defnydd a rhyngwyneb
+lGVqrU64PoVNNbBXXKAeRA Ar ôl ei fewnforio i `moon.pkg` pecyn mynediad y gwesteiwr, dim ond unwaith y mae angen ei gofrestru yn ystod cychwyn y gwasanaeth:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Cofrestru croesau canfod cadwyni data a chach wrth gychwyn y gwasanaeth
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // Gellir hefyd basio llinell gysylltu yn uniongyrchol (yn cefnogi cyfeiriadau cyfatebwyr lluosog wedi'u gwahanu â chomyll) i weithredu'r canfod
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q Dyma gonfensiynau gwerthoedd dychwelyd y rhyngwyneb:
+9Ec1YZ4uMMkIxvmA3ZyZkg Os yw'r mewnbwn yn wag neu'n cynnwys eitemau gwag yn unig, mae'n dychwelyd `"skipped"`
+p-v1gyUqIzXtF7fd7mlZzQ Dadansoddir pob cyfatebyr yn dilynol a galwir `@pg.PeerClient::connect` (gan weithredu `SELECT version()`) neu `@vk.PeerClient::connect` (gan weithredu `@vk.ping`); os nad yw'r cyntaf ar gael, mae'n symud yn awtomatig i'r cyfatebyr nesaf
+lnXP0oSr7rD1xsj_w5aUrg Os yw'r canfod yn llwyddiannus, mae'n dychwelyd `"ok: <testun a ddychwelwyd gan y gwasanaeth>"`; os yw'n methu, mae'n dychwelyd `"err: <neges camgymeriad>"`
+7hjoJwfRRT7JdBguVzZ6aQ Mae mwy o baramedrau cysylltu (fel TLS, amseroedd aros a dilysiad) yn aildefnyddio dadansoddwyr URI o [pg](https://atomgit.com/anydb/api/tree/main/pg) a [vk](https://atomgit.com/anydb/api/tree/main/vk).
+@README.md/da/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg Et tilpasningsbibliotek til detektion af databaser og cachelagring på tværs af målene `native`, `wasm` og `wasm-gc`, som fjerner den gentagne forbindelseskode mellem lokale kommandolinjetjenester og indgangspunkter for edge-funktioner.
+uICZzN22Tvng5T6RVU8V3Q Det registrerer implementeringen af peerforbindelse og detektion for PostgreSQL og Valkey i [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe), så den centrale forretningspakke forbliver helt uden afhængighed af databaseklienter.
+BXoO_HU2cZBOVow1rNM8zA # Brug og grænseflade
+lGVqrU64PoVNNbBXXKAeRA Efter import i værtens indgangspakkes `moon.pkg` skal den kun registreres én gang under tjenestens opstart:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Registrér hooks til detektion af databaser og cachelagring under tjenestens initialisering
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // Du kan også direkte overføre forbindelsesstrenge (flere peer-adresser adskilt med komma understøttes) for at udføre detektion
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q Grænsefladens returværdier er som følger:
+9Ec1YZ4uMMkIxvmA3ZyZkg Hvis indtastningen er tom eller udelukkende består af blanke elementer, returneres `"skipped"`.
+p-v1gyUqIzXtF7fd7mlZzQ Alle peer-noder analyseres én efter én, hvorefter `@pg.PeerClient::connect` (udfører `SELECT version()`) eller `@vk.PeerClient::connect` (udfører `@vk.ping`) kaldes. Hvis den første node ikke er tilgængelig, skiftes der automatisk til den næste node.
+lnXP0oSr7rD1xsj_w5aUrg Ved vellykket detektion returneres `"ok: <serverens svartekst>"`; ved fejl returneres `"err: <fejlmeddelelse>"`.
+7hjoJwfRRT7JdBguVzZ6aQ Flere forbindelsesparametre (såsom TLS, timeout og godkendelse) genbruges fra URI-parserne i [pg](https://atomgit.com/anydb/api/tree/main/pg) og [vk](https://atomgit.com/anydb/api/tree/main/vk).
+@README.md/de/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg Eine Anpassungsbibliothek für Datenbank- und Cache-Erkennung über die Ziele `native`, `wasm` und `wasm-gc` hinweg, die redundanten Verbindungscode zwischen lokalen Kommandozeilen-Services und Edge-Function-Entry-Points eliminiert.
+uICZzN22Tvng5T6RVU8V3Q Sie registriert die Peer-Verbindungs- und Erkennungsimplementierungen für PostgreSQL und Valkey unter [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe), sodass das Kern-Geschäftspaket ohne jegliche Datenbank-Client-Abhängigkeit bleibt.
+BXoO_HU2cZBOVow1rNM8zA # Verwendung und Schnittstellen
+lGVqrU64PoVNNbBXXKAeRA Nach dem Einbinden in das `moon.pkg` des Host-Entry-Pakets genügt eine einmalige Registrierung während der Serviceinitialisierung:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Datenbank- und Cache-Erkennungshooks bei der Serviceinitialisierung registrieren
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // Alternativ kann ein Verbindungsstring (unterstützt durch Kommas getrennte Adressen mehrerer Peer-Knoten) direkt zur Erkennung übergeben werden
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q Die Rückgabewerte der Schnittstelle sind wie folgt definiert:
+9Ec1YZ4uMMkIxvmA3ZyZkg Bei leeren Eingaben oder ausschließlich leeren Einträgen wird `"skipped"` zurückgegeben
+p-v1gyUqIzXtF7fd7mlZzQ Alle Peer-Knoten werden nacheinander aufgelöst und `@pg.PeerClient::connect` (führt `SELECT version()` aus) bzw. `@vk.PeerClient::connect` (führt `@vk.ping` aus) aufgerufen; ist der erste Knoten nicht erreichbar, wird automatisch zum nächsten gewechselt
+lnXP0oSr7rD1xsj_w5aUrg Bei erfolgreicher Erkennung wird `"ok: <Serverantworttext>"` zurückgegeben; bei einem Fehler lautet die Rückgabe `"err: <Fehlermeldung>"`
+7hjoJwfRRT7JdBguVzZ6aQ Weitere Verbindungseinstellungen (z. B. TLS, Timeouts und Authentifizierung) werden von den URI-Parsern von [pg](https://atomgit.com/anydb/api/tree/main/pg) und [vk](https://atomgit.com/anydb/api/tree/main/vk) übernommen.
+@README.md/el/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg Βιβλιοθήκη προσαρμογής για ανίχνευση βάσεων δεδομένων και κρυφών αποθηκών σε στόχους `native`, `wasm` και `wasm-gc`, που εξαλείφει τον επαναλαμβανόμενο κώδικα σύνδεσης μεταξύ τοπικών υπηρεσιών γραμμής εντολών και σημείων εισόδου λειτουργιών στο περιθώριο
+uICZzN22Tvng5T6RVU8V3Q Καταχωρίζει την εγκαθίδρυση σύνδεσης και την ανίχνευση ομότιμων κόμβων για PostgreSQL και Valkey στο [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe), ώστε το κύριο πακέτο επιχειρησιακής λογικής να παραμένει χωρίς εξαρτήσεις από πελάτες βάσεων δεδομένων
+BXoO_HU2cZBOVow1rNM8zA # Χρήση και διεπαφή
+lGVqrU64PoVNNbBXXKAeRA Αφού εισαχθεί στο πακέτο εισόδου του ξενιστή μέσω του `moon.pkg`, αρκεί να καταχωριστεί μία φορά κατά την εκκίνηση της υπηρεσίας:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Καταχώριση αγκυρών ανίχνευσης βάσεων δεδομένων και κρυφών αποθηκών κατά την αρχικοποίηση της υπηρεσίας
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // Μπορεί επίσης να περαστεί απευθείας μια συμβολοσειρά σύνδεσης (υποστηρίζονται πολλαπλές διευθύνσεις ομότιμων κόμβων διαχωρισμένες με κόμματα) για εκτέλεση ανίχνευσης
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q Οι τιμές επιστροφής της διεπαφής ακολουθούν τη συμφωνία που περιγράφεται παρακάτω:
+9Ec1YZ4uMMkIxvmA3ZyZkg Όταν η είσοδος είναι κενή ή περιλαμβάνει αποκλειστικά κενά στοιχεία, επιστρέφεται `"skipped"`
+p-v1gyUqIzXtF7fd7mlZzQ Αναλύονται διαδοχικά όλοι οι ομότιμοι κόμβοι και καλείται το `@pg.PeerClient::connect` (εκτελώντας `SELECT version()`) ή το `@vk.PeerClient::connect` (εκτελώντας `@vk.ping`), και αν ο πρώτος κόμβος δεν είναι προσβάσιμος, γίνεται αυτόματη μετάβαση στους επόμενους
+lnXP0oSr7rD1xsj_w5aUrg Αν η ανίχνευση πετύχει, επιστρέφεται `"ok: <κείμενο που επέστρεψε ο διακομιστής>"`· αν αποτύχει, επιστρέφεται `"err: <μήνυμα σφάλματος>"`
+7hjoJwfRRT7JdBguVzZ6aQ Πρόσθετες παράμετροι σύνδεσης (όπως TLS, χρονικά όρια και έλεγχος ταυτότητας) επαναχρησιμοποιούνται από τους αναλυτές URI των [pg](https://atomgit.com/anydb/api/tree/main/pg) και [vk](https://atomgit.com/anydb/api/tree/main/vk).
+@README.md/en/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg A database and cache probe adapter library across `native`, `wasm`, and `wasm-gc` targets, designed to eliminate duplicated connection code between CLI local services and edge function entry points.
+uICZzN22Tvng5T6RVU8V3Q It registers PostgreSQL and Valkey peer connection and probe implementations into [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe), keeping the core business package free of any database client dependency.
+BXoO_HU2cZBOVow1rNM8zA # Usage and Interface
+lGVqrU64PoVNNbBXXKAeRA After importing into the host entry package's `moon.pkg`, register once during the service startup phase:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Register database and cache probe hooks during service initialization
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // You can also pass a connection string (supporting comma-separated multi-peer node addresses) to run a probe
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q Interface return value conventions are as follows:
+9Ec1YZ4uMMkIxvmA3ZyZkg Returns `"skipped"` when the input is empty or all items are blank
+p-v1gyUqIzXtF7fd7mlZzQ Iterates through all peer nodes in sequence, calling `@pg.PeerClient::connect` (executing `SELECT version()`) or `@vk.PeerClient::connect` (executing `@vk.ping`); if the first node is unreachable, it automatically falls through to subsequent nodes
+lnXP0oSr7rD1xsj_w5aUrg A successful probe returns `"ok: <server response text>"`, while a failure returns `"err: <error message>"`
+7hjoJwfRRT7JdBguVzZ6aQ Additional connection parameters (such as TLS, timeout, and authentication) are reused from the URI parsers in [pg](https://atomgit.com/anydb/api/tree/main/pg) and [vk](https://atomgit.com/anydb/api/tree/main/vk).
+@README.md/eo/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg Adapta biblioteko por detekti datumbazojn kaj bufermemorojn trans la celoj `native`, `wasm` kaj `wasm-gc`, uzata por forigi la ripetitan konektan kodon inter la lokaj servoj de la komandlinio kaj la enirpunktoj de randaj funkcioj.
+uICZzN22Tvng5T6RVU8V3Q Ĝi registras la realigojn de samrangaj konektaj kaj detektaj mekanismoj por PostgreSQL kaj Valkey en [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe), tiel ke la kora komerca pakaĵo restu sen ajna dependeco de datumbaza kliento.
+BXoO_HU2cZBOVow1rNM8zA # Uzo kaj interfaco
+lGVqrU64PoVNNbBXXKAeRA Post enkonduko en la `moon.pkg` de la enira pakaĵo de la gastiganto, sufiĉas registri ĝin unufoje dum la startfazo de la servo:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Registru la kromhakilojn por detekti datumbazon kaj bufermemoron dum la inicialigo de la servo
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // Oni ankaŭ povas rekte transdoni konektan ĉenon (subtenante plurajn samrangajn nodadresojn apartigitajn per komoj) por plenumi la detekton
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q La konvencioj por la revenvaloroj de la interfaco estas jenaj:
+9Ec1YZ4uMMkIxvmA3ZyZkg Se la enigaĵo estas malplena aŭ enhavas nur blankajn elementojn, la rezulto estas `"skipped"`
+p-v1gyUqIzXtF7fd7mlZzQ Ĝi sinsekve analizas ĉiujn samrangajn nodojn kaj vokas `@pg.PeerClient::connect` (plenumante `SELECT version()`) aŭ `@vk.PeerClient::connect` (plenumante `@vk.ping`); se la unua nodo ne estas atingebla, ĝi aŭtomate transiras al la sekvaj nodoj
+lnXP0oSr7rD1xsj_w5aUrg Kiam la detekto sukcesas, la rezulto estas `"ok: <la teksto revenigita de la servilo>"`; kiam ĝi malsukcesas, `"err: <erara mesaĝo>"`
+7hjoJwfRRT7JdBguVzZ6aQ Pli da konektaj parametroj (kiel TLS, tempolimoj kaj aŭtentigo) estas repruzataj el la URI-analiziloj de [pg](https://atomgit.com/anydb/api/tree/main/pg) kaj [vk](https://atomgit.com/anydb/api/tree/main/vk).
+@README.md/es/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg Biblioteca de adaptación para la detección de bases de datos y cachés en los objetivos `native`, `wasm` y `wasm-gc`, destinada a eliminar el código de conexión duplicado entre los servicios locales de línea de comandos y los puntos de entrada de funciones en el borde.
+uICZzN22Tvng5T6RVU8V3Q Registra las implementaciones de establecimiento de conexión y detección de pares de PostgreSQL y Valkey en [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe), manteniendo el paquete de negocio principal con cero dependencias de clientes de bases de datos.
+BXoO_HU2cZBOVow1rNM8zA # Uso e interfaz
+lGVqrU64PoVNNbBXXKAeRA Tras importarla en el `moon.pkg` del paquete de entrada del host, basta con registrarla una vez durante la fase de inicio del servicio:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Registra los ganchos de detección de bases de datos y cachés al inicializar el servicio
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // También se puede pasar directamente una cadena de conexión (admite múltiples direcciones de nodos pares separadas por comas) para ejecutar la detección
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q La convención del valor de retorno de la interfaz es la siguiente:
+9Ec1YZ4uMMkIxvmA3ZyZkg Si la entrada está vacía o todos sus elementos están en blanco, devuelve `"skipped"`
+p-v1gyUqIzXtF7fd7mlZzQ Analiza secuencialmente todos los nodos pares y llama a `@pg.PeerClient::connect` (ejecuta `SELECT version()`) o a `@vk.PeerClient::connect` (ejecuta `@vk.ping`); si el primer nodo no es accesible, pasa automáticamente al siguiente nodo
+lnXP0oSr7rD1xsj_w5aUrg Si la detección tiene éxito, devuelve `"ok: <texto devuelto por el servidor>"`; si falla, devuelve `"err: <mensaje de error>"`
+7hjoJwfRRT7JdBguVzZ6aQ El resto de parámetros de conexión (como TLS, tiempo de espera y autenticación) se reutilizan de los analizadores de URI de [pg](https://atomgit.com/anydb/api/tree/main/pg) y [vk](https://atomgit.com/anydb/api/tree/main/vk).
+@README.md/et/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg `native`, `wasm` ja `wasm-gc` sihtmärkidevaheline andmebaasi ning vahemälu tuvastamise kohandamiskiri, mis kõrvaldab korduvad ühenduskoodid käsurea kohalike teenuste ja servafunktsioonide sissepääsude vahel.
+uICZzN22Tvng5T6RVU8V3Q See registreerib PostgreSQLi ja Valkey vastaspoolte ühenduse loomise ning tuvastamise rakenduse [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe) alla, võimaldades põhiteenuse pakendil jääda ilma andmebaasi kliendi sõltuvustest.
+BXoO_HU2cZBOVow1rNM8zA # Kasutamine ja liides
+lGVqrU64PoVNNbBXXKAeRA Pärast sisseviimist hosti sissepääsupakendi `moon.pkg` faili tuleb see teenuse käivitamise ajal üks kord registreerida:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Registreeri andmebaasi ja vahemälu tuvastamise konksud teenuse inicialiseerimisel
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // Tuvastuse käivitamiseks võib ka otse edastada ühendusstringi (toetab komaga eraldatud mitut vastaspoolte aadressi)
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q Liidese tagastusväärtuste kokkulepped on järgmised:
+9Ec1YZ4uMMkIxvmA3ZyZkg Kui sisend on tühi või koosneb üksnes tühikutest, tagastatakse `"skipped"`
+p-v1gyUqIzXtF7fd7mlZzQ Kõik vastaspoolte aadressid töödeldakse järjest ning kutsutakse esile `@pg.PeerClient::connect` (täidab `SELECT version()`) või `@vk.PeerClient::connect` (täidab `@vk.ping`). Kui esimene sõlm ei ole saavutatav, lülitutakse automaatselt järgmisele sõlmele
+lnXP0oSr7rD1xsj_w5aUrg Edukas tuvastus tagastab `"ok: <serveri vastuse tekst>"`, ebaõnnestunud aga `"err: <veateade>"`
+7hjoJwfRRT7JdBguVzZ6aQ Lisaparametrid, nagu TLS, ajapiirangud ja autentimine, pärinevad [pg](https://atomgit.com/anydb/api/tree/main/pg) ja [vk](https://atomgit.com/anydb/api/tree/main/vk) URI-tõlgendajatest.
+@README.md/eu/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg `native`, `wasm` eta `wasm-gc` helburuetarako datu-base eta cache detektzio egokitzapen liburutegia, komando-lerroko zerbitzu tokikoak eta ertzeko funtzioen sarrerak arteko konexio-kode bikoitza ezabatzeko.
+uICZzN22Tvng5T6RVU8V3Q PostgreSQL eta Valkeyren pareko nodoetako konexio eta detekzio inplementazioak [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe) direktorion erregistratzen ditu, negozioaren pakete nuklearra datu-baseko bezero-mendekotasunik gabe mantentzeko.
+BXoO_HU2cZBOVow1rNM8zA # Erabilera eta interfazea
+lGVqrU64PoVNNbBXXKAeRA Ostalariaren sarrera-paketearen `moon.pkg` inportatu ondoren, behin baino ez da erregistratu behar zerbitzua abiarazteko fasean:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Erregistratu datu-base eta cache detekzio-atalaseak zerbitzua hasi denean
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // Edo zuzenean eman konexio-katea (komaz bereizitako pareko nodo anitzeko helbideak onartzen ditu) detekzioa egiteko
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q Interfazearen itzulketen konbentzioak honako hauek dira:
+9Ec1YZ4uMMkIxvmA3ZyZkg Sarrera hutsa edo elementu guztiak hutsunez osatuta badira, `"skipped"` itzultzen du
+p-v1gyUqIzXtF7fd7mlZzQ Pareko nodo guztiak banan-banan analizatzen ditu eta `@pg.PeerClient::connect` deitzen du (`SELECT version()` exekutatuz) edo `@vk.PeerClient::connect` (`@vk.ping` exekutatuz); lehenengo nodoa ezin daitekeela helarazi, automatikoki hurrengo nodora aldatzen da
+lnXP0oSr7rD1xsj_w5aUrg Detekzioa arrakastatsua bada `"ok: <zerbitzariak itzulitako testua>"` itzultzen du, huts egiten badu, berriz, `"err: <errore-mezua>"` itzultzen du
+7hjoJwfRRT7JdBguVzZ6aQ Beste konexio-parametro batzuk (TLS, denbora-muga eta autentifikazioa, besteak beste) [pg](https://atomgit.com/anydb/api/tree/main/pg) eta [vk](https://atomgit.com/anydb/api/tree/main/vk) liburutegien URI analisatzaileetatik berrerabiltzen dira.
+@README.md/fa/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg کتابخانه‌ای سازگار برای کشف پایگاه‌داده و کش در اهداف `native`، `wasm` و `wasm-gc`، که برای حذف کدهای اتصال تکراری میان سرویس‌های محلی خط فرمان و ورودی‌های تابع‌های لبه به‌کار می‌رود.
+uICZzN22Tvng5T6RVU8V3Q پیاده‌سازی برقراری اتصال و کشف همتاها برای PostgreSQL و Valkey را در [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe) ثبت می‌کند تا بستهٔ اصلی کسب‌وکار فاقد هرگونه وابستگی به کلاینت پایگاه‌داده بماند.
+BXoO_HU2cZBOVow1rNM8zA # استفاده و رابط
+lGVqrU64PoVNNbBXXKAeRA پس از وارد کردن در `moon.pkg` بستهٔ ورودی میزبان، تنها یک‌بار در مرحلهٔ راه‌اندازی سرویس ثبت می‌شود:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // هنگام راه‌اندازی سرویس، هُک‌های کشف پایگاه‌داده و کش را ثبت کنید
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // همچنین می‌توان مستقیماً رشتهٔ اتصال (پشتیبانی از چندین آدرس همتا با جداکنندهٔ ویرگول) را برای اجرای کشف وارد کرد
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q قرارداد مقدار برگشتی رابط به شرح زیر است:
+9Ec1YZ4uMMkIxvmA3ZyZkg در صورت خالی بودن ورودی یا فاصله بودن همهٔ موارد، `"skipped"` برگشت داده می‌شود.
+p-v1gyUqIzXtF7fd7mlZzQ گره‌های همتا به‌ترتیب تحلیل و `@pg.PeerClient::connect` (با اجرای `SELECT version()`) یا `@vk.PeerClient::connect` (با اجرای `@vk.ping`) فراخوانی می‌شوند؛ در صورت عدم دسترسی‌پذیری گرهٔ نخست، به‌طور خودکار به گره‌های بعدی منتقل می‌شود.
+lnXP0oSr7rD1xsj_w5aUrg در صورت موفقیت کشف، `"ok: <متن برگشتی سرور>"` و در صورت شکست، `"err: <پیام خطا>"` برگشت داده می‌شود.
+7hjoJwfRRT7JdBguVzZ6aQ پارامترهای اتصال بیشتر (مانند TLS، مهلت و احراز هویت) بازاستفاده از تجزیه‌گرهای URI مربوط به [pg](https://atomgit.com/anydb/api/tree/main/pg) و [vk](https://atomgit.com/anydb/api/tree/main/vk) هستند.
+@README.md/fi/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg Tietokantojen ja välimuistien tunnistussovituskirjasto, joka kattaa `native`-, `wasm`- ja `wasm-gc`-kohteet ja poistaa päällekkäisen yhteyskoodin komentorivipalveluiden ja reunafunctionien päätepisteiden väliltä.
+uICZzN22Tvng5T6RVU8V3Q Se rekisteröi PostgreSQL- ja Valkey-puolten yhteys- ja tunnistustoiminnot osoitteeseen [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe), jolloin ydinliiketoimintapaketissa ei ole tietokantaasiakasriippuvuuksia.
+BXoO_HU2cZBOVow1rNM8zA # Käyttö ja rajapinnat
+lGVqrU64PoVNNbBXXKAeRA Kun kirjasto on tuotu isäntäpisteen paketin `moon.pkg`-tiedostoon, riittää rekisteröidä se kerran palvelun käynnistyksen yhteydessä:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Rekisteröi tietokannan ja välimuistin tunnistuskoukut palvelun alustuksen yhteydessä
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // Tunnistuksen voi suorittaa välittämällä myös suoraan yhteysmerkkijono (tukee pilkulla erotettuja useiden puolien osoitteita)
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q Rajapinnan palautusarvojen käytännöt ovat seuraavat:
+9Ec1YZ4uMMkIxvmA3ZyZkg Jos syöte on tyhjä tai sisältää pelkkiä tyhjiä kohtia, palautetaan `"skipped"`
+p-v1gyUqIzXtF7fd7mlZzQ Kaikki puolet käsitellään järjestyksessä, ja niille kutsutaan `@pg.PeerClient::connect` (suorittaa `SELECT version()`) tai `@vk.PeerClient::connect` (suorittaa `@vk.ping`); jos ensimmäinen puoli on tavoittamaton, siirrytään automaattisesti seuraavaan puoleen
+lnXP0oSr7rD1xsj_w5aUrg Onnistuneesta tunnistuksesta palautetaan `"ok: <palvelimen palauttama teksti>"` ja epäonnistuneesta `"err: <virhesanoma>"`
+7hjoJwfRRT7JdBguVzZ6aQ Muut yhteysparametrit (kuten TLS, aikakatkaisu ja todennus) periytyvät [pg](https://atomgit.com/anydb/api/tree/main/pg) ja [vk](https://atomgit.com/anydb/api/tree/main/vk) URI-tulkkeilta.
+@README.md/fr/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg Bibliothèque d'adaptation pour la détection de bases de données et de caches ciblée sur `native`, `wasm` et `wasm-gc`, destinée à éliminer le code de connexion redondant entre les services locaux en ligne de commande et les points d'entrée des fonctions en périphérie.
+uICZzN22Tvng5T6RVU8V3Q Elle enregistre l'établissement de connexion et la détection des pairs pour PostgreSQL et Valkey dans [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe), permettant au paquetage métier principal de rester sans aucune dépendance à un client de base de données.
+BXoO_HU2cZBOVow1rNM8zA # Utilisation et interface
+lGVqrU64PoVNNbBXXKAeRA Après l'avoir importée dans `moon.pkg` du paquetage d'entrée de l'hôte, il suffit de l'enregistrer une seule fois lors du démarrage du service :
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Enregistrer les hooks de détection de la base de données et du cache lors de l'initialisation du service
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // Il est également possible de transmettre directement une chaîne de connexion (plusieurs adresses de pairs séparées par des virgules sont prises en charge) pour effectuer la détection
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q La convention de valeur retournée par l'interface est la suivante :
+9Ec1YZ4uMMkIxvmA3ZyZkg Si l'entrée est vide ou ne contient que des éléments blancs, `"skipped"` est renvoyé
+p-v1gyUqIzXtF7fd7mlZzQ Tous les pairs sont analysés successivement et `@pg.PeerClient::connect` (exécutant `SELECT version()`) ou `@vk.PeerClient::connect` (exécutant `@vk.ping`) est appelé ; si le premier pair n'est pas joignable, le passage automatique au pair suivant s'effectue
+lnXP0oSr7rD1xsj_w5aUrg En cas de succès, `"ok: <texte renvoyé par le serveur>"` est retourné ; en cas d'échec, `"err: <message d'erreur>"` est renvoyé
+7hjoJwfRRT7JdBguVzZ6aQ Les autres paramètres de connexion (tels que TLS, délais d'attente et authentification) sont hérités des analyseurs d'URI de [pg](https://atomgit.com/anydb/api/tree/main/pg) et [vk](https://atomgit.com/anydb/api/tree/main/vk).
+@README.md/ga/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg Leabharlann chomhoiriúnachta chun bunachair sonraí agus buafair a bhrath thar spriocanna `native`, `wasm` agus `wasm-gc`, chun an cód ceangail atá ar a laghad idir seirbhísí áitiúla na líne toirmeasca agus pointí iontrála feidhmeanna imeallacha a bhaint.
+uICZzN22Tvng5T6RVU8V3Q Cláraíonn sé cur i bhfeidhm na gceangal agus na mbrathadh comhpháirteach do PostgreSQL agus Valkey in [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe), rud a choinníonn an bpacáiste príomhghnó saor ó shpleáchas ar chliaint bunachar sonraí.
+BXoO_HU2cZBOVow1rNM8zA # Úsáid agus comhéadan
+lGVqrU64PoVNNbBXXKAeRA Tar éis é a thabhairt isteach i `moon.pkg` an phacáiste iontrála óstach, ní gá ach é a chlárú uair amháin le linn tosú na seirbhíse:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Cláraigh crochtaí brathaidh bunachair sonraí agus buafair le linn tionscnaimh na seirbhíse
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // Is féidir an teaghrán ceangail a chur isteach go díreach freisin (tacaítear le hionaid iolracha comhpháirteacha arna scoilt le cuibhreanna) chun an brathadh a dhéanamh
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q Seo a leanas coinbhinsiúin luachna arbhair an chomhéadain:
+9Ec1YZ4uMMkIxvmA3ZyZkg Nuair atá an t-ionchur folamh nó nuair atá gach mír ina spás bán, filleadh `"skipped"`
+p-v1gyUqIzXtF7fd7mlZzQ Déantar gach comhpháirtí a pharsáil i gceannas agus `@pg.PeerClient::connect` (ag rith `SELECT version()`) nó `@vk.PeerClient::connect` (ag rith `@vk.ping`) a ghlaol; mura bhfuil an chéad chomhpháirtí inrochtana, déantar athrú uathoibríoch chuig na comhpháirtithe ina ndiaidh
+lnXP0oSr7rD1xsj_w5aUrg Má éiríonn leis an mbrathadh, filleadh `"ok: <téacs a thug an freastalaí ar ais>"`; mura n-éiríonn leis, filleadh `"err: <teachtaireacht earráide>"`
+7hjoJwfRRT7JdBguVzZ6aQ Úsáidtear paraiméadair ceangail eile (TLS, teorainn ama agus fíordheimhniú, mar shampla) ó pharsálaithe URI [pg](https://atomgit.com/anydb/api/tree/main/pg) agus [vk](https://atomgit.com/anydb/api/tree/main/vk).
+@README.md/gd/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg Leabhar-lorgaidh stòr-dàta is tasgadan thar nan amasan `native`, `wasm` agus `wasm-gc`, airson an còd ceangail dùbailte eadar seirbheisean ionadail an loidhne-àithne agus puingean-inntrigidh gnìomhan iomaill a thoirt air falbh.
+uICZzN22Tvng5T6RVU8V3Q Clàraichidh e co-dhùnadh ceangail is lorgadh cho-ionannan PostgreSQL agus Valkey aig [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe), gus am bi am pasgan gnìomhachais prìomhach gun eisimeileachd air teachdaiche stòr-dàta sam bith.
+BXoO_HU2cZBOVow1rNM8zA # Cleachdadh is eadar-aghaidh
+lGVqrU64PoVNNbBXXKAeRA An dèidh a thoirt a-steach ann am `moon.pkg` a' phasgain inntrigidh a' chomainn-òsta, chan eil agad ach a chlàradh aon uair rè tòiseachadh na seirbheis:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Clàraich crùbagan lorgaidh stòr-dàta is tasgadan rè tòiseachadh na seirbheis
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // Faodar sreath-cheangail a thoirt seachad gu dìreach cuideachd (a' gabhail ri seòlaidhean ioma-nòd cho-ionann air a sgaradh le cromagan) airson an lorgadh a dhèanamh
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q Seo cumhaichean a' phuirt-dhilleadh aig an eadar-aghaidh:
+9Ec1YZ4uMMkIxvmA3ZyZkg Ma tha an t-ionadachd falamh no làn fhalamhachd, thill `"skipped"`
+p-v1gyUqIzXtF7fd7mlZzQ Mìnicheadh a h-uile nòd cho-ionann san òrdugh is gairm `@pg.PeerClient::connect` (a' ruith `SELECT version()`) no `@vk.PeerClient::connect` (a' ruith `@vk.ping`); nuair nach eil an ciad nòd ruigsinneach, ghluais e gu fèin-ghluasadach chun a' nòd a leanas
+lnXP0oSr7rD1xsj_w5aUrg Air soirbh, thill `"ok: <teacsa a thill an frithealaiche>"`; air dhol ceàrr, thill `"err: <meseann mearachd>"`
+7hjoJwfRRT7JdBguVzZ6aQ Tha barrachd pharamadairean ceangail (leithid TLS, crìoch-ùine is dearbhadh) air an ath-chleachdadh bho mhìneachadairean URI [pg](https://atomgit.com/anydb/api/tree/main/pg) is [vk](https://atomgit.com/anydb/api/tree/main/vk).
+@README.md/gl/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg Biblioteca de adaptación para a detección de bases de datos e cachés nos obxectivos `native`, `wasm` e `wasm-gc`, destinada a eliminar o código de conexión duplicado entre os servizos locais da liña de comandos e os puntos de entrada das funcións periféricas.
+uICZzN22Tvng5T6RVU8V3Q Rexistra a creación de conexións entre pares e a detección de PostgreSQL e Valkey en [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe), de modo que o paquete principal de negocio manteña cero dependencias de clientes de bases de datos.
+BXoO_HU2cZBOVow1rNM8zA # Uso e interfaces
+lGVqrU64PoVNNbBXXKAeRA Despois de importalo no paquete de entrada do anfitrión mediante `moon.pkg`, abonda con rexistralo unha vez durante a fase de arranque do servizo:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Rexistrar os ganchos de detección de bases de datos e cachés durante a inicialización do servizo
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // Tamén se pode pasar directamente unha cadea de conexión (admite múltiples enderezos de nós pares separados por comas) para executar a detección
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q A convención dos valores de retorno da interface é a seguinte:
+9Ec1YZ4uMMkIxvmA3ZyZkg Se a entrada está baleira ou contén unicamente elementos en branco, devólvese `"skipped"`
+p-v1gyUqIzXtF7fd7mlZzQ Analízanse sucesivamente todos os nós pares e chámase a `@pg.PeerClient::connect` (executando `SELECT version()`) ou a `@vk.PeerClient::connect` (executando `@vk.ping`); se o primeiro nodo non é accesible, pásase automaticamente ao seguinte
+lnXP0oSr7rD1xsj_w5aUrg Se a detección ten éxito, devólvese `"ok: <texto devolto polo servidor>"`; se falla, devólvese `"err: <mensaxe de erro>"`
+7hjoJwfRRT7JdBguVzZ6aQ Os parámetros de conexión adicionais (como TLS, límites de tempo e autenticación) reutilizan os analizadores de URI de [pg](https://atomgit.com/anydb/api/tree/main/pg) e [vk](https://atomgit.com/anydb/api/tree/main/vk).
+@README.md/gu/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg કોડિંગ ક્લાઇન્ટ સર્વિસ અને ઊજ્ઝ કાર્યાળે ઓમ્બોમ્બિંગ બોન્ડાસ ઓફિસિંગ સ્વચાલિત ઓફિસિંગ બોન્ડાસ ઓફિસિંગ સ્વચાલિત ઓફિસિંગ બોન્ડાસ ઓફિસિંગ સ્વચાલિત ઓફિસિંગ બોન્ડાસ ઓફિસિંગ સ્વચાલિત ઓફિસિંગ બોન્ડાસ ઓફિસિંગ સ્વચાલિત ઓફિસિંગ બોન્ડાસ ઓફિસિંગ સ્વચાલિત ઓફિસિંગ બોન્ડાસ ઓફિસિંગ સ
+uICZzN22Tvng5T6RVU8V3Q તે PostgreSQL અને Valkey ના પીઅર-એન્ડ કન્નેક્શન અને પ્રોબ ઇમ્પ્લિમેન્ટેશનને [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe) માં નોંધે છે, જેથી કોર બિઝનેસ પેકેજમાં ડેટાબેઝ ક્લાયન્ટ નિર્ભરતા શૂન્ય રહે.
+BXoO_HU2cZBOVow1rNM8zA # ઉપયોગ અને ઇન્ટરફેસ
+lGVqrU64PoVNNbBXXKAeRA હોસ્ટ એન્ટ્રી પેકેજના `moon.pkg` માં ઇમ્પોર્ટ કર્યા બાદ, સર્વિસ સ્ટાર્ટઅપ તબક્કામાં એકવાર નોંધ કરવા પૂરતું છે:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // સર્વિસ ઇનિશિલાઇઝેશન સમયે ડેટાબેઝ અને કેશ પ્રોબ હૂક નોંધો
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // કન્નેક્શન સ્ટ્રિંગ (કોમાથી અલગ કરેલા ઘણા પીઅર નોડ ઍડ્રેસ સાપોર્ટ) સીધી પાસ કરીને પણ પ્રોબ ચલાવી શકાય
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q ઇન્ટરફેસ રિટર્ન વેલ્યુ કન્વેન્શન નીચે મુજબ છે:
+9Ec1YZ4uMMkIxvmA3ZyZkg ઇનપ્ટ ખાલી અથવા સંપૂર્ણપણે વ્હાઇટસ્પેઇટ આઇટમ હોય ત્યારે `"skipped"` રિટર્ન થાય
+p-v1gyUqIzXtF7fd7mlZzQ ક્રમવાર બધા પીઅર નોડ્સ પાર્સ કરીને `@pg.PeerClient::connect` (જે `SELECT version()` ચલાવે) અથવા `@vk.PeerClient::connect` (જે `@vk.ping` ચલાવે) કૉલ કરે; પહેલો નોડ અપ્રાપ્ય હોય ત્યારે આપમેળે બાકીના નોડ્સ પર સ્વિચ થાય
+lnXP0oSr7rD1xsj_w5aUrg પ્રોબ સફળ થાય ત્યારે `"ok: <સર્વર દ્વારા પ્રતિવર્તિત ટેક્સ્ટ>"` રિટર્ન થાય, નિષ્ફળ થાય ત્યારે `"err: <ત્રુટિ સંદેશ>"` રિટર્ન થાય
+7hjoJwfRRT7JdBguVzZ6aQ વધુ કન્નેક્શન પેરામીટર્સ (જેમ કે TLS, ટાઈમઆઉટ અને ઓથેન્ટિકેશન) [pg](https://atomgit.com/anydb/api/tree/main/pg) અને [vk](https://atomgit.com/anydb/api/tree/main/vk) ના URI પાર્સરમાંથી પુનઃઉપયોગ થાય છે.
+@README.md/he/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg ספריית התאמה לסריקת מסדי נתונים ומטמון לכל יעדי `native`, `wasm` ו-`wasm-gc`, שנועדת להסיר את כפילות קוד החיבור בין שירות מקומי דרך שורת הפקודה לבין נקודות הכניסה של פונקציות הקצה.
+uICZzN22Tvng5T6RVU8V3Q היא רושמת את מימוש יצירת החיבור והסריקה של עמיתים ל-PostgreSQL ול-Valkey ב-[demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe), ומבטיחה כי חבילת העסקים המרכזית תישאר ללא תלות כלשהי בלקוח מסד נתונים.
+BXoO_HU2cZBOVow1rNM8zA # שימוש וממשק
+lGVqrU64PoVNNbBXXKAeRA לאחר ייבוא לחבילת נקודת הכניסה של המארח ב-`moon.pkg`, די לרשום את הספרייה פעם אחת בשלב ההפעלה של השירות:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // רישום ווירי סריקה למסד נתונים ולמטמון בעת ייזום השירות
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // ניתן גם להעביר ישירות מחרוזת חיבור (תומכת בכתובות עמיתים מרובות מופרדות בפסיקים) כדי להריץ סריקה
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q הסכמים לערכי החזרה של הממשק כדלקמן:
+9Ec1YZ4uMMkIxvmA3ZyZkg אם הקלט ריק או מורכב כולו מרכיבים ריקים, מוחזר `"skipped"`
+p-v1gyUqIzXtF7fd7mlZzQ פותרת בזה אחר זה את כל העמיתים וקוראת ל-`@pg.PeerClient::connect` (מריצה `SELECT version()`) או ל-`@vk.PeerClient::connect` (מריצה `@vk.ping`); כאשר העמית הראשון אינו נגיש, המערכת עוברת אוטומטית לעמיתים הבאים
+lnXP0oSr7rD1xsj_w5aUrg סריקה מוצלחת מחזירה `"ok: <טקסט שהוחזר מהשרת>"`, וכישלון מחזיר `"err: <הודעת שגיאה>"`
+7hjoJwfRRT7JdBguVzZ6aQ פרמטרי חיבור נוספים (כגון TLS, תום זמן ואימות) נטילים מפרשני ה-URI של [pg](https://atomgit.com/anydb/api/tree/main/pg) ושל [vk](https://atomgit.com/anydb/api/tree/main/vk).
+@README.md/hi/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg `native`、`wasm`、`wasm-gc` लक्ष्यों पर आधारित डेटाबेस और कैश डिटेक्शन एडैप्टेशन लाइब्रेरी, जो कमांड-लाइन लोकल सेवाओं और एज फ़ंक्शन एंट्री पॉइंट्स के बीच दोहराए गए कनेक्शन कोड को हटाती है।
+uICZzN22Tvng5T6RVU8V3Q यह PostgreSQL और Valkey के पीयर कनेक्शन स्थापना व डिटेक्शन कार्यान्वयन को [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe) में पंजीकृत करती है, जिससे कोर बिज़नेस पैकेज में डेटाबेस क्लाइंट की कोई निर्भरता नहीं रहती।
+BXoO_HU2cZBOVow1rNM8zA # उपयोग और इंटरफ़ेस
+lGVqrU64PoVNNbBXXKAeRA होस्ट एंट्री पैकेज के `moon.pkg` में इसे इम्पोर्ट करने के बाद, सेवा स्टार्टअप के दौरान केवल एक बार पंजीकृत करना पर्याप्त है:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // सेवा इनिशियलाइज़ेशन के दौरान डेटाबेस और कैश डिटेक्शन हुक पंजीकृत करें
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // कनेक्शन स्ट्रिंग (कॉमा से अलग बहु पीयर नोड पते का समर्थन) सीधे पास कर डिटेक्शन चलाया जा सकता है
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q इंटरफ़ेस के रिटर्न मान के लिए कन्वेन्शन निम्नलिकित है:
+9Ec1YZ4uMMkIxvmA3ZyZkg इनपुट खाली हो या सभी आइटम खाली हों तो `"skipped"` लौटाया जाता है
+p-v1gyUqIzXtF7fd7mlZzQ सभी पीयर नोड्स को क्रमशः पार्स कर `@pg.PeerClient::connect` (`SELECT version()` निष्पादित) या `@vk.PeerClient::connect` (`@vk.ping` निष्पादित) को कॉल किया जाता है; पहला नोड अप्राप्य होने पर स्वतः अगले नोड पर स्विच हो जाता है
+lnXP0oSr7rD1xsj_w5aUrg डिटेक्शन सफल होने पर `"ok: <सर्वर से लौटा टेक्स्ट>"` लौटाया जाता है, विफल होने पर `"err: <त्रुटि संदेश>"`
+7hjoJwfRRT7JdBguVzZ6aQ अतिरिक्त कनेक्शन पैरामीटर (जैसे TLS, टाइमआउट और प्रमाणीकरण) [pg](https://atomgit.com/anydb/api/tree/main/pg) और [vk](https://atomgit.com/anydb/api/tree/main/vk) के URI पार्सर से पुनःउपयोग किए जाते हैं।
+@README.md/hr/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg Knjižnica za prilagodbu detekcije baza podataka i predmemorije za ciljeve `native`, `wasm` i `wasm-gc`, namijenjena uklanjanju duplikiranog koda za uspostavljanje veza između lokalnih usluga na naredbenom retku i ulaznih točaka rubnih funkcija.
+uICZzN22Tvng5T6RVU8V3Q Registrira uspostavljanje veza i detekciju peer čvorova za PostgreSQL i Valkey u [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe), čime se osigurava da glavni poslovni paket nema nikakvu ovisnost o klijentima baza podataka.
+BXoO_HU2cZBOVow1rNM8zA # Upotreba i sučelje
+lGVqrU64PoVNNbBXXKAeRA Nakon uvođenja u `moon.pkg` paketa ulazne točke domaćina, dovoljno ga je registrirati jednom tijekom pokretanja usluge:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Registrirajte kuke za detekciju baze podataka i predmemorije tijekom inicijalizacije usluge
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // Možete izravno prenijeti i niz za povezivanje (podržane su adrese više peer čvorova odvojene zarezima) radi izvođenja detekcije
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q Konvencija povratnih vrijednosti sučelja glasi:
+9Ec1YZ4uMMkIxvmA3ZyZkg Ako je ulaz prazan ili se sastoji isključivo od praznih stavki, vraća se `"skipped"`
+p-v1gyUqIzXtF7fd7mlZzQ Peer čvorovi redom se analiziraju te se poziva `@pg.PeerClient::connect` (izvršava se `SELECT version()`) ili `@vk.PeerClient::connect` (izvršava se `@vk.ping`); ako prvi čvor nije dostupan, automatski se prelazi na sljedeći čvor
+lnXP0oSr7rD1xsj_w5aUrg Uspješna detekcija vraća `"ok: <tekst koji je vratio poslužitelj>"`, a neuspjeh vraća `"err: <poruka o pogrešci>"`
+7hjoJwfRRT7JdBguVzZ6aQ Dodatni parametri povezivanja (kao što su TLS, vremenski ograničnik i provjera autentičnosti) ponovno koriste URI parsere iz [pg](https://atomgit.com/anydb/api/tree/main/pg) i [vk](https://atomgit.com/anydb/api/tree/main/vk).
+@README.md/hu/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg Egy `native`, `wasm` és `wasm-gc` célokon átívelő adatbázis- és gyorsítótár-érzékelési adaptációs könyvtár, amely megszünteti a parancssori helyi szolgáltatások és a szél-függvény belépési pontjai közötti ismétlődő csatlakozási kódot.
+uICZzN22Tvng5T6RVU8V3Q A PostgreSQL és a Valkey peer-csomópontok közötti kapcsolatteremtési és érzékelési megvalósításokat regisztrálja a [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe) alá, így a központi üzleti csomagok adatbázis-kliensfüggéstől mentesek maradnak.
+BXoO_HU2cZBOVow1rNM8zA # Használat és interfész
+lGVqrU64PoVNNbBXXKAeRA Miután a gazda belépési csomag `moon.pkg` fájljában importáltad, a szolgáltatás indítási szakaszában egyetlen regisztráció elegendő:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Adatbázis- és gyorsítótár-érzékelési horog regisztrálása a szolgáltatás inicializálásakor
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // A csatlakozási karakterlánc közvetlen átadásával is végrehajtható az érzékelés (a vesszővel elválasztott több peer-csomópont-cím támogatott)
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q Az interfész visszatérési értékeire vonatkozó megállapodás a következő:
+9Ec1YZ4uMMkIxvmA3ZyZkg Ha a bemenet üres, vagy minden eleme üres, a `"skipped"` értéket adja vissza
+p-v1gyUqIzXtF7fd7mlZzQ Sorrendben feldolgozza az összes peer-csomópontot, és meghívja az `@pg.PeerClient::connect` metódust (amely a `SELECT version()` lekérdezést hajtja végre) vagy az `@vk.PeerClient::connect` metódust (amely az `@vk.ping` műveletet hajtja végre); ha az első csomópont nem érhető el, automatikusan a következő csomópontokra vált
+lnXP0oSr7rD1xsj_w5aUrg Sikeres érzékelés esetén `"ok: <a szerver által visszaadott szöveg>"` értéket ad vissza, sikertelen érzékelés esetén pedig `"err: <hibaüzenet>"`
+7hjoJwfRRT7JdBguVzZ6aQ A további csatlakozási paraméterek (pl. TLS, időtúllépés és hitelesítés) a [pg](https://atomgit.com/anydb/api/tree/main/pg) és a [vk](https://atomgit.com/anydb/api/tree/main/vk) URI-feldolgozóin keresztül érhetők el.
+@README.md/hy/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg Բազադատական և կաշվածոց հայտնաբերման հարմարեցման գրադարան՝ `native`, `wasm`, `wasm-gc` թիրախների ընդհանուր, նախատեսված է կրկնվող միացման կոդը վերացնելու համար կոմանդային տողի տեղային ծառայության և եզրային ֆունկցիաների մուտքի միջև։
+uICZzN22Tvng5T6RVU8V3Q Այն PostgreSQL-ի և Valkey-ի համազուգորդ հանգույցների միացման ու հայտնաբերման իրականացումները գրանցում է [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe)-ում՝ հնարավորություն տալով հիմնական գործարար փաթեթին պահպանել բազադրոցի հաճախորդից լիովին ազատ կախվածություն։
+BXoO_HU2cZBOVow1rNM8zA # Կիրառում և ինտերֆեյսներ
+lGVqrU64PoVNNbBXXKAeRA Հյուրընկալ մուտքի փաթեթի `moon.pkg`-ում կապելուց հետո բավական է մեկ անգամ գրանցել ծառայության գործարկման փուլում․
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Ծառայության նախապատրաստման ժամանակ գրանցել բազադրոցի և կաշվածոցի հայտնաբերման կախոցները
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // Կարելի է նաև անմիջապես փոխանցել միացման շղթա (աջակցում է տրորմամբ բաժանված բազմակի համազուգորդ հանգույցների հասցեներին)՝ հայտնաբերումն իրականացնելու համար
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q Ինտերֆեյսի վերադարձվող արժեքի պայմանավորվածությունները հետևյալն են․
+9Ec1YZ4uMMkIxvmA3ZyZkg Եթե մուտքը դատարկ է կամ բոլոր տարրերը դատարկ են, վերադարձվում է `"skipped"`
+p-v1gyUqIzXtF7fd7mlZzQ Հերթով վերլուծվում են բոլոր համազուգորդ հանգույցները և կանչվում է `@pg.PeerClient::connect`-ը (կատարվում է `SELECT version()`) կամ `@vk.PeerClient::connect`-ը (կատարվում է `@vk.ping`)․ եթե առաջին հանգույցը հասանելի չէ, ավտոմատ անցում է կատարվում հաջորդ հանգույցին
+lnXP0oSr7rD1xsj_w5aUrg Հայտնաբերման հաջողության դեպքում վերադարձվում է `"ok: <սերվերի պատասխանի տեքստը>"`, իսկ ձախողման դեպքում՝ `"err: <սխալի հաղորդագրությունը>"`
+7hjoJwfRRT7JdBguVzZ6aQ Միացման լրացուցիչ պարամետրերը (ինչպիսիք են TLS-ը, ժամանակի սահմանափակումը և հավաստագրումը) վերաօգտագործվում են [pg](https://atomgit.com/anydb/api/tree/main/pg) և [vk](https://atomgit.com/anydb/api/tree/main/vk) URI վերլուծիչներից։
+@README.md/id/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg Pustaka adaptasi deteksi basis data dan cache lintas target `native`, `wasm`, dan `wasm-gc`, yang digunakan untuk menghilangkan kode koneksi yang berulang antara layanan lokal baris perintah dan entri fungsi tepi.
+uICZzN22Tvng5T6RVU8V3Q Pustaka ini mendaftarkan implementasi pembuatan koneksi dan deteksi peer PostgreSQL serta Valkey ke [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe), sehingga paket bisnis inti tetap bebas dari dependensi klien basis data.
+BXoO_HU2cZBOVow1rNM8zA # Penggunaan dan Antarmuka
+lGVqrU64PoVNNbBXXKAeRA Setelah diimpor ke dalam `moon.pkg` paket entri host, cukup daftarkan sekali pada tahap inisialisasi layanan:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Daftarkan hook deteksi basis data dan cache saat inisialisasi layanan
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // Dapat juga langsung memasukkan string koneksi (mendukung alamat multi-peer yang dipisahkan koma) untuk melakukan deteksi
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q Konvensi nilai kembalian antarmuka adalah sebagai berikut:
+9Ec1YZ4uMMkIxvmA3ZyZkg Jika masukan kosong atau seluruhnya berisi item spasi kosong, akan mengembalikan `"skipped"`
+p-v1gyUqIzXtF7fd7mlZzQ Masing-masing peer dianalisis secara berurutan, lalu memanggil `@pg.PeerClient::connect` (mengeksekusi `SELECT version()`) atau `@vk.PeerClient::connect` (mengeksekusi `@vk.ping`); jika node pertama tidak dapat dijangkau, secara otomatis akan beralih ke node berikutnya
+lnXP0oSr7rD1xsj_w5aUrg Jika deteksi berhasil, akan mengembalikan `"ok: <teks yang dikembalikan server>"`; jika gagal, akan mengembalikan `"err: <pesan kesalahan>"`
+7hjoJwfRRT7JdBguVzZ6aQ Parameter koneksi lainnya (seperti TLS, batas waktu, dan otentikasi) menggunakan kembali parser URI dari [pg](https://atomgit.com/anydb/api/tree/main/pg) dan [vk](https://atomgit.com/anydb/api/tree/main/vk).
+@README.md/is/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg Gagnagrunns- og geymslusköpunarfærslubók yfir `native`, `wasm` og `wasm-gc` markmið, sem fjarlægir endurtekna tengikóðu á milli staðbundinna skipanalínuþjónusta og innganga jaðarfalla.
+uICZzN22Tvng5T6RVU8V3Q Hún skráir jafningjakenndar tengingar og köpunarfærslur fyrir PostgreSQL og Valkey í [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe), svo að meginviðskiptapakkinn haldist án gagnagrunnsforrita.
+BXoO_HU2cZBOVow1rNM8zA # Notkun og viðmót
+lGVqrU64PoVNNbBXXKAeRA Eftir að hafa innleitt pakkann í `moon.pkg` í aðalinnleiðslupakkanum skrástu hann einu sinni við ræsingu þjónustunnar:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Skráðu gagnagrunns- og geymslusköpunargrípur við upphaf þjónustunnar
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // Einnig er hægt að senda tengingarstreng beint (fleirir jafningjastöðvar aðskildir með kommu eru studdir) til að framkvæma könun
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q Samkomulag um afturköllunargildi viðmótsins er eftirfarandi:
+9Ec1YZ4uMMkIxvmA3ZyZkg Ef inntakið er autt eða inniheldur aðeins autt atriði er `"skipped"` skilað
+p-v1gyUqIzXtF7fd7mlZzQ Allir jafningjastöðvar eru greindir í röð og `@pg.PeerClient::connect` (sem framkvæmir `SELECT version()`) eða `@vk.PeerClient::connect` (sem framkvæmir `@vk.ping`) kallast; ef fyrsta staðurinn er ónægjanlegur er sjálfkrafa farið yfir á næsta
+lnXP0oSr7rD1xsj_w5aUrg Ef könunin tekst er `"ok: <text sem þjónninn skilar>"` skilað, en við mistök er `"err: <villuboð>"` skilað
+7hjoJwfRRT7JdBguVzZ6aQ Fleiri tengingareiginleikar (eins og TLS, biðtími og auðkenning) eru endurnýtaðir úr URI-greinarum [pg](https://atomgit.com/anydb/api/tree/main/pg) og [vk](https://atomgit.com/anydb/api/tree/main/vk).
+@README.md/it/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg Libreria di adattamento per il rilevamento di database e cache su target `native`, `wasm` e `wasm-gc`, progettata per eliminare il codice di connessione ridondante tra i servizi locali da riga di comando e gli entry point delle funzioni edge.
+uICZzN22Tvng5T6RVU8V3Q Registra l'implementazione per l'avvio della connessione e il rilevamento dei peer di PostgreSQL e Valkey in [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe), mantenendo il pacchetto di business core privo di dipendenze da client di database.
+BXoO_HU2cZBOVow1rNM8zA # Utilizzo e interfaccia
+lGVqrU64PoVNNbBXXKAeRA Dopo l'importazione nel `moon.pkg` del pacchetto di entry point dell'host, è sufficiente registrarlo una volta durante la fase di avvio del servizio:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Registra i hook per il rilevamento di database e cache durante l'inizializzazione del servizio
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // È possibile passare direttamente una stringa di connessione (supporta indirizzi di più peer separati da virgola) per eseguire il rilevamento
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q La convenzione per il valore restituito dall'interfaccia è la seguente:
+9Ec1YZ4uMMkIxvmA3ZyZkg Se l'input è vuoto o contiene solo elementi vuoti, restituisce `"skipped"`
+p-v1gyUqIzXtF7fd7mlZzQ Analizza in sequenza tutti i peer e chiama `@pg.PeerClient::connect` (eseguendo `SELECT version()`) oppure `@vk.PeerClient::connect` (eseguendo `@vk.ping`); se il primo peer non è raggiungibile, passa automaticamente al successivo
+lnXP0oSr7rD1xsj_w5aUrg In caso di successo restituisce `"ok: <testo restituito dal server>"`; in caso di fallimento, `"err: <messaggio di errore>"`
+7hjoJwfRRT7JdBguVzZ6aQ Per ulteriori parametri di connessione (come TLS, timeout e autenticazione) si fa riferimento ai parser URI di [pg](https://atomgit.com/anydb/api/tree/main/pg) e [vk](https://atomgit.com/anydb/api/tree/main/vk).
+@README.md/ja/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg `native`・`wasm`・`wasm-gc` ターゲット間でデータベースとキャッシュの検出を適応させるライブラリ。コマンドラインのローカルサービスとエッジ関数のエントリポイント間で重複する接続コードを排除することを目的とする。
+uICZzN22Tvng5T6RVU8V3Q PostgreSQL と Valkey のピア接続および検出の実装を [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe) に登録し、コア業務パッケージがデータベースクライアントへの依存を一切持たない状態を維持する。
+BXoO_HU2cZBOVow1rNM8zA # 使用方法とインターフェース
+lGVqrU64PoVNNbBXXKAeRA ホストエントリパッケージの `moon.pkg` にインポートした後、サービス起動時に一度登録するだけで使用できる：
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // サービス初期化時にデータベースとキャッシュの検出フックを登録する
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // 接続文字列（カンマ区切りの複数ピアノードアドレスに対応）を直接渡して検出を実行することも可能
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q インターフェースの戻り値は以下の通り：
+9Ec1YZ4uMMkIxvmA3ZyZkg 入力が空、またはすべて空白項目の場合は `"skipped"` を返す
+p-v1gyUqIzXtF7fd7mlZzQ すべてのピアノードを順に解析し、`@pg.PeerClient::connect`（`SELECT version()` を実行）または `@vk.PeerClient::connect`（`@vk.ping` を実行）を呼び出す。最初のノードに到達できない場合は、自動的に次のノードへ切り替わる
+lnXP0oSr7rD1xsj_w5aUrg 検出が成功した場合は `"ok: <サーバーから返されたテキスト>"` を、失敗した場合は `"err: <エラーメッセージ>"` を返す
+7hjoJwfRRT7JdBguVzZ6aQ TLS・タイムアウト・認証などの追加接続パラメータは、[pg](https://atomgit.com/anydb/api/tree/main/pg) と [vk](https://atomgit.com/anydb/api/tree/main/vk) の URI パーサーを再利用する。
+@README.md/ka/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg `native`, `wasm` და `wasm-gc` ტარგეტებს შორის მონაცემთა ბაზისა და ქეშის გამოსაკვლავი ადაპტაციური ბიბლიოთეკა, რომელიც განკუთვნილია კომანდის ხაზის ადგილობრივ სერვისებსა და ზღვრული ფუნქციების შესვლის წერტილებს შორის ზედმეტი კავშირის კოდის აღმოფხვრაზე.
+uICZzN22Tvng5T6RVU8V3Q ის რეგისტრირებს PostgreSQL-ისა და Valkey-ის პირისპირ კვანძებთან კავშირის დამყარებისა და გამოსაკვლავი მეთოდების განხორციელებას [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe)-ში, რათა ძირითადმა ბიზნესპაკეტებმა მონაცემთა ბაზის კლიენტის დამოკიდებულებები საერთოდ არ ჰქონდეთ.
+BXoO_HU2cZBOVow1rNM8zA # გამოყენება და ინტერფეისი
+lGVqrU64PoVNNbBXXKAeRA მასპინძელი შესვლის პაკეტის `moon.pkg`-ში შემოტანის შემდეგ, საკმარისია ერთხელ რეგისტრაცია სერვისის გაშვების ეტაპზე:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // სერვისის ინიციალიზაციისას დავრეგისტრიროთ მონაცემთა ბაზისა და ქეშის გამოსაკვლავი ჰუკები
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // ასევე შეიძლება პირდაპირ გადაეცეს კავშირის სტრიქონი (მხარდაჭერილია მრავალპირიანი კვანძების მისამართები მძიმით გამყოფი) და ჩატარდეს გამოკვლევა
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q ინტერფეისის დაბრუნებული მნიშვნელობების შეთანხმება შემდეგია:
+9Ec1YZ4uMMkIxvmA3ZyZkg თუ შეყვანა ცარიელია ან ყველა ელემენტი ცარიელია, დაბრუნდება `"skipped"`
+p-v1gyUqIzXtF7fd7mlZzQ თანმიმდევრობით იკვლივება ყველა პირისპირ კვანძი და გამოიძახება `@pg.PeerClient::connect` (შესრულდება `SELECT version()`) ან `@vk.PeerClient::connect` (შესრულდება `@vk.ping`); თუ პირველი კვანძი მიუწვდომელია, ავტომატურად გადავლენ შემდეგ კვანძზე
+lnXP0oSr7rD1xsj_w5aUrg გამოკვლევის წარმატების შემთხვევაში დაბრუნდება `"ok: <სერვერის პასუხის ტექსტი>"`, ხოლო წარუმატებლობისას — `"err: <შეცდომის შეტყობინება>"`
+7hjoJwfRRT7JdBguVzZ6aQ კავშირის დამატებითი პარამეტრები (როგორიცაა TLS, დროის ზღვარი და ავტორიზაცია) იყენებს [pg](https://atomgit.com/anydb/api/tree/main/pg)-ისა და [vk](https://atomgit.com/anydb/api/tree/main/vk)-ის URI-პარსერებს.
+@README.md/kk/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg `native`, `wasm`, `wasm-gc` нысандары арқылы дерекқор мен кэш анықтауға бейімделген кітапхана; ол командалық жолдағы жергілікті қызмет пен шеткі функция кіру нүктесі арасындағы қайталанатын қосылым кодтарын жоюға арналған.
+uICZzN22Tvng5T6RVU8V3Q Ол PostgreSQL мен Valkey парақтарының қосылым құру және анықтау іске асырылымдарын [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe) жолына тіркейді, соның арқасында негізгі бизнес-пакет дерекқор клиенттеріне тәуелсіз қалады.
+BXoO_HU2cZBOVow1rNM8zA # Пайдалану және интерфейстер
+lGVqrU64PoVNNbBXXKAeRA Хост кіру пакетінің `moon.pkg` файлына енгізгеннен кейін, қызмет іске қосылу кезеңінде бір рет тіркеу жеткілікті:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Қызметті бастапқы баптау кезінде дерекқор мен кэш анықтау ілмектерін тіркеу
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // Анықтауды орындау үшін тікелей қосылым жолын (үтаспен бөлінген бірнеше парақ нөсі мекенжайларын қолдайды) жіберуге де болады
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q Интерфейстің қайтаратын мәндеріне қойылатын талаптар:
+9Ec1YZ4uMMkIxvmA3ZyZkg Кіріс бос немесе барлық элементтері бос болса, `"skipped"` қайтарылады
+p-v1gyUqIzXtF7fd7mlZzQ Барлық парақ нөстерді кезекпен талдап, `@pg.PeerClient::connect` (`SELECT version()` орындайды) немесе `@vk.PeerClient::connect` (`@vk.ping` орындайды) әдістерін шақырады; алғашқы нодқа қол жеткізе алмаса, автоматты түрде келесі нодқа ауысады
+lnXP0oSr7rD1xsj_w5aUrg Анықтау сәтті болса, `"ok: <сервер қайтарған мәтін>"` қайтарылады, ал сәтсіз болса, `"err: <қате хабарламасы>"` қайтарылады
+7hjoJwfRRT7JdBguVzZ6aQ Қосылымның қосымша параметрлері (мысалы, TLS, уақыт шегі және аутентификация) [pg](https://atomgit.com/anydb/api/tree/main/pg) және [vk](https://atomgit.com/anydb/api/tree/main/vk) URI талдағыштарынан қайта пайдаланылады.
+@README.md/km/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg បណ្តាញសម្របខ្លួនសម្រាប់ការស្វែងរកមូលដ្ឋានទិន្នន័យ និងកាស្ជែល ដែលគ្របដណ្តប់លើគោលដៅ `native`、`wasm`、`wasm-gc` ប្រើសម្រាប់លុបបំបាត់កូដតភ្ជាប់ដែលមានភាពដដែលៗរវាងសេវាកម្មក្នុងម៉ាស៊ីនតាមបញ្ជា និងចំណុចចូលហ្វ្រង់សិនព្រំដែន។
+uICZzN22Tvng5T6RVU8V3Q វាចុះបញ្ជីការអនុវត្តតភ្ជាប់ និងស្វែងរកគូភាគីរបស់ PostgreSQL និង Valkey នៅក្នុង [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe) ដើម្បីឱ្យកញ្ចប់អាជីវកម្មស្នូលរក្សាទុកភាពគ្មានអាស្រ័យលើកម្មវិធីគ្រប់គ្រងមូលដ្ឋានទិន្នន័យ។
+BXoO_HU2cZBOVow1rNM8zA # ការប្រើប្រាស់ និងចំណុចប្រាស់
+lGVqrU64PoVNNbBXXKAeRA បន្ទាប់ពីនាំចូលក្នុង `moon.pkg` របស់កញ្ចប់ចំណុចចូលមេហូស គ្រាន់តែចុះបញ្ជីម្តងនៅដំណាក់កាលចាប់ផ្តើមសេវាកម្ម៖
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // ចុះបញ្ជីចំណុចតភ្ជាប់ស្វែងរកមូលដ្ឋានទិន្នន័យ និងកាស្ជែលនៅពេលចាប់ផ្តើមសេវាកម្ម
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // ក៏អាចបញ្ជូនខ្សែតភ្ជាប់ដោយផ្ទាល់ (គាំទ្រអាសយដ្ឋានគូភាគីជាច្រើនបំបែកដោយចំណុចក្បៀស) ដើម្បីអនុវត្តការស្វែងរកផងដែរ
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q កិច្ចព្រមព្រៀងតម្លៃត្រឡប់ពីចំណុចប្រាស់មានដូចខាងក្រោម៖
+9Ec1YZ4uMMkIxvmA3ZyZkg នៅពេលទិន្នន័យបញ្ចូលទទេ ឬមានតែធាតុទទេទាំងអស់ បង្ហាញ `"skipped"`
+p-v1gyUqIzXtF7fd7mlZzQ វិភាគគូភាគីទាំងអស់តាមលំដាប់ ហើយហៅ `@pg.PeerClient::connect` (អនុវត្ត `SELECT version()`) ឬ `@vk.PeerClient::connect` (អនុវត្ត `@vk.ping`)។ នៅពេលគូភាគីដំបូងមិនអាចទាក់ទងបាន ប្តូរទៅគូភាគីបន្ទាប់ដោយស្វ័យប្រវត្តិ។
+lnXP0oSr7rD1xsj_w5aUrg ប្រសិនបើការស្វែងរកជោគជ័យ បង្ហាញ `"ok: <អត្ថបទដែលម៉ាស៊ីនមេបានបង្ហាញ>"` ប៉ុន្តែប្រសិនបើបរាជ័យ បង្ហាញ `"err: <សារកំហុស>"`
+7hjoJwfRRT7JdBguVzZ6aQ ប៉ារ៉ាម៉ែត្រតភ្ជាប់ផ្សេងទៀត (ដូចជា TLS, រយៈពេលរង់ចាំ និងការផ្ទៀងផ្ទាត់អត្តសញ្ញាណ) ត្រូវបានយកមកប្រើឡើងវិញពីកម្មវិធីវិភាគ URI របស់ [pg](https://atomgit.com/anydb/api/tree/main/pg) និង [vk](https://atomgit.com/anydb/api/tree/main/vk)។
+@README.md/kn/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg `native`, `wasm`, `wasm-gc` ಗುರಿಗಳಾದ ಅಡೆಗೆ ಡೇಟಾಬೇಸ್ ಮತ್ತು ಕ್ಯಾಶ್ ಪತ್ತೆಗೆ ಹೊಂದಿಸುವ ಲೈಬ್ರರಿ; ಕಮಾಂಡ್-ಲೈನ್ ಸ್ಥಳೀಯ ಸೇವೆ ಮತ್ತು ಎಡ್ಜ್ ಫಂಕ್ಷನ್ ಎಂಟ್ರಿಗಳ ನಡುವಿನ ಪುನರಾವರ್ತಿತ ಸಂಪರ್ಕ ಕೋಡ್ ಅನ್ನು ನಿವಾರಿಸಲು ಇದನ್ನು ಬಳಸಲಾಗುತ್ತದೆ.
+uICZzN22Tvng5T6RVU8V3Q ಇದು PostgreSQL ಮತ್ತು Valkey ಪಿಯರ್‌ಗಳ ಸಂಪರ್ಕ ಸ್ಥಾಪನೆ ಹಾಗೂ ಪತ್ತೆ ಕಾರ್ಯಾನ್ವಯಗಳನ್ನು [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe) ನಲ್ಲಿ ನೋಂದಾಯಿಸಿ, ಮುಖ್ಯ ವ್ಯವಹಾರ ಪ್ಯಾಕೇಜ್‌ನಲ್ಲಿ ಡೇಟಾಬೇಸ್ ಕ್ಲೈಂಟ್ ಅವಲಂಬನೆಗಳೇ ಇಲ್ಲದಂತೆ ಕಾಪಾಡುತ್ತದೆ.
+BXoO_HU2cZBOVow1rNM8zA # ಬಳಕೆ ಮತ್ತು ಇಂಟರ್‌ಫೇಸ್
+lGVqrU64PoVNNbBXXKAeRA ಹೋಸ್ಟ್ ಎಂಟ್ರಿ ಪ್ಯಾಕೇಜ್‌ನ `moon.pkg` ನಲ್ಲಿ ಆಮದು ಮಾಡಿಕೊಂಡ ನಂತರ, ಸೇವೆ ಪ್ರಾರಂಭವಾಗುವ ಹಂತದಲ್ಲಿ ಒಮ್ಮೆ ನೋಂದಾಯಿಸಿದರೆ ಸಾಕು:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // ಸೇವೆ ಆರಂಭಿಕಗೊಳಿಸುವಾಗ ಡೇಟಾಬೇಸ್ ಮತ್ತು ಕ್ಯಾಶ್ ಪತ್ತೆ ಹುಕ್‌ಗಳನ್ನು ನೋಂದಾಯಿಸಿ
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // ಪತ್ತೆ ನಿರ್ವಹಿಸಲು ನೇರವಾಗಿ ಸಂಪರ್ಕ ಸ್ಟ್ರಿಂಗ್‌ನನ್ನೂ ನೀಡಬಹುದು (ಕಾಮಾ ವಿಭಜಿತ ಹಲವು ಪಿಯರ್ ನೋಡ್ ವಿಳಾಸಗಳನ್ನು ಬೆಂಬಲಿಸುತ್ತದೆ)
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q ಇಂಟರ್‌ಫೇಸ್‌ನ ಮರುಪಾವತಿ ಮೌಲ್ಯಗಳ ನಿಯಮಗಳು ಹೀಗಿವೆ:
+9Ec1YZ4uMMkIxvmA3ZyZkg ಇನ್‌ಪುಟ್ ಖಾಲಿಯಾಗಿದ್ದರೆ ಅಥವಾ ಎಲ್ಲ ಐಟಂ‌ಗಳು ಖಾಲಿಯಾಗಿದ್ದರೆ `"skipped"` ಅನ್ನು ಮರುಪಾವತಿಸುತ್ತದೆ
+p-v1gyUqIzXtF7fd7mlZzQ ಎಲ್ಲ ಪಿಯರ್ ನೋಡ್‌ಗಳನ್ನು ಕ್ರಮವಾಗಿ ವಿಶ್ಲೇಷಿಸಿ `@pg.PeerClient::connect` (`SELECT version()` ಅನ್ನು ನಿರ್ವಹಿಸುತ್ತದೆ) ಅಥವಾ `@vk.PeerClient::connect` (`@vk.ping` ಅನ್ನು ನಿರ್ವಹಿಸುತ್ತದೆ) ಅನ್ನು ಕರೆಯುತ್ತದೆ; ಮೊದಲ ನೋಡ್ ತಲುಪಲಾಗದಿದ್ದರೆ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಮುಂದಿನ ನೋಡ್‌ಗಳಿಗೆ ಸ್ಥಳಾಂತರಿಸುತ್ತದೆ
+lnXP0oSr7rD1xsj_w5aUrg ಪತ್ತೆ ಯಶಸ್ವಿಯಾದರೆ `"ok: <ಸರ್ವರ್ ಮರುಪಾವತಿ ಪಠ್ಯ>"` ಅನ್ನು, ವಿಫಲವಾದರೆ `"err: <ದೋಷ ಸಂದೇಶ>"` ಅನ್ನು ಮರುಪಾವತಿಸುತ್ತದೆ
+7hjoJwfRRT7JdBguVzZ6aQ TLS, ಟೈಮ್‌ಔಟ್ ಮತ್ತು ಪ್ರಮಾಣೀಕರಣದಂತಹ ಹೆಚ್ಚುವರಿ ಸಂಪರ್ಕ ಪ್ಯಾರಾಮೀಟರ್‌ಗಳು [pg](https://atomgit.com/anydb/api/tree/main/pg) ಮತ್ತು [vk](https://atomgit.com/anydb/api/tree/main/vk) ಗಳ URI ಪಾರ್ಸರ್‌ಗಳಿಂದ ಪುನಃಬಳಕೆಯಾಗುತ್ತವೆ.
+@README.md/ko/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg `native`、`wasm`、`wasm-gc` 타겟 전반에 걸친 데이터베이스 및 캐시 탐지 어댑터 라이브러리로, 명령줄 로컬 서비스와 엣지 함수 진입점 사이의 중복 연결 코드를 제거하는 데 사용됩니다.
+uICZzN22Tvng5T6RVU8V3Q PostgreSQL과 Valkey의 피어 연결 및 탐지 구현을 [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe)에 등록하여, 핵심 비즈니스 패키지가 데이터베이스 클라이언트 의존성을 완전히 배제하도록 합니다.
+BXoO_HU2cZBOVow1rNM8zA # 사용 및 인터페이스
+lGVqrU64PoVNNbBXXKAeRA 호스트 진입점 패키지의 `moon.pkg`에 도입한 후, 서비스 시작 단계에서 한 번만 등록하면 됩니다.
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // 서비스 초기화 시 데이터베이스 및 캐시 탐지 훅을 등록합니다
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // 연결 문자열(쉼표로 구분된 다중 피어 노드 주소 지원)을 직접 전달하여 탐지를 실행할 수도 있습니다
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q 인터페이스 반환값 규약은 다음과 같습니다.
+9Ec1YZ4uMMkIxvmA3ZyZkg 입력이 비어 있거나 모든 항목이 공백일 경우 `"skipped"`를 반환합니다
+p-v1gyUqIzXtF7fd7mlZzQ 모든 피어 노드를 순차적으로 파싱하여 `@pg.PeerClient::connect`(`SELECT version()` 실행) 또는 `@vk.PeerClient::connect`(`@vk.ping` 실행)를 호출하며, 첫 노드에 도달할 수 없으면 자동으로 다음 노드로 전환합니다
+lnXP0oSr7rD1xsj_w5aUrg 탐지에 성공하면 `"ok: <서버가 반환한 텍스트>"`를, 실패하면 `"err: <오류 메시지>"`를 반환합니다
+7hjoJwfRRT7JdBguVzZ6aQ TLS, 타임아웃, 인증 등 추가 연결 매개변수는 [pg](https://atomgit.com/anydb/api/tree/main/pg) 및 [vk](https://atomgit.com/anydb/api/tree/main/vk)의 URI 파서를 재사용합니다.
+@README.md/ku/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg Pirtûkxaneya adaptasyona keşfkirina bingehdanan û keşan li ser armancên `native`, `wasm`, `wasm-gc`, ji bo rakirina kodê girêdanê yê dubare di navbera xizmetên herêmî yên xeta fermanê û xalên destpêkê yên fonksiyonên peravê de.
+uICZzN22Tvng5T6RVU8V3Q Ew çareserîyên girêdana hevalan û keşfkirinê ji bo PostgreSQL û Valkey di [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe) de qeyd dike, da ku pakêta karûbarê sereke bêyî tu girêdayîbûna xerîkarê bingehdaniyê bimîne.
+BXoO_HU2cZBOVow1rNM8zA # Bikaranîn û navgîn
+lGVqrU64PoVNNbBXXKAeRA Piştî anîna di `moon.pkg` ya pakêta xala destpêkê ya host de, tenê carekê di qonaxa destpêkirina xizmetê de qeyd bike:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Di destpêkirina xizmetê de hookên keşfkirina bingehdanan û keşan qeyd bike
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // Hûn dikarin rasterast rêça girêdanê jî bi derbasîkirinê (piştgiriya navnîşanên hevalên pirjimar ên bi koma veqetandî) keşfkirinê bimeşînin
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q Peymanên nirxên vegerandina navgînê wiha ne:
+9Ec1YZ4uMMkIxvmA3ZyZkg Dema têketin vala be an hemû hêman vala bin, `"skipped"` tê vegerandin
+p-v1gyUqIzXtF7fd7mlZzQ Hemû heval bi rêzê tên şîrovekirin û `@pg.PeerClient::connect` (pêkanîna `SELECT version()`) an `@vk.PeerClient::connect` (pêkanîna `@vk.ping`) tên gazîkirin; dema hevalê yekem nebigihêje, bi xweber derbasî hevalên piştre dibe
+lnXP0oSr7rD1xsj_w5aUrg Serkeftina keşfkirinê `"ok: <nivîsa vegerandî ya xizmetkarê>"` vedigere, têkbûn jî `"err: <peyama çewtiyê>"` vedigere
+7hjoJwfRRT7JdBguVzZ6aQ Parametreyên din ên girêdanê (wek TLS, sînorê demê û nasandîn) ji şîrovekarên URI yên [pg](https://atomgit.com/anydb/api/tree/main/pg) û [vk](https://atomgit.com/anydb/api/tree/main/vk) tên dubare bikaranîn.
+@README.md/ky/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg `native`, `wasm` жана `wasm-gc` максаттары боюнча маалыматтар базасын жана кэшти аныктоочу адаптациялоо китепканасы; команданын сабындагы жергиликтүү кызмат менен четтик функциялардын кирүү чекиттери ортосундагы кайталанма туташуу кодун жоюу үчүн колдонулат.
+uICZzN22Tvng5T6RVU8V3Q Ал PostgreSQL менен Valkey'дин теңтуш тараптарын туташтыруу жана аныктоо ишке ашырууларын [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe) каталогунан каттайт, мунун аркасында негизги бизнес-пакет маалыматтар базасынын кардарына эч кандай көз карандылыксыз калат.
+BXoO_HU2cZBOVow1rNM8zA # Колдонуу жана интерфейс
+lGVqrU64PoVNNbBXXKAeRA Аны мейкин кирүү пакетинин `moon.pkg` файлына киргизгенден кийин, кызмат ишке киргизилген учурда бир жолу каттоо жетиштүү:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Кызматты баштапкы жөндөө учурунда маалыматтар базасын жана кэшти аныктоочу илмектерди каттоо
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // Ошондой эле туташуу сабын түз киргизип (өлчөмдүү белгиси менен бөлүнгөн бир нече теңтуш түйүн даректерин колдойт) аныктоону аткарууга болот
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q Интерфейстин кайтаруучу маанилерине карата талаптар төмөнкүдөй:
+9Ec1YZ4uMMkIxvmA3ZyZkg Кириш маалыматы бош же толугу менен боштук белгилерден турганда `"skipped"` кайтарылат
+p-v1gyUqIzXtF7fd7mlZzQ Бардык теңтуш түйүндөр кезеги менен талданып, `@pg.PeerClient::connect` (`SELECT version()` аткаруу) же `@vk.PeerClient::connect` (`@vk.ping` аткаруу) чакырылат; биринчи түйүн жеткиликтүү болбосо, автоматтык түрдө кийинки түйүнгө өтөт
+lnXP0oSr7rD1xsj_w5aUrg Аныктоо ийгиликтүү болсо `"ok: <сервердин кайтарган текстиси>"` кайтарылат, ийгиликсиз болсо `"err: <ката билдирүүсү>"` кайтарылат
+7hjoJwfRRT7JdBguVzZ6aQ Туташуунун башка параметрлери (мисалы, TLS, убакыт чеги жана аутентификация) [pg](https://atomgit.com/anydb/api/tree/main/pg) жана [vk](https://atomgit.com/anydb/api/tree/main/vk) китепканаларынын URI талдоочуларынан колдонулат.
+@README.md/lo/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg ສາກປັບຕົວການກວດກາຖານຂໍ້ມູນ ແລະ ຄາຊ໌ ທີ່ກວມເອົາເປົ້າໝາຍ `native`, `wasm`, `wasm-gc` ເພື່ອຂ້າມຂໍ້ຄວາມການເຊື່ອມຕໍ່ທີ່ຊ້ຳຊ້ອນລະຫວ່າງບໍລິການ local ຜ່ານແນວຄຳສັ່ງ ແລະ ຈຸດເຂົ້າຂອງຟັງຊັນ edge
+uICZzN22Tvng5T6RVU8V3Q ມັນຈົດທະບຽນການສ້າງການເຊື່ອມຕໍ່ ແລະ ການກວດກາ peer ຂອງ PostgreSQL ແລະ Valkey ໄປທີ່ [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe) ເພື່ອໃຫ້ແປກກະສານທຸລະກິດຫຼັກບໍ່ມີການຂຶ້ນກັບລູກຄ້າຖານຂໍ້ມູນເລີຍ
+BXoO_HU2cZBOVow1rNM8zA # ການນຳໃຊ້ ແລະ ອິນເຕີເຟດ
+lGVqrU64PoVNNbBXXKAeRA ຫຼັງຈາກນຳເຂົ້າໃນ `moon.pkg` ຂອງແປກກະສານຈຸດເຂົ້າແລ້ວ ພຽງແຕ່ຈົດທະບຽນໜຶ່ງຄັ້ງໃນຂັ້ນຕອນເລີ່ມບໍລິການໄດ້:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // ຈົດທະບຽນ hook ກວດກາຖານຂໍ້ມູນ ແລະ ຄາຊ໌ ໃນຂັ້ນຕອນເລີ່ມຕົ້ນບໍລິການ
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // ຍັງສາມາດສົ່ງ string ການເຊື່ອມຕໍ່ໂດຍກົງໄດ້ (ຮອງຮັບທີ່ຢູ່ peer ຫຼາຍຄູ່ທີ່ແຍກດ້ວຍຈຸລະພັນ) ເພື່ອດຳເນີນການກວດກາ
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q ຂໍ້ກຳນົດຄ່າສົ່ງຄືນຂອງອິນເຕີເຟດມີດັ່ງນີ້:
+9Ec1YZ4uMMkIxvmA3ZyZkg ຖ້າຂໍ້ມູນເຂົ້າເປັນຄ່າວ່າງ ຫຼື ເປັນພຽງຊ່ອງວ່າງທັງໝົດ ຈະສົ່ງຄືນ `"skipped"`
+p-v1gyUqIzXtF7fd7mlZzQ ຈະວິເຄາະ peer ທັງໝົດຕາມລຳດັບ ແລະ ເອີ້ນ `@pg.PeerClient::connect` (ດຳເນີນ `SELECT version()`) ຫຼື `@vk.PeerClient::connect` (ດຳເນີນ `@vk.ping`); ຖ້າ peer ທຳອິດບໍ່ສາມາດເຂົ້າເຖິງໄດ້ ຈະປ່ຽນໄປໃຊ້ peer ຕໍ່ໄປໂດຍອັດຕະໂນມັດ
+lnXP0oSr7rD1xsj_w5aUrg ຖ້າການກວດກາສຳເລັດ ຈະສົ່ງຄືນ `"ok: <ຂໍ້ຄວາມທີ່ server ສົ່ງຄືນ>"` ຖ້າລົ້ມເຫຼວ ຈະສົ່ງຄືນ `"err: <ຂໍ້ຄວາມຂໍ້ຜິດພາດ>"`
+7hjoJwfRRT7JdBguVzZ6aQ ພາລາມິເຕີການເຊື່ອມຕໍ່ອື່ນໆ (ເຊັ່ນ TLS, ເວລາໝົດ ແລະ ການຢືນຢັນຕົວຕົນ) ໃຊ້ຕາມຕົວແຍກ URI ຂອງ [pg](https://atomgit.com/anydb/api/tree/main/pg) ແລະ [vk](https://atomgit.com/anydb/api/tree/main/vk).
+@README.md/lt/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg Duomenų bazių ir talpyklų aptikimo pritaikymo biblioteka, apimanti `native`, `wasm` ir `wasm-gc` tikslus, skirta pašalinti pasikartojantį jungties kodą tarp komandų eilutės vietinių paslaugų ir pakraščio funkcijų įėjimo taškų.
+uICZzN22Tvng5T6RVU8V3Q Ji registruoja PostgreSQL ir Valkey lygiaverčių mazgų jungties užmezgimo ir aptikimo funkcijas kataloge [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe), kad pagrindinis verslo paketas išliktų be jokios duomenų bazių kliento priklausomybės.
+BXoO_HU2cZBOVow1rNM8zA # Naudojimas ir sąsajos
+lGVqrU64PoVNNbBXXKAeRA Įtraukus į šeimininko įėjimo paketo `moon.pkg`, pakanka vieną kartą užregistruoti paslaugos paleidimo etape:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Paslaugos inicijavimo metu užregistruokite duomenų bazės ir talpyklos aptikimo kabliukus
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // Taip pat galima tiesiogiai perduoti jungties eilutę (palaikomi kableliais atskirti kelių lygiaverčių mazgų adresai) ir atlikti aptikimą
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q Sąsajos grąžinamų reikšmių konvencija:
+9Ec1YZ4uMMkIxvmA3ZyZkg Kai įvestis tuščia arba sudaryta vien iš tuščių elementų, grąžinama `"skipped"`
+p-v1gyUqIzXtF7fd7mlZzQ Nuosekliai analizuojami visi lygiaverčiai mazgai ir kviečiama `@pg.PeerClient::connect` (vykdomas `SELECT version()`) arba `@vk.PeerClient::connect` (vykdomas `@vk.ping`); jei pirmasis mazgas nepasiekiamas, automatiškai pereinama prie kito mazgo
+lnXP0oSr7rD1xsj_w5aUrg Sėkmingas aptikimas grąžina `"ok: <serverio grąžintas tekstas>"`, o nepavykus – `"err: <klaidos pranešimas>"`
+7hjoJwfRRT7JdBguVzZ6aQ Papildomi jungties parametrai (pvz., TLS, laukimo ribos ir autentifikavimas) perimami iš [pg](https://atomgit.com/anydb/api/tree/main/pg) ir [vk](https://atomgit.com/anydb/api/tree/main/vk) URI analizatorių.
+@README.md/lv/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg Adaptācijas bibliotēka datubāzu un kešatmiņas atklāšanai, kas aptver `native`, `wasm` un `wasm-gc` mērķus un ļauj novērst dublētu savienojuma kodu starp komandrindu lokālajiem pakalpojumiem un malu funkciju ieejas punktiem.
+uICZzN22Tvng5T6RVU8V3Q Tā reģistrē PostgreSQL un Valkey pāru mezglu savienojuma izveides un atklāšanas implementāciju [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe), ļaujot galvenajai biznesa pakotnei palikt bez atkarībām no datubāzu klientiem.
+BXoO_HU2cZBOVow1rNM8zA # Izmantošana un saskarne
+lGVqrU64PoVNNbBXXKAeRA Pēc importēšanas saimnieka ieejas pakotnes `moon.pkg` failā tā jāreģistrē vienreiz pakalpojuma palaišanas posmā:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Reģistrēt datubāzu un kešatmiņas atklāšanas āķus pakalpojuma inicializācijas laikā
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // Var arī tieši norādīt savienojuma virkni (atbalstītas ar komatiem atdalītas vairāku pāru mezglu adreses), lai izpildītu atklāšanu
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q Saskarnes atgrieztās vērtības ir noteiktas šādi:
+9Ec1YZ4uMMkIxvmA3ZyZkg Ja ievade ir tukša vai sastāv tikai no tukšiem elementiem, tiek atgriezta vērtība `"skipped"`
+p-v1gyUqIzXtF7fd7mlZzQ Visi pāru mezgli tiek analizēti secīgi un izsaukts `@pg.PeerClient::connect` (izpildot `SELECT version()`) vai `@vk.PeerClient::connect` (izpildot `@vk.ping`); ja pirmais mezgls nav sasniedzams, automātiski tiek pārslēgts uz nākamo mezglu
+lnXP0oSr7rD1xsj_w5aUrg Ja atklāšana ir veiksmīga, tiek atgriezta vērtība `"ok: <servera atgrieztais teksts>"`; ja neizdodas — `"err: <kļūdas ziņojums>"`
+7hjoJwfRRT7JdBguVzZ6aQ Citi savienojuma parametri (piemēram, TLS, laika limiti un autentifikācija) tiek pārņemti no [pg](https://atomgit.com/anydb/api/tree/main/pg) un [vk](https://atomgit.com/anydb/api/tree/main/vk) URI parsētājiem.
+@README.md/mk/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg Адаптацииска библиотека за откривање на бази на податоци и кеширање за целите `native`, `wasm` и `wasm-gc`, наменета за отстранување на дуплираниот код за поврзување меѓу локалните услуги на командната линија и влезните точки за рабни функции.
+uICZzN22Tvng5T6RVU8V3Q Таа ги регистрира воспоставувањето врски и откривањето на соодветните чворови за PostgreSQL и Valkey во [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe), овозможувајќи главниот дел од бизнис-логиката да остане без каква било зависност од клиент за база на податоци.
+BXoO_HU2cZBOVow1rNM8zA # Употреба и интерфејс
+lGVqrU64PoVNNbBXXKAeRA Откако ќе се воведе во `moon.pkg` на пакетот со влезна точка на хостот, доволно е да се регистрира еднаш при стартувањето на услугата:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Регистрирајте ги куки за откривање на базата на податоци и кеширањето при иницијализацијата на услугата
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // Може директно да се проследи и низа за поврзување (поддржани се повеќе адреси на соодветни чворови одделени со запирки) за извршување откривање
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q Конвенцијата за вредностите што ги враќа интерфејсот е следна:
+9Ec1YZ4uMMkIxvmA3ZyZkg Ако влезот е празен или сите ставки се празни, се враќа `"skipped"`
+p-v1gyUqIzXtF7fd7mlZzQ Сите соодветни чворови се анализираат еден по еден и се повикува `@pg.PeerClient::connect` (се извршува `SELECT version()`) или `@vk.PeerClient::connect` (се извршува `@vk.ping`). Ако првиот чвор не е достапен, автоматски се преминува на следниот чвор
+lnXP0oSr7rD1xsj_w5aUrg Ако откривањето успее, се враќа `"ok: <текст вратен од серверот>"`, а во спротивно `"err: <порака за грешка>"`
+7hjoJwfRRT7JdBguVzZ6aQ Дополнителните параметри за поврзување (како TLS, времето на чекање и автентикацијата) се преземаат од парсерите за URI на [pg](https://atomgit.com/anydb/api/tree/main/pg) и [vk](https://atomgit.com/anydb/api/tree/main/vk).
+@README.md/ml/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg `native`, `wasm`, `wasm-gc` എന്നീ ലക്ഷ്യങ്ങളിലെ ഡാറ്റാബേസും കാഷെയും പ്രോബ് ചെയ്യാനും പൊരുത്തപ്പെടുത്താനുമുള്ള അഡാപ്റ്റേഷൻ ലൈബ്രറി; കമാൻഡ്-ലൈൻ ലോക്കൽ സർവീസുകളും എഡ്ജ് ഫംഗ്ഷൻ എൻട്രികളും തമ്മിലുള്ള ആവർത്തിത കണക്ഷൻ കോഡ് ഒഴിവാക്കാൻ ഇത് ഉപയോഗിക്കുന്നു.
+uICZzN22Tvng5T6RVU8V3Q ഇത് PostgreSQL, Valkey എന്നിവയുടെ പിയർ കണക്ഷൻ സ്ഥാപനം ഉം പ്രോബ് നടപടിക്രമങ്ങളും [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe) എന്ന സ്ഥലത്ത് രജിസ്റ്റർ ചെയ്യുന്നു, അങ്ങനെ പ്രധാന ബിസിനസ് പാക്കേജുകൾക്ക് ഡാറ്റാബേസ് ക്ലയന്റ് നിർഭരതക്കൂട്ടുകൾ ഒന്നും ഇല്ലാതെ നിലനിർത്തുന്നു.
+BXoO_HU2cZBOVow1rNM8zA # ഉപയോഗവും ഇന്റർഫേസും
+lGVqrU64PoVNNbBXXKAeRA ഹോസ്റ്റ് എൻട്രി പാക്കേജിലെ `moon.pkg`-ൽ ഇംപോർട്ട് ചെയ്തശേഷം, സർവീസ് ആരംഭിക്കുന്ന ഘട്ടത്തിൽ ഒരിക്കൽ രജിസ്റ്റർ ചെയ്താൽ മതി:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // സർവീസ് ഇനിഷ്യലൈസേഷൻ സമയത്ത് ഡാറ്റാബേസ്, കാഷ് പ്രോബിങ് ഹുക്കുകൾ രജിസ്റ്റർ ചെയ്യുക
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // കണക്ഷൻ സ്ട്രിംഗ് നേരിട്ട് കൈമാറിയും പ്രോബ് നടത്താം (കോമ്മയിൽ വേർതിരിച്ച പല പിയർ നോഡ് വിലാസങ്ങളും പിന്തുണയ്ക്കുന്നു)
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q ഇന്റർഫേസിന്റെ റിട്ടേൺ മൂല്യങ്ങളുടെ കരാർ ഇപ്രകാരമാണ്:
+9Ec1YZ4uMMkIxvmA3ZyZkg ഇൻപുട്ട് ശൂന്യമോ മുഴുവൻ വെളി ഇടങ്ങൾ പോലുമോ ആണെങ്കിൽ `"skipped"` തിരികെ നൽകും
+p-v1gyUqIzXtF7fd7mlZzQ എല്ലാ പിയർ നോഡുകളും ക്രമം അനുസരിച്ച് പാർസ് ചെയ്ത് `@pg.PeerClient::connect` (`SELECT version()` നിർവഹിക്കുന്നു) അല്ലെങ്കിൽ `@vk.PeerClient::connect` (`@vk.ping` നിർവഹിക്കുന്നു) വിളിക്കും; ആദ്യ നോഡ് റീച്ച് ചെയ്യാൻ സാധിക്കില്ലെങ്കിൽ തുടർന്നുള്ള നോഡിലേക്ക് സ്വയം ഷിഫ്റ്റ് ചെയ്യും
+lnXP0oSr7rD1xsj_w5aUrg പ്രോബ് വിജയിച്ചാൽ `"ok: <സർവർ തിരികെ നൽകിയ ടെക്സ്റ്റ്>"` തിരികെ നൽകും; പരാജയപ്പെട്ടാൽ `"err: <തെറ്റ് സന്ദേശം>"` തിരികെ നൽകും
+7hjoJwfRRT7JdBguVzZ6aQ TLS, ടൈമൗട്ട്, പ്രാമാണീകരണം തുടങ്ങിയ കൂടുതൽ കണക്ഷൻ പാരാമീറ്ററുകൾ [pg](https://atomgit.com/anydb/api/tree/main/pg), [vk](https://atomgit.com/anydb/api/tree/main/vk) എന്നിവയുടെ URI പാർസറുകളിൽ നിന്ന് പുനർപ്രയോജിപ്പിക്കുന്നു.
+@README.md/mn/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg `native`、`wasm`、`wasm-gc` зорилгын хооронд ажилладаг, өгөгдлийн сан болон кэш илрүүлэлтийг дэмждэг зохицуулагч сан бөгөөд командын мөрөн дээрх орон нутгийн үйлчилгээ болон ирмэгийн функцүүдийн оролтын хооронд давтагдаж буй холбоосын кодыг арилгахад зориулагдсан.
+uICZzN22Tvng5T6RVU8V3Q Тэрээр PostgreSQL болон Valkey-ийн хос талын холбоос үүсгэх болон илрүүлэлтийн хэрэгжүүлэлтийг [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe) руу бүртгэдэг тул гол бизнесийн багц нь өгөгдлийн сангийн клиентээс ямар ч хамааралгүй хэвээр байна.
+BXoO_HU2cZBOVow1rNM8zA # Хэрэглээ ба интерфейс
+lGVqrU64PoVNNbBXXKAeRA Зочин оролтын багцад `moon.pkg`-ийг оруулсны дараа үйлчилгээ эхлэх үед нэг удаа бүртгэхэд л хангалттай:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Үйлчилгээг анхдагчлан тохируулах үед өгөгдлийн сан болон кэшийн илрүүлэлтийн хукыг бүртгэнэ
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // Мөн холбоосын мөрөн (үтэрзүйгээр тусгаарлагдсан хос талын олон зангилааны хаягийг дэмжинэ) шууд дамжуулж илрүүлэлт хийж болно
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q Интерфейсийн буцаах утгын тохиролцоо дараах байдалтай:
+9Ec1YZ4uMMkIxvmA3ZyZkg Оролт хоосон эсвэл бүх элемент нь хоосон зай байвал `"skipped"` гэж буцаана
+p-v1gyUqIzXtF7fd7mlZzQ Хос талын бүх зангилааг дараалан задлан, `@pg.PeerClient::connect`-ийг (`SELECT version()` гүйцэтгэнэ) эсвэл `@vk.PeerClient::connect`-ийг (`@vk.ping` гүйцэтгэнэ) дуудна; эхний зангилаа хүрэх боломжгүй бол дараагийн зангилаа руу автоматаар шилжинэ
+lnXP0oSr7rD1xsj_w5aUrg Илрүүлэлт амжилттай бол `"ok: <серверээс буцаасан текст>"`, бүтэлгүйтвэл `"err: <алдааны мэдээлэл>"` гэж буцаана
+7hjoJwfRRT7JdBguVzZ6aQ Холбоосын нэмэлт параметрүүд (TLS, хугацаа дуусах хугацаа, баталгаажуулалт зэрэг) нь [pg](https://atomgit.com/anydb/api/tree/main/pg) болон [vk](https://atomgit.com/anydb/api/tree/main/vk)-ийн URI задлагчаас ашиглан давхар хэрэглэгдэнэ.
+@README.md/mr/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg `native`, `wasm` आणि `wasm-gc` लक्ष्यांवर सार्वत्रिक डेटाबेस आणि कॅश प्रोबिंग एडॅप्टर लायब्ररी; कमांड-लाइन स्थानिक सेवा आणि एज फंक्शन एंट्री पॉइंट यांमधील पुनरावृत्त कनेक्शन कोड दूर करण्यासाठी वापरली जाते.
+uICZzN22Tvng5T6RVU8V3Q हे PostgreSQL आणि Valkey च्या पिअर कनेक्शन व प्रोबिंग अंमलबजावणी [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe) मध्ये नोंदवते, ज्यामुळे मुख्य व्यवसाय पॅकेजमधले डेटाबेस क्लायंट अवलंबित्व शून्य राहते.
+BXoO_HU2cZBOVow1rNM8zA # वापर आणि इंटरफेस
+lGVqrU64PoVNNbBXXKAeRA होस्ट एंट्री पॅकेजच्या `moon.pkg` मध्ये आयात केल्यानंतर, सेवा सुरू होताना एकदा नोंदणी करणे पुरेसे आहे:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // सेवा प्रारंभीकरणादरम्यान डेटाबेस आणि कॅश प्रोबिंग हुक नोंदवा
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // किंवा कनेक्शन स्ट्रिंग थेट पास करून प्रोबिंग चालवा (कॉमा-विभाजित अनेक पिअर नोड पत्ते समर्थित)
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q इंटरफेसच्या रिटर्न मूल्यांची संरचना पुढीलप्रमाणे आहे:
+9Ec1YZ4uMMkIxvmA3ZyZkg इनपुट रिक्त असल्यास किंवा सर्व मूल्ये रिक्त असल्यास `"skipped"` परत केले जाते
+p-v1gyUqIzXtF7fd7mlZzQ सर्व पिअर नोड्स क्रमाने विश्लेषित करून `@pg.PeerClient::connect` (`SELECT version()` चालवते) किंवा `@vk.PeerClient::connect` (`@vk.ping` चालवते) कॉल केले जाते; पहिला नोड अगम्य असल्यास स्वयंचलितपणे पुढील नोडवर स्विच केले जाते
+lnXP0oSr7rD1xsj_w5aUrg प्रोबिंग यशस्वी झाल्यास `"ok: <सर्व्हरकडून मिळालेला मजकूर>"` परत केले जाते, अपयश झाल्यास `"err: <त्रुटी संदेश>"` परत केले जाते
+7hjoJwfRRT7JdBguVzZ6aQ अधिक कनेक्शन पॅरामीटर (TLS, टाइमआउट आणि ऑथेंटिकेशन) [pg](https://atomgit.com/anydb/api/tree/main/pg) आणि [vk](https://atomgit.com/anydb/api/tree/main/vk) यांच्या URI पार्सरमधून पुनर्वापर केले जातात.
+@README.md/ms/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg Pustaka penyesuaian pengesanan pangkalan data dan cache merentasi sasaran `native`, `wasm`, dan `wasm-gc`, digunakan untuk menghapuskan kod sambungan berulang antara perkhidmatan tempatan baris perintah dan titik masuk fungsi pinggir.
+uICZzN22Tvng5T6RVU8V3Q Ia mendaftarkan pelaksanaan penubuhan sambungan dan pengesanan rakan setara bagi PostgreSQL dan Valkey ke [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe), membolehkan pakej perniagaan teras kekal tanpa sebarang kebergantungan klien pangkalan data.
+BXoO_HU2cZBOVow1rNM8zA # Penggunaan dan Antara Muka
+lGVqrU64PoVNNbBXXKAeRA Selepas diimport dalam `moon.pkg` pakej titik masuk hos, cukup daftarkan sekali semasa peringkat permulaan perkhidmatan:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Daftar cangkuk pengesanan pangkalan data dan cache semasa pemulaan perkhidmatan
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // Anda juga boleh terus memasukkan rentetan sambungan (menyokong alamat berbilang nod rakan setara yang dipisahkan oleh koma) untuk melaksanakan pengesanan
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q Konvensyen nilai pulangan antara muka adalah seperti berikut:
+9Ec1YZ4uMMkIxvmA3ZyZkg Apabila input kosong atau semua item adalah kosong, ia mengembalikan `"skipped"`.
+p-v1gyUqIzXtF7fd7mlZzQ Ia menghurai semua nod rakan setara secara berurutan dan memanggil `@pg.PeerClient::connect` (melaksanakan `SELECT version()`) atau `@vk.PeerClient::connect` (melaksanakan `@vk.ping`); apabila nod pertama tidak dapat dicapai, ia secara automatik beralih ke nod seterusnya.
+lnXP0oSr7rD1xsj_w5aUrg Jika pengesanan berjaya, ia mengembalikan `"ok: <teks yang dipulangkan oleh pelayan>"`; jika gagal, ia mengembalikan `"err: <mesej ralat>"`.
+7hjoJwfRRT7JdBguVzZ6aQ Parameter sambungan tambahan (seperti TLS, masa tamat tempoh, dan pengesahan) menggunakan semula penghurai URI daripada [pg](https://atomgit.com/anydb/api/tree/main/pg) dan [vk](https://atomgit.com/anydb/api/tree/main/vk).
+@README.md/my/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg `native`၊ `wasm` နှင့် `wasm-gc` ပစ်မှတ်များတစ်လျှောက် ဒေတာဘေ့စ်နှင့် ကက်ရှ် စစ်ဆေးမှုအသင့်တော်ပြောင်းလဲပေးသော လိုင်ဘရာရီတစ်ခုဖြစ်ပြီး၊ ကွန်မန်းလိုင်း ဒေသတွင်းဝန်ဆောင်မှုများနှင့် အစွန်းရောက်ဖန်ရှင်ဝင်ပေါက်များကြား ထပ်တလဲလဲ ချိတ်ဆက်မှုကုဒ်များကို ဖယ်ရှားရန် အသုံးပြုသည်။
+uICZzN22Tvng5T6RVU8V3Q ၎င်းသည် PostgreSQL နှင့် Valkey တို့၏ ညီမျှဘက်ခြမ်း ချိတ်ဆက်မှုနှင့် စစ်ဆေးမှုအကောင်အထည်ဖော်ချက်များကို [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe) တွင် မှတ်ပုံတင်ထားသဖြင့် အဓိကလုပ်ငန်းပက်ကေ့ချ်များတွင် ဒေတာဘေ့စ်ကလိုင်းန့်အပေါ် မှီခိုမှု လုံးဝမရှိစေသည်။
+BXoO_HU2cZBOVow1rNM8zA # အသုံးပြုပုံနှင့် အင်တာဖေ့စ်များ
+lGVqrU64PoVNNbBXXKAeRA အိမ်ရှင်ဝင်ပေါက်ပက်ကေ့ချ်၏ `moon.pkg` တွင် ထည့်သွင်းပြီးနောက် ဝန်ဆောင်မှုစတင်အဆင့်တွင် တစ်ကြိမ်သာ မှတ်ပုံတင်ရန်အလုံလောက်သည် -
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // ဝန်ဆောင်မှုစတင်တည်ဆောက်ချိန်တွင် ဒေတာဘေ့စ်နှင့် ကက်ရှ် စစ်ဆေးမှုဟုတ်ခ်များကို မှတ်ပုံတင်ပါ
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // ချိတ်ဆက်မှုစာတန်းကိုလည်း တိုက်ရိုက်ထည့်သွင်းကာ (ဗျာပ်ဖြင့်ခွဲထားသော ညီမျှနိုဒ်လိပ်စာများစွာကို ထောက်ပံ့သည်) စစ်ဆေးမှုကို လုပ်ဆောင်နိုင်သည်
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q အင်တာဖေ့စ် ပြန်လည်တန်ဖိုး သတ်မှတ်ချက်များမှာ အောက်ပါအတိုင်းဖြစ်သည် -
+9Ec1YZ4uMMkIxvmA3ZyZkg ထည့်သွင်းချက်မရှိ သို့မဟုတ် အားလုံးကို နေရာလွတ်များသာ ဖြစ်ပါက `"skipped"` ဟု ပြန်လည်ပေးသည်
+p-v1gyUqIzXtF7fd7mlZzQ ညီမျှနိုဒ်အားလုံးကို အစဉ်လိုက် ဖြေရှင်းပြီး `@pg.PeerClient::connect` (`SELECT version()` ကို လုပ်ဆောင်သည်) သို့မဟုတ် `@vk.PeerClient::connect` (`@vk.ping` ကို လုပ်ဆောင်သည်) ကို ခေါ်ဆိုသည်။ ပထမနိုဒ်သို့ ရောက်ရှိမရပါက နောက်ထပ်နိုဒ်များသို့ အလိုအလျောက် ပြောင်းလဲသွားသည်
+lnXP0oSr7rD1xsj_w5aUrg စစ်ဆေးမှုအောင်မြင်ပါက `"ok: <ဝန်ဆောင်မှုဘက်မှ ပြန်လည်ပေးသည့် စာသား>"` ဟု ပြန်လည်ပေးပြီး၊ မအောင်မြင်ပါက `"err: <အမှားအယွင်းသတင်းစာ>"` ဟု ပြန်လည်ပေးသည်
+7hjoJwfRRT7JdBguVzZ6aQ TLS၊ အချိန်ကန့်သတ်ချက်နှင့် အထောက်အထားစစ်ဆေးမှုတို့ကဲ့သို့သော ချိတ်ဆက်မှုပါရာမီတာများအတွက် [pg](https://atomgit.com/anydb/api/tree/main/pg) နှင့် [vk](https://atomgit.com/anydb/api/tree/main/vk) တို့၏ URI ဖြေရှင်းကိရိယာများမှ ဆက်လက်အသုံးပြုသည်။
+@README.md/ne/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg `native`、`wasm` र `wasm-gc` लक्ष्यहरूबीच डेटाबेस तथा क्यास प्रोब अनुकूलन लाइब्रेरी, जुन कमाण्ड-लाइन स्थानीय सेवा र इज फन्क्सन एन्ट्रीबीचको दोहोरो कनेक्सन कोड हटाउन प्रयोग हुन्छ।
+uICZzN22Tvng5T6RVU8V3Q यसले PostgreSQL र Valkey का पियर कनेक्सन स्थापना तथा प्रोब कार्यान्वयनलाई [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe) मा दर्ता गर्छ, जसबाट मुख्य व्यावसायिक प्याकेजलाई डेटाबेस क्लाइन्ट निर्भरता शून्यमा राख्न सकिन्छ।
+BXoO_HU2cZBOVow1rNM8zA # प्रयोग र इन्टरफेस
+lGVqrU64PoVNNbBXXKAeRA होस्ट एन्ट्री प्याकेजको `moon.pkg` मा समावेश गरेपछि, सेवा सुरु हुने चरणमा एकपटक दर्ता गरे पुग्छ:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // सेवा इनिसियलाइजेसनका बेला डेटाबेस र क्यास प्रोब हुकहरू दर्ता गर्नुहोस्
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // प्रोब गर्न सिधै कनेक्सन स्ट्रिङ पास गर्न सकिन्छ (कमाले छुट्याइएका धेरै पियर नोड ठेगानाहरू समर्थित)
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q इन्टरफेस रिटर्न मानसम्बन्धी सम्झौता यसप्रकार छ:
+9Ec1YZ4uMMkIxvmA3ZyZkg इनपुट खाली वा सबै आइटम खाली/स्पेस भए `"skipped"` फिर्ता गरिन्छ
+p-v1gyUqIzXtF7fd7mlZzQ सबै पियर नोडहरूलाई क्रमशः पार्स गरी `@pg.PeerClient::connect` (`SELECT version()` चलाउने) वा `@vk.PeerClient::connect` (`@vk.ping` चलाउने) कल गरिन्छ; पहिलो नोड पहुँचयोग्य नभए स्वतः पछिल्लो नोडमा स्विच गरिन्छ
+lnXP0oSr7rD1xsj_w5aUrg प्रोब सफल भए `"ok: <सर्भरद्वारा फिर्ता गरिएको टेक्स्ट>"` फिर्ता गरिन्छ, असफल भए `"err: <त्रुटि सन्देश>"` फिर्ता गरिन्छ
+7hjoJwfRRT7JdBguVzZ6aQ थप कनेक्सन प्यारामिटरहरू (जस्तै TLS, टाइमआउट र प्रमाणीकरण) [pg](https://atomgit.com/anydb/api/tree/main/pg) र [vk](https://atomgit.com/anydb/api/tree/main/vk) का URI पार्सरबाट पुनःप्रयोग गरिन्छन्।
+@README.md/nl/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg Een database- en cache-detectieadaptatiebibliotheek voor de targets `native`, `wasm` en `wasm-gc`, bedoeld om duplicatie van verbindingscode tussen lokale command-line services en edge function-entry points te elimineren.
+uICZzN22Tvng5T6RVU8V3Q Het registreert de verbinding- en detectie-implementatie voor PostgreSQL en Valkey in [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe), zodat het kernbedrijfspakket geen database-clientafhankelijkheden heeft.
+BXoO_HU2cZBOVow1rNM8zA # Gebruik en interface
+lGVqrU64PoVNNbBXXKAeRA Na import in het `moon.pkg`-bestand van het host-entry point-pakket moet het slechts eenmalig worden geregistreerd tijdens de opstartfase van de service:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Registreer database- en cacheldetectiehooks tijdens de serviceinitialisatie
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // U kunt ook direct een verbindingsreeks doorgeven (ondersteunt door komma's gescheiden adressen van meerdere peer-nodes) om de detectie uit te voeren
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q De retourwaardeconventies van de interface zijn als volgt:
+9Ec1YZ4uMMkIxvmA3ZyZkg Als de invoer leeg is of volledig uit witruimte bestaat, wordt `"skipped"` geretourneerd.
+p-v1gyUqIzXtF7fd7mlZzQ Alle peer-nodes worden achtereenvolgens geanalyseerd en `@pg.PeerClient::connect` (voert `SELECT version()` uit) of `@vk.PeerClient::connect` (voert `@vk.ping` uit) wordt aangeroepen. Als de eerste node onbereikbaar is, wordt automatisch overgeschakeld naar de volgende node.
+lnXP0oSr7rD1xsj_w5aUrg Bij succesvolle detectie wordt `"ok: <serverrespons>"` geretourneerd; bij een mislukking wordt `"err: <foutmelding>"` geretourneerd.
+7hjoJwfRRT7JdBguVzZ6aQ Extra verbindingsparameters (zoals TLS, time-out en authenticatie) worden hergebruikt uit de URI-parsers van [pg](https://atomgit.com/anydb/api/tree/main/pg) en [vk](https://atomgit.com/anydb/api/tree/main/vk).
+@README.md/nn/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg Eit tilpassingsbibliotek for deteksjon av databasar og hurtigbufferar som dekkjer måla `native`, `wasm` og `wasm-gc`, brukt til å fjerne duplisert tilkoplingskode mellom lokale tenester på kommandolinja og inngangspunkt for edge-funksjonar.
+uICZzN22Tvng5T6RVU8V3Q Det registrerer implementasjonane for oppretting av peeresamband og deteksjon for PostgreSQL og Valkey i [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe), slik at kjerneforretningspakka held seg utan noko databaseklient-avhengigheit.
+BXoO_HU2cZBOVow1rNM8zA # Bruk og grensesnitt
+lGVqrU64PoVNNbBXXKAeRA Etter at pakka er importert i `moon.pkg` i vertsinngangspakka, treng han berre å registrerast éin gong ved oppstart av tenesta:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Registrer kroker for deteksjon av database og hurtigbuffer ved initialisering av tenesta
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // Du kan òg sende inn ei tilkoplingsstreng direkte (støttar fleire peernoder skilde med komma) for å køyre deteksjon
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q Returverdiane frå grensesnittet følgjer denne konvensjonen:
+9Ec1YZ4uMMkIxvmA3ZyZkg Når inndata er tom eller berre består av blanke element, blir `"skipped"` returnert
+p-v1gyUqIzXtF7fd7mlZzQ Alle peernodene blir analyserte éin etter éin, og anten `@pg.PeerClient::connect` (køyre `SELECT version()`) eller `@vk.PeerClient::connect` (køyre `@vk.ping`) blir kalla. Dersom den første noden ikkje er nåbar, går systemet automatisk vidare til neste node
+lnXP0oSr7rD1xsj_w5aUrg Ved vellukka deteksjon blir `"ok: <tekst returnert frå tenesta>"` returnert, ved feil `"err: <feilmelding>"`
+7hjoJwfRRT7JdBguVzZ6aQ Fleire tilkoplingsparametrar (som TLS, timeout og autentisering) tek over frå URI-parsarane i [pg](https://atomgit.com/anydb/api/tree/main/pg) og [vk](https://atomgit.com/anydb/api/tree/main/vk).
+@README.md/no/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg Et tilpasningsbibliotek for database- og hurtigbufferdeteksjon på tvers av målene `native`, `wasm` og `wasm-gc`, ment å fjerne duplisert tilkoblingskode mellom lokale kommandolinjetjenester og inngangspunkter for edge-funksjoner.
+uICZzN22Tvng5T6RVU8V3Q Det registrerer Peer-tilkoblings- og deteksjonsimplementasjonene for PostgreSQL og Valkey i [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe), slik at kjerneforretningspakken holdes fri for avhengigheter til databaseklienter.
+BXoO_HU2cZBOVow1rNM8zA # Bruk og grensesnitt
+lGVqrU64PoVNNbBXXKAeRA Etter at pakken er importert i vertspakken for inngangspunktet i `moon.pkg`, er det tilstrekkelig å registrere den én gang under oppstart av tjenesten:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Registrer kroker for deteksjon av database og hurtigbuffer under initialisering av tjenesten
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // Du kan også sende inn en tilkoblingsstreng direkte (støtter flere Peer-adresser skilt med komma) for å utføre deteksjon
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q Returverdiene for grensesnittet er definert som følger:
+9Ec1YZ4uMMkIxvmA3ZyZkg Når inndata er tomme eller består utelukkende av blanke elementer, returneres `"skipped"`
+p-v1gyUqIzXtF7fd7mlZzQ Alle Peers analyseres én etter én, og `@pg.PeerClient::connect` (utfører `SELECT version()`) eller `@vk.PeerClient::connect` (utfører `@vk.ping`) kalles. Hvis den første Peer-en ikke er tilgjengelig, byttes det automatisk til neste Peer.
+lnXP0oSr7rD1xsj_w5aUrg Ved vellykket deteksjon returneres `"ok: <tekst returnert av serveren>"`, og ved feil returneres `"err: <feilmelding>"`
+7hjoJwfRRT7JdBguVzZ6aQ Flere tilkoblingsparametere (som TLS, timeout og autentisering) gjenbrukes fra URI-parserne til [pg](https://atomgit.com/anydb/api/tree/main/pg) og [vk](https://atomgit.com/anydb/api/tree/main/vk).
+@README.md/or/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg `native`, `wasm`, `wasm-gc` ଲକ୍ଷ୍ୟଗୁଡ଼ିକ ମଧ୍ୟରେ ଡାଟାବେସ୍ ଓ କ୍ୟାଶ୍ ଡିଟେକ୍ସନ୍ ପ୍ରସାରଣ ଲାଇବ୍ରେରି, ଯାହା କମାଣ୍ଡ-ଲାଇନ୍ ସ୍ଥାନୀୟ ସେବା ଓ ଏଜ୍ ଫଙ୍କସନ୍ ଏଣ୍ଟ୍ରି ମଧ୍ୟରେ ପୁନରାବୃତ୍ତ ସଂଯୋଗ କୋଡ୍‌କୁ ଦୂର କରିବାରେ ସାହାଯ୍ୟ କରେ।
+uICZzN22Tvng5T6RVU8V3Q ଏହା PostgreSQL ଓ Valkey ପାଇଁ ପିୟର୍ ସଂଯୋଗ ଓ ଡିଟେକ୍ସନ୍ କାର୍ଯ୍ୟାନ୍ୱୟନକୁ [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe)ରେ ପଞ୍ଜୀକୃତ କରେ, ଯାହାଦ୍ୱାରା ମୁଖ୍ୟ ବ୍ୟବସାୟ ପ୍ୟାକେଜ୍‌ରେ ଡାଟାବେସ୍ କ୍ଲାଏଣ୍ଟ୍ ନିର୍ଭରତା ରହେ ନାହିଁ।
+BXoO_HU2cZBOVow1rNM8zA # ବ୍ୟବହାର ଓ ଇଣ୍ଟରଫେସ୍
+lGVqrU64PoVNNbBXXKAeRA ହୋଷ୍ଟ ଏଣ୍ଟ୍ରି ପ୍ୟାକେଜ୍‌ର `moon.pkg`ରେ ଆମଦାନି କରିବା ପରେ, ସେବା ଆରମ୍ଭ ସମୟରେ ଏକଥର ପଞ୍ଜୀକୃତ କଲେ ଯଥେଷ୍ଟ:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // ସେବା ଆରମ୍ଭ ସମୟରେ ଡାଟାବେସ୍ ଓ କ୍ୟାଶ୍ ଡିଟେକ୍ସନ୍ ହୁକ୍‌ଗୁଡ଼ିକୁ ପଞ୍ଜୀକୃତ କରନ୍ତୁ
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // ସଂଯୋଗ ଷ୍ଟ୍ରିଙ୍ଗ୍‌କୁ ମଧ୍ୟ ସିଧାସଳଖ ପାସ୍ କରି ଡିଟେକ୍ସନ୍ କରାଯାଇପାରେ (କମା ଦ୍ୱାରା ପୃଥକ କରାଯାଇଥିବା ଏକାଧିକ ପିୟର୍ ନୋଡ୍ ଠିକଣା ସମର୍ଥିତ)
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q ଇଣ୍ଟରଫେସ୍‌ର ଫେରସ୍ତ ମୂଲ୍ୟ ନିୟମାବଳୀ ନିମ୍ନପ୍ରକାର:
+9Ec1YZ4uMMkIxvmA3ZyZkg ଇନ୍‌ପୁଟ୍ ଖାଲି କିମ୍ବା ସମସ୍ତ ଆଇଟମ୍ ଖାଲି ଥିଲେ `"skipped"` ଫେରାଯାଏ
+p-v1gyUqIzXtF7fd7mlZzQ ସମସ୍ତ ପିୟର୍ ନୋଡ୍‌କୁ କ୍ରମାନୁସାରେ ବିଶ୍ଳେଷଣ କରି `@pg.PeerClient::connect` (`SELECT version()` ନିଷ୍ପାଦନ କରେ) କିମ୍ବା `@vk.PeerClient::connect` (`@vk.ping` ନିଷ୍ପାଦନ କରେ) କୁ କଲ୍ କରାଯାଏ; ପ୍ରଥମ ନୋଡ୍ ଅପହଞ୍ଚ ହେଲେ ସ୍ୱୟଂଚାଳିତ ଭାବେ ପରବର୍ତ୍ତୀ ନୋଡ୍‌କୁ ସ୍ୱିଚ୍ କରାଯାଏ
+lnXP0oSr7rD1xsj_w5aUrg ଡିଟେକ୍ସନ୍ ସଫଳ ହେଲେ `"ok: <ସର୍ଭର୍‌ର ଫେରସ୍ତ ପାଠ୍ୟ>"` ଫେରାଯାଏ, ବିଫଳ ହେଲେ `"err: <ତ୍ରୁଟି ବାର୍ତ୍ତା>"` ଫେରାଯାଏ
+7hjoJwfRRT7JdBguVzZ6aQ TLS, ଟାଇମ୍‌ଆଉଟ୍ ଓ ପ୍ରାମାଣୀକରଣ ଭଳି ଅଧିକ ସଂଯୋଗ ପାରାମିଟର୍‌ଗୁଡ଼ିକ [pg](https://atomgit.com/anydb/api/tree/main/pg) ଓ [vk](https://atomgit.com/anydb/api/tree/main/vk)ର URI ପାର୍ସର୍‌ଗୁଡ଼ିକରୁ ପୁନଃବ୍ୟବହୃତ ହୁଏ।
+@README.md/pa/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg `native`, `wasm`, `wasm-gc` ਟਾਰਗੇਟਾਂ ਲਈ ਡਾਟਾਬੇਸ ਤੇ ਕੈਸ਼ ਪਤਾ ਲਗਾਉਣ ਵਾਲੀ ਅਨੁਕੂਲਨ ਲਾਇਬ੍ਰੇਰੀ, ਜੋ ਕਮਾਂਡ-ਲਾਈਨ ਲੋਕਲ ਸਰਵਿਸ ਅਤੇ ਐਜ ਫੰਕਸ਼ਨ ਐਂਟਰੀ ਵਿਚਕਾਰ ਦੁਹਰਾਈਆਂ ਕਨੈਕਸ਼ਨ ਕੋਡ ਨੂੰ ਹਟਾਉਣ ਲਈ ਵਰਤੀ ਜਾਂਦੀ ਹੈ।
+uICZzN22Tvng5T6RVU8V3Q ਇਹ PostgreSQL ਅਤੇ Valkey ਦੇ ਪੀਅਰ-ਐਂਡ ਕਨੈਕਸ਼ਨ ਬਣਾਉਣ ਅਤੇ ਪਤਾ ਲਗਾਉਣ ਦੀ ਕਾਰਗੁਜ਼ਾਰੀ ਨੂੰ [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe) ਵਿੱਚ ਰਜਿਸਟਰ ਕਰਦੀ ਹੈ, ਤਾਂ ਜੋ ਮੁੱਖ ਬਿਜ਼ਨਸ ਪੈਕੇਜ ਡਾਟਾਬੇਸ ਕਲਾਇੰਟ ਦੇ ਨਿਰਭਰਤਾ ਤੋਂ ਮੁਕਤ ਰਹੇ।
+BXoO_HU2cZBOVow1rNM8zA # ਵਰਤੋਂ ਅਤੇ ਇੰਟਰਫੇਸ
+lGVqrU64PoVNNbBXXKAeRA ਹੋਸਟ ਐਂਟਰੀ ਪੈਕੇਜ ਦੇ `moon.pkg` ਵਿੱਚ ਇੰਪੋਰਟ ਕਰਨ ਤੋਂ ਬਾਅਦ, ਸਰਵਿਸ ਸ਼ੁਰੂ ਹੋਣ ਦੇ ਦੌਰਾਨ ਇਸਨੂੰ ਇੱਕ ਵਾਰ ਰਜਿਸਟਰ ਕਰਨਾ ਕਾਫ਼ੀ ਹੈ:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // ਸਰਵਿਸ ਇਨੀਸ਼ੀਅਲਾਈਜ਼ੇਸ਼ਨ ਵੇਲੇ ਡਾਟਾਬੇਸ ਅਤੇ ਕੈਸ਼ ਪਤਾ ਲਗਾਉਣ ਵਾਲੇ ਹੁੱਕ ਰਜਿਸਟਰ ਕਰੋ
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // ਪਤਾ ਲਗਾਉਣ ਲਈ ਸਿੱਧਾ ਕਨੈਕਸ਼ਨ ਸਟਰਿੰਗ ਵੀ ਪਾਸ ਕੀਤੀ ਜਾ ਸਕਦੀ ਹੈ (ਕਮਾ-ਵੱਖ ਕੀਤੇ ਕਈ ਪੀਅਰ ਨੋਡ ਪਤਿਆਂ ਦਾ ਸਮਰਥਨ ਕਰਦਾ ਹੈ)
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q ਇੰਟਰਫੇਸ ਦੇ ਰਿਟਰਨ ਮੁੱਲਾਂ ਦੀ ਰਵਾਇਤ ਇਸ ਤਰ੍ਹਾਂ ਹੈ:
+9Ec1YZ4uMMkIxvmA3ZyZkg ਇਨਪੁੱਟ ਖਾਲੀ ਹੋਵੇ ਜਾਂ ਸਾਰੇ ਆਈਟਮ ਖਾਲੀ ਹੋਣ, ਤਾਂ `"skipped"` ਵਾਪਸ ਕੀਤਾ ਜਾਂਦਾ ਹੈ
+p-v1gyUqIzXtF7fd7mlZzQ ਸਾਰੇ ਪੀਅਰ ਨੋਡਾਂ ਨੂੰ ਕ੍ਰਮਵਾਰ ਪਾਰਸ ਕਰਕੇ `@pg.PeerClient::connect` (ਜੋ `SELECT version()` ਚਲਾਉਂਦਾ ਹੈ) ਜਾਂ `@vk.PeerClient::connect` (ਜੋ `@vk.ping` ਚਲਾਉਂਦਾ ਹੈ) ਕਾਲ ਕੀਤਾ ਜਾਂਦਾ ਹੈ; ਪਹਿਲਾ ਨੋਡ ਅਪਹੁੰਚ ਹੋਵੇ ਤਾਂ ਆਪ-ਆਪੇ ਅਗਲੇ ਨੋਡਾਂ ਵੱਲ ਸਵਿੱਚ ਕੀਤਾ ਜਾਂਦਾ ਹੈ
+lnXP0oSr7rD1xsj_w5aUrg ਪਤਾ ਲਗਾਉਣ ਵਿੱਚ ਸਫਲਤਾ ਮਿਲਣ `ok: <ਸਰਵਰ ਵੱਲੋਂ ਵਾਪਸ ਕੀਤਾ ਟੈਕਸਟ>` ਵਾਪਸ ਕੀਤਾ ਜਾਂਦਾ ਹੈ, ਅਤੇ ਅਸਫਲਤਾ `err: <ਤਰੁੱਟੀ ਸੰਦੇਸ਼>` ਵਾਪਸ ਕੀਤਾ ਜਾਂਦਾ ਹੈ
+7hjoJwfRRT7JdBguVzZ6aQ ਹੋਰ ਕਨੈਕਸ਼ਨ ਪੈਰਾਮੀਟਰ (ਜਿਵੇਂ TLS, ਟਾਈਮਆਊਟ ਅਤੇ ਪ੍ਰਮਾਣੀਕਰਨ) [pg](https://atomgit.com/anydb/api/tree/main/pg) ਅਤੇ [vk](https://atomgit.com/anydb/api/tree/main/vk) ਦੇ URI ਪਾਰਸਰਾਂ ਤੋਂ ਮੁੜ ਵਰਤੇ ਜਾਂਦੇ ਹਨ।
+@README.md/pl/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg Biblioteka adaptacyjna do wykrywania baz danych i pamięci podręcznej dla celów docelowych `native`, `wasm` oraz `wasm-gc`, służąca do eliminacji powielającego się kodu połączeń między lokalnymi usługami wiersza poleceń a punktami wejściowymi funkcji brzegowych.
+uICZzN22Tvng5T6RVU8V3Q Rejestruje implementacje nawiązywania połączeń i wykrywania węzłów-odpowiedników dla PostgreSQL oraz Valkey w [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe), dzięki czemu główny pakiet biznesowy pozostaje bez zależności od klientów baz danych.
+BXoO_HU2cZBOVow1rNM8zA # Użycie i interfejs
+lGVqrU64PoVNNbBXXKAeRA Po zaimportowaniu do pliku `moon.pkg` pakietu punktu wejściowego hosta, wystarczy zarejestrować raz podczas uruchamiania usługi:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Zarejestruj hooki do wykrywania baz danych i pamięci podręcznej podczas inicjalizacji usługi
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // Można również bezpośrednio przekazać ciąg połączeń (obsługujący oddzielone przecinkami adresy wielu węzłów-odpowiedników) w celu przeprowadzenia wykrywania
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q Konwencja wartości zwracanych przez interfejs:
+9Ec1YZ4uMMkIxvmA3ZyZkg Gdy dane wejściowe są puste lub zawierają wyłącznie puste elementy, zwracane jest `"skipped"`
+p-v1gyUqIzXtF7fd7mlZzQ Kolejno analizuje wszystkie węzły-odpowiedniki i wywołuje `@pg.PeerClient::connect` (wykonuje `SELECT version()`) lub `@vk.PeerClient::connect` (wykonuje `@vk.ping`); gdy pierwszy węzeł jest niedostępny, automatycznie przełącza się na kolejny
+lnXP0oSr7rD1xsj_w5aUrg W przypadku sukcesu zwracane jest `"ok: <tekst zwrócony przez serwer>"`, a w przypadku niepowodzenia — `"err: <wiadomość o błędzie>"`
+7hjoJwfRRT7JdBguVzZ6aQ Dodatkowe parametry połączenia (takie jak TLS, limity czasu i uwierzytelnianie) są ponownie wykorzystywane z parserów URI bibliotek [pg](https://atomgit.com/anydb/api/tree/main/pg) oraz [vk](https://atomgit.com/anydb/api/tree/main/vk).
+@README.md/pt/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg Biblioteca de adaptação de detecção de banco de dados e cache para alvos `native`, `wasm` e `wasm-gc`, que elimina o código de conexão duplicado entre serviços locais de linha de comando e pontos de entrada de funções de borda.
+uICZzN22Tvng5T6RVU8V3Q Registra a implementação de estabelecimento de conexão e detecção de pares para PostgreSQL e Valkey em [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe), mantendo o pacote de negócios principal isento de dependências de clientes de banco de dados.
+BXoO_HU2cZBOVow1rNM8zA # Uso e interface
+lGVqrU64PoVNNbBXXKAeRA Após importar no `moon.pkg` do pacote de entrada do hospedeiro, basta registrar uma vez durante a fase de inicialização do serviço:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Registre os ganchos de detecção de banco de dados e cache durante a inicialização do serviço
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // Também é possível passar diretamente uma string de conexão (suporta múltiplos endereços de pares separados por vírgula) para executar a detecção
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q As convenções dos valores de retorno da interface são as seguintes:
+9Ec1YZ4uMMkIxvmA3ZyZkg Se a entrada estiver vazia ou contiver apenas itens em branco, retorna `"skipped"`
+p-v1gyUqIzXtF7fd7mlZzQ Analisa sequencialmente todos os nós pares e chama `@pg.PeerClient::connect` (executando `SELECT version()`) ou `@vk.PeerClient::connect` (executando `@vk.ping`). Se o primeiro nó for inacessível, alterna automaticamente para os nós subsequentes
+lnXP0oSr7rD1xsj_w5aUrg Em caso de detecção bem-sucedida, retorna `"ok: <texto retornado pelo servidor>"`; em caso de falha, retorna `"err: <mensagem de erro>"`
+7hjoJwfRRT7JdBguVzZ6aQ Outros parâmetros de conexão (como TLS, tempo limite e autenticação) são reutilizados dos parsers de URI de [pg](https://atomgit.com/anydb/api/tree/main/pg) e [vk](https://atomgit.com/anydb/api/tree/main/vk).
+@README.md/ro/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg O bibliotecă de adaptare pentru detectarea bazelor de date și a cache-ului pe țintele `native`, `wasm` și `wasm-gc`, menită să elimine codul redundant de conectare între serviciile locale din linia de comandă și punctele de intrare ale funcțiilor edge.
+uICZzN22Tvng5T6RVU8V3Q Aceasta înregistrează implementarea de conectare și detectare a peer-ilor pentru PostgreSQL și Valkey în [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe), permițând pachetului central de business să rămână fără nicio dependență de client de bază de date.
+BXoO_HU2cZBOVow1rNM8zA # Utilizare și interfață
+lGVqrU64PoVNNbBXXKAeRA După importarea în fișierul `moon.pkg` al pachetului de intrare al gazdei, este suficient să o înregistrați o singură dată în faza de pornire a serviciului:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Înregistrați hook-urile de detectare a bazei de date și a cache-ului la inițializarea serviciului
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // Puteți transmite direct și un șir de conexiune (acceptă adrese multiple de noduri peer separate prin virgulă) pentru a executa detectarea
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q Convenția pentru valorile returnate de interfață este următoarea:
+9Ec1YZ4uMMkIxvmA3ZyZkg Când intrarea este goală sau conține doar elemente goale, se returnează `"skipped"`
+p-v1gyUqIzXtF7fd7mlZzQ Nodurile peer sunt analizate succesiv, apelând `@pg.PeerClient::connect` (execută `SELECT version()`) sau `@vk.PeerClient::connect` (execută `@vk.ping`); dacă primul nod nu este accesibil, se trece automat la nodurile următoare
+lnXP0oSr7rD1xsj_w5aUrg În caz de reușită, se returnează `"ok: <textul returnat de server>"`; în caz de eșec, se returnează `"err: <mesajul de eroare>"`
+7hjoJwfRRT7JdBguVzZ6aQ Mai mulți parametri de conexiune (cum ar fi TLS, timeout-ul și autentificarea) sunt reutilizați din parserele URI ale [pg](https://atomgit.com/anydb/api/tree/main/pg) și [vk](https://atomgit.com/anydb/api/tree/main/vk).
+@README.md/ru/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg Адаптивная библиотека обнаружения баз данных и кэшей для целей `native`, `wasm` и `wasm-gc`, предназначенная для устранения дублирующегося кода подключения между локальными сервисами командной строки и точками входа периферийных функций.
+uICZzN22Tvng5T6RVU8V3Q Она регистрирует реализации установления пир-соединений и обнаружения для PostgreSQL и Valkey в [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe), позволяя основному бизнес-пакету оставаться без каких-либо зависимостей от клиентов баз данных.
+BXoO_HU2cZBOVow1rNM8zA # Использование и интерфейс
+lGVqrU64PoVNNbBXXKAeRA После импорта в `moon.pkg` пакета точки входа хоста достаточно зарегистрировать один раз на этапе запуска сервиса:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Регистрация хук-функций обнаружения баз данных и кэшей при инициализации сервиса
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // Также можно напрямую передать строку подключения (поддерживаются адреса нескольких пир-узлов, разделённые запятыми) для выполнения обнаружения
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q Соглашение о возвращаемых значениях интерфейса следующее:
+9Ec1YZ4uMMkIxvmA3ZyZkg Если входные данные пусты или состоят только из пробельных элементов, возвращается `"skipped"`
+p-v1gyUqIzXtF7fd7mlZzQ Последовательно разбираются все пир-узлы и вызываются `@pg.PeerClient::connect` (выполняется `SELECT version()`) или `@vk.PeerClient::connect` (выполняется `@vk.ping`); при недоступности первого узла автоматически переключается на следующий
+lnXP0oSr7rD1xsj_w5aUrg При успешном обнаружении возвращается `"ok: <текст, возвращённый сервером>"`, при ошибке — `"err: <сообщение об ошибке>"`
+7hjoJwfRRT7JdBguVzZ6aQ Дополнительные параметры подключения (например, TLS, таймауты и аутентификация) повторно используются из парсеров URI пакетов [pg](https://atomgit.com/anydb/api/tree/main/pg) и [vk](https://atomgit.com/anydb/api/tree/main/vk).
+@README.md/si/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg `native`, `wasm`, `wasm-gc` ඉලක්ක හරහා දත්ත සමුදා හා කැෂ් සොයා බැලීමේ අනුවර්තන පුස්තකාලයක් වන අතර, කොමන්ඩ්-ලයින් ස්ථානීය සේවා සහ දාර ශ්‍රිත ප්‍රවේශ අතර පුනරාවර්තන සම්බන්ධතා කේතය ඉවත් කිරීමට භාවිතා කෙරේ.
+uICZzN22Tvng5T6RVU8V3Q එය PostgreSQL සහ Valkey සඳහා සමපාත පාර්ශ්ව සම්බන්ධතා සහ සොයා බැලීමේ ක්‍රියාත්මක කිරීම් [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe) වෙත ලියාපදිංචි කරන අතර, ප්‍රධාන ව්‍යාපාරික පැකේජය දත්ත සමුදා පාරිභෝගික අවශ්‍යතාවයක් නොමැතිව තබා ගනී.
+BXoO_HU2cZBOVow1rNM8zA # භාවිතය සහ අතුරුමුහුණත
+lGVqrU64PoVNNbBXXKAeRA ප්‍රධාන ප්‍රවේශ පැකේජයේ `moon.pkg` වෙත ආයාත් කිරීමෙන් පසු, සේවාව ආරම්භ වන අවධියේදී එක් වරක් ලියාපදිංචි කිරීම ප්‍රමාණවත්ය:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // සේවාව ආරම්භකරණයේදී දත්ත සමුදා හා කැෂ් සොයා බැලීමේ හූක් ලියාපදිංචි කරන්න
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // සම්බන්ධතා නාමාවලියක් (කෝමා වෙන්කර ඇති බහු සමපාත නෝඩ් ලිපින සඳහා සහාය) කෙළින්ම සපයා සොයා බැලීම ක්‍රියාත්මක කළ හැක
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q අතුරුමුහුණතේ ආපසු අගය සම්මුති පහත පරිදි වේ:
+9Ec1YZ4uMMkIxvmA3ZyZkg ආදානය හිස් වීමක් හෝ සියලුම අයිටම් හිස් අවකාශ වීමක් නම් `"skipped"` ආපසු ලබා දේ
+p-v1gyUqIzXtF7fd7mlZzQ සියලු සමපාත නෝඩ් පිළිවෙළින් විශ්ලේෂණය කර `@pg.PeerClient::connect` (`SELECT version()` ක්‍රියාත්මක කරයි) හෝ `@vk.PeerClient::connect` (`@vk.ping` ක්‍රියාත්මක කරයි) කැඳවයි; පළමු නෝඩය ළඟා කළ නොහැකි නම් ස්වයංක්‍රීයව ඊළඟ නෝඩය වෙත මාරු වේ
+lnXP0oSr7rD1xsj_w5aUrg සොයා බැලීම සාර්ථක වූ විට `"ok: <සේවාදායකයාගෙන් ආපසු ලැබුණු පෙළ>"` ආපසු ලබා දෙන අතර, අසාර්ථක වූ විට `"err: <දෝෂ පණිවිඩය>"` ආපසු ලබා දේ
+7hjoJwfRRT7JdBguVzZ6aQ වැඩිදුර සම්බන්ධතා පරාමිති (TLS, කාලසීමා සහ සත්‍යාපනය වැනි) [pg](https://atomgit.com/anydb/api/tree/main/pg) සහ [vk](https://atomgit.com/anydb/api/tree/main/vk) හි URI විශ්ලේෂකවලින් යළි භාවිතා කෙරේ.
+@README.md/sk/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg Knihovna na prispôsobenie detekcie databáz a vyrovnávacích pamätí pre ciele `native`, `wasm` a `wasm-gc`, ktorá odstraňuje duplicitný kód na vytváranie pripojení medzi lokálnou službou príkazového riadka a vstupnými bodmi okrajových funkcií.
+uICZzN22Tvng5T6RVU8V3Q Implementáciu vytvárania a detekcie spojenia s peermi PostgreSQL a Valkey registruje do [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe), takže hlavný obchodný balík nezachováva žiadnu závislosť od databázových klientov.
+BXoO_HU2cZBOVow1rNM8zA # Použitie a rozhranie
+lGVqrU64PoVNNbBXXKAeRA Po importovaní do vstupného balíka hostiteľa v súbore `moon.pkg` ho stačí raz zaregistrovať počas spúšťania služby:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Počas inicializácie služby zaregistrujte háčiky na detekciu databázy a vyrovnávacej pamäte
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // Na vykonanie detekcie možno priamo odovzdať aj reťazec pripojenia (podporuje sa viacero adries peerov oddelených čiarkami)
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q Konvencia návratových hodnôt rozhrania je nasledujúca:
+9Ec1YZ4uMMkIxvmA3ZyZkg Ak je vstup prázdny alebo obsahujú všetky položky iba medzery, vráti sa `"skipped"`
+p-v1gyUqIzXtF7fd7mlZzQ Postupne sa analyzujú všetky peerové uzly a zavolá sa `@pg.PeerClient::connect` (vykoná sa `SELECT version()`) alebo `@vk.PeerClient::connect` (vykoná sa `@vk.ping`). Ak je prvý uzol nedosiahnuteľný, automaticky sa prejde na nasledujúci uzol.
+lnXP0oSr7rD1xsj_w5aUrg Pri úspešnej detekcii sa vráti `"ok: <text vrátený serverom>"`, pri zlyhaní sa vráti `"err: <správa o chybe>"`
+7hjoJwfRRT7JdBguVzZ6aQ Ďalšie parametre pripojenia (napríklad TLS, časový limit a overovanie) sa preberajú z parserov URI knižníc [pg](https://atomgit.com/anydb/api/tree/main/pg) a [vk](https://atomgit.com/anydb/api/tree/main/vk).
+@README.md/sl/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg Knjižnica za prilagajanje zaznavanja podatkovnih baz in predpomnilnikov med cilji `native`, `wasm` in `wasm-gc`, namenjena odpravi podvojenega kode za povezovanje med lokalnimi CLI storitvami in vhodnimi točkami robnih funkcij.
+uICZzN22Tvng5T6RVU8V3Q Registrira implementacije vzpostavljanja povezav vrstnikov ter zaznavanja za PostgreSQL in Valkey v [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe), da osrednji poslovni paket ostane brez odvisnosti od odjemalcev podatkovnih baz.
+BXoO_HU2cZBOVow1rNM8zA # Uporaba in vmesnik
+lGVqrU64PoVNNbBXXKAeRA Po uvozu v `moon.pkg` gostiteljskega vhodnega paketa ga je treba enkrat registrirati med zagonom storitve:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Med inicializacijo storitve registrirajte kljuke za zaznavanje podatkovne baze in predpomnilnika
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // Za zaznavanje lahko neposredno posredujete tudi niz povezave (podpira naslove več vrstnikov, ločenih z vejico)
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q Vračalne vrednosti vmesnika so določene takole:
+9Ec1YZ4uMMkIxvmA3ZyZkg Če je vhod prazen ali vsebuje samo prazne elemente, se vrne `"skipped"`
+p-v1gyUqIzXtF7fd7mlZzQ Vsi vrstniki se analizirajo zaporedoma, nato se pokliče `@pg.PeerClient::connect` (izvede se `SELECT version()`) ali `@vk.PeerClient::connect` (izvede se `@vk.ping`). Če prvi vrstnik ni dosegljiv, se samodejno preide na naslednjega
+lnXP0oSr7rD1xsj_w5aUrg V primeru uspešnega zaznavanja se vrne `"ok: <besedilo, ki ga je vrnil strežnik>"`, v primeru neuspeha pa `"err: <sporočilo o napaki>"`
+7hjoJwfRRT7JdBguVzZ6aQ Dodatni parametri povezave (kot so TLS, časovne omejitve in preverjanje pristnostov) se ponovno uporabljajo iz razčlenjevalnikov URI knjižnic [pg](https://atomgit.com/anydb/api/tree/main/pg) in [vk](https://atomgit.com/anydb/api/tree/main/vk).
+@README.md/sq/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg Librari përshtatëse e zbulimit të bazave të të dhënave dhe të keshës për objektivat `native`, `wasm` dhe `wasm-gc`, e krijuar për të eliminuar kodin e përsëritur të lidhjes midis shërbimeve lokale të komandës dhe pikave hyrëse të funksioneve skajore.
+uICZzN22Tvng5T6RVU8V3Q Ajo regjistron realizimet e lidhjes dhe zbulimit të node-ve të barabarta për PostgreSQL dhe Valkey në [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe), duke e mbajtur paketën kryesore të biznesit pa asnjë varësi nga klientët e bazave të të dhënave.
+BXoO_HU2cZBOVow1rNM8zA # Përdorimi dhe ndërfaqet
+lGVqrU64PoVNNbBXXKAeRA Pas importimit në `moon.pkg` të paketës hyrëse pritëse, mjafton të regjistrohet një herë gjatë fazës së nisjes së shërbimit:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Regjistroj krokët për zbulimin e bazës së të dhënave dhe të keshës gjatë inicializimit të shërbimit
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // Mund të jepet drejtpërdrejt edhe një varg lidhjeje (mbështet adresa të shumta të node-ve të barabarta të ndara me presje) për të kryer zbulimin
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q Vlerat e kthyera nga ndërfaqja përcaktohen si më poshtë:
+9Ec1YZ4uMMkIxvmA3ZyZkg Kur hyrja është bosh ose përmban vetëm elemente me hapësira, kthehet `"skipped"`
+p-v1gyUqIzXtF7fd7mlZzQ Trajtohen me radhë të gjitha node-ve të barabarta dhe thirret `@pg.PeerClient::connect` (duke ekzekutuar `SELECT version()`) ose `@vk.PeerClient::connect` (duke ekzekutuar `@vk.ping`); nëse node-i i parë nuk arrihet, kalohet automatikisht te node pasues
+lnXP0oSr7rD1xsj_w5aUrg Në rast zbulimi të suksesshëm kthehet `"ok: <teksti i kthyer nga serveri>"`, ndërsa në dështim kthehet `"err: <mesazhi i gabimit>"`
+7hjoJwfRRT7JdBguVzZ6aQ Parametrat e tjerë të lidhjes (si TLS, koha e pritjes dhe autentifikimi) ripërdorin analizuesit e URI-ve të [pg](https://atomgit.com/anydb/api/tree/main/pg) dhe [vk](https://atomgit.com/anydb/api/tree/main/vk).
+@README.md/sr/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg Библиотека за адаптивну детекцију база података и кеширања за циљеве `native`, `wasm` и `wasm-gc`, намењена уклањању дуплираног кода за повезивање између локалних сервиса командне линије и улазних тачака ивичних функција.
+uICZzN22Tvng5T6RVU8V3Q Региструје успостављање везе и детекцију peer чворова за PostgreSQL и Valkey у [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe), омогућавајући централном пословном пакету да остане без зависности од клијената база података.
+BXoO_HU2cZBOVow1rNM8zA # Употреба и интерфејс
+lGVqrU64PoVNNbBXXKAeRA Након увоза у `moon.pkg` пакета улазне тачке хоста, довољно је једном регистровати током фазе покретања сервиса:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Региструјте куке за детекцију базе података и кеширања приликом иницијализације сервиса
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // Директно можете проследити низ за повезивање (подржава више адреса peer чворова одвојених зарезима) ради извршавања детекције
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q Конвенција за повратне вредности интерфејса је следећа:
+9Ec1YZ4uMMkIxvmA3ZyZkg Када је улаз празан или садржи само празне ставке, враћа се `"skipped"`
+p-v1gyUqIzXtF7fd7mlZzQ Сви peer чворови се редом анализирају и позива се `@pg.PeerClient::connect` (извршава `SELECT version()`) или `@vk.PeerClient::connect` (извршава `@vk.ping`); ако први чвор није доступан, аутоматски се прелази на следећи чвор
+lnXP0oSr7rD1xsj_w5aUrg Успешна детекција враћа `"ok: <текст повраћен од сервера>"`, а неуспех враћа `"err: <поручка грешке>"`
+7hjoJwfRRT7JdBguVzZ6aQ Додатни параметри повезивања (попут TLS-а, временских ограничења и аутентификације) поново користе URI парсере из [pg](https://atomgit.com/anydb/api/tree/main/pg) и [vk](https://atomgit.com/anydb/api/tree/main/vk).
+@README.md/sv/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg Ett adapterbibliotek för databas- och cachedetektering över målen `native`, `wasm` och `wasm-gc`, avsett att eliminera duplicerad anslutningskod mellan lokala kommandoradstjänster och ingångar för edge-funktioner.
+uICZzN22Tvng5T6RVU8V3Q Det registrerar implementationen för att etablera anslutningar till och detektera peer-noder för PostgreSQL och Valkey i [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe), så att kärnverksamhetspaketet förblir helt utan beroenden på databasklienter.
+BXoO_HU2cZBOVow1rNM8zA # Användning och gränssnitt
+lGVqrU64PoVNNbBXXKAeRA Efter import i värdens startpaket `moon.pkg` räcker det att registrera en gång i tjänstens startfas:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Registrera hookar för databas- och cachedetektering när tjänsten initieras
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // Det går även att direkt skicka in en anslutningssträng (stöder flera peer-nodadresser separerade med kommatecken) för att utföra detekteringen
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q Gränssnittets returvärden följer denna konvention:
+9Ec1YZ4uMMkIxvmA3ZyZkg Om indata är tom eller endast består av blanka poster returneras `"skipped"`
+p-v1gyUqIzXtF7fd7mlZzQ Alla peer-noder tolkas i tur och ordning och `@pg.PeerClient::connect` (kör `SELECT version()`) eller `@vk.PeerClient::connect` (kör `@vk.ping`) anropas; om den första noden inte är nåbar växlas automatiskt vidare till efterföljande noder
+lnXP0oSr7rD1xsj_w5aUrg Vid lyckad detektering returneras `"ok: <serverns svarstext>"`, och vid misslyckande returneras `"err: <felmeddelande>"`
+7hjoJwfRRT7JdBguVzZ6aQ Fler anslutningsparametrar (såsom TLS, tidsgränser och autentisering) återanvänds från URI-parserna i [pg](https://atomgit.com/anydb/api/tree/main/pg) och [vk](https://atomgit.com/anydb/api/tree/main/vk).
+@README.md/sw/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg Kitengo cha uendeshaji wa kugundua hali ya hifadhidata na kichujio katika malengo ya `native`, `wasm` na `wasm-gc`, kinachotumiwa kuondoa msimbo marudio wa uunganishaji kati ya huduma za ndani za mstari wa amri na sehemu za kuingilia za vitendaji vya ukingoni.
+uICZzN22Tvng5T6RVU8V3Q Kitunga uundaji wa uunganishaji na uchunguzi wa pande sambamba za PostgreSQL na Valkey kwenye [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe), ili kifurushi kikuu cha biashara kibaki bila utegemezi wowote wa wateja wa hifadhidata.
+BXoO_HU2cZBOVow1rNM8zA # Matumizi na Kiolesura
+lGVqrU64PoVNNbBXXKAeRA Baada ya kuingizwa katika `moon.pkg` ya kifurushi cha kuingilia cha mwenyeji, ni kutosha kukitunga mara moja wakati wa kuanzisha huduma:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Tunga vinyunyizi vya kugundua hali ya hifadhidata na kichujio wakati wa uanzishaji wa huduma
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // Unaweza pia kuingiza moja kwa moja mfuatano wa uunganishaji (unaosaidia anwani nyingi za nodi sambamba zilizotenganishwa kwa koma) ili kufanya uchunguzi
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q Maadili yanayorudishwa na kiolesura yanafuata kanuni hizi:
+9Ec1YZ4uMMkIxvmA3ZyZkg Ukiingizo ni upuuzi au kila kipengele ni nafasi tupu, kurudishwa ni `"skipped"`
+p-v1gyUqIzXtF7fd7mlZzQ Analiza nodi zote sambamba kwa mpangilio na kuita `@pg.PeerClient::connect` (hutekeleza `SELECT version()`) au `@vk.PeerClient::connect` (hutekeleza `@vk.ping`); ikiwa nodi ya kwanza haiwezi kufikiwa, inahama moja kwa moja hadi nodi inayofuata
+lnXP0oSr7rD1xsj_w5aUrg Uchunguzi ukiwa na mafanikio, kurudishwa ni `"ok: <maudhui yaliyorudishwa na seva>"`; ukiwa umeshindwa, kurudishwa ni `"err: <ujumbe wa hitilafu>"`
+7hjoJwfRRT7JdBguVzZ6aQ Parameta nyingine za uunganishaji (kama TLS, muda wa kusubiri na uthibitishaji) hutumia vilevile vichanganuzi vya URI vya [pg](https://atomgit.com/anydb/api/tree/main/pg) na [vk](https://atomgit.com/anydb/api/tree/main/vk).
+@README.md/ta/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg `native`, `wasm`, `wasm-gc` இலக்குகளைக் கடந்து பணிக்கும் தரவுத்தளம் மற்றும் கேஷ் கண்டறிதல் ஏற்றத்தொகை நூலகம்; கட்டளை வரி உள்ளூர் சேவைகளும் எட்ஜ் ஃபக்ஷன் நுழைவாயில்களும் இடையிலான மீண்டும் மீண்டும் பயன்படுத்தப்படும் இணைப்பு குறியீட்டை நீக்க இது பயன்படுகிறது.
+uICZzN22Tvng5T6RVU8V3Q இது PostgreSQL மற்றும் Valkey இணைநிலைகளுக்கான இணைப்பு உருவாக்கல் மற்றும் கண்டறிதல் செயல்பாடுகளை [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe) இல் பதிவு செய்கிறது; இதனால் மூல வணிகப் பொதியில் தரவுத்தள வாடிக்கையாளர் சார்புகள் எதுவும் இல்லாமல் இருக்கச் செய்கிறது.
+BXoO_HU2cZBOVow1rNM8zA # பயன்பாடு மற்றும் இடைமுகம்
+lGVqrU64PoVNNbBXXKAeRA ஹோஸ்ட் நுழைவாயில் பொதியின் `moon.pkg` இல் இறக்குமதி செய்த பிறகு, சேவை தொடங்கும் கட்டத்தில் ஒருமுறை பதிவு செய்தால் போதும்:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // சேவை தொடக்க நேரத்தில் தரவுத்தளம் மற்றும் கேஷ் கண்டறிதல் ஹுக்குகளைப் பதிவு செய்க
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // இணைப்புத் தொடரை நேரடியாகவும் வழங்கலாம் (கம்மாவால் பிரிக்கப்பட்ட பல இணைநிலை முகவரிகள் ஆதரிக்கப்படுகின்றன); அதன் மூலம் கண்டறிதலைச் செயல்படுத்தலாம்
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q இடைமுகத்தின் திருப்பி வழங்கும் மதிப்புக்கள் பின்வருமாறு அமைந்துள்ளன:
+9Ec1YZ4uMMkIxvmA3ZyZkg உள்ளீடு காலியாகவோ அல்லது அனைத்து உருப்படிகளும் வெற்றிடங்களாகவோ இருந்தால் `"skipped"` எனத் திருப்பி வழங்கும்
+p-v1gyUqIzXtF7fd7mlZzQ அனைத்து இணைநிலை முகவரிகளையும் வரிசைப்படிப் பகுப்பாய்வு செய்து, `@pg.PeerClient::connect` (`SELECT version()`-ஐச் செயல்படுத்தும்) அல்லது `@vk.PeerClient::connect` (`@vk.ping`-ஐச் செயல்படுத்தும்) ஆகியவற்றை அழைக்கும்; முதல் இணைநிலை எட்ட முடியாவிட்டால் தானாகவே அடுத்த இணைநிலைக்கு மாறும்
+lnXP0oSr7rD1xsj_w5aUrg கண்டறிதல் வெற்றிபெற்றால் `"ok: <சர்வர் திருப்பி வழங்கிய உரை>"` என்றும், தோல்வியடைந்தால் `"err: <பிழைச் செய்தி>"` என்றும் திருப்பி வழங்கும்
+7hjoJwfRRT7JdBguVzZ6aQ TLS, நேரக் கெடு மற்றும் அங்கீகாரம் போன்ற கூடுதல் இணைப்பு அளவுருக்கள் [pg](https://atomgit.com/anydb/api/tree/main/pg) மற்றும் [vk](https://atomgit.com/anydb/api/tree/main/vk) ஆகியவற்றின் URI பகுப்பாய்விகளிலிருந்து மறுபயன்படுத்தப்படுகின்றன.
+@README.md/te/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg `native`, `wasm`, `wasm-gc` లక్ష్యాలకు డేటాబేస్ మరియు క్యాష్ ప్రోబ్‌ఫింగ్ అడాప్టేషన్ లైబ్రరీ; కమాండ్-లైన్ స్థానిక సర్వీస్‌లు మరియు ఎడ్జ్ ఫంక్షన్ ఎంట్రీల మధ్య పునరావృత కనెక్షన్ కోడ్‌ను తొలగించడానికి ఉపయోగిస్తారు.
+uICZzN22Tvng5T6RVU8V3Q ఇది PostgreSQL మరియు Valkey పీర్-టు-పీర్ కనెక్షన్ మరియు ప్రోబ్ అమలును [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe)లో నమోదు చేస్తుంది; తద్వారా కోర్ వ్యాపార ప్యాకేజీ డేటాబేస్ క్లయింట్ ఆధారాలు లేకుండా ఉంటుంది.
+BXoO_HU2cZBOVow1rNM8zA # ఉపయోగం మరియు ఇంటర్‌ఫేస్
+lGVqrU64PoVNNbBXXKAeRA హోస్ట్ ఎంట్రీ ప్యాకేజీలోని `moon.pkg` దిగుమతి చేసుకున్న తర్వాత, సర్వీస్ ప్రారంభ దశలో ఒక్కసారి నమోదు చేస్తే సరిపోతుంది:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // సర్వీస్ ప్రారంభ సమయంలో డేటాబేస్ మరియు క్యాష్ ప్రోబ్ హుక్‌లను నమోదు చేయండి
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // కనెక్షన్ స్ట్రింగ్‌ను నేరుగా అందించవచ్చు (కామా వాడే బహుళ పీర్ నోడ్ చిరునామాలకు మద్దతు); అప్పుడు ప్రోబ్ నిర్వహించబడుతుంది
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q ఇంటర్‌ఫేస్ రిటర్న్ విలువల నియమాలు ఇలా ఉన్నాయి:
+9Ec1YZ4uMMkIxvmA3ZyZkg ఇన్‌పుట్ ఖాళీగా లేదా అన్నీ ఖాళీ ఐటెమ్‌లుగా ఉంటే `"skipped"` అని తిరిగిస్తుంది
+p-v1gyUqIzXtF7fd7mlZzQ అన్ని పీర్ నోడ్‌లను క్రమంగా విశ్లేషించి, `@pg.PeerClient::connect` (`SELECT version()` అమలు) లేదా `@vk.PeerClient::connect` (`@vk.ping` అమలు)ను పిలుస్తుంది; మొదటి నోడ్ చేరుకోలేకపోతే స్వయంచాలకంగా తదుపరి నోడ్‌కు మారుతుంది
+lnXP0oSr7rD1xsj_w5aUrg ప్రోబ్ విజయవంతమైతే `"ok: <సర్వర్ రిటర్న్ టెక్స్ట్>"` అని, విఫలమైతే `"err: <పొరపాటు సందేశం>"` అని తిరిగిస్తుంది
+7hjoJwfRRT7JdBguVzZ6aQ TLS, టైమ్‌అవుట్, ఆథెంటికేషన్ వంటి మరిన్ని కనెక్షన్ పారామీటర్లు [pg](https://atomgit.com/anydb/api/tree/main/pg) మరియు [vk](https://atomgit.com/anydb/api/tree/main/vk) URI పార్సర్‌ల నుంచి పునఃఉపయోగించబడతాయి.
+@README.md/tg/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg Китоби мутобиқсозии кашфи пойгоҳи додаҳо ва кэш барои ҳадафҳои `native`, `wasm` ва `wasm-gc`, ки барои бартараф кардани коди такрории пайвастшавӣ байни хидмати маҳаллии хатти фармон ва нуқтаи вуруди функсияҳои канорӣ истифода мешавад.
+uICZzN22Tvng5T6RVU8V3Q Он амалҳои пайваст кардан ва кашфи ҳамтоҳои PostgreSQL ва Valkey-ро дар [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe) сабт мекунад, то бастаи асосии корӣ аз ягон вобастагии муштории пойгоҳи додаҳо озод монад.
+BXoO_HU2cZBOVow1rNM8zA # Истифода ва интерфейс
+lGVqrU64PoVNNbBXXKAeRA Пас аз ворид кардан ба `moon.pkg`-и бастаи вуруди мизбон, дар марҳилаи оғози хидмат як бор сабт кардан кофист:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Ҳангоми ибтидогузории хидмат қанҷакҳои кашфи пойгоҳи додаҳо ва кэшро сабт кунед
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // Ҳамчунин метавон занҷири пайвастшавиро мустақим гузаронд (суроғаҳои чанд гиреҳи ҳамто, бо вергул ҷудошуда, дастгирӣ мешаванд) ва кашфро иҷро кард
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q Тартиби қиматҳои баргардондашавандаи интерфейс чунин аст:
+9Ec1YZ4uMMkIxvmA3ZyZkg Агар вуруд холӣ бошад ё ҳамаи моддаҳо фақат фосила бошанд, `"skipped"` баргардонда мешавад
+p-v1gyUqIzXtF7fd7mlZzQ Ҳамаи гиреҳҳои ҳамто пайдарпай таҳлил шуда, `@pg.PeerClient::connect` (бо иҷрои `SELECT version()`) ё `@vk.PeerClient::connect` (бо иҷрои `@vk.ping`) даъват мешаванд; агар гиреҳи аввал дастрас набошад, ба таври худкор ба гиреҳҳои минбаъда гузариш сурат мегирад
+lnXP0oSr7rD1xsj_w5aUrg Дар сурати муваффақияти кашф `"ok: <матни баргардондашуда аз сервер>"` баргардонда мешавад, дар сурати нокомӣ бошад `"err: <паёми хато>"` баргардонда мешавад
+7hjoJwfRRT7JdBguVzZ6aQ Параметрҳои дигари пайвастшавӣ (масалан, TLS, муҳлати интизорӣ ва тасдиқи ҳуқуқ) аз таҳлилгарҳои URI-и [pg](https://atomgit.com/anydb/api/tree/main/pg) ва [vk](https://atomgit.com/anydb/api/tree/main/vk) истифода мешаванд.
+@README.md/th/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg ไลบรารีปรับตัวสำหรับตรวจจับฐานข้อมูลและแคชข้ามเป้าหมาย `native`, `wasm`, `wasm-gc` เพื่อกำจัดการเชื่อมต่อโค้ดซ้ำระหว่างบริการในเครื่องผ่าน CLI กับจุดเริ่มต้นของเอดจ์ฟังก์ชัน
+uICZzN22Tvng5T6RVU8V3Q ไลบรารีนี้จะลงทะเบียนการเชื่อมต่อและการตรวจจับเพียร์สำหรับ PostgreSQL และ Valkey ไว้ที่ [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe) เพื่อให้แพ็กเกจธุรกิจหลักไม่พึ่งพาไคลเอนต์ฐานข้อมูลเลย
+BXoO_HU2cZBOVow1rNM8zA # การใช้งานและอินเทอร์เฟซ
+lGVqrU64PoVNNbBXXKAeRA หลังจากอิมพอร์ตใน `moon.pkg` ของแพ็กเกจจุดเริ่มต้นโฮสต์แล้ว เพียงลงทะเบียนหนึ่งครั้งในช่วงเริ่มต้นบริการก็พอ:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // ลงทะเบียนฮุกตรวจจับฐานข้อมูลและแคชระหว่างการเริ่มต้นบริการ
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // หรือส่งสตริงการเชื่อมต่อโดยตรงเพื่อตรวจจับ (รองรับที่อยู่เพียร์หลายโหนดคั่นด้วยจุลภาค)
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q ข้อตกลงค่าส่งคืนของอินเทอร์เฟซมีดังนี้:
+9Ec1YZ4uMMkIxvmA3ZyZkg หากอินพุตว่างเปล่าหรือมีแต่รายการว่างเปล่าทั้งหมด จะส่งคืน `"skipped"`
+p-v1gyUqIzXtF7fd7mlZzQ วิเคราะห์โหนดเพียร์ทุกตัวตามลำดับแล้วเรียกใช้ `@pg.PeerClient::connect` (ดำเนินการ `SELECT version()`) หรือ `@vk.PeerClient::connect` (ดำเนินการ `@vk.ping`) หากโหนดแรกเข้าไม่ถึง จะสลับไปโหนดถัดไปโดยอัตโนมัติ
+lnXP0oSr7rD1xsj_w5aUrg ตรวจจับสำเร็จส่งคืน `"ok: <ข้อความที่เซิร์ฟเวอร์ส่งกลับ>"` ล้มเหลวส่งคืน `"err: <ข้อความข้อผิดพลาด>"`
+7hjoJwfRRT7JdBguVzZ6aQ พารามิเตอร์การเชื่อมต่อเพิ่มเติม (เช่น TLS, ค่า timeout และการยืนยันตัวตน) นำกลับมาใช้จากตัวแยกส่วน URI ของ [pg](https://atomgit.com/anydb/api/tree/main/pg) และ [vk](https://atomgit.com/anydb/api/tree/main/vk)
+@README.md/tl/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg Isang library para sa pag-detect at pag-angkop ng database at cache sa mga target na `native`, `wasm`, at `wasm-gc`, na ginagamit para alisin ang paulit-ulit na code sa koneksyon sa pagitan ng lokal na serbisyo sa command line at ng mga entry point ng edge function.
+uICZzN22Tvng5T6RVU8V3Q Irerehistro nito ang pagtatatag ng koneksyon at pag-detect ng mga peer para sa PostgreSQL at Valkey sa [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe), para manatiling walang anumang dependency sa database client ang pangunahing business package.
+BXoO_HU2cZBOVow1rNM8zA # Paggamit at interface
+lGVqrU64PoVNNbBXXKAeRA Matapos i-import sa `moon.pkg` ng host entry package, kailangan lang itong irehistro nang isang beses sa yugto ng pagsisimula ng serbisyo:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Irehistro ang mga hook para sa pag-detect ng database at cache habang ini-initialize ang serbisyo
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // Maaari ring direktang ipasa ang connection string (sinusuportahan ang maraming peer node address na pinaghihiwalay ng kuwit) para isagawa ang pag-detect
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q Ang mga napagkasunduang return value ng interface ay ang mga sumusunod:
+9Ec1YZ4uMMkIxvmA3ZyZkg Kapag walang laman ang input o puro blangko ang mga item, ibabalik ang `"skipped"`
+p-v1gyUqIzXtF7fd7mlZzQ Sunud-sunod na i-parse ang lahat ng peer node at tawagin ang `@pg.PeerClient::connect` (isinasagawa ang `SELECT version()`) o `@vk.PeerClient::connect` (isinasagawa ang `@vk.ping`). Kapag hindi maabot ang unang node, awtomatikong lilipat sa mga susunod na node
+lnXP0oSr7rD1xsj_w5aUrg Kapag matagumpay ang pag-detect, ibabalik ang `"ok: <text na ibinalik ng server>"`; kapag nabigo, ibabalik ang `"err: <mensahe ng error>"`
+7hjoJwfRRT7JdBguVzZ6aQ Ang karagdagang mga parameter sa koneksyon (tulad ng TLS, timeout, at authentication) ay muling ginagamit mula sa mga URI parser ng [pg](https://atomgit.com/anydb/api/tree/main/pg) at [vk](https://atomgit.com/anydb/api/tree/main/vk).
+@README.md/tr/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg `native`, `wasm` ve `wasm-gc` hedeflerine yönelik veritabanı ve önbellek algılama uyumluluk kütüphanesi; komut satırı yerel hizmetleri ile uç fonksiyon girişleri arasındaki yinelenen bağlantı kodunu ortadan kaldırmak için kullanılır.
+uICZzN22Tvng5T6RVU8V3Q PostgreSQL ve Valkey için eş düğüm bağlantı kurma ve algılama gerçekleştirimlerini [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe) konumuna kaydeder; böylece temel iş paketinin veritabanı istemcisi bağımlılığı olmamasını sağlar.
+BXoO_HU2cZBOVow1rNM8zA # Kullanım ve Arayüz
+lGVqrU64PoVNNbBXXKAeRA Ana giriş paketinin `moon.pkg` dosyasına dahil edildikten sonra, hizmet başlatma aşamasında bir kez kaydedilmesi yeterlidir:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Hizmet başlatılırken veritabanı ve önbellek algılama kancalarını kaydet
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // Algılama yapmak için doğrudan bağlantı dizesi de iletilebilir (virgülle ayrılmış çoklu eş düğüm adreslerini destekler)
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q Arayüzün dönüş değeri şu şekilde belirlenmiştir:
+9Ec1YZ4uMMkIxvmA3ZyZkg Girdi boşsa veya tüm öğeler boşsa `"skipped"` döndürür
+p-v1gyUqIzXtF7fd7mlZzQ Tüm eş düğümleri sırayla ayrıştırır ve `@pg.PeerClient::connect` (`SELECT version()` çalıştırır) veya `@vk.PeerClient::connect` (`@vk.ping` çalıştırır) yöntemini çağırır; ilk düğüm ulaşılamazsa otomatik olarak sonraki düğümlere geçer
+lnXP0oSr7rD1xsj_w5aUrg Algılama başarılı olursa `"ok: <sunucu tarafından döndürülen metin>"`, başarısız olursa `"err: <hata mesajı>"` döndürür
+7hjoJwfRRT7JdBguVzZ6aQ Ek bağlantı parametreleri (TLS, zaman aşımı ve kimlik doğrulama gibi) [pg](https://atomgit.com/anydb/api/tree/main/pg) ve [vk](https://atomgit.com/anydb/api/tree/main/vk) kütüphanelerinin URI ayrıştırıcılarından yeniden kullanılır.
+@README.md/tt/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg `native`, `wasm` һәм `wasm-gc` максатлары арасында эшләүче мәгълүмат базасы һәм кэш тикшерү адаптация китапханәсе; ул боерык сатындагы җирле хезмәт белән читке функция кереш ноктасы арасындагы кабатлана торган тоташу кодын бетерү өчен кулланыла.
+uICZzN22Tvng5T6RVU8V3Q Ул PostgreSQL һәм Valkey тиңдәшләре белән тоташу һәм тикшерү тормышка ашыруларын [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe) юлына терки, төп бизнес пакетында мәгълүмат базасы клиентына бәйлелекне нуль дәрәҗәсендә калдыра.
+BXoO_HU2cZBOVow1rNM8zA # Куллану һәм интерфейслар
+lGVqrU64PoVNNbBXXKAeRA Хуҗа кереш пакетының `moon.pkg` файлына керткәннән соң, хезмәтне эшләтеп җибәрү этабында бер тапкыр теркәү җитә:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Хезмәтне башлангыч көйләү вакытында мәгълүмат базасы һәм кэш тикшерү ыргакларын теркәү
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // Тикшерү үткәрү өчен тоташу юлын турыдан-туры тапшырырга да мөмкин (өтер белән аерылган берничә тиңдәш төен адресы ярдәм ителә)
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q Интерфейсның кайтару кыйммәтләре түбәндәгечә килешелгән:
+9Ec1YZ4uMMkIxvmA3ZyZkg Керү буш яки барысы да буш билгеләрдән торса, `"skipped"` кайтарыла
+p-v1gyUqIzXtF7fd7mlZzQ Барлык тиңдәш төеннәр чиратлап аңлашыла һәм `@pg.PeerClient::connect` (`SELECT version()` башкарыла) яки `@vk.PeerClient::connect` (`@vk.ping` башкарыла) чакырыла; беренче төенгә ирешеп булмаса, автоматик рәвештә чираттагы төенгә күчелә
+lnXP0oSr7rD1xsj_w5aUrg Тикшерү уңышлы булса, `"ok: <сервер кайтарган текст>"` кайтарыла, уңышсыз булса `"err: <хата хәбәре>"` кайтарыла
+7hjoJwfRRT7JdBguVzZ6aQ Өстәмә тоташу параметрлары (мәсәлән, TLS, вакыт чиге һәм аутентификация) [pg](https://atomgit.com/anydb/api/tree/main/pg) һәм [vk](https://atomgit.com/anydb/api/tree/main/vk) URI аңлатучыларыннан яңадан кулланыла.
+@README.md/ug/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg `native`، `wasm` ۋە `wasm-gc` نىشانلىرى ئارقىلىق مەلۇماتلار ئامبىرى ۋە كېش بايقاشقا ماسلىشىش كودلىق مائارىپى بولۇپ، قوماندان سىزىقى يەرلىك مۇلازىمىتى بىلەن چېگرا فۇنكسىيە كىرىش نۇقتىسى ئوتتۇرىسىدىكى تەكرار ئۇلىنىش كودىنى يوقىتىشقا ئىشلىتىلىدۇ.
+uICZzN22Tvng5T6RVU8V3Q ئۇ PostgreSQL بىلەن Valkey نىڭ تەڭداش تەرەپ ئۇلىنىشى ۋە بايقاش ئەمەلىيەتلىرىنى [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe) غا تىزىملىتىپ، يادرولۇق سودا بوغچىسىنى مەلۇماتلار ئامبىرى خېرىدارى بېقىنىشتىن خالىي ساقلايدۇ.
+BXoO_HU2cZBOVow1rNM8zA # ئىشلىتىش ۋە ئارايۈز
+lGVqrU64PoVNNbBXXKAeRA ئېگىز كىرىش بوغچىسىنىڭ `moon.pkg` ىغا كىرگۈزۈلگەندىن كېيىن، مۇلازىمەت قوزغىتىش باسقۇچىدا بىر قېتىم تىزىملىتىشلا يېتەرلىك:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // مۇلازىمەت دەسلەپلەشتۈرۈلگەندە مەلۇماتلار ئامبىرى ۋە كېش بايقاش قىلىپ قوشۇقلىرىنى تىزىملىتىش
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // ياكى ئۇلىنىش تىزىقىنى (ئالماقچە بىلەن ئايرىلغان كۆپ تەڭداش تۈگۈن ئادرېسلىرىنى قوللايدۇ) بىۋاسىتە كىرگۈزۈپ بايقاشنى ئىجرا قىلىشقا بولىدۇ
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q ئارايۈزنىڭ قايتۇرما قىممەت كېلىشىمى تۆۋەندىكىچە:
+9Ec1YZ4uMMkIxvmA3ZyZkg كىرگۈزۈلمە بوش ياكى ھەممىسى بوش تۈر بولسا `"skipped"` قايتۇرۇلىدۇ
+p-v1gyUqIzXtF7fd7mlZzQ بارلىق تەڭداش تۈگۈنلەر تەرتىپ بويىچە ئايرىلىپ `@pg.PeerClient::connect` (`SELECT version()` نى ئىجرا قىلىدۇ) ياكى `@vk.PeerClient::connect` (`@vk.ping` نى ئىجرا قىلىدۇ) چاقىرىلىدۇ؛ تۇنجى تۈگۈن يېتىشكۈچان بولسا، ئاپتوماتىك ھالدا كېيىنكى تۈگۈنلەرگە ئالماشتۇرۇلىدۇ
+lnXP0oSr7rD1xsj_w5aUrg بايقاش مۇۋەپپەقىيەتلىك بولسا `"ok: <مۇلازىمەت تەرەپ قايتۇرغان تېكىست>"` قايتۇرۇلىدۇ، مەغلۇپ بولسا `"err: <خاتالىق ئۇچۇرى>"` قايتۇرۇلىدۇ
+7hjoJwfRRT7JdBguVzZ6aQ TLS، ۋاقىت چەكلىمىسى ۋە كىرىش ھوقۇقى تەكشۈرۈش قاتارلىق قوشۇمچە ئۇلىنىش پارامېتىرلىرى [pg](https://atomgit.com/anydb/api/tree/main/pg) ۋە [vk](https://atomgit.com/anydb/api/tree/main/vk) نىڭ URI ئايرىغۇچلىرىدىن قايتا ئىشلىتىلىدۇ.
+@README.md/uk/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg Бібліотека адаптації для виявлення баз даних і кешу в цілях `native`, `wasm` та `wasm-gc`, призначена для усунення дубльованого коду підключення між локальним сервером командного рядка та точками входу краєвих функцій.
+uICZzN22Tvng5T6RVU8V3Q Вона реєструє реалізації встановлення з'єднання та виявлення однорангових вузлів PostgreSQL і Valkey у [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe), завдяки чому основний бізнес-пакет залишається без жодної залежності від клієнтів баз даних.
+BXoO_HU2cZBOVow1rNM8zA # Використання та інтерфейс
+lGVqrU64PoVNNbBXXKAeRA Після підключення в `moon.pkg` пакеті точки входу хоста достатньо зареєструвати один раз під час запуску сервера:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Під час ініціалізації сервера зареєструйте хуки виявлення бази даних і кешу
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // Також можна безпосередньо передати рядок підключення (підтримуються розділені комами адреси кількох однорангових вузлів) для виконання виявлення
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q Повернені значення інтерфейсу мають такий формат:
+9Ec1YZ4uMMkIxvmA3ZyZkg Якщо вхідні дані порожні або містять лише порожні елементи, повертається `"skipped"`
+p-v1gyUqIzXtF7fd7mlZzQ Усі однорангові вузли розбираються послідовно, після чого викликається `@pg.PeerClient::connect` (виконується `SELECT version()`) або `@vk.PeerClient::connect` (виконується `@vk.ping`). Якщо перший вузол недоступний, автоматично здійснюється перехід до наступного
+lnXP0oSr7rD1xsj_w5aUrg У разі успіху виявлення повертається `"ok: <текст, повернений сервером>"`, а у разі невдачі — `"err: <повідомлення про помилку>"`
+7hjoJwfRRT7JdBguVzZ6aQ Інші параметри підключення (наприклад TLS, таймаути та автентифікацію) повторно використовуються з розбирачів URI бібліотек [pg](https://atomgit.com/anydb/api/tree/main/pg) і [vk](https://atomgit.com/anydb/api/tree/main/vk).
+@README.md/ur/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg `native`، `wasm` اور `wasm-gc` ٹارگٹس پر محیط ڈیٹا بیس اور کیش پروبنگ کے لیے ایک ایڈاپٹیشن لائبریری، جس کا مقصد کمانڈ لائن لوکل سروسز اور ایج فنکشن انٹری پوائنٹس کے درمیان دہرائے جانے والے کنکشن کوڈ کو ختم کرنا ہے۔
+uICZzN22Tvng5T6RVU8V3Q یہ PostgreSQL اور Valkey کے پئیرز کے ساتھ کنکشن قائم کرنے اور پروبنگ کی عمل درآمد کو [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe) میں رجسٹر کرتی ہے، تاکہ مرکزی بزنس پیکج کو ڈیٹا بیس کلائنٹ پر کوئی انحصار نہ ہو۔
+BXoO_HU2cZBOVow1rNM8zA # استعمال اور انٹرفیس
+lGVqrU64PoVNNbBXXKAeRA ہوسٹ انٹری پیکج کے `moon.pkg` میں شامل کرنے کے بعد، سروس اسٹارٹ اپ کے مرحلے میں ایک بار رجسٹر کرنا کافی ہے:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // سروس کے ابتدائی مرحلے میں ڈیٹا بیس اور کیش پروبنگ کے ہُکس رجسٹر کریں
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // براہِ راست کنکشن اسٹرنگ بھی پاس کر کے پروبنگ چلائی جا سکتی ہے (کوما سے الگ کیے گئے متعدد پئیر نوڈز کے پتے سپورٹڈ ہیں)
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q انٹرفیس کے ریٹرن ویلیوز کے اصول درج ذیل ہیں:
+9Ec1YZ4uMMkIxvmA3ZyZkg اگر ان پٹ خالی ہو یا تمام آئٹمز صرف سپیسز پر مشتمل ہوں تو `"skipped"` واپس کیا جاتا ہے
+p-v1gyUqIzXtF7fd7mlZzQ تمام پئیر نوڈز کو ترتیب سے پارس کیا جاتا ہے اور `@pg.PeerClient::connect` (`SELECT version()` چلاتا ہے) یا `@vk.PeerClient::connect` (`@vk.ping` چلاتا ہے) کو کال کیا جاتا ہے؛ اگر پہلا نوڈ ان اکسس ایبل ہو تو خودکار طور پر اگلے نوڈ پر منتقلی ہو جاتی ہے
+lnXP0oSr7rD1xsj_w5aUrg پروبنگ کامیاب ہونے پر `"ok: <سرور کی جانب سے واپس کیا گیا متن>"` واپس کیا جاتا ہے، ناکامی کی صورت میں `"err: <خطا کا پیغام>"` واپس کیا جاتا ہے
+7hjoJwfRRT7JdBguVzZ6aQ زیادہ کنکشن پیرامیٹرز (جیسے TLS، ٹائم آؤٹ اور اتھنٹیکیشن) [pg](https://atomgit.com/anydb/api/tree/main/pg) اور [vk](https://atomgit.com/anydb/api/tree/main/vk) کے URI پارسرز سے دوبارہ استعمال کیے جاتے ہیں۔
+@README.md/uz/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg `native`, `wasm` va `wasm-gc` maqsadlari o‘rtasida ishlaydigan maʼlumotlar bazasi va keshni aniqlash moslashtirish kutubxonasi, komanda qatori mahalliy xizmatlari bilan chekka funksiyalar kirish nuqtalari o‘rtasidagi takroriy ulanish kodini yo‘qotish uchun mo‘ljallangan.
+uICZzN22Tvng5T6RVU8V3Q U PostgreSQL va Valkey tengdosh tugunlari bilan ulanishni tashkil etish hamda aniqlash amaliyotlarini [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe) ga ro‘yxatga oladi, shu tariqa asosiy biznes paketida maʼlumotlar bazasi mijoziga hech qanday bog‘liqlik qolmaydi.
+BXoO_HU2cZBOVow1rNM8zA # Ishlatish va interfeys
+lGVqrU64PoVNNbBXXKAeRA U host kirish paketining `moon.pkg` fayliga kiritilgach, xizmat ishga tushirilish bosqichida bir marta ro‘yxatdan o‘tkazish kifoya:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Xizmatni boshlashda maʼlumotlar bazasi va keshni aniqlash ganchlarini ro‘yxatdan o‘tkazish
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // Shuningdek, aniqlashni bajarish uchun ulanish ketma-ketligini bevosita uzatish mumkin (vergul bilan ajratilgan bir nechta tengdosh tugun manzillarini qo‘llab-quvvatlaydi)
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q Interfeysning qaytaradigan qiymatlari shartnomasi quyidagicha:
+9Ec1YZ4uMMkIxvmA3ZyZkg Kirish bo‘sh yoki to‘liq bo‘sh elementlardan iborat bo‘lsa, `"skipped"` qaytariladi
+p-v1gyUqIzXtF7fd7mlZzQ Barcha tengdosh tugunlar ketma-ket tahlil qilinib, `@pg.PeerClient::connect` (`SELECT version()` bajariladi) yoki `@vk.PeerClient::connect` (`@vk.ping` bajariladi) chaqiriladi; birinchi tugunga ulanib bo‘lmasa, keyingi tugunga avtomatik o‘tish amalga oshiriladi
+lnXP0oSr7rD1xsj_w5aUrg Aniqlash muvaffaqiyatli bo‘lsa, `"ok: <serverdan qaytarilgan matn>"` qaytariladi, muvaffaqiyatsiz bo‘lsa, `"err: <xato xabari>"` qaytariladi
+7hjoJwfRRT7JdBguVzZ6aQ Ulanishning qo‘shimcha parametrlari (masalan, TLS, vaqt cheklovi va autentifikatsiya) [pg](https://atomgit.com/anydb/api/tree/main/pg) hamda [vk](https://atomgit.com/anydb/api/tree/main/vk) paketlaridagi URI tahlilchilaridan qayta foydalaniladi.
+@README.md/vi/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg Thư viện thích ứng dò tìm cơ sở dữ liệu và bộ đệm hỗ trợ các mục tiêu `native`, `wasm` và `wasm-gc`, dùng để loại bỏ đoạn mã kết nối trùng lặp giữa dịch vụ cục bộ trên dòng lệnh và điểm vào của hàm biên.
+uICZzN22Tvng5T6RVU8V3Q Thư viện này đăng ký việc thiết lập kết nối và dò tìm các nút đối đẳng của PostgreSQL và Valkey vào [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe), giúp gói nghiệp vụ cốt lõi không còn phụ thuộc vào bất kỳ client cơ sở dữ liệu nào.
+BXoO_HU2cZBOVow1rNM8zA # Cách sử dụng và giao diện
+lGVqrU64PoVNNbBXXKAeRA Sau khi đưa vào trong `moon.pkg` của gói điểm vào máy chủ, chỉ cần đăng ký một lần trong giai đoạn khởi động dịch vụ:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // Đăng ký các hook dò tìm cơ sở dữ liệu và bộ đệm khi khởi tạo dịch vụ
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // Cũng có thể truyền trực tiếp chuỗi kết nối (hỗ trợ nhiều địa chỉ nút đối đẳng phân tách bằng dấu phẩy) để thực hiện dò tìm
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q Các giá trị trả về của giao diện được quy ước như sau:
+9Ec1YZ4uMMkIxvmA3ZyZkg Nếu đầu vào trống hoặc toàn bộ các mục đều là khoảng trắng, trả về `"skipped"`
+p-v1gyUqIzXtF7fd7mlZzQ Phân tích lần lượt tất cả các nút đối đẳng và gọi `@pg.PeerClient::connect` (thực thi `SELECT version()`) hoặc `@vk.PeerClient::connect` (thực thi `@vk.ping`); nếu nút đầu tiên không thể kết nối, tự động chuyển sang các nút tiếp theo
+lnXP0oSr7rD1xsj_w5aUrg Nếu dò tìm thành công, trả về `"ok: <văn bản máy chủ trả về>"`; nếu thất bại, trả về `"err: <thông báo lỗi>"`
+7hjoJwfRRT7JdBguVzZ6aQ Các tham số kết nối khác (như TLS, thời gian chờ và xác thực) được tái sử dụng từ các bộ phân tích URI của [pg](https://atomgit.com/anydb/api/tree/main/pg) và [vk](https://atomgit.com/anydb/api/tree/main/vk).
+@README.md/zh-TW/n8HBd02ZhgBW2AZ1OefopQ
+DxPedxE-twzDBgR09RkW4g # demo/db
+LehNuZCabC75_rEdrcxGyg 跨 `native`、`wasm`、`wasm-gc` 目標的資料庫與快取偵測適配庫，用於消除命令列本機服務與邊緣函式入口之間重複的連線程式碼。
+uICZzN22Tvng5T6RVU8V3Q 它將 PostgreSQL 與 Valkey 的對等端連線及偵測實作註冊到 [demo/app/api/probe](https://atomgit.com/anydb/api/tree/main/demo/app/api/probe)，讓核心業務套件維持零資料庫客戶端依賴。
+BXoO_HU2cZBOVow1rNM8zA # 使用與介面
+lGVqrU64PoVNNbBXXKAeRA 在主機入口套件的 `moon.pkg` 引入後，於服務啟動階段註冊一次即可：
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+gCXK6KjRwyajl5CzQlx0wA // 在服務初始化時註冊資料庫與快取偵測掛鉤
+7GDNTZR6ddbcnePBultYYg @demo_db.register()
+hrxBMHZMJp6yV46hA2r-lA // 也可直接傳入連線字串（支援以逗號分隔的多個對等節點位址）執行偵測
+aTMXCk1lT3YTYJjC-lmlUQ let pg_status = @demo_db.probe_pg("postgres://demo:pass@10.0.0.1:5432/demo,postgres://demo:pass@10.0.0.2:5432/demo")
+Edp5UL-LTuwXLshG12CUmw let vk_status = @demo_db.probe_vk("valkey://10.0.0.1:6379/0,valkey://10.0.0.2:6379/0")
+j9puHgaNvpb1sY_XsgqlVw ```
+GW29AGYnvcjZZDn9boAf5Q 介面的回傳值約定如下：
+9Ec1YZ4uMMkIxvmA3ZyZkg 輸入為空或全部為空白項目時回傳 `"skipped"`
+p-v1gyUqIzXtF7fd7mlZzQ 依序解析所有對等節點，並呼叫 `@pg.PeerClient::connect`（執行 `SELECT version()`）或 `@vk.PeerClient::connect`（執行 `@vk.ping`）；首個節點無法連線時，自動切換至後續節點
+lnXP0oSr7rD1xsj_w5aUrg 偵測成功時回傳 `"ok: <伺服器端回傳文字>"`，失敗則回傳 `"err: <錯誤訊息>"`
+7hjoJwfRRT7JdBguVzZ6aQ 更多連線參數（如 TLS、超時與鑑權）沿用自 [pg](https://atomgit.com/anydb/api/tree/main/pg) 與 [vk](https://atomgit.com/anydb/api/tree/main/vk) 的 URI 解析器。

@@ -1,0 +1,212 @@
+$pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/af/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/am/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ar/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/as/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/az/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/be/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/bg/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/bn/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ca/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ckb/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/cs/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/cy/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/da/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/de/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/el/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+$a9xF0wfRUA5IEyfPxd-bWQ
+wW1w5U2sF_jnNubYPKkk2Q # webp/bench
+zdFN-VQBZT140_o77b6MWg WebP 编解码性能基准与 `libwebp` 双向一致性校验套件，在 ARM64（Apple M2 Max）与 x86_64（AMD Ryzen AI Max+ 395）上测量有损、无损、透明通道与动态图场景的 Native 与 Wasm-GC 性能。
+ijA37jygA5TpQp55JtFUEQ 核心库位于 [webp](https://atomgit.com/anydb/api/tree/main/webp)，对比指标见核心库文档中的性能评测章节。
+ApWoN7zEQ8LUiQJViX-Ssg # 运行方式
+-PP4H1gcl18jAF9vym3YJA 运行 Native 与 Wasm-GC 编码/解码吞吐基准：
+84MNbPqybBXcVFq6tDEmOA ```bash
+B0aKYCzwtSM6k64QQ44gpQ ./native.release.js webp/bench
+_RNqVUqT5qcwsBw88E9Hhg ./wasm.gc.release.js webp/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+LKuiVTg4KJYeaQB_sf-uVg 运行 `libwebp` 双向一致性校验与跨语言对照评测：
+84MNbPqybBXcVFq6tDEmOA ```bash
+xIHvt5bFcx0OuoLNCqXNZQ bun ./webp/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+s_x_iBiuobVvmm2vmOkh_w 使用采样与反汇编工具分析热点耗时：
+84MNbPqybBXcVFq6tDEmOA ```bash
+7HpeiLwzQ1g6h7B_mBKw3w ./tool/prof.js webp/bench
+q8JOqO1QOr8PXA7se9VAOw ./tool/wat.js webp/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+dL7a_UuqaYiEkupNqaNCeA # 基准数据集
+84fFMPWlJfFGLoYh8dLCww `photo`（RGB8）：包含线性渐变与高频纹波，测试有损 VP8 与无损 VP8L
+HpZM2IWDG4vgYKnMbdZbqA `ui`（RGBA8）：包含纯色面板、透明阴影与渐变元素，测试 `VP8X + ALPH + VP8` 与色表无损压缩
+hIZB3zZ3hugvfNRYdJcGWw `anim_lossy`：动态光斑渐变序列，测试 `AnimEncoder` 差异裁剪与 `AnimDecoder` 按帧合成
+nL0nYhH6VFUHPBtz1Sf3UQ `anim_lossless`：局部运动方块序列，测试无损动画编码与还原
+@README.md/en/a9xF0wfRUA5IEyfPxd-bWQ
+wW1w5U2sF_jnNubYPKkk2Q # webp/bench
+zdFN-VQBZT140_o77b6MWg WebP encoding/decoding performance benchmark and `libwebp` bidirectional consistency validation suite, measuring Native and Wasm-GC performance on ARM64 (Apple M2 Max) and x86_64 (AMD Ryzen AI Max+ 395) across lossy, lossless, transparent-channel, and animated scenarios.
+ijA37jygA5TpQp55JtFUEQ The core library is located at [webp](https://atomgit.com/anydb/api/tree/main/webp); refer to the performance evaluation section in the core library documentation for comparison metrics.
+ApWoN7zEQ8LUiQJViX-Ssg # How to Run
+-PP4H1gcl18jAF9vym3YJA Run Native and Wasm-GC encoding/decoding throughput benchmarks:
+84MNbPqybBXcVFq6tDEmOA ```bash
+B0aKYCzwtSM6k64QQ44gpQ ./native.release.js webp/bench
+_RNqVUqT5qcwsBw88E9Hhg ./wasm.gc.release.js webp/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+LKuiVTg4KJYeaQB_sf-uVg Run `libwebp` bidirectional consistency validation and cross-language comparative evaluation:
+84MNbPqybBXcVFq6tDEmOA ```bash
+xIHvt5bFcx0OuoLNCqXNZQ bun ./webp/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+s_x_iBiuobVvmm2vmOkh_w Use sampling and disassembly tools to analyze hotspots and execution time:
+84MNbPqybBXcVFq6tDEmOA ```bash
+7HpeiLwzQ1g6h7B_mBKw3w ./tool/prof.js webp/bench
+q8JOqO1QOr8PXA7se9VAOw ./tool/wat.js webp/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+dL7a_UuqaYiEkupNqaNCeA # Benchmark Datasets
+84fFMPWlJfFGLoYh8dLCww `photo` (RGB8): Contains linear gradients and high-frequency ripples; tests lossy VP8 and lossless VP8L
+HpZM2IWDG4vgYKnMbdZbqA `ui` (RGBA8): Includes solid-color panels, transparent shadows, and gradient elements; tests `VP8X + ALPH + VP8` and lossless palette compression
+hIZB3zZ3hugvfNRYdJcGWw `anim_lossy`: A sequence of dynamic light-spot gradients; tests `AnimEncoder` delta cropping and `AnimDecoder` frame-by-frame composition
+nL0nYhH6VFUHPBtz1Sf3UQ `anim_lossless`: A sequence of locally moving blocks; tests lossless animation encoding and reconstruction
+@README.md/eo/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/es/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/et/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/eu/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/fa/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/fi/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/fr/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ga/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/gd/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/gl/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/gu/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/he/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/hi/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/hr/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/hu/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/hy/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/id/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/is/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/it/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ja/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ka/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/kk/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/km/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/kn/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ko/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ku/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ky/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/lo/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/lt/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/lv/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/mk/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ml/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/mn/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/mr/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ms/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/my/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ne/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/nl/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/nn/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/no/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/or/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/pa/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/pl/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/pt/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ro/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ru/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/si/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/sk/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/sl/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/sq/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/sr/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/sv/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/sw/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ta/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/te/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/tg/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/th/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/tl/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/tr/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/tt/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ug/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/uk/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ur/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/uz/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/vi/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/zh-TW/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench

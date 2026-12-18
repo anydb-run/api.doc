@@ -1,0 +1,62 @@
+$J4WWHPP3jWfYqfjofkpDJg
+0exRFsmUQ23QcUDneTyyDA # zstd/core
+H8ourZa4BEm5C7RUD1W5SA Zstandard 帧头解析、压缩参数配置与错误定义基础库，纯 MoonBit 实现，不依赖原生 C 压缩库。
+Mqny7fSmLGdx9zG5gRJ9Tg 使协议层与中间件在 Native、Wasm-GC、Wasm 与 JS 目标下均可统一校验压缩配置、解析帧窗口元数据并处理异常。
+TavC9qa-0VxLnyqVAHBTug # 使用示例
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+xxrx5c_6up_5o8hbRPEgIA // 构建适配浏览器 RFC 9659 上限的流式 HTTP 压缩配置并校验
+SI700gFtn_Kbb-TW2umzIw let cfg = @core.ZstdConfig::http_streaming(level=3)
+WuUmNgfFCLsoSuhgQUnK1g cfg.validate(max_window_log=@core.HTTP_ZSTD_MAX_WINDOW_LOG)
+lt5ZmKjgxCpexzak8I2L2A // 计算单次压缩所需的最大输出缓冲区容量
+-PhVhkXd-4xeBwdJdjhmUA let max_dst = @core.compress_bound(4096)
+5x1vfuVd4J5AVSGn-pONEQ // 解析 Zstandard 帧头元数据，检查声明窗口与内容长度
+yjKy0LBzOHvDAWY4hQ7CDw let hdr = @core.parse_frame_header(frame_bytes)
+WRXQyz0VCujshXTnB_uBAA if hdr.window_size > @core.HTTP_ZSTD_MAX_WINDOW_BYTES.to_int64() {
+alVa_LEyCFIoY0BSzaSrnQ abort("窗口超出浏览器限制")
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # 接口说明
+oBwF3rSDGerGFsgI6sMQXA # 配置与预设
+ZSq9gr5Lp1WiyW8JRwY9Rg `ZstdConfig`：压缩参数结构体，包含 `level`、`window_log`、`checksum` 与 `content_size_flag`
+gY7hdFjejLd7xji_VXcneA `ZstdConfig::default()`：默认配置，级别为 3，窗口对数为 20，启用帧内容长度标记
+fYc7gkyAFHNQogV1NmLHJw `ZstdConfig::http_buffered(level?)`：适配 HTTP 整包响应的配置，限制窗口不超过 1 MiB
+Vj1aqSgwBvsCNSoqHjJ24g `ZstdConfig::http_streaming(level?)`：适配 HTTP 流式响应的配置，使用 64 KiB 窗口
+FaJGKo6ktxTTBfTHbjXUUQ `ZstdConfig::validate(max_window_log?)`：校验压缩级别、窗口对数范围及是否超出 `max_window_log`
+z3zJLkNDl6GjMN31FwEYUg # 帧头解析与边界计算
+mGZpDSx1-RBWxSL3xYKU8Q `FrameHeader`：帧头解析结果，包含 `window_size`、`content_size`、`has_checksum`、`single_segment`、`header_len` 与 `dict_id`
+mRB3TRS49pV6LZwKcnUe2A `parse_frame_header(src)`：解析 `BytesView` 开头的 RFC 8878 帧头并返回 `FrameHeader`，畸形帧抛出 `ZstdError`
+j9DFfq1NcW1gjPu1B0Zngw `compress_bound(src_len)`：计算长度为 `src_len` 的输入单次压缩输出上界
+VtVNnCLFQunCcuks306-sg 协议常量：`ZSTD_MAGIC`、`ZSTD_MAGIC_SKIPPABLE_START`、`ZSTD_MAGIC_SKIPPABLE_MASK`、`MIN_WINDOW_LOG`、`MAX_WINDOW_LOG`、`MAX_BLOCK_SIZE`、`HTTP_ZSTD_MAX_WINDOW_LOG`、`HTTP_ZSTD_MAX_WINDOW_BYTES`、`HTTP_ZSTD_BUF_WINDOW_LOG`、`HTTP_ZSTD_STREAM_WINDOW_LOG`、`HTTP_ZSTD_DEFAULT_LEVEL`
+IwPpsMi12VvpzJQf80JFng # 错误类型
+wShnDVvq5u7Nx0gwkM4CpA `ZstdError`：包含 `InvalidConfig`、`DstTooSmall`、`CorruptData`、`WindowTooLarge`、`OutputTooLarge`、`ChecksumMismatch`、`UnsupportedFeature` 与 `InternalError`，提供 `message()` 方法
+qYY5bajN3atM9TW7nvJFgQ 完整编解码实现见 [zstd](https://github.com/anydb-run/api/tree/main/zstd)，源码与测试见 [zstd/core](https://github.com/anydb-run/api/tree/main/zstd/core)。
+@README.md/en/J4WWHPP3jWfYqfjofkpDJg
+0exRFsmUQ23QcUDneTyyDA # zstd/core
+H8ourZa4BEm5C7RUD1W5SA Zstandard frame header parsing, compression parameter configuration, and error definition foundation library, implemented entirely in MoonBit without relying on native C compression libraries.
+Mqny7fSmLGdx9zG5gRJ9Tg Enables the protocol layer and middleware to uniformly validate compression configurations, parse frame window metadata, and handle exceptions across Native, Wasm-GC, Wasm, and JS targets.
+TavC9qa-0VxLnyqVAHBTug # Usage example
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+xxrx5c_6up_5o8hbRPEgIA // Build and validate a streaming HTTP compression configuration adapted to the browser RFC 9659 limit
+SI700gFtn_Kbb-TW2umzIw let cfg = @core.ZstdConfig::http_streaming(level=3)
+WuUmNgfFCLsoSuhgQUnK1g cfg.validate(max_window_log=@core.HTTP_ZSTD_MAX_WINDOW_LOG)
+lt5ZmKjgxCpexzak8I2L2A // Calculate the maximum output buffer capacity required for a single compression operation
+-PhVhkXd-4xeBwdJdjhmUA let max_dst = @core.compress_bound(4096)
+5x1vfuVd4J5AVSGn-pONEQ // Parse Zstandard frame header metadata and check the declared window and content length
+yjKy0LBzOHvDAWY4hQ7CDw let hdr = @core.parse_frame_header(frame_bytes)
+WRXQyz0VCujshXTnB_uBAA if hdr.window_size > @core.HTTP_ZSTD_MAX_WINDOW_BYTES.to_int64() {
+alVa_LEyCFIoY0BSzaSrnQ abort("Window exceeds browser limits")
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Interface documentation
+oBwF3rSDGerGFsgI6sMQXA # Configurations and presets
+ZSq9gr5Lp1WiyW8JRwY9Rg `ZstdConfig`: A compression parameter structure containing `level`, `window_log`, `checksum`, and `content_size_flag`
+gY7hdFjejLd7xji_VXcneA `ZstdConfig::default()`: Default configuration with level 3, window log 20, and content length flag enabled
+fYc7gkyAFHNQogV1NmLHJw `ZstdConfig::http_buffered(level?)`: Configuration for HTTP full-response buffering, limiting the window to no more than 1 MiB
+Vj1aqSgwBvsCNSoqHjJ24g `ZstdConfig::http_streaming(level?)`: Configuration for HTTP streaming responses, using a 64 KiB window
+FaJGKo6ktxTTBfTHbjXUUQ `ZstdConfig::validate(max_window_log?)`: Validates the compression level, window log range, and whether it exceeds `max_window_log`
+z3zJLkNDl6GjMN31FwEYUg # Frame header parsing and boundary calculations
+mGZpDSx1-RBWxSL3xYKU8Q `FrameHeader`: Frame header parsing result containing `window_size`, `content_size`, `has_checksum`, `single_segment`, `header_len`, and `dict_id`
+mRB3TRS49pV6LZwKcnUe2A `parse_frame_header(src)`: Parses an RFC 8878 frame header at the start of a `BytesView` and returns a `FrameHeader`; malformed frames throw `ZstdError`
+j9DFfq1NcW1gjPu1B0Zngw `compress_bound(src_len)`: Calculates the upper bound of the output for a single compression operation on input of length `src_len`
+VtVNnCLFQunCcuks306-sg Protocol constants: `ZSTD_MAGIC`, `ZSTD_MAGIC_SKIPPABLE_START`, `ZSTD_MAGIC_SKIPPABLE_MASK`, `MIN_WINDOW_LOG`, `MAX_WINDOW_LOG`, `MAX_BLOCK_SIZE`, `HTTP_ZSTD_MAX_WINDOW_LOG`, `HTTP_ZSTD_MAX_WINDOW_BYTES`, `HTTP_ZSTD_BUF_WINDOW_LOG`, `HTTP_ZSTD_STREAM_WINDOW_LOG`, `HTTP_ZSTD_DEFAULT_LEVEL`
+IwPpsMi12VvpzJQf80JFng # Error types
+wShnDVvq5u7Nx0gwkM4CpA `ZstdError`: Includes `InvalidConfig`, `DstTooSmall`, `CorruptData`, `WindowTooLarge`, `OutputTooLarge`, `ChecksumMismatch`, `UnsupportedFeature`, and `InternalError`; provides a `message()` method
+qYY5bajN3atM9TW7nvJFgQ See [zstd](https://github.com/anydb-run/api/tree/main/zstd) for the full encoding/decoding implementation; source code and tests are in [zstd/core](https://github.com/anydb-run/api/tree/main/zstd/core).

@@ -1,0 +1,256 @@
+$6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/af/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/am/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/ar/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/as/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/az/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/be/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/bg/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/bn/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/ca/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/ckb/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/cs/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/cy/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/da/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/de/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/el/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+$dZzVum4cehW72F_T4Vtkfw
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+2-IRzmeeExVpRTwD9ynneA 纯 MoonBit 实现的 Valkey / Redis RESP3 与 RESP2 兼容协议编解码器，涵盖无 I/O 流式解析器、零拷贝快捷路径、只读判定矩阵、控制命令守卫以及 Cluster CRC16 哈希槽计算。
+0SvO_pEeFXRu8zorrafZig 独立于套接字与异步框架，同时适配 Native、Wasm-GC 与 Cloudflare Workers 目标。
+TavC9qa-0VxLnyqVAHBTug # 使用示例
+5ShwIt-qYNgEi1LgxqVB8A 在 `moon.pkg` 中引入：
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+6rTE-rqRhkMrnVDNmtpIig "anydb/api/vk_proto",
+j9puHgaNvpb1sY_XsgqlVw ```
+U_ZKTg8PlwbcoJKJC65Fuw 编码单条或管道命令、计算集群哈希槽并检查只读安全性：
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+1H0Jeyq3llxZOz5-9F3F_A // 批量编码多条请求至同一个 ByteBuf
+sIV2bcWv7FQiXaCHqfp8nA let buf = @buf.ByteBuf()
+eb-M8tEdCIIomE54sZkYng @vk_proto.encode_pipeline_into(buf, [
+nFHJ4DcxLZhz9pjITnIE0g [Text("HELLO"), Text("3")],
+h5-PfAD3RFccWWBnBg2jDQ [Text("GET"), Text("user:{42}:name")],
+FDYxqN-f-uZfh9uDgFlo9Q // 按 Cluster {hash_tag} 规则计算哈希槽（0..SLOT_COUNT）
+X-UaFl4CnDfNv6XUKXeyqg let slot = @vk_proto.key_slot("user:{42}:name")
+81NXYR0Fpj6xGJmntm7aHQ // 校验只读安全与非事务控制性（命令名只需大写一次）
+hLNOaD3AyJd5StJ9sPP5dg let args : Array[@vk_proto.Arg] = [Text("GET"), Text("k")]
+YurSieKevEUuUz6JqjqNyg let name = @vk_proto.cmd_name(args)
+np0N9qxmNJibmvKKg7ygOQ let can_retry = @vk_proto.is_readonly_named(name, args)
+FjTGgfefSDwRPPxmqCsY8g let is_ctrl = @vk_proto.is_control_cmd([Text("MULTI")])
+WzdSK8XLyROfMRGEWerUEA let _ = (slot, can_retry, is_ctrl)
+j9puHgaNvpb1sY_XsgqlVw ```
+iA2u94FowoLDU98fYoW3cw # 设计与性能
+SY3m_CmdHWU5WT5TymlsZw 零拷贝双路径编解码：编码侧写入 `@buf.ByteBuf` 并借助 `@buf.utf8_byte_length` 与 `@buf.ByteBuf::write_ascii_int64` 消除临时字符串与 UTF-8 缓冲分配；解码侧 `Decoder` 基于 `@buf.ReadBuf` 构建，首包直解析、分包复用 `@buf.ReadBuf::find_crlf_in` 与 `@buf.parse_ascii_int64`，支持 RESP3 `Push`、`Map`、`Set`、`Big`、`Verbatim` 与 RESP2 类型
+VDDDdHL60ArzAKv0xs7gxA 查表式 CRC16-XMODEM：内置定长查找表实现集群哈希槽计算，遵守首个非空 `{tag}` 分片约定
+HUWYj_k_Hkkwq35xuycKqw 命令属性矩阵：基于内置只读集合与子命令派发（含 `ACL`、`CLIENT`、`CLUSTER`、`COMMAND`、`CONFIG`、`FUNCTION`、`OBJECT`、`PUBSUB`、`SCRIPT`、`SENTINEL` 等），避免对写命令与不确定命令误重试
+H-Ln-kJVgg45XlsrPxX7Kg 会话与事务状态守卫：`is_control_cmd` / `is_pipeline_control_cmd` 拦截在连接池通道中直接发送裸 `MULTI`、`EXEC`、`ASKING`、`READONLY`、`SELECT`、`SUBSCRIBE` 等状态变更指令；`is_pubsub_or_tx_cmd` 识别在独占连接上也会破坏请求与响应顺序的订阅及事务指令
+lAh_hhSQacCOhZrTQPhkng 浮点参数编码：正负无穷写作 `inf` / `-inf`，`NaN` 写作 `nan`
+W5RoG9RiPq57Km0_NDO9cQ # 接口说明
+EFs1Mhs6ZgUyXVL0Qnog2Q # 编解码与类型转换
+LDY7E8SdM_RmLtEIh-gG6g `Arg`（`Text`、`Bytes`、`Int`、`Double`、`Bool`）、`ToArg`、`Resp`、`FromResp`：支持字符串（`String`、`StringView`）、二进制字节（`Bytes`、`BytesView`）、整数、浮点数、布尔及 `Map[K, V]` 双向编解码
+9-KCxaTold3pvVPnZWKrSA `Resp` 辅助方法：`is_null()`、`is_error()`、`error_message()`、`as_text()`、`as_bytes()`、`as_int()`、`as_double()`、`as_bool()`
+ny9PWCoIrmicaelGoN2Zzw `encode_command_into(@buf.ByteBuf, args)` / `encode_pipeline_into(@buf.ByteBuf, cmds)`
+GLplK8SAZXu52oFEoloyCw `Decoder`：`Decoder()`、`feed(chunk)`、`clear()`
+7HuXLZY5Tcy6LUdXSZj5PA `RespError`：解码与转换错误，提供 `message()` 方法
+qWLShLbPytPu4zcNmNWVvQ # 路由分槽与安全属性检查
+JhyS47P-gj6K1g2ZsMqhBg `SLOT_COUNT`、`key_slot(str)`、`key_slot_bytes(bytes)`、`key_slot_arg(arg)`（非字符串键按线上文本形式计算）
+sC_8jm7rPib4os0hgK0Y2A `arg_text_upper(arg)` / `cmd_name(args)`：提取并大写单个参数或命令名，供 `*_named` 变体复用
+QGs3E5c0OiuwcKtYkfDnnA `is_readonly(args)`、`is_readonly_named(name, args)`、`is_pipeline_readonly(cmds)`
+HrMFTA3B9KWkQwveeWBqXw `is_control_cmd(args)`、`is_control_named(name, args)`、`is_pipeline_control_cmd(cmds)`、`is_pubsub_or_tx_cmd(args)`
+E0eyRXl-M731AVGUdLOiHg `hello_args(username?, password?, client_name?)`、`auth_args(username?, password~)`、`select_args(database)`
+_xxwY5EURFMrU7DS35JrhA 依赖 [buf](https://github.com/anydb-run/api/tree/main/buf)，源码与单元测试见 [vk_proto](https://github.com/anydb-run/api/tree/main/vk_proto)。
+@README.md/en/dZzVum4cehW72F_T4Vtkfw
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+2-IRzmeeExVpRTwD9ynneA A Valkey / Redis protocol codec compatible with both RESP3 and RESP2, implemented entirely in MoonBit, featuring an I/O-free streaming parser, zero-copy fast paths, a read-only decision matrix, control command guards, and Cluster CRC16 hash slot computation.
+0SvO_pEeFXRu8zorrafZig Independent of sockets and async frameworks, and supports Native, Wasm-GC, and Cloudflare Workers targets.
+TavC9qa-0VxLnyqVAHBTug # Usage Example
+5ShwIt-qYNgEi1LgxqVB8A Import in `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+6rTE-rqRhkMrnVDNmtpIig "anydb/api/vk_proto",
+j9puHgaNvpb1sY_XsgqlVw ```
+U_ZKTg8PlwbcoJKJC65Fuw Encode single or pipelined commands, compute cluster hash slots, and check read-only safety:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+1H0Jeyq3llxZOz5-9F3F_A // Batch-encode multiple requests into a single ByteBuf
+sIV2bcWv7FQiXaCHqfp8nA let buf = @buf.ByteBuf()
+eb-M8tEdCIIomE54sZkYng @vk_proto.encode_pipeline_into(buf, [
+nFHJ4DcxLZhz9pjITnIE0g [Text("HELLO"), Text("3")],
+h5-PfAD3RFccWWBnBg2jDQ [Text("GET"), Text("user:{42}:name")],
+FDYxqN-f-uZfh9uDgFlo9Q // Compute hash slots (0..SLOT_COUNT) per the Cluster {hash_tag} rule
+X-UaFl4CnDfNv6XUKXeyqg let slot = @vk_proto.key_slot("user:{42}:name")
+81NXYR0Fpj6xGJmntm7aHQ // Validate read-only safety and non-transactional control (command names only need to be uppercased once)
+hLNOaD3AyJd5StJ9sPP5dg let args : Array[@vk_proto.Arg] = [Text("GET"), Text("k")]
+YurSieKevEUuUz6JqjqNyg let name = @vk_proto.cmd_name(args)
+np0N9qxmNJibmvKKg7ygOQ let can_retry = @vk_proto.is_readonly_named(name, args)
+FjTGgfefSDwRPPxmqCsY8g let is_ctrl = @vk_proto.is_control_cmd([Text("MULTI")])
+WzdSK8XLyROfMRGEWerUEA let _ = (slot, can_retry, is_ctrl)
+j9puHgaNvpb1sY_XsgqlVw ```
+iA2u94FowoLDU98fYoW3cw # Design and Performance
+SY3m_CmdHWU5WT5TymlsZw Zero-copy dual-path codec: the encoder writes to `@buf.ByteBuf` and leverages `@buf.utf8_byte_length` and `@buf.ByteBuf::write_ascii_int64` to eliminate temporary string and UTF-8 buffer allocations; the `Decoder` on the decoding side is built on `@buf.ReadBuf`, parsing the first packet directly and reusing `@buf.ReadBuf::find_crlf_in` and `@buf.parse_ascii_int64` for split packets, with support for RESP3 `Push`, `Map`, `Set`, `Big`, `Verbatim` and RESP2 types
+VDDDdHL60ArzAKv0xs7gxA Lookup-table CRC16-XMODEM: a built-in fixed-length lookup table implements cluster hash-slot computation, following the first non-empty `{tag}` sharding convention
+HUWYj_k_Hkkwq35xuycKqw Command attribute matrix: built on a built-in read-only set and sub-command dispatch (including `ACL`, `CLIENT`, `CLUSTER`, `COMMAND`, `CONFIG`, `FUNCTION`, `OBJECT`, `PUBSUB`, `SCRIPT`, `SENTINEL`, etc.), avoiding false retries on write and uncertain commands
+H-Ln-kJVgg45XlsrPxX7Kg Session and transaction state guards: `is_control_cmd` / `is_pipeline_control_cmd` intercepts bare state-changing commands such as `MULTI`, `EXEC`, `ASKING`, `READONLY`, `SELECT`, `SUBSCRIBE` being sent directly over pooled connection channels; `is_pubsub_or_tx_cmd` identifies subscription and transaction commands that would break request–response ordering even on dedicated connections
+lAh_hhSQacCOhZrTQPhkng Float parameter encoding: positive and negative infinity are written as `inf` / `-inf`, and `NaN` as `nan`
+W5RoG9RiPq57Km0_NDO9cQ # API Reference
+EFs1Mhs6ZgUyXVL0Qnog2Q # Encoding, Decoding, and Type Conversion
+LDY7E8SdM_RmLtEIh-gG6g `Arg` (`Text`, `Bytes`, `Int`, `Double`, `Bool`), `ToArg`, `Resp`, `FromResp`: supports bidirectional codec for strings (`String`, `StringView`), binary bytes (`Bytes`, `BytesView`), integers, floats, booleans, and `Map[K, V]`
+9-KCxaTold3pvVPnZWKrSA `Resp` helper methods: `is_null()`, `is_error()`, `error_message()`, `as_text()`, `as_bytes()`, `as_int()`, `as_double()`, `as_bool()`
+ny9PWCoIrmicaelGoN2Zzw `encode_command_into(@buf.ByteBuf, args)` / `encode_pipeline_into(@buf.ByteBuf, cmds)`
+GLplK8SAZXu52oFEoloyCw `Decoder`: `Decoder()`, `feed(chunk)`, `clear()`
+7HuXLZY5Tcy6LUdXSZj5PA `RespError`: decode and conversion errors, providing a `message()` method
+qWLShLbPytPu4zcNmNWVvQ # Routing Slots and Safety Attribute Checks
+JhyS47P-gj6K1g2ZsMqhBg `SLOT_COUNT`, `key_slot(str)`, `key_slot_bytes(bytes)`, `key_slot_arg(arg)` (non-string keys are computed in their wire-text form)
+sC_8jm7rPib4os0hgK0Y2A `arg_text_upper(arg)` / `cmd_name(args)`: extract and uppercase a single argument or command name, for reuse by `*_named` variants
+QGs3E5c0OiuwcKtYkfDnnA `is_readonly(args)`, `is_readonly_named(name, args)`, `is_pipeline_readonly(cmds)`
+HrMFTA3B9KWkQwveeWBqXw `is_control_cmd(args)`, `is_control_named(name, args)`, `is_pipeline_control_cmd(cmds)`, `is_pubsub_or_tx_cmd(args)`
+E0eyRXl-M731AVGUdLOiHg `hello_args(username?, password?, client_name?)`, `auth_args(username?, password~)`, `select_args(database)`
+_xxwY5EURFMrU7DS35JrhA Depends on [buf](https://github.com/anydb-run/api/tree/main/buf); see [vk_proto](https://github.com/anydb-run/api/tree/main/vk_proto) for source code and unit tests.
+@README.md/eo/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/es/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/et/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/eu/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/fa/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/fi/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/fr/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/ga/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/gd/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/gl/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/gu/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/he/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/hi/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/hr/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/hu/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/hy/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/id/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/is/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/it/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/ja/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/ka/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/kk/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/km/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/kn/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/ko/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/ku/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/ky/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/lo/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/lt/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/lv/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/mk/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/ml/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/mn/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/mr/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/ms/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/my/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/ne/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/nl/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/nn/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/no/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/or/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/pa/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/pl/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/pt/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/ro/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/ru/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/si/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/sk/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/sl/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/sq/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/sr/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/sv/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/sw/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/ta/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/te/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/tg/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/th/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/tl/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/tr/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/tt/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/ug/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/uk/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/ur/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/uz/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/vi/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto
+@README.md/zh-TW/6LUU-vHvoQ4VG5kZXhbTjA
+GFE-sttuBt44XmKfjNaiOA # vk_proto

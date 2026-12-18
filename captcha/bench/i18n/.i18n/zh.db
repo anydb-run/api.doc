@@ -1,0 +1,1992 @@
+$KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw 流光粒子点选验证码生成、粒子渲染、WebP 动画编码及点击核验端到端性能基准套件。
+MUwv2F0LMFpXJ6XRKCmCUw 核心库位于 [captcha](https://github.com/anydb-run/api/tree/main/captcha)，对比指标见核心库文档中的性能评测章节。
+ApWoN7zEQ8LUiQJViX-Ssg # 运行方式
+3SzU1XO4OTgPn7_WoNwR0g 运行 Native 与 Wasm-GC 端到端基准测试：
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g 运行 MoonBit 与 Rust 端到端对比基准并生成结果：
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ 使用采样与反汇编工具分析热点函数：
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # 评测项目
+FDUkEF7jmI2IirrWjtqURg 挑战完整生成：涵盖布局规划、天光插值、粒子渲染及 WebP 动画编码的总耗时
+o-dC97nW3nuoaKv7GKYByg 仅粒子渲染：隔离统计 `targets` 布局与每帧粒子及背景合成耗时
+ZC-WwRMnefYVwNnyHnB8zQ 仅目标推导：评估纯 BLAKE3 与 WyRand 坐标派生耗时
+XA7yRGsMTD4OBRt0m_e7fQ 点击校验：评估存储消费与圆域命中核验耗时
+@README.md/af/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw End-to-end-prestasiebasiskit vir lopende ligdeeltjie-kaptchagerenering deur klikseleksie, deeltjierendering, WebP-animasiekodering en klikverifikasie.
+MUwv2F0LMFpXJ6XRKCmCUw Die kernbiblioteek is geleë by [captcha](https://github.com/anydb-run/api/tree/main/captcha); die vergelykingsmaatreëls word in die prestasie-evaluasieafdeling van die kernbiblioteek-dokumentasie beskryf.
+ApWoN7zEQ8LUiQJViX-Ssg # Uitvoeringsmetode
+3SzU1XO4OTgPn7_WoNwR0g Voer die end-to-end-basistoetse vir Native en Wasm-GC uit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g Voer die end-to-end-vergelykingsbasistoetse vir MoonBit en Rust uit en genereer die resultate:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Gebruik monsterneming- en disassemblasiehulpmiddels om hot-spot-funksies te ontleed:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Evaluasietake
+FDUkEF7jmI2IirrWjtqURg Volledige kaptchagerenering: die totale tyd wat uitlegbeplanning, hemellig-interpolasie, deeltjierendering en WebP-animasiekodering insluit
+o-dC97nW3nuoaKv7GKYByg Deeltjierendering alleen: isoleer en meet die tyd vir die `targets`-uitleg en die sintese van deeltjies en agtergrond per raam
+ZC-WwRMnefYVwNnyHnB8zQ Doelafleiding alleen: evalueer die tyd vir koördinaatafleiding met suiwer BLAKE3 en WyRand
+XA7yRGsMTD4OBRt0m_e7fQ Klikverifikasie: evalueer die geheueverbruik en die tyd vir trefverifikasie in die sirkelgebied
+@README.md/am/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw የብርሃን ፍሰት ቅንጣቶች በመጫን የሚፈጠር የማረጋገጫ ኮድ ማመንጨት፣ የቅንጣት ማቅረብ፣ የWebP አኒሜሽን ኢንኮዲንግ እና የመጫን ማረጋገጫን ለጫፍ-እስከ-ጫፍ የአፈጻጸም መለኪያ ስብስብ።
+MUwv2F0LMFpXJ6XRKCmCUw ዋናው ላይብረሪ በ [captcha](https://github.com/anydb-run/api/tree/main/captcha) ውስጥ ይገኛል፤ የማነጻጸሪያ መለኪያዎችን በዋናው ላይብረሪ ሰነድ ውስጥ ካለው የአፈጻጸም ግምገማ ምዕራፍ ይመልከቱ።
+ApWoN7zEQ8LUiQJViX-Ssg # የማስኬድ ዘዴ
+3SzU1XO4OTgPn7_WoNwR0g የNative እና Wasm-GC ለጫፍ-እስከ-ጫፍ መለኪያ ሙከራዎችን ያስኬዱ፦
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g የMoonBit እና Rust ለጫፍ-እስከ-ጫፍ አነጻጻሪ መለኪያን ያስኬዱና ውጤት ያመርቱ፦
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ ብርቅ ያሉ ፈንክሽኖችን ለመተንተን የሳምፕሊንግ እና የዲስኣሰምብሊ መሳሪያዎችን ይጠቀሙ፦
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # የግምገማ ፕሮጀክቶች
+FDUkEF7jmI2IirrWjtqURg ሙሉ የግፊት ማመንጨት፦ የስርዓተ አደራደር ዕቅድ፣ የሰማይ ብርሃን ኢንተርፖሌሽን፣ የቅንጣት ማቅረብ እና የWebP አኒሜሽን ኢንኮዲንግን ሁሉ የሚያካትተው ጠቅላላ የሚወስደው ጊዜ
+o-dC97nW3nuoaKv7GKYByg የቅንጣት ማቅረብ ብቻ፦ የ`targets` ስርዓተ አደራደርንና በእያንዳንዱ ፍሬም የቅንጣት እና የጀርባ ማዋሃድ ጊዜ ለየቁም ነገር ማቅረብ
+ZC-WwRMnefYVwNnyHnB8zQ የዒላማ ስሌት ብቻ፦ ጥሬ BLAKE3 እና WyRand ኮርዲኔት ማውጣት ላይ የሚወስደውን ጊዜ መገምገም
+XA7yRGsMTD4OBRt0m_e7fQ የመጫን ማረጋገጫ፦ የማከማቻ ፍጆታንና በክብ ዓውድ ውስጥ መገኘትን ማረጋገጥ ላይ የሚወስደውን ጊዜ መገምገም
+@README.md/ar/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw مجموعة قياس أداء شاملة لقياس الأداء من البداية إلى النهاية لتوليد رموز التحقق بالنقر عبر جسيمات ضوئية، ورسم الجسيمات، وترميز رسوم WebP المتحركة، والتحقق من النقر.
+MUwv2F0LMFpXJ6XRKCmCUw تقع المكتبة الأساسية في [captcha](https://github.com/anydb-run/api/tree/main/captcha)، ويمكن الاطلاع على مقاييس المقارنة في قسم تقييم الأداء ضمن وثائق المكتبة الأساسية.
+ApWoN7zEQ8LUiQJViX-Ssg # طريقة التشغيل
+3SzU1XO4OTgPn7_WoNwR0g تشغيل اختبارات الأداء الشاملة لـ Native وWasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g تشغيل اختبار المقارنة الشاملة بين MoonBit وRust وإنشاء النتائج:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ تحليل الدوال الأكثر استهلاكًا للموارد باستخدام أدوات أخذ العينات وفك التجميع:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # بنود التقييم
+FDUkEF7jmI2IirrWjtqURg التوليد الكامل للتحدي: يشمل الوقت الإجمالي لتخطيط التصميم، واستيفاء الإضاءة المحيطة، ورسم الجسيمات، وترميز رسوم WebP المتحركة
+o-dC97nW3nuoaKv7GKYByg رسم الجسيمات فقط: قياس معزول لوقت تخطيط `targets` ووقت تركيب الجسيمات والخلفية لكل إطار
+ZC-WwRMnefYVwNnyHnB8zQ استنتاج الهدف فقط: تقييم وقت اشتقاق الإحداثيات باستخدام BLAKE3 وWyRand فقط
+XA7yRGsMTD4OBRt0m_e7fQ التحقق من النقر: تقييم استهلاك الذاكرة والوقت اللازم للتحقق من الإصابة في المنطقة الدائرية
+@README.md/as/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw পোহৰ-বহৰ কণাৰ ক্লিক-ভিত্তিক ভেৰিফিকেচন কোড জেনেৰেচন, কণা ৰেণ্ডাৰিং, WebP এনিমেচন এনক'ডিং আৰু ক্লিক প্ৰমাণ কৰাৰ এণ্ড-টু-এণ্ড পাৰফৰমেন্স বেঞ্চমাৰ্ক ছুট।
+MUwv2F0LMFpXJ6XRKCmCUw মূল লাইব্ৰেৰী [captcha](https://github.com/anydb-run/api/tree/main/captcha)-ত আছে, তুলনামূলক সূচকবোৰ মূল লাইব্ৰেৰীৰ নথিতক পাৰফৰমেন্স পৰীক্ষা অধ্যায়ত চাওক।
+ApWoN7zEQ8LUiQJViX-Ssg # চলোৱাৰ পদ্ধতি
+3SzU1XO4OTgPn7_WoNwR0g Native আৰু Wasm-GC-ৰ এণ্ড-টু-এণ্ড বেঞ্চমাৰ্ক পৰীক্ষা চলাওক:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g MoonBit আৰু Rust-ৰ এণ্ড-টু-এণ্ড তুলনামূলক বেঞ্চমাৰ্ক চলাই ফলাফল উৎপন্ন কৰক:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ চেম্পলিং আৰু ডিঅ'এছেম্বলি সঁজুলি ব্যৱহাৰ কৰি হটছপট ফাংচনবোৰ বিশ্লেষণ কৰক:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # পৰীক্ষা-নিৰীক্ষাৰ প্ৰজেক্ট
+FDUkEF7jmI2IirrWjtqURg চেলেন্জ সম্পূৰ্ণ উৎপাদন: লেআউট পৰিকল্পনা, দিবালোক ইণ্টাৰপ'লেচন, কণা ৰেণ্ডাৰিং আৰু WebP এনিমেচন এনক'ডিং—সকলো মিলাই লোৱা মুঠ সময়
+o-dC97nW3nuoaKv7GKYByg কেৱল কণা ৰেণ্ডাৰিং: `targets` লেআউট আৰু প্ৰতিটো ফ্ৰেমত কণা আৰু পটভূমি সংশ্লেষণৰ সময় পৃথকভাৱে গণনা কৰা
+ZC-WwRMnefYVwNnyHnB8zQ কেৱল লক্ষ্য নিৰ্ণয়: পক BLAKE3 আৰু WyRand স্থানাংক উৎপন্ন কৰাৰ সময় মূল্যায়ন
+XA7yRGsMTD4OBRt0m_e7fQ ক্লিক প্ৰমাণ: ষ্ট'ৰেজ ব্যৱহাৰ আৰু বৃত্তাকাৰ ক্ষেত্ৰত হিট প্ৰমাণ কৰাৰ সময় মূল্যায়ন
+@README.md/az/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw Axın işıq zərrəcikləri ilə klik seçmə doğrulama kodu yaradılması, zərrəcik renderi, WebP animasiya kodlaşdırılması və klik yoxlaması üzrə ucdan uca performans etalon dəsti.
+MUwv2F0LMFpXJ6XRKCmCUw Əsas kitabxana [captcha](https://github.com/anydb-run/api/tree/main/captcha) qovluğundadır; müqayisə göstəriciləri üçün əsas kitabxana sənədindəki performans qiymətləndirməsi bölməsinə baxın.
+ApWoN7zEQ8LUiQJViX-Ssg # İşə salma qaydası
+3SzU1XO4OTgPn7_WoNwR0g Nativ və Wasm-GC ucdan uca etalon testlərini işə salın:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g MoonBit və Rust üzrə ucdan uca müqayisə etalon testlərini işə salın və nəticələri yaradın:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Hot funksiyaları analiz etmək üçün nümunə götürmə və disassambley alətlərindən istifadə edin:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Qiymətləndirmə maddələri
+FDUkEF7jmI2IirrWjtqURg Tam yaradılma: üslub planlaşdırması, səma işığı interpolyasiyası, zərrəcik renderi və WebP animasiya kodlaşdırmasını əhatə edən ümumi icra müddəti
+o-dC97nW3nuoaKv7GKYByg Yalnız zərrəcik renderi: `targets` üslubu və hər kadrda zərrəciklərin və fonun sintezinə sərf olunan vaxtın ayrıca statistikası
+ZC-WwRMnefYVwNnyHnB8zQ Yalnız hədəf çıxarılması: sırf BLAKE3 və WyRand koordinatlarının törədilməsinə sərf olunan vaxtın qiymətləndirilməsi
+XA7yRGsMTD4OBRt0m_e7fQ Klik yoxlaması: yaddaş istehlakı və dairəvi sahəyə düşmə yoxlamasına sərf olunan vaxtın qiymətləndirilməsi
+@README.md/be/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw Набор скразных тэстаў прадукцыйнасці для генерацыі капчы з выбарам святлівых часціц, рэндэрынгу часціц, кадавання анімацыі WebP і праверкі клікаў.
+MUwv2F0LMFpXJ6XRKCmCUw Асноўная бібліятэка знаходзіцца ў [captcha](https://github.com/anydb-run/api/tree/main/captcha), параўнальныя паказчыкі гл. у раздзеле ацэнкі прадукцыйнасці дакументацыі асноўнай бібліятэкі.
+ApWoN7zEQ8LUiQJViX-Ssg # Запуск
+3SzU1XO4OTgPn7_WoNwR0g Запусціць скразныя тэсты прадукцыйнасці Native і Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g Запусціць скразныя параўнальныя тэсты прадукцыйнасці MoonBit і Rust і згенераваць вынікі:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Выкарыстоўваць інструменты прафілявання з дыскрэтнай выбаркай і дэасемблявання для аналізу найбольш загружаных функцый:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Пункты ацэнкі
+FDUkEF7jmI2IirrWjtqURg Поўная генерацыя задання: агульны час на планіраванне кампаноўкі, інтэрпаляцыю небеснага святла, рэндэрынг часціц і кадаванне анімацыі WebP
+o-dC97nW3nuoaKv7GKYByg Толькі рэндэрынг часціц: ізаляванае вымярэнне часу на кампаноўку `targets` і сумяшчэнне часціц з фонам у кожным кадры
+ZC-WwRMnefYVwNnyHnB8zQ Толькі вывад мэт: ацэнка часу атрымання каардынат выключна з дапамогай BLAKE3 і WyRand
+XA7yRGsMTD4OBRt0m_e7fQ Праверка кліка: ацэнка спажывання памяці і часу праверкі траплення ў кругавую вобласць
+@README.md/bg/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw Цялостен комплект за сравнително тестване на производителността при генериране на капча чрез избор на светлинни частици, рендериране на частици, кодиране на WebP анимации и проверка на кликванията.
+MUwv2F0LMFpXJ6XRKCmCUw Основната библиотека се намира в [captcha](https://github.com/anydb-run/api/tree/main/captcha), а показателите за сравнение са описани в раздела за оценка на производителността в документацията на основната библиотека.
+ApWoN7zEQ8LUiQJViX-Ssg # Начин на изпълнение
+3SzU1XO4OTgPn7_WoNwR0g Изпълнете цялостни сравнителни тестове за Native и Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g Изпълнете цялостен сравнителен тест за MoonBit и Rust и генерирайте резултатите:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Анализирайте често използваните функции с инструменти за семплиране и дизасемблиране:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Проекти за оценка
+FDUkEF7jmI2IirrWjtqURg Цялостно генериране на предизвикателството: общото време за планиране на оформлението, интерполация на небесната светлина, рендериране на частици и кодиране на WebP анимация
+o-dC97nW3nuoaKv7GKYByg Само рендериране на частици: изолирана статистика за времето за оформлението на `targets` и за композирането на частиците и фона във всеки кадър
+ZC-WwRMnefYVwNnyHnB8zQ Само извеждане на целта: оценка на времето за извеждане на координатите само чрез BLAKE3 и WyRand
+XA7yRGsMTD4OBRt0m_e7fQ Проверка на кликванията: оценка на потреблението на памет и времето за проверка на попаденията в кръговата област
+@README.md/bn/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw প্রবাহমান আলোক কণা-ভিত্তিক ক্লিক-সিলেকশন ক্যাপচা তৈরি, কণা রেন্ডারিং, WebP অ্যানিমেশন এনকোডিং এবং ক্লিক যাচাইয়ের এন্ড-টু-এন্ড পারফরম্যান্স বেঞ্চমার্ক সুট।
+MUwv2F0LMFpXJ6XRKCmCUw মূল লাইব্রেরিটি অবস্থিত [captcha](https://github.com/anydb-run/api/tree/main/captcha)-এ, তুলনামূলক সূচক মূল লাইব্রেরির নথির পারফরম্যান্স মূল্যায়ন অংশে দেখুন।
+ApWoN7zEQ8LUiQJViX-Ssg # চালাতে পদ্ধতি
+3SzU1XO4OTgPn7_WoNwR0g Native এবং Wasm-GC-এর এন্ড-টু-এন্ড বেঞ্চমার্ক পরীক্ষা চালানো:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g MoonBit এবং Rust-এর এন্ড-টু-এন্ড তুলনামূলক বেঞ্চমার্ক চালিয়ে ফলাফল তৈরি করা:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ স্যাম্পলিং ও ডিসঅ্যাসেম্বলি টুল ব্যবহার করে হটস্পট ফাংশন বিশ্লেষণ করা:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # মূল্যায়নের বিষয়সমূহ
+FDUkEF7jmI2IirrWjtqURg সম্পূর্ণ চ্যালেঞ্জ তৈরি: লেআউট পরিকল্পনা, স্কাই-লাইট ইন্টারপোলেশন, কণা রেন্ডারিং এবং WebP অ্যানিমেশন এনকোডিং—সব মিলিয়ে মোট সময়
+o-dC97nW3nuoaKv7GKYByg শুধু কণা রেন্ডারিং: `targets` লেআউট এবং প্রতি ফ্রেমের কণা ও পটভূমি সংশ্লেষণে প্রয়োজনীয় সময় পৃথকভাবে গণনা
+ZC-WwRMnefYVwNnyHnB8zQ শুধু লক্ষ্য নির্ণয়: নিছক BLAKE3 এবং WyRand দিয়ে কোঅর্ডিনেট উৎপাদনে প্রয়োজনীয় সময় মূল্যায়ন
+XA7yRGsMTD4OBRt0m_e7fQ ক্লিক যাচাই: স্টোরেজ ব্যবহার এবং বৃত্তাকার অঞ্চলে হিট যাচাইয়ে প্রয়োজনীয় সময় মূল্যায়ন
+@README.md/ca/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw Paquet de referència de rendiment d'extrem a extrem per a la generació de captchas de partícules lluminoses de selecció per clic, el renderitzat de partícules, la codificació d'animacions WebP i la verificació de clics.
+MUwv2F0LMFpXJ6XRKCmCUw La biblioteca principal es troba a [captcha](https://github.com/anydb-run/api/tree/main/captcha); els indicadors comparatius es poden consultar a l'apartat d'avaluació de rendiment de la documentació de la biblioteca principal.
+ApWoN7zEQ8LUiQJViX-Ssg # Com executar-lo
+3SzU1XO4OTgPn7_WoNwR0g Executar les proves de referència d'extrem a extrem de Native i Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g Executar les proves de referència comparatives d'extrem a extrem de MoonBit i Rust i generar-ne els resultats:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Analitzar les funcions crítiques amb eines de mostreig i desassemblatge:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Elements avaluats
+FDUkEF7jmI2IirrWjtqURg Generació completa del repte: temps total que inclou la planificació del disseny, la interpolació de la llum ambiental, el renderitzat de partícules i la codificació d'animacions WebP
+o-dC97nW3nuoaKv7GKYByg Només renderitzat de partícules: aïllar i mesurar el temps necessari per al disseny de `targets` i per a la composició de partícules i fons en cada fotograma
+ZC-WwRMnefYVwNnyHnB8zQ Només derivació d'objectius: avaluar el temps necessari per derivar coordenades amb BLAKE3 i WyRand
+XA7yRGsMTD4OBRt0m_e7fQ Verificació de clics: avaluar el consum d'emmagatzematge i el temps de verificació d'encert dins del cercle
+@README.md/ckb/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw کۆمەڵەیەکی پێوانەی کارایی کۆتایی‌بە‌کۆتایی بۆ دروستکردنی کۆدی پشتڕاستکردنەوەی هەڵبژاردنی خاڵی تەنۆچکەی ڕووناکی، ڕێندەرکردنی تەنۆچکە، کۆدکردنی ئەنیمەیشنی WebP و پشتڕاستکردنەوەی کلیک.
+MUwv2F0LMFpXJ6XRKCmCUw کتێبخانەی سەرەکی لە [captcha](https://github.com/anydb-run/api/tree/main/captcha) هەڵکەوتووە؛ پێوەرەکانی بەراوردکردن لە بەشی هەڵسەنگاندنی کارایی لە بەڵگەنامەی کتێبخانەی سەرەکی بۆ.
+ApWoN7zEQ8LUiQJViX-Ssg # شێوازی جێبەجێکردن
+3SzU1XO4OTgPn7_WoNwR0g جێبەجێکردنی تاقیکردنەوەی پێوانەی کۆتایی‌بە‌کۆتایی بۆ Native و Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g جێبەجێکردنی تاقیکردنەوەی بەراوردی کۆتایی‌بە‌کۆتایی بۆ MoonBit و Rust و دروستکردنی ئەنجامەکان:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ شیکردنەوەی فانکشنە گەرمەکان بە ئامرازەکانی نموونەگرتن و دیکۆدکردنی ئەسمەبلی:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # بابەتەکانی هەڵسەنگاندن
+FDUkEF7jmI2IirrWjtqURg دروستکردنی تەواوی چالەنج: کاتی گشتی پێویست بۆ پلاندانانی ڕێکخستن، ئینتەرپۆلەیشنی ڕووناکیی ئاسمان، ڕێندەرکردنی تەنۆچکە و کۆدکردنی ئەنیمەیشنی WebP
+o-dC97nW3nuoaKv7GKYByg تەنها ڕێندەرکردنی تەنۆچکە: هەژمارکردنی جیاواز بۆ ڕێکخستنی `targets` و کاتی پێویست بۆ تێکەڵکردنی تەنۆچکە و پاشبنەما لە هەر فرێیمێکدا
+ZC-WwRMnefYVwNnyHnB8zQ تەنها دەرهێنانی ئامانج: هەڵسەنگاندنی کاتی پێویست بۆ دروستکردنی کۆئۆردینات بە BLAKE3 و WyRand بە تەنها
+XA7yRGsMTD4OBRt0m_e7fQ پشتڕاستکردنەوەی کلیک: هەڵسەنگاندنی بەکارهێنانی هەڵگرتن و کاتی پێویست بۆ پشتڕاستکردنەوەی هەڵدانی ناو بازنە
+@README.md/cs/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw Sada end-to-end benchmarků výkonu pro generování CAPTCHA s interaktivními proudícími částicemi, vykreslování částic, kódování animací WebP a ověřování kliknutí.
+MUwv2F0LMFpXJ6XRKCmCUw Hlavní knihovna se nachází v [captcha](https://github.com/anydb-run/api/tree/main/captcha); srovnávací metriky naleznete v kapitole o hodnocení výkonu v dokumentaci hlavní knihovny.
+ApWoN7zEQ8LUiQJViX-Ssg # Spuštění
+3SzU1XO4OTgPn7_WoNwR0g Spuštění end-to-end benchmarků pro Native a Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g Spuštění end-to-end srovnávacích benchmarků MoonBit a Rust a vygenerování výsledků:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Analýza často vyvolávaných funkcí pomocí nástrojů pro vzorkování a disasemblaci:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Hodnocené položky
+FDUkEF7jmI2IirrWjtqURg Úplné generování výzvy: celková doba zahrnující plánování rozvržení, interpolaci oblokového osvětlení, vykreslování částic a kódování animace WebP
+o-dC97nW3nuoaKv7GKYByg Pouze vykreslování částic: izolované měření času rozvržení `targets` a složení částic s pozadím u každého snímku
+ZC-WwRMnefYVwNnyHnB8zQ Pouze odvození cíle: vyhodnocení času odvození souřadnic čistým BLAKE3 a WyRand
+XA7yRGsMTD4OBRt0m_e7fQ Ověření kliknutí: vyhodnocení spotřeby úložiště a času ověření zásahu do kruhové oblasti
+@README.md/cy/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw Set mesuredig perfformiad pen-drafft ar gyfer cynhyrchu codau dilysu clic-dewis partigeli golau llithro, cyflwyno partigeli, codio animeiddiadau WebP a gwirio cliciau.
+MUwv2F0LMFpXJ6XRKCmCUw Mae'r llyfrgell ganol yn [captcha](https://github.com/anydb-run/api/tree/main/captcha); gweler yr adran ar asesiad perfformiad yn ddogfennau'r llyfrgell ganol am y metrigau cymharu.
+ApWoN7zEQ8LUiQJViX-Ssg # Ffordd o redeg
+3SzU1XO4OTgPn7_WoNwR0g Rhedeg prawf mesuredig pen-drafft Native a Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g Rhedeg mesuredig cymharol ben-drafft MoonBit a Rust a chynhyrchu canlyniadau:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Defnyddio offer samplu a dadgodiad i ddadansoddi ffwythiannau poeth:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Eitemau asesiad
+FDUkEF7jmI2IirrWjtqURg Cynhyrchu her gyflawn: amser cyfan yn cynnwys planio llwythiant, rhyngosod golau awyr, cyflwyno partigeli a chodiad animeiddiadau WebP
+o-dC97nW3nuoaKv7GKYByg Cyflwyno partigeli yn unig: ystadegau ar wahân ar gyfer llwythiant `targets` ac amser cyfansoddi partigeli a'r cefndir ym mhob ffrâm
+ZC-WwRMnefYVwNnyHnB8zQ Deilliad targed yn unig: asesu amser deilliad cyfesurynnau BLAKE3 a WyRand yn unig
+XA7yRGsMTD4OBRt0m_e7fQ Gwirio cliciau: asesu defnydd storio ac amser gwirio taro ardal gylchol
+@README.md/da/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw Et end-to-end-ydeevnebenchmarkssæt til generering af captcha'er med lyspartikler ved klik, partikelrendering, WebP-animationskodning og klikverifikation.
+MUwv2F0LMFpXJ6XRKCmCUw Kernebiblioteket findes i [captcha](https://github.com/anydb-run/api/tree/main/captcha). Sammenligningsmålene fremgår af afsnittet om ydeevneevaluering i kernebibliotekets dokumentation.
+ApWoN7zEQ8LUiQJViX-Ssg # Køringsmetode
+3SzU1XO4OTgPn7_WoNwR0g Kør end-to-end-benchmarktestene for Native og Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g Kør end-to-end-sammenligningsbenchmarkene for MoonBit og Rust, og generer resultaterne:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Analyser hot functions med sampling- og disassembleringsværktøjer:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Evalueringspunkter
+FDUkEF7jmI2IirrWjtqURg Fuld generering: Samlet tid til layoutplanlægning, himmellysinterpolering, partikelrendering og WebP-animationskodning
+o-dC97nW3nuoaKv7GKYByg Kun partikelrendering: Isolerede målinger af tiden til `targets`-layout samt sammensætning af partikler og baggrund for hver frame
+ZC-WwRMnefYVwNnyHnB8zQ Kun målstedsudledning: Evaluering af tiden til koordinatudledning med udelukkende BLAKE3 og WyRand
+XA7yRGsMTD4OBRt0m_e7fQ Klikverifikation: Evaluering af lagringsforbrug og tid til verifikation af træfsikkerhed i cirkelområdet
+@README.md/de/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw End-to-End-Performance-Benchmark-Suite für Captcha-Generierung per Lichtpartikel-Klick-Selektion, Partikel-Rendering, WebP-Animationskodierung und Klick-Verifikation.
+MUwv2F0LMFpXJ6XRKCmCUw Die Kernbibliothek befindet sich unter [captcha](https://github.com/anydb-run/api/tree/main/captcha), die Vergleichsmetriken finden Sie im Kapitel zur Leistungsbewertung in der Dokumentation der Kernbibliothek.
+ApWoN7zEQ8LUiQJViX-Ssg # Ausführung
+3SzU1XO4OTgPn7_WoNwR0g Native- und Wasm-GC-End-to-End-Benchmarks ausführen:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g End-to-End-Vergleichsbenchmark zwischen MoonBit und Rust ausführen und Ergebnisse generieren:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Hotspot-Funktionen mit Sampling- und Disassemblierungstools analysieren:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Bewertungsgegenstände
+FDUkEF7jmI2IirrWjtqURg Vollständige Challenge-Generierung: Gesamtdauer für Layoutplanung, Himmellicht-Interpolation, Partikel-Rendering und WebP-Animationskodierung
+o-dC97nW3nuoaKv7GKYByg Nur Partikel-Rendering: Isolierte Messung der Zeit für das `targets`-Layout und die Partikel- sowie Hintergrundsynthese pro Frame
+ZC-WwRMnefYVwNnyHnB8zQ Nur Zielableitung: Bewertung der Dauer für die reine Koordinatenableitung mit BLAKE3 und WyRand
+XA7yRGsMTD4OBRt0m_e7fQ Klick-Verifikation: Bewertung des Speicherverbrauchs und der Dauer der Trefferprüfung im Kreisbereich
+@README.md/el/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw Πλήρες πακέτο δοκιμών επιδόσεων από άκρη σε άκρη για παραγωγή CAPTCHA με σωματίδια ρευστού φωτός και επιλογή με κλικ, απόδοση σωματιδίων, κωδικοποίηση κινουμένων εικόνων WebP και επαλήθευση κλικ.
+MUwv2F0LMFpXJ6XRKCmCUw Η βασική βιβλιοθήκη βρίσκεται στο [captcha](https://github.com/anydb-run/api/tree/main/captcha)· οι δείκτες σύγκρισης βρίσκονται στο κεφάλαιο αξιολόγησης επιδόσεων της τεκμηρίωσης της βασικής βιβλιοθήκης.
+ApWoN7zEQ8LUiQJViX-Ssg # Τρόπος εκτέλεσης
+3SzU1XO4OTgPn7_WoNwR0g Εκτέλεση δοκιμών επιδόσεων από άκρη σε άκρη για Native και Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g Εκτέλεση συγκριτικών δοκιμών επιδόσεων από άκρη σε άκρη για MoonBit και Rust και δημιουργία αποτελεσμάτων:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Ανάλυση κρίσιμων συναρτήσεων με εργαλεία δειγματοληψίας και ανασυναρμολόγησης:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Στοιχεία αξιολόγησης
+FDUkEF7jmI2IirrWjtqURg Πλήρης παραγωγή πρόκλησης: συνολικός χρόνος που περιλαμβάνει σχεδιασμό διάταξης, παρεμβολή φωτός ουρανού, απόδοση σωματιδίων και κωδικοποίηση κινουμένων εικόνων WebP
+o-dC97nW3nuoaKv7GKYByg Μόνο απόδοση σωματιδίων: απομονωμένη καταγραφή χρόνου για διάταξη `targets` και σύνθεση σωματιδίων και φόντου ανά καρέ
+ZC-WwRMnefYVwNnyHnB8zQ Μόνο εξαγωγή στόχων: αξιολόγηση χρόνου παραγωγής συντεταγμένων αποκλειστικά με BLAKE3 και WyRand
+XA7yRGsMTD4OBRt0m_e7fQ Επαλήθευση κλικ: αξιολόγηση κατανάλωσης αποθηκευτικού χώρου και χρόνου επαλήθευσης ευστοχίας σε κυκλικό πεδίο
+@README.md/en/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw End-to-end performance benchmark suite for flowing-light particle point-selection captcha generation, particle rendering, WebP animation encoding, and click verification.
+MUwv2F0LMFpXJ6XRKCmCUw The core library is at [captcha](https://github.com/anydb-run/api/tree/main/captcha); see the performance evaluation section of the core library docs for comparison metrics.
+ApWoN7zEQ8LUiQJViX-Ssg # How to Run
+3SzU1XO4OTgPn7_WoNwR0g Run the Native and Wasm-GC end-to-end benchmarks:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g Run the MoonBit vs. Rust end-to-end comparison benchmark and generate the results:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Use sampling and disassembly tools to analyze hot functions:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Benchmark Items
+FDUkEF7jmI2IirrWjtqURg Full challenge generation: total time covering layout planning, sky-light interpolation, particle rendering, and WebP animation encoding
+o-dC97nW3nuoaKv7GKYByg Particle rendering only: isolate timing statistics for `targets` layout and per-frame particle and background compositing
+ZC-WwRMnefYVwNnyHnB8zQ Target derivation only: measure pure BLAKE3 and WyRand coordinate derivation time
+XA7yRGsMTD4OBRt0m_e7fQ Click verification: evaluate storage consumption and circular-region hit-verification time
+@README.md/eo/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw Fino-al-fina rendimenta referenca programaro por generado de validiga kodo per elektado de lumfluaj partikloj, partikla bildigo, kodado de WebP-animaĵoj kaj klaka kontrolado.
+MUwv2F0LMFpXJ6XRKCmCUw La ĉefa biblioteko troviĝas en [captcha](https://github.com/anydb-run/api/tree/main/captcha); la komparajn indikilojn vidu en la ĉapitro pri rendimenta taksado de la dokumentaro de la ĉefa biblioteko.
+ApWoN7zEQ8LUiQJViX-Ssg # Funkciigmaniero
+3SzU1XO4OTgPn7_WoNwR0g Funkciigu la fino-al-finan referencan teston por Native kaj Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g Funkciigu la fino-al-finan komparan referencan teston inter MoonBit kaj Rust kaj generu la rezultojn:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Uzu specimenigajn kaj malasemblajn ilojn por analizi la plej ŝarĝitajn funkciojn:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Taksataj eroj
+FDUkEF7jmI2IirrWjtqURg Plena generado de defio: la totala tempodaŭro kiu inkluzivas aranĝoplanadon, ĉielluman interpoladon, partiklan bildigon kaj kodadon de WebP-animaĵoj
+o-dC97nW3nuoaKv7GKYByg Nur partikla bildigo: izole kalkulu la tempodaŭron de la aranĝo `targets` kaj de la kunmetado de partikloj kaj fono en ĉiu kadro
+ZC-WwRMnefYVwNnyHnB8zQ Nur celderivado: taksu la tempodaŭron de koordinata derivado per pura BLAKE3 kaj WyRand
+XA7yRGsMTD4OBRt0m_e7fQ Klaka kontrolado: taksu la konsumon de memoro kaj la tempodaŭron de trafo-kontrolado en la cirkla regiono
+@README.md/es/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw Suite de referencia de rendimiento de extremo a extremo para la generación de CAPTCHA de clic basado en partículas de luz, el renderizado de partículas, la codificación de animaciones WebP y la verificación de clics.
+MUwv2F0LMFpXJ6XRKCmCUw La biblioteca principal se encuentra en [captcha](https://github.com/anydb-run/api/tree/main/captcha); los indicadores de comparación se detallan en la sección de evaluación de rendimiento de la documentación de la biblioteca principal.
+ApWoN7zEQ8LUiQJViX-Ssg # Modo de ejecución
+3SzU1XO4OTgPn7_WoNwR0g Ejecutar las pruebas de referencia de extremo a extremo de Native y Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g Ejecutar la prueba de referencia comparativa de extremo a extremo entre MoonBit y Rust y generar los resultados:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Analizar las funciones críticas mediante herramientas de muestreo y desensamblaje:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Elementos evaluados
+FDUkEF7jmI2IirrWjtqURg Generación completa del desafío: tiempo total que abarca la planificación del diseño, la interpolación de la luz ambiental, el renderizado de partículas y la codificación de animaciones WebP
+o-dC97nW3nuoaKv7GKYByg Solo renderizado de partículas: aislar y contabilizar el tiempo de composición del diseño de `targets` y de las partículas y el fondo en cada fotograma
+ZC-WwRMnefYVwNnyHnB8zQ Solo derivación de objetivos: evaluar el tiempo de derivación de coordenadas mediante BLAKE3 y WyRand exclusivamente
+XA7yRGsMTD4OBRt0m_e7fQ Verificación de clics: evaluar el consumo de almacenamiento y el tiempo de verificación de coincidencia con el área circular
+@README.md/et/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw Voolavate valgusosakeste klõpsatava CAPTCHA genereerimise, osakeste renderdamise, WebP-animatsioonide kodeerimise ja klõpsatuse kontrollimise lõpp-lõpuni jõudluse baasikomplekt.
+MUwv2F0LMFpXJ6XRKCmCUw Põhiraamatukogu asub aadressil [captcha](https://github.com/anydb-run/api/tree/main/captcha), võrdlusnäitajad leiate põhiraamatukogu dokumentatsiooni jõudluse hindamise jaotisest.
+ApWoN7zEQ8LUiQJViX-Ssg # Käivitamine
+3SzU1XO4OTgPn7_WoNwR0g Käivitage Native ja Wasm-GC lõpp-lõpuni baasitestid:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g Käivitage MoonBiti ja Rusti lõpp-lõpuni võrdlusbaasid ning genereerige tulemused:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Analüüsige kuumi funktsioone proovivõtu ja deassembleerimise tööriistadega:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Hindamiskategooriad
+FDUkEF7jmI2IirrWjtqURg Ülesande täielik genereerimine: kogu ajakulu, mis hõlmab paigutuse planeerimist, taevaliku valguse interpoleerimist, osakeste renderdamist ja WebP-animatsioonide kodeerimist
+o-dC97nW3nuoaKv7GKYByg Ainult osakeste renderdamine: isoleeritud statistika `targets` paigutuse ning iga kaadri osakeste ja tausta komposiidi ajakulu kohta
+ZC-WwRMnefYVwNnyHnB8zQ Ainult sihtmärgi tuletamine: hindake puhta BLAKE3 ja WyRand koordinaatide tuletamise ajakulu
+XA7yRGsMTD4OBRt0m_e7fQ Klõpsatuse kontrollimine: hindage salvestuskulu ja ringkujulise ala tabamuse kontrollimise ajakulu
+@README.md/eu/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw Argi-partikulen bidezko klik-hautaketa egiaztapen-kodeen sortzearen, partikulen renderizazioaren, WebP animazioen kodetzearen eta kliken egiaztapenaren muturretik muturrerako errendimendu-oinarrizko neurketa-multzoa.
+MUwv2F0LMFpXJ6XRKCmCUw Liburutegi nagusia [captcha](https://github.com/anydb-run/api/tree/main/captcha) bidean kokatzen da; konparazio-indizeak liburutegi nagusiaren dokumentazioko errendimendu-ebaluazioaren atalean ikus daitezke.
+ApWoN7zEQ8LUiQJViX-Ssg # Exekuzio-modua
+3SzU1XO4OTgPn7_WoNwR0g Exekutatu Native eta Wasm-GC muturretik muturrerako oinarrizko probak:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g Exekutatu MoonBit eta Rust muturretik muturrerako konparazio-oinarrizko probak eta sortu emaitzak:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Analizatu funtzio beroak laginketa- eta desasembla-tresnen bidez:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Ebaluazio-proiektuak
+FDUkEF7jmI2IirrWjtqURg Sortze-erronka osoa: diseinu-plangintza, zeru-argiaren interpolazioa, partikulen renderizazioa eta WebP animazioen kodetzea barne hartzen dituen denbora osoa
+o-dC97nW3nuoaKv7GKYByg Partikulen renderizazioa soilik: bereizita zenbatu `targets` diseinuaren eta fotograma bakoitzeko partikulen eta atzealdearen konposizioaren denbora
+ZC-WwRMnefYVwNnyHnB8zQ Helburuaren dedukzioa soilik: ebaluatu BLAKE3 eta WyRand bidezko koordinatu-deribazioaren denbora
+XA7yRGsMTD4OBRt0m_e7fQ Kliken egiaztapena: ebaluatu biltegiratze-kontsumoaren eta zirkulu-eremuko ukituaren egiaztapenaren denbora
+@README.md/fa/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw مجموعهٔ مقایسه‌ای عملکرد سرتاسری برای تولید کد تأیید با کلیک بر ذرات جریان‌نور، رندر ذرات، کدگذاری انیمیشن WebP و تأیید کلیک.
+MUwv2F0LMFpXJ6XRKCmCUw کتابخانهٔ اصلی در [captcha](https://github.com/anydb-run/api/tree/main/captcha) قرار دارد؛ شاخص‌های مقایسه‌ای را در بخش ارزیابی عملکردِ مستندات کتابخانهٔ اصلی ببینید.
+ApWoN7zEQ8LUiQJViX-Ssg # نحوهٔ اجرا
+3SzU1XO4OTgPn7_WoNwR0g اجرای آزمون‌های مقایسه‌ای سرتاسری Native و Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g اجرای آزمون مقایسه‌ای سرتاسری MoonBit و Rust و تولید نتایج:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ تحلیل توابع داغ با استفاده از ابزارهای نمونه‌برداری و بازتجزیه:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # موارد ارزیابی
+FDUkEF7jmI2IirrWjtqURg تولید کامل چالش: زمان کل شامل برنامه‌ریزی چیدمان، درون‌یابی نور محیطی، رندر ذرات و کدگذاری انیمیشن WebP
+o-dC97nW3nuoaKv7GKYByg صرفاً رندر ذرات: شمارش مجزای زمان چیدمان `targets` و ترکیب ذرات و پس‌زمینه در هر فریم
+ZC-WwRMnefYVwNnyHnB8zQ صرفاً استخراج هدف: ارزیابی زمان استخراج مختصات با BLAKE3 و WyRand خالص
+XA7yRGsMTD4OBRt0m_e7fQ تأیید کلیک: ارزیابی مصرف حافظه و زمان تأیید برخورد با ناحیهٔ دایره‌ای
+@README.md/fi/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw Valopartikkelipohjaisen napsautusvarmennuskoodin generoinnin, partikkelirenderöinnin, WebP-animaatioiden koodauksen ja napsautusvahvistuksen päästä päähän -suorituskykyvertailusarja.
+MUwv2F0LMFpXJ6XRKCmCUw Ydinkirjasto sijaitsee osoitteessa [captcha](https://github.com/anydb-run/api/tree/main/captcha). Vertailumittarit löytyvät ydinkirjaston dokumentaation suorituskykyarvioinnin luvusta.
+ApWoN7zEQ8LUiQJViX-Ssg # Käyttötapa
+3SzU1XO4OTgPn7_WoNwR0g Suorita Native- ja Wasm-GC-päästä päähän -vertailutestit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g Suorita MoonBit- ja Rust-päästä päähän -vertailut ja luo tulokset:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Analysoi kuormittuneita funktioita näytteenotto- ja disasemblytyökaluilla:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Arviointikohteet
+FDUkEF7jmI2IirrWjtqURg Haasteen täydellinen generointi: kokonaiskestoaika, joka kattaa asettelun suunnittelun, taivaanvalon interpoloinnin, partikkelirenderöinnin ja WebP-animaation koodauksen
+o-dC97nW3nuoaKv7GKYByg Pelkkä partikkelirenderöinti: eristetty mittaus `targets`-asettelun sekä kunkin ruudun partikkelien ja taustan yhdistämisen kestoista
+ZC-WwRMnefYVwNnyHnB8zQ Pelkkä koordinaattien johtaminen: puhtaiden BLAKE3- ja WyRand-koordinaattien johtamisen kestojen arviointi
+XA7yRGsMTD4OBRt0m_e7fQ Napsautusvalidointi: tallennuskulutuksen sekä ympyräalueen osumavahvistuksen kestojen arviointi
+@README.md/fr/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw Suite de référence de performance de bout en bout pour la génération de CAPTCHA par sélection de particules lumineuses, le rendu de particules, le codage d'animations WebP et la vérification par clic.
+MUwv2F0LMFpXJ6XRKCmCUw La bibliothèque principale se trouve dans [captcha](https://github.com/anydb-run/api/tree/main/captcha) ; les indicateurs de comparaison figurent dans la section d'évaluation des performances de la documentation de cette bibliothèque.
+ApWoN7zEQ8LUiQJViX-Ssg # Mode d'exécution
+3SzU1XO4OTgPn7_WoNwR0g Exécuter les tests de référence de bout en bout pour Native et Wasm-GC :
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g Exécuter les tests de comparaison de bout en bout pour MoonBit et Rust, puis générer les résultats :
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Analyser les fonctions critiques à l'aide d'outils d'échantillonnage et de désassemblage :
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Projets d'évaluation
+FDUkEF7jmI2IirrWjtqURg Génération complète du défi : temps total couvrant la planification de la mise en page, l'interpolation de la lumière du ciel, le rendu des particules et le codage d'animations WebP
+o-dC97nW3nuoaKv7GKYByg Rendu des particules uniquement : mesurer de manière isolée le temps de disposition des `targets` ainsi que la synthèse des particules et de l'arrière-plan par image
+ZC-WwRMnefYVwNnyHnB8zQ Dérivation des cibles uniquement : évaluer le temps de dérivation des coordonnées par BLAKE3 et WyRand purs
+XA7yRGsMTD4OBRt0m_e7fQ Vérification par clic : évaluer la consommation de stockage et le temps de vérification des impacts dans les zones circulaires
+@README.md/ga/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw Sraith bhunlíne feidhmíochta end-to-end chun cáipthe cliceála cáithníní solais sruthaí a ghiniúint, cáithníní a léiriú, beochana WebP a chódú agus cliceáil a fhíoriú.
+MUwv2F0LMFpXJ6XRKCmCUw Tá an príomhleabharlann suite ag [captcha](https://github.com/anydb-run/api/tree/main/captcha); féach an caibidil maidir le measúnú feidhmíochta i ddoiciméadú an phríomhleabharlainne chun táscairí comparáide a fháil.
+ApWoN7zEQ8LUiQJViX-Ssg # Modhanna rith
+3SzU1XO4OTgPn7_WoNwR0g Tástálacha bunlíne end-to-end Native agus Wasm-GC a rith:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g Tástálacha bunlíne comparáide end-to-end MoonBit agus Rust a rith agus torthaí a ghiniúint:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Uirlisí samplála agus frithchódaithe a úsáid chun feidhmeanna teasa a anailísiú:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Eilaíonn measúnaithe
+FDUkEF7jmI2IirrWjtqURg Giniúint iomlán an dúshláin: an t-am iomlán lena n-áirítear pleanáil leagan amach, idirghabháil solais spéire, léiriú cáithníní agus códú beochana WebP
+o-dC97nW3nuoaKv7GKYByg Léiriú cáithníní amháin: staitisticí ar leithligh don leagan amach `targets` agus don am a thógann sínéis na gcáithníní agus den chúlra gach fráma
+ZC-WwRMnefYVwNnyHnB8zQ Díorthú sprioc amháin: meastóireacht ar an am a thógann díorthú comhordanáidí le BLAKE3 agus WyRand amháin
+XA7yRGsMTD4OBRt0m_e7fQ Fíorú cliceáil: meastóireacht ar thomhaltas stórála agus ar an am a thógann fíorú buaillte ciorcail a dhéanamh
+@README.md/gd/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw Suidseachan coileanaidh ceann-ri-ceann airson gineadh dearbhaidh briogaidh le pàirticlean solais, rèiteachadh pàirticlean, còdachadh beòthachaidh WebP agus dearbhadh briogaidh.
+MUwv2F0LMFpXJ6XRKCmCUw Tha a' phrìomh leabharlann aig [captcha](https://github.com/anydb-run/api/tree/main/captcha); faic earrann mion-sgrùdaidh coileanaidh ann an sgrìobhainnean a' phrìomh leabharlainn airson nam measaidhean coimeasachaidh.
+ApWoN7zEQ8LUiQJViX-Ssg # Dòighean ruith
+3SzU1XO4OTgPn7_WoNwR0g Rith deuchainnean benchmark ceann-ri-ceann Native is Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g Rith benchmarkan coimeasachaidh ceann-ri-ceann MoonBit is Rust agus gineadh nan toraidhean:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Cleachd innealan samplachaidh is dì-asmheasaidh gus na h-àrd-ghnìomhan a sgrùdadh:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Pròiseactan mion-sgrùdaidh
+FDUkEF7jmI2IirrWjtqURg Gineadh iomlan a' chùise: an t-àm iomlan a ghabhas planadh a' chumaidh, eadar-ghabhail solais nèamhaidh, rèiteachadh pàirticlean agus còdachadh beòthachaidh WebP
+o-dC97nW3nuoaKv7GKYByg Rèiteachadh pàirticlean a-mhàin: sgaradh is tomhas ùine a' chumaidh `targets` is co-chur gach frèam de phàirticlean is cùl-raon
+ZC-WwRMnefYVwNnyHnB8zQ Mìneachadh nan targaid a-mhàin: measadh air ùine a ghabhas coordinatean a dhèanamh le BLAKE3 is WyRand a-mhàin
+XA7yRGsMTD4OBRt0m_e7fQ Dearbhadh briogaidh: measadh air caitheamh stòrais is ùine a ghabhas dearbhadh bualadh raon-cearcail
+@README.md/gl/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw Conxunto de probas de referencia de rendemento de extremo a extremo para a xeración de captchas de partículas de luz flúida mediante selección de puntos, renderizado de partículas, codificación de animación WebP e verificación de clics.
+MUwv2F0LMFpXJ6XRKCmCUw A biblioteca principal atópase en [captcha](https://github.com/anydb-run/api/tree/main/captcha); os indicadores de comparación pódense consultar na sección de avaliación de rendemento da documentación da biblioteca principal.
+ApWoN7zEQ8LUiQJViX-Ssg # Modo de execución
+3SzU1XO4OTgPn7_WoNwR0g Executar as probas de referencia de extremo a extremo de Native e Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g Executar as probas de referencia comparativas de extremo a extremo de MoonBit e Rust e xerar os resultados:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Analizar as funcións críticas coas ferramentas de mostraxe e desensamblaxe:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Elementos avaliados
+FDUkEF7jmI2IirrWjtqURg Xeración completa do desafío: tempo total incluído a planificación do deseño, a interpolación da luz ambiental, o renderizado de partículas e a codificación da animación WebP
+o-dC97nW3nuoaKv7GKYByg Só renderizado de partículas: illar e contabilizar o tempo de deseño de `targets` e o de composición por fotograma das partículas e do fondo
+ZC-WwRMnefYVwNnyHnB8zQ Só dedución de obxectivos: avaliar o tempo de derivación de coordenadas mediante BLAKE3 e WyRand
+XA7yRGsMTD4OBRt0m_e7fQ Verificación de clics: avaliar o consumo de almacenamento e o tempo de verificación de acerto no dominio circular
+@README.md/gu/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw પ્રકાશ-પ્રવાહ કણોની ક્લિક-આધારિત કેપ્ચા જનરેશન, કણ રેન્ડરિંગ, WebP એનિમેશન એન્કોડિંગ અને ક્લિક ચકાસણી માટેનું એન્ડ-ટુ-એન્ડ પ્રદર્શન બેન્ચમાર્કિંગ સૂટ.
+MUwv2F0LMFpXJ6XRKCmCUw મુખ્ય લાઇબ્રેરી [captcha](https://github.com/anydb-run/api/tree/main/captcha) માં ટાપેલી છે; તુલનાત્મક માપદંડો માટે મુખ્ય લાઇબ્રેરીના દસ્તાવેજોમાં પ્રદર્શન મૂલ્યાંકન વિભાગ જુઓ.
+ApWoN7zEQ8LUiQJViX-Ssg # ચલાવવાની રીત
+3SzU1XO4OTgPn7_WoNwR0g Native અને Wasm-GC એન્ડ-ટુ-એન્ડ બેન્ચમાર્ક ટેસ્ટ ચલાવો:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g MoonBit અને Rust એન્ડ-ટુ-એન્ડ તુલનાત્મક બેન્ચમાર્ક ચલાવી પરિણામો મેળવો:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ સેમ્પલિંગ અને ડિસએસેમ્બલી ટૂલ્સ દ્વારા હોટસ્પોટ ફંક્શનનું વિશ્લેષણ કરો:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # મૂલ્યાંકન ટકો
+FDUkEF7jmI2IirrWjtqURg સંપૂર્ણ ચેલેન્જ જનરેશન: લેઆઉટ યોજના, સ્કાયલાઇટ ઇન્ટરપોલેશન, કણ રેન્ડરિંગ અને WebP એનિમેશન એન્કોડિંગનો કુલ સમય
+o-dC97nW3nuoaKv7GKYByg માત્ર કણ રેન્ડરિંગ: `targets` લેઆઉટ અને દરેક ફ્રેમના કણો તથા બેકગ્રાઉન્ડ કોમ્પોઝિટિંગ માટે લાગતો સમય અલગથી માપો
+ZC-WwRMnefYVwNnyHnB8zQ માત્ર ટાર્ગેટ ડેરિવેશન: શુદ્ધ BLAKE3 અને WyRand નિર્દેશાંક વાર્તાલાપ માટે લાગતો સમય મૂલ્યાંકિત કરો
+XA7yRGsMTD4OBRt0m_e7fQ ક્લિક ચકાસણી: સ્ટોરેજ ખર્ચ અને વર્તુળ-ક્ષેત્ર હિટ ચકાસણી માટે લાગતો સમય મૂલ્યાંકિત કરો
+@README.md/he/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw סט בנצ'מרק מקצה לקצה לבדיקת ביצועים: יצירת קודי אימות בלחיצה על חלקיקי אור, רינדור חלקיקים, קידוד אנימציות WebP ואימות לחיצות.
+MUwv2F0LMFpXJ6XRKCmCUw הספרייה המרכזית ממוקמת ב-[captcha](https://github.com/anydb-run/api/tree/main/captcha); מדדי השוואה – ראו פרק הערכת הביצועים בתיעוד הספרייה המרכזית.
+ApWoN7zEQ8LUiQJViX-Ssg # אופן הפעלה
+3SzU1XO4OTgPn7_WoNwR0g הפעלת בנצ'מרכים מקצה לקצה של Native ושל Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g הפעלת בנצ'מרק השוואתי מקצה לקצה של MoonBit ושל Rust ויצירת התוצאות:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ ניתוח פונקציות חמות באמצעות כלי דגימה ופירוק למקור:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # פריטי הערכה
+FDUkEF7jmI2IirrWjtqURg יצירה מלאה של האתגר: זמן כולל של תכנון פריסה, אינטרפולציית תאורת שמיים, רינדור חלקיקים וקידוד אנימציות WebP
+o-dC97nW3nuoaKv7GKYByg רינדור חלקיקים בלבד: ספירה מבודדת של זמן פריסת `targets` וזמן שילוב חלקיקים ורקע בכל פריים
+ZC-WwRMnefYVwNnyHnB8zQ הסקת יעדים בלבד: הערכת זמן גזירת קואורדינטות באמצעות BLAKE3 ו-WyRand בלבד
+XA7yRGsMTD4OBRt0m_e7fQ אימות לחיצה: הערכת צריכת זיכרון וזמן אימות פגיעה בתחום עיגולי
+@README.md/hi/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw लाइट-फ़्लो कण क्लिक-सेलेक्शन कैप्चा जनरेशन, कण रेंडरिंग, WebP एनिमेशन एन्कोडिंग और क्लिक सत्यापन के लिए एंड-टू-एंड परफ़ॉर्मेंस बेंचमार्क सूट।
+MUwv2F0LMFpXJ6XRKCmCUw मुख्य लाइब्रेरी [captcha](https://github.com/anydb-run/api/tree/main/captcha) में स्थित है; तुलनात्मक मेट्रिक्स के लिए मुख्य लाइब्रेरी के दस्तावेज़ में परफ़ॉर्मेंस मूल्यांकन अनुभाग देखें।
+ApWoN7zEQ8LUiQJViX-Ssg # चलाने का तरीक़ा
+3SzU1XO4OTgPn7_WoNwR0g Native और Wasm-GC के एंड-टू-एंड बेंचमार्क चलाएँ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g MoonBit और Rust के एंड-टू-एंड तुलनात्मक बेंचमार्क चलाकर परिणाम जेनरेट करें:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ हॉटस्पॉट फ़ंक्शंस का विश्लेषण करने के लिए सैंपलिंग और डिसअसेंबली टूल का उपयोग करें:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # मूल्यांकन आइटम
+FDUkEF7jmI2IirrWjtqURg पूर्ण जनरेशन चुनौती: लेआउट प्लानिंग, स्काई-लाइट इंटरपोलेशन, कण रेंडरिंग और WebP एनिमेशन एन्कोडिंग का कुल समय
+o-dC97nW3nuoaKv7GKYByg केवल कण रेंडरिंग: `targets` लेआउट और प्रत्येक फ़्रेम में कणों तथा बैकग्राउंड की सिंथेसिस के समय का अलग-अलग आँकड़ा
+ZC-WwRMnefYVwNnyHnB8zQ केवल लक्ष्य निष्कर्षण: शुद्ध BLAKE3 और WyRand कोऑर्डिनेट डेरिवेशन के समय का मूल्यांकन
+XA7yRGsMTD4OBRt0m_e7fQ क्लिक सत्यापन: स्टोरेज उपभोग और सर्कुलर-डोमेन हिट सत्यापन के समय का मूल्यांकन
+@README.md/hr/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw Kompletni performansni benchmark za generiranje CAPTCHA-e odabirom čestica svjetlosti, renderiranje čestica, kodiranje WebP animacija i provjeru klikova.
+MUwv2F0LMFpXJ6XRKCmCUw Glavna biblioteka nalazi se u [captcha](https://github.com/anydb-run/api/tree/main/captcha), a usporedne pokazatelje potražite u odjeljku o procjeni performansi u dokumentaciji glavne biblioteke.
+ApWoN7zEQ8LUiQJViX-Ssg # Način pokretanja
+3SzU1XO4OTgPn7_WoNwR0g Pokretanje krajnjih do krajnjih benchmark testova za Native i Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g Pokretanje krajnjih do krajnjih usporednih benchmark testova za MoonBit i Rust te generiranje rezultata:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Analiza najčešće izvršavanih funkcija alatima za uzorkovanje i deasembliranje:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Ocjenski projekti
+FDUkEF7jmI2IirrWjtqURg Izazov potpunog generiranja: ukupno vrijeme potrebno za planiranje rasporeda, interpolaciju ambijentalne svjetlosti, renderiranje čestica i kodiranje WebP animacije
+o-dC97nW3nuoaKv7GKYByg Samo renderiranje čestica: zasebno bilježenje vremena potrebnog za raspored `targets` te za sastavljanje čestica i pozadine u svakom okviru
+ZC-WwRMnefYVwNnyHnB8zQ Samo izvođenje ciljeva: procjena vremena potrebnog za izvođenje koordinata isključivo pomoću BLAKE3 i WyRand
+XA7yRGsMTD4OBRt0m_e7fQ Provjera klika: procjena potrošnje memorije i vremena potrebnog za provjeru pogotka kružnog područja
+@README.md/hu/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw Fényrészecskés kattintásos hitelesítő kód generálására, részecske-renderelésre, WebP-animáció-kódolásra és kattintás-ellenőrzésre szolgáló, végponttól végpontig terjedő teljesítmény-összehasonlító csomag.
+MUwv2F0LMFpXJ6XRKCmCUw A magkönyvtár elérhetősége: [captcha](https://github.com/anydb-run/api/tree/main/captcha). Az összehasonlítási mutatókról a magkönyvtár dokumentációjának teljesítményértékelési fejezetében tájózódhat.
+ApWoN7zEQ8LUiQJViX-Ssg # Működtetési módok
+3SzU1XO4OTgPn7_WoNwR0g A Native és a Wasm-GC végponttól végpontig terjedő összehasonlító tesztjeinek futtatása:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g A MoonBit és a Rust végponttól végpontig terjedő összehasonlító tesztjeinek futtatása és az eredmények generálása:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ A forró pontnak számító függvények elemzése mintavételi és visszafejtő eszközökkel:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Értékelési területek
+FDUkEF7jmI2IirrWjtqURg Teljes generálás: az elrendezés tervezését, a környezeti fény interpolációját, a részecske-renderelést és a WebP-animáció kódolását magában foglaló teljes időigény
+o-dC97nW3nuoaKv7GKYByg Kizárólag részecske-renderelés: a `targets` elrendezés, valamint az egyes képkockákban a részecskék és a háttér összetételének elkülönített időigénye
+ZC-WwRMnefYVwNnyHnB8zQ Kizárólag célkoordináták előállítása: a tisztán BLAKE3-alapú és WyRand-alapú koordinátaképzés időigényének értékelése
+XA7yRGsMTD4OBRt0m_e7fQ Kattintás-ellenőrzés: a tárolási igény és a körterületi eltalálat ellenőrzésének időigénye
+@README.md/hy/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw Լուսահոսքային մասնիկներով սեղմման CAPTCHA-ի գեներացման, մասնիկների ռենդերինգի, WebP անիմացիայի կոդավորման և սեղմման ստուգման համար նախատեսված համակողմանի կատարողականության չափման հավաքածու։
+MUwv2F0LMFpXJ6XRKCmCUw Հիմնական գրադարանը գտնվում է [captcha](https://github.com/anydb-run/api/tree/main/captcha) հղումով, համեմատական ցուցանիշները ներկայացված են հիմնական գրադարանի փաստագրության կատարողականության գնահատման բաժնում։
+ApWoN7zEQ8LUiQJViX-Ssg # Գործարկման եղանակ
+3SzU1XO4OTgPn7_WoNwR0g Գործարկել Native-ի և Wasm-GC-ի համակողմանի չափման փորձարկումները՝
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g Գործարկել MoonBit-ի և Rust-ի համակողմանի համեմատական չափումները և ստեղծել արդյունքները՝
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Օգտագործել թվարկման և դիսասեմբլի գործիքները՝ ակտիվ ֆունկցիաները վերլուծելու համար՝
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Գնահատման առարկաներ
+FDUkEF7jmI2IirrWjtqURg Արտադրանքի ամբողջական ստեղծում՝ ընդգրկող դասավորության պլանավորում, բնական լույսի ինտերպոլացիա, մասնիկների ռենդերինգ և WebP անիմացիայի կոդավորում, ընդհանուր ծախսված ժամանակով
+o-dC97nW3nuoaKv7GKYByg Միայն մասնիկների ռենդերինգ՝ առանձին հաշվարկելով `targets` դասավորության և յուրաքանչյուր կադրում մասնիկների ու ֆոնի համադրման ծախսված ժամանակը
+ZC-WwRMnefYVwNnyHnB8zQ Միայն թիրախի ածանցում՝ գնահատելով զուտ BLAKE3-ի և WyRand-ի կոորդինատների ածանցման ծախսված ժամանակը
+XA7yRGsMTD4OBRt0m_e7fQ Սեղմման ստուգում՝ գնահատելով պահեստավորման ծախսը և շրջանակային տիրույթի համընկնման ստուգման ծախսված ժամանակը
+@README.md/id/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw Suite tolok ukur performa ujung-ke-ujung untuk generasi captcha titik-pilih partikel cahaya, rendering partikel, pengodean animasi WebP, dan verifikasi klik.
+MUwv2F0LMFpXJ6XRKCmCUw Library inti berada di [captcha](https://github.com/anydb-run/api/tree/main/captcha), metrik perbandingan dapat dilihat pada bagian evaluasi performa di dokumentasi library inti.
+ApWoN7zEQ8LUiQJViX-Ssg # Cara Menjalankan
+3SzU1XO4OTgPn7_WoNwR0g Menjalankan tolok ukur ujung-ke-ujung Native dan Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g Menjalankan tolok ukur perbandingan ujung-ke-ujung MoonBit dan Rust serta menghasilkan keluaran:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Menganalisis fungsi hotspot menggunakan alat pengambilan sampel dan disasembli:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Item Evaluasi
+FDUkEF7jmI2IirrWjtqURg Generasi penuh tantangan: total waktu yang mencakup perencanaan tata letak, interpolasi cahaya langit, rendering partikel, dan pengodean animasi WebP
+o-dC97nW3nuoaKv7GKYByg Hanya rendering partikel: statistik terisolasi untuk tata letak `targets` serta waktu sintesis partikel dan latar belakang per bingkai
+ZC-WwRMnefYVwNnyHnB8zQ Hanya derivasi target: evaluasi waktu derivasi koordinat murni menggunakan BLAKE3 dan WyRand
+XA7yRGsMTD4OBRt0m_e7fQ Verifikasi klik: evaluasi konsumsi penyimpanan dan waktu verifikasi kecocokan area lingkaran
+@README.md/is/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw Afköstsmælikvarðasúta fyrir end-to-end framleiðslu ljóseinda-vottunar með smellivali, eindasýningu, WebP-hreyfimyndakóðun og smellavottun.
+MUwv2F0LMFpXJ6XRKCmCUw Kjarnabókasafnið er í [captcha](https://github.com/anydb-run/api/tree/main/captcha), samanburðarmælikvarðir má finna í kaflanum um afköstamat í skjölum kjarnabókasafnsins.
+ApWoN7zEQ8LUiQJViX-Ssg # Framkvæmd
+3SzU1XO4OTgPn7_WoNwR0g Keyrðu end-to-end afköstsmælingar fyrir Native og Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g Keyrðu end-to-end samanburðarmælingar fyrir MoonBit og Rust og búðu til niðurstöður:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Notaðu sýnatökutól og niðurritunartól til að greina heita virkni:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Matsefni
+FDUkEF7jmI2IirrWjtqURg Heildarframleiðsla vandas: samanlagður tími sem nær yfir skipulagningu, himinljósmilligjöf, eindasýningu og WebP-hreyfimyndakóðun
+o-dC97nW3nuoaKv7GKYByg Aðeins eindasýning: aðskilin mæling á `targets`-skipulagningu og sáttunartíma einda og bakgrunnar á hverjum rammu
+ZC-WwRMnefYVwNnyHnB8zQ Aðeins afleiðsla marka: metið tíma hnitastærðaafleiðslu með hreinu BLAKE3 og WyRand
+XA7yRGsMTD4OBRt0m_e7fQ Smellavottun: metið geymslunotkun og sannreytingartíma höggva á hringlaga svæði
+@README.md/it/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw Suite di benchmark delle prestazioni end-to-end per la generazione di CAPTCHA a particelle luminose con selezione a clic, il rendering delle particelle, la codifica di animazioni WebP e la verifica dei clic.
+MUwv2F0LMFpXJ6XRKCmCUw La libreria principale si trova in [captcha](https://github.com/anydb-run/api/tree/main/captcha); per gli indicatori di confronto, consultare la sezione di valutazione delle prestazioni nella documentazione della libreria principale.
+ApWoN7zEQ8LUiQJViX-Ssg # Modalità di esecuzione
+3SzU1XO4OTgPn7_WoNwR0g Esecuzione dei benchmark end-to-end per Native e Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g Esecuzione del benchmark comparativo end-to-end tra MoonBit e Rust con generazione dei risultati:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Analisi delle funzioni critiche tramite strumenti di campionamento e disassemblaggio:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Voci di valutazione
+FDUkEF7jmI2IirrWjtqURg Generazione completa della sfida: tempo totale che include la pianificazione del layout, l'interpolazione della luce di cielo, il rendering delle particelle e la codifica dell'animazione WebP
+o-dC97nW3nuoaKv7GKYByg Solo rendering delle particelle: misurazione isolata del tempo per il layout `targets` e la composizione di particelle e sfondo per ogni frame
+ZC-WwRMnefYVwNnyHnB8zQ Solo derivazione degli obiettivi: valutazione del tempo di derivazione delle coordinate tramite BLAKE3 e WyRand puri
+XA7yRGsMTD4OBRt0m_e7fQ Verifica dei clic: valutazione del consumo di memoria e del tempo di verifica del match con il dominio circolare
+@README.md/ja/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw 流れる光のパーティクルクリック認証コード生成、パーティクルレンダリング、WebPアニメーションエンコード、およびクリック検証のエンドツーエンド性能ベンチマークスイート。
+MUwv2F0LMFpXJ6XRKCmCUw コアライブラリは [captcha](https://github.com/anydb-run/api/tree/main/captcha) にあります。比較指標については、コアライブラリのドキュメントにある性能評価の章をご参照ください。
+ApWoN7zEQ8LUiQJViX-Ssg # 実行方法
+3SzU1XO4OTgPn7_WoNwR0g NativeとWasm-GCのエンドツーエンドベンチマークを実行：
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g MoonBitとRustのエンドツーエンド比較ベンチマークを実行し、結果を生成：
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ サンプリングおよび逆アセンブルツールを使用してホットスポット関数を分析：
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # 評価項目
+FDUkEF7jmI2IirrWjtqURg 完全生成チャレンジ：レイアウト計画、スカイライト補間、パーティクルレンダリング、およびWebPアニメーションエンコードの合計所要時間
+o-dC97nW3nuoaKv7GKYByg パーティクルレンダリングのみ：`targets`レイアウトと各フレームのパーティクルおよび背景の合成所要時間を分離して計測
+ZC-WwRMnefYVwNnyHnB8zQ ターゲット導出のみ：純粋なBLAKE3とWyRandによる座標生成の所要時間を評価
+XA7yRGsMTD4OBRt0m_e7fQ クリック検証：ストレージ消費量と円領域ヒット検証の所要時間を評価
+@README.md/ka/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw დინება ნათლის ნაწილაკური კლიკ-კაპტჩის გენერირების, ნაწილაკების რენდერინგის, WebP ანიმაციის კოდირებისა და კლიკის შემოწმების ენდ-ტუ-ენდი მცირებლობის ბენჩმარკის სუტი.
+MUwv2F0LMFpXJ6XRKCmCUw ბირთვული ბიბლიოთეკა განთავსებულია [captcha](https://github.com/anydb-run/api/tree/main/captcha), შედარებით მაჩვენებლებს იხილეთ ბირთვული ბიბლიოთეკის დოკუმენტაციაში მცირებლობის შეფასების ბაზში.
+ApWoN7zEQ8LUiQJViX-Ssg # გაშვების ხერხი
+3SzU1XO4OTgPn7_WoNwR0g გაუშვილეთ Native და Wasm-GC ენდ-ტუ-ენდი ბენჩმარკ-ტესტები:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g გაუშვილეთ MoonBit და Rust ენდ-ტუ-ენდი შედარებითი ბენჩმარკები და შექმენით შედეგები:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ მოიყენეთ სემპლინგისა და დისაბსემბლირების ინსტრუმენტები ცხელი ფუნქციების ანალიზისთვის:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # შეფასების ცალკეები
+FDUkEF7jmI2IirrWjtqURg გამოწვევის სრული გენერირება: ზოგადი დრო, რომელიც მოიცავს ნანადგურების დაგეგმვას, ცის ნათლის ინტერპოლაციას, ნაწილაკების რენდერინგსა და WebP ანიმაციის კოდირებას
+o-dC97nW3nuoaKv7GKYByg მხოლოდ ნაწილაკების რენდერინგი: იზოლირებული გაზომვა `targets` ნანადგურისა და კადრისეული ნაწილაკებისა და ფონის სინთეზის ხარჯის
+ZC-WwRMnefYVwNnyHnB8zQ მხოლოდ მიზნის გამოთვლა: წმინდა BLAKE3 და WyRand კოორ
+XA7yRGsMTD4OBRt0m_e7fQ დაწკაპუნებით შემოწმება: შენახვის მოხმარებისა და წრიული არეალის დარტყმის შემოწმების დროის შეფასება
+@README.md/kk/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw Жарық бөлшектері арқылы таңдау капчасын құру, бөлшектерді рендерлеу, WebP анимациясын кодтау және басып тексеруді қамтитын ұштан-ұш өнімділік эталондық жиынтығы.
+MUwv2F0LMFpXJ6XRKCmCUw Негізгі кітапхана [captcha](https://github.com/anydb-run/api/tree/main/captcha) мекенжайында орналасқан, салыстыру көрсеткіштері негізгі кітапхана құжатындағы өнімділікті бағалау бөлімінде көрсетілген.
+ApWoN7zEQ8LUiQJViX-Ssg # Іске қосу тәсілі
+3SzU1XO4OTgPn7_WoNwR0g Native және Wasm-GC ұштан-ұш эталондық сынақтарын іске қосу:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g MoonBit және Rust ұштан-ұш салыстырмалы эталондық сынақтарын іске қосып, нәтижелерді жасау:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Ыстық функцияларды талдау үшін іріктеу және дизассемблер құралдарын пайдалану:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Бағалау баптары
+FDUkEF7jmI2IirrWjtqURg Толық құру сынағы: макетті жоспарлау, аспан жарығы интерполяциясы, бөлшектерді рендерлеу және WebP анимациясын кодтауды қамтитын жалпы орындалу уақыты
+o-dC97nW3nuoaKv7GKYByg Тек бөлшектерді рендерлеу: `targets` макетінің әр кадрдағы бөлшектер мен фонды синтездеу уақытын оқшаулап есептеу
+ZC-WwRMnefYVwNnyHnB8zQ Тек нысан координаттарын шығару: таза BLAKE3 және WyRand координаттарын шығару уақытын бағалау
+XA7yRGsMTD4OBRt0m_e7fQ Басып тексеру: сақтау ресурстарының тұтынуын және шеңберлік аймаққа сәйкестікті тексеру уақытын бағалау
+@README.md/km/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw ឈុតបែងបែកប្រសិទ្ធភាពពេញលេញពីចុងទៅចុង សម្រាប់ការបង្កើតកូដផ្ទៀងផ្ទាត់បែបចុចលើភាគល្អិតពន្លឺ ការរ៉េនឌឺរភាគល្អិត ការអ៊ិនកូដវីដេអូ WebP និងការផ្ទៀងផ្ទាត់តាមការចុច។
+MUwv2F0LMFpXJ6XRKCmCUw បណ្តាញគ្រោងស្នូលស្ថិតនៅ [captcha](https://github.com/anydb-run/api/tree/main/captcha) សូមមើលសូចនាក្រសាប់ប្រៀបធៀបក្នុងផ្នែកវាយតម្លៃប្រសិទ្ធភាពនៃឯកសារបណ្តាញគ្រោងស្នូល។
+ApWoN7zEQ8LUiQJViX-Ssg # របៀបដំណើរការ
+3SzU1XO4OTgPn7_WoNwR0g ដំណើរការតេស្តបែងបែកប្រសិទ្ធភាពពេញលេញពីចុងទៅចុងសម្រាប់ Native និង Wasm-GC៖
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g ដំណើរការតេស្តប្រៀបធៀបពេញលេញពីចុងទៅចុងរវាង MoonBit និង Rust ហើយបង្កើតលទ្ធផល៖
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ ប្រើឧបករណ៍សាកល្បង និងដេកូមប៊ីលក្រដាស់ដើម្បីវិភាគអនុគមន៍ក្តៅ៖
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # ប្រធានបទវាយតម្លៃ
+FDUkEF7jmI2IirrWjtqURg ការបង្កើតបញ្ហាពេញលេញ៖ រាប់បញ្ចូលរយៈពេលសរុបសម្រាប់ការរៀបចំផែនការ ការធ្វើអ៊ីនធឺប៉ូឡាស្យុងពន្លឺមេឃ ការរ៉េនឌឺរភាគល្អិត និងការអ៊ិនកូដវីដេអូ WebP
+o-dC97nW3nuoaKv7GKYByg ការរ៉េនឌឺរភាគល្អិតតែប៉ុណ្ណោះ៖ រាប់ឯករាជ្យរយៈពេលសម្រាប់ផែនការ `targets` និងការរួមបញ្ចូលភាគល្អិតនិងផ្ទៃខាងក្រោយក្នុងមួយស៊ុម
+ZC-WwRMnefYVwNnyHnB8zQ ការបង្កើតគោលដៅតែប៉ុណ្ណោះ៖ វាយតម្លៃរយៈពេលសម្រាប់ការបង្កើតកូអរដោនេដោយប្រើ BLAKE3 និង WyRand សុទ្ធៗ
+XA7yRGsMTD4OBRt0m_e7fQ ការផ្ទៀងផ្ទាត់តាមការចុច៖ វាយតម្លៃរយៈពេលសម្រាប់ការប្រើប្រាស់ផ្ទុក និងការផ្ទៀងផ្ទាត់ការត្រូវគ្នានៃតំបន់រង្វង់
+@README.md/kn/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw ಪ್ರಕಾಶ ಕಣಗಳ ಕ್ಲಿಕ್ ಆಯ್ಕೆ ಕ್ಯಾಪ್ಚಾ ಸೃಷ್ಟಿ, ಕಣ ರೆಂಡರಿಂಗ್, WebP ಅನಿಮೇಶನ್ ಎನ್ಕೋಡಿಂಗ್ ಮತ್ತು ಕ್ಲಿಕ್ ಪರಿಶೀಲನೆ ಎಂಡ್-ಟು-ಎಂಡ್ ಕಾರ್ಯಕ್ಷಮತೆ ಮಾರ್ಕ್‌ಬೆಂಚ್ ಸಮೂಹ.
+MUwv2F0LMFpXJ6XRKCmCUw ಮುಖ್ಯ ಲೈಬ್ರರಿ [captcha](https://github.com/anydb-run/api/tree/main/captcha) ನಲ್ಲಿದೆ; ಹೋಲಿಕೆ ಸೂಚಕಗಳಿಗೆ ಮುಖ್ಯ ಲೈಬ್ರರಿಯ ದಾಖಲೆಯಲ್ಲಿರುವ ಕಾರ್ಯಕ್ಷಮತೆ ಮೌಲ್ಯಮಾಪನ ಅಧ್ಯಾಯವನ್ನು ನೋಡಿ.
+ApWoN7zEQ8LUiQJViX-Ssg # ರನ್ ಮಾಡುವ ವಿಧಾನ
+3SzU1XO4OTgPn7_WoNwR0g Native ಮತ್ತು Wasm-GC ಎಂಡ್-ಟು-ಎಂಡ್ ಮಾರ್ಕ್‌ಬೆಂಚ್ ಪರೀಕ್ಷೆಗಳನ್ನು ರನ್ ಮಾಡಿ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g MoonBit ಮತ್ತು Rust ಎಂಡ್-ಟು-ಎಂಡ್ ಹೋಲಿಕಾ ಮಾರ್ಕ್‌ಬೆಂಚ್‌ಗಳನ್ನು ರನ್ ಮಾಡಿ ಫಲಿತಾಂಶಗಳನ್ನು ಉತ್ಪಾದಿಸಿ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ ಸ್ಯಾಂಪ್ಲಿಂಗ್ ಮತ್ತು ಡಿಸೆಂಬ್ಲಿ ಸಾಧನಗಳನ್ನು ಬಳಸಿ ಹಾಟ್‌ಸ್ಪಾಟ್ ಫಂಕ್ಷನ್‌ಗಳನ್ನು ವಿಶ್ಲೇಷಿಸಿ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # ಮೌಲ್ಯಮಾಪನ ವಸ್ತುಗಳು
+FDUkEF7jmI2IirrWjtqURg ಸವಾಲು ಸಂಪೂರ್ಣ ಸೃಷ್ಟಿ: ಲೇ‌ಔಟ್ ಯೋಜನೆ, ಸ್ವಾಗ ಪ್ರಕಾಶ ಅಂತರ್ಹಸೆ, ಕಣ ರೆಂಡರಿಂಗ್ ಮತ್ತು WebP ಅನಿಮೇಶನ್ ಎನ್ಕೋಡಿಂಗ್‌ನ ಒಟ್ಟು ಸಮಯವನ್ನು ಒಳಗೊಂಡಿದೆ
+o-dC97nW3nuoaKv7GKYByg ಕಣ ರೆಂಡರಿಂಗ್ ಮಾತ್ರ: `targets` ಲೇ‌ಔಟ್ ಮತ್ತು ಪ್ರತಿ ಫ್ರೇಮ್‌ನ ಕಣ ಹಾಗೂ ಹಿನ್ನೆಲೆ ಸಂಯೋಜನೆಯ ಸಮಯವನ್ನು ಪ್ರತ್ಯೇಕವಾಗಿ ಅಳತೆ ಮಾಡಿ
+ZC-WwRMnefYVwNnyHnB8zQ ಗುರಿ ವಿಫಲನ ಮಾತ್ರ: ಶುದ್ಧ BLAKE3 ಮತ್ತು WyRand ನಿರ್ದೇಶಾಂಕ ವಿಫಲನದ ಸಮಯವನ್ನು ಮೌಲ್ಯಮಾಪನ ಮಾಡಿ
+XA7yRGsMTD4OBRt0m_e7fQ ಕ್ಲಿಕ್ ಪರಿಶೀಲನೆ: ಸಂಗ್ರಹಣೆ ಬಳಕೆ ಮತ್ತು ವೃತ್ತ ಕ್ಷೇತ್ರ ಹಿಟ್ ಪರಿಶೀಲನೆಯ ಸಮಯವನ್ನು ಮೌಲ್ಯಮಾಪನ ಮಾಡಿ
+@README.md/ko/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw 유광 입자 클릭 인증코드 생성, 입자 렌더링, WebP 애니메이션 인코딩 및 클릭 검증의 엔드투엔드 성능 벤치마크 툴킷.
+MUwv2F0LMFpXJ6XRKCmCUw 핵심 라이브러리는 [captcha](https://github.com/anydb-run/api/tree/main/captcha)에 위치하며, 비교 지표는 핵심 라이브러리 문서의 성능 평가 섹션에서 확인할 수 있습니다.
+ApWoN7zEQ8LUiQJViX-Ssg # 실행 방식
+3SzU1XO4OTgPn7_WoNwR0g Native 및 Wasm-GC 엔드투엔드 벤치마크 테스트 실행:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g MoonBit 및 Rust 엔드투엔드 비교 벤치마크 실행 및 결과 생성:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ 샘플링 및 디스어셈블리 도구를 사용하여 핫스팟 함수 분석:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # 평가 항목
+FDUkEF7jmI2IirrWjtqURg 전체 생성 챌린지: 레이아웃 계획, 천광 보간, 입자 렌더링 및 WebP 애니메이션 인코딩을 포함한 총 소요 시간
+o-dC97nW3nuoaKv7GKYByg 입자 렌더링만: `targets` 레이아웃 및 프레임별 입자·배경 합성 소요 시간 분리 통계
+ZC-WwRMnefYVwNnyHnB8zQ 타겟 추론만: 순수 BLAKE3 및 WyRand 좌표 파생 소요 시간 평가
+XA7yRGsMTD4OBRt0m_e7fQ 클릭 검증: 스토리지 소비 및 원형 영역 히트 검증 소요 시간 평가
+@README.md/ku/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw Kîtê benchmarka performansa dawî-dawî ji bo çêkirina koda piştrastkirinê ya hilbijartina parçikên ronahiyê yên herikîn, renderkirina parçikan, kodkirina anîmasyona WebP û piştrastkirina klîkan e.
+MUwv2F0LMFpXJ6XRKCmCUw Kîtêbexana bingehîn li [captcha](https://github.com/anydb-run/api/tree/main/captcha) ye; pîvanên berawirdkirinê di beşa nirxandina performansa belgeyên kîtêbexana bingehîn de tên dîtin.
+ApWoN7zEQ8LUiQJViX-Ssg # Awayê xebitandinê
+3SzU1XO4OTgPn7_WoNwR0g Testên benchmarka dawî-dawî yên Native û Wasm-GC bixebitînin:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g Testên benchmarka berawirdkirinê yên dawî-dawî yên MoonBit û Rust bixebitînin û encaman çêkin:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Amûrên nimûnegirtinê û derxistina assemblyê bikar bînin da ku fonksiyonên germ analîz bikin:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Xetên nirxandinê
+FDUkEF7jmI2IirrWjtqURg Çêkirina tevahî ya pirsê: dema giştî ya planlana veavakirinê, navgînkirina ronahiya ezmanî, renderkirina parçikan û kodkirina anîmasyona WebP dihewîne
+o-dC97nW3nuoaKv7GKYByg Tenê renderkirina parçikan: dema veavakirina `targets` û dema sentezkirina parçik û paşxaneyê di her çarçoveyê de bi awayekî veqetandî tomar bike
+ZC-WwRMnefYVwNnyHnB8zQ Tenê derxistina armancan: dema derxistina koordînatên bi BLAKE3 û WyRand tenê nirxîne
+XA7yRGsMTD4OBRt0m_e7fQ Piştrastkirina klîkan: xerckirina depokirinê û dema piştrastkirina lêdana nav qada dorhêlî nirxîne
+@README.md/ky/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw Жарык бөлүкчөлөрү менен тандоо аркылуу текшерүү кодун түзүү, бөлүкчөлөрдү рендерлөө, WebP анимациясын коддоо жана басууну текшерүү боюнча учтан-учка өндүрүмдүүлүк эталондук тест топтому.
+MUwv2F0LMFpXJ6XRKCmCUw Негизги китепкана [captcha](https://github.com/anydb-run/api/tree/main/captcha) дарегинде жайгашкан, салыштыруу көрсөткүчтөрүн негизги китепкананын документациясындагы өндүрүмдүүлүктү баалоо бөлүмүнөн караңыз.
+ApWoN7zEQ8LUiQJViX-Ssg # Иштетүү ыкмасы
+3SzU1XO4OTgPn7_WoNwR0g Native жана Wasm-GC үчүн учтан-учка эталондук тесттерди иштетүү:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g MoonBit жана Rust үчүн учтан-учка салыштырмалуу эталондук тесттерди иштетип, натыйжаларын түзүү:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Семплерлөө жана дизассемблерлөө куралдары менен активдүү функцияларды талдоо:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Баалоо тармактары
+FDUkEF7jmI2IirrWjtqURg Толук түзүү сынагы: макетти пландаштыруу, асман жарыгын интерполяциялоо, бөлүкчөлөрдү рендерлөө жана WebP анимациясын коддоо үчүн кеткен жалпы убакытты камтыйт
+o-dC97nW3nuoaKv7GKYByg Тек бөлүкчөлөрдү рендерлөө: `targets` макети, ар бир кадрдагы бөлүкчөлөр жана фонду бириктирүү үчүн кеткен убакытты өзүнчө эсепке алуу
+ZC-WwRMnefYVwNnyHnB8zQ Тек максат координаталарын чыгаруу: таза BLAKE3 жана WyRand аркылуу координаталарды чыгарууга кеткен убакытты баалоо
+XA7yRGsMTD4OBRt0m_e7fQ Басууну текшерүү: сактагычтын колдонулушун жана тегерек аймакка туура келген басууну текшерүүгө кеткен убакытты баалоо
+@README.md/lo/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw ຊຸດທົດສອບປະສິດທິພາບແບບຕົ້ນທາງຈົນຈົບສຳລັບການສ້າງລະຫັດຢັ້ງຢືນອະນຸພາກແສງແບບຄລິກ, ການແຜ່ພາອະນຸພາກ, ການເຂົ້າລະຫັດ WebP ແອນນິເມຊັນ ແລະ ການກວດສອບການຄລິກ.
+MUwv2F0LMFpXJ6XRKCmCUw ຫ້ອງປະກອບຫຼັກຢູ່ທີ່ [captcha](https://github.com/anydb-run/api/tree/main/captcha), ຕົວຊີ້ວັດທຽບທຽບເບິ່ງໄດ້ໃນພາກສ່ວນການປະເມີນປະສິດທິພາບຂອງເອກະສານຫ້ອງປະກອບຫຼັກ.
+ApWoN7zEQ8LUiQJViX-Ssg # ວິທີການດຳເນີນງານ
+3SzU1XO4OTgPn7_WoNwR0g ດຳເນີນການທົດສອບປະສິດທິພາບແບບຕົ້ນທາງຈົນຈົບຂອງ Native ແລະ Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g ດຳເນີນການທົດສອບປະສິດທິພາບທຽບທຽບແບບຕົ້ນທາງຈົນຈົບຂອງ MoonBit ແລະ Rust ແລະ ສ້າງຜົນລັບ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ ໃຊ້ເຄື່ອງມືສຸ່ມຕົວຢ່າງ ແລະ ເຄື່ອງມືແກ້ລະຫັດກັບຄືນເພື່ອວິເຄາະຟັງຊັນທີ່ໃຊ້ຊັບພະຍາກອນສູງ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # ຫົວຂໍ້ການປະເມີນ
+FDUkEF7jmI2IirrWjtqURg ການສ້າງຄົບຖ້ວນ: ລວມເອົາເວລາທັງໝົດທີ່ໃຊ້ໃນການວາງແຜນໂຄງສ້າງ, ການຄາດຄະເນແສງສະຫວ່າງ, ການແຜ່ພາອະນຸພາກ ແລະ ການເຂົ້າລະຫັດ WebP ແອນນິເມຊັນ
+o-dC97nW3nuoaKv7GKYByg ການແຜ່ພາອະນຸພາກເທົ່ານັ້ນ: ປະເມີນແຍກຕ່າງຫາກເຖິງເວລາທີ່ໃຊ້ໃນການວາງແຜນ `targets` ແລະ ການປະສົມອະນຸພາກກັບພື້ນຫຼັງໃນແຕ່ລະເຟຣມ
+ZC-WwRMnefYVwNnyHnB8zQ ການຄຳນວນເປົ້າໝາຍເທົ່ານັ້ນ: ປະເມີນເວລາທີ່ໃຊ້ໃນການສ້າງພິກັດດ້ວຍ BLAKE3 ແລະ WyRand ໂດຍກົງ
+XA7yRGsMTD4OBRt0m_e7fQ ການກວດສອບການຄລິກ: ປະເມີນການໃຊ້ພື້ນທີ່ເກັບຂໍ້ມູນ ແລະ ເວລາທີ່ໃຊ້ໃນການກວດສອບການຕົກລົງໃນຂອບເຂດວົງกลม
+@README.md/lt/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw Šviesos srauto dalelių paspaudimų CAPTCHA generavimo, dalelių atvaizdavimo, WebP animacijų kodavimo ir paspaudimų patikrinimo galinių galų našumo etaloninių testų rinkinys.
+MUwv2F0LMFpXJ6XRKCmCUw Pagrindinė biblioteka yra [captcha](https://github.com/anydb-run/api/tree/main/captcha), palyginimo rodikliai – pagrindinės bibliotekos dokumentacijos našumo vertinimo skyriuje.
+ApWoN7zEQ8LUiQJViX-Ssg # Paleidimo būdai
+3SzU1XO4OTgPn7_WoNwR0g Paleiskite galinių galų etaloninius testus Native ir Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g Paleiskite galinių galų MoonBit ir Rust palyginamąsias etalonines sistemas ir sugeneruokite rezultatus:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Naudokite ėminių ėmimo ir disassemblavimo įrankius karštosioms funkcijoms analizuoti:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Vertinimo elementai
+FDUkEF7jmI2IirrWjtqURg Visiškas iššūkio generavimas: bendra trukmė, apimanti išplanavimo planavimą, aplinkos šviesos interpoliaciją, dalelių atvaizdavimą ir WebP animacijų kodavimą
+o-dC97nW3nuoaKv7GKYByg Tik dalelių atvaizdavimas: atskirai apskaičiuojamas `targets` išplanavimas bei kiekvieno kadro dalelių ir fono suderinimo trukmė
+ZC-WwRMnefYVwNnyHnB8zQ Tik tikslo išvedimas: įvertinamas grynojo BLAKE3 ir WyRand koordinačių generavimo trukmė
+XA7yRGsMTD4OBRt0m_e7fQ Paspaudimų patikrinimas: įvertinamas saugyklos naudojimas ir apskritinės srities pataikymo patikrinimo trukmė
+@README.md/lv/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw Gaismas daļiņu klikšķu verifikācijas koda ģenerēšanas, daļiņu renderēšanas, WebP animācijas kodēšanas un klikšķu validācijas gala līmenī veiktspējas salīdzinājumu komplekts.
+MUwv2F0LMFpXJ6XRKCmCUw Galvenā bibliotēka atrodas [captcha](https://github.com/anydb-run/api/tree/main/captcha), salīdzināšanas rādītājus skatiet galvenās bibliotēkas dokumentācijas veiktspējas novērtēšanas nodaļā.
+ApWoN7zEQ8LUiQJViX-Ssg # Palaišanas veidi
+3SzU1XO4OTgPn7_WoNwR0g Palaidiet Native un Wasm-GC gala līmenī veiktspējas pārbaudījumus:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g Palaidiet MoonBit un Rust gala līmenī salīdzināšanas veiktspējas pārbaudījumus un ģenerējiet rezultātus:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Izmantojiet paraugu ņemšanas un disasembla rīkus karsto funkciju analīzei:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Novērtējamie rādītāji
+FDUkEF7jmI2IirrWjtqURg Pilnīga izaicinājuma ģenerēšana: kopējais laiks, kas ietver izkārtojuma plānošanu, debess gaismas interpolāciju, daļiņu renderēšanu un WebP animācijas kodēšanu
+o-dC97nW3nuoaKv7GKYByg Tikai daļiņu renderēšana: izolēti mērīts `targets` izkārtojums un katras kadra daļiņu un fona kompozīcijas laiks
+ZC-WwRMnefYVwNnyHnB8zQ Tikai mērķa atvasināšana: tīra BLAKE3 un WyRand koordinātu atvasināšanas laika novērtējums
+XA7yRGsMTD4OBRt0m_e7fQ Klikšķu validācija: glabāšanas lietojuma un apaļa apgabala trāpījuma validācijas laika novērtējums
+@README.md/mk/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw Сет за крај-на-крај перформансни бенчмаркови за генерирање капча со избирање на светлосни честички, рендерирање честички, кодирање WebP-анимации и верификација на кликови.
+MUwv2F0LMFpXJ6XRKCmCUw Главната библиотека се наоѓа во [captcha](https://github.com/anydb-run/api/tree/main/captcha), а споредбените показатели се дадени во делот за перформанси во документацијата на главната библиотека.
+ApWoN7zEQ8LUiQJViX-Ssg # Начин на извршување
+3SzU1XO4OTgPn7_WoNwR0g Извршување на крај-на-крај бенчмарковите за Native и Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g Извршување на споредбените крај-на-крај бенчмаркови за MoonBit и Rust и генерирање на резултатите:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Анализирање на најзастапените функции со алатки за мерење и дизасемблирање:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Предмети на оценувањето
+FDUkEF7jmI2IirrWjtqURg Целосно генерирање при предизвик: вкупно време за планирање на распоредот, интерполација на небесната светлина, рендерирање честички и кодирање WebP-анимации
+o-dC97nW3nuoaKv7GKYByg Само рендерирање честички: одделно мерење на времето за распоредот `targets`, како и за составувањето на честичките и позадината во секоја рамка
+ZC-WwRMnefYVwNnyHnB8zQ Само изведување на целта: оценување на времето за изведување на координатите исклучиво со BLAKE3 и WyRand
+XA7yRGsMTD4OBRt0m_e7fQ Верификација на клик: оценување на потрошувачката на меморија и времето за верификација на погодокот во кружната област
+@README.md/ml/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw പ്രകാശകണങ്ങളുടെ ക്ലിക്ക്-ബേസ്ഡ് ക്യാപ്ചാ ജനറേഷൻ, കണ റെൻഡറിംഗ്, WebP അനിമേഷൻ എൻകോഡിംഗ്, ക്ലിക്ക് പരിശോധന എന്നിവ ഉൾപ്പെടുന്ന എൻഡ്-ടു-എൻഡ് പ്രകടന ബെഞ്ച്മാർക്ക് സ്യൂട്ട്.
+MUwv2F0LMFpXJ6XRKCmCUw പ്രധാന ലൈബ്രറി [captcha](https://github.com/anydb-run/api/tree/main/captcha) എന്നതിലാണ്; താരതമ്യ സൂചകങ്ങൾക്കായി പ്രധാന ലൈബ്രറിയിലെ പ്രകടന മൂല്യനിർണയ വിഭാഗം കാണുക.
+ApWoN7zEQ8LUiQJViX-Ssg # പ്രവർത്തനരീതി
+3SzU1XO4OTgPn7_WoNwR0g Native-ഉം Wasm-GC-ഉം ഉപയോഗിച്ചുള്ള എൻഡ്-ടു-എൻഡ് ബെഞ്ച്മാർക്ക് പരീക്ഷണങ്ങൾ പ്രവർത്തിപ്പിക്കുക:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g MoonBit-ഉം Rust-ഉം ഉപയോഗിച്ചുള്ള എൻഡ്-ടു-എൻഡ് താരതമ്യ ബെഞ്ച്മാർക്ക് പ്രവർത്തിപ്പിച്ച് ഫലങ്ങൾ സൃഷ്ടിക്കുക:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ സാമ്പിളിംഗ്, ഡീഅസംബ്ലി ഉപകരണങ്ങൾ എന്നിവ ഉപയോഗിച്ച് ഹോട്ട്സ്പോട്ട് ഫങ്ഷനുകൾ വിശകലനം ചെയ്യുക:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # മൂല്യനിർണയ വിഭാഗങ്ങൾ
+FDUkEF7jmI2IirrWjtqURg സമ്പൂർണ ചലഞ്ച് ജനറേഷൻ: ലേഔട്ട് പ്ലാനിംഗ്, സ്കൈലൈറ്റ് ഇന്റർപോളേഷൻ, കണ റെൻഡറിംഗ്, WebP അനിമേഷൻ എൻകോഡിംഗ് എന്നിവ ഉൾപ്പെടുന്ന മൊത്തം സമയം
+o-dC97nW3nuoaKv7GKYByg കണ റെൻഡറിംഗ് മാത്രം: `targets` ലേഔട്ട്, ഓരോ ഫ്രെയിമിലെയും കണങ്ങളുടെയും പശ്ചാത്തല സംയോജനത്തിനും വേണ്ട സമയം വേർതിരിച്ച് കണക്കാക്കുക
+ZC-WwRMnefYVwNnyHnB8zQ ലക്ഷ്യ നിർണയം മാത്രം: ശുദ്ധ BLAKE3, WyRand കോർഡിനേറ്റ് ഉത്പാദനങ്ങൾക്ക് വേണ്ട സമയം മൂല്യനിർണയം ചെയ്യുക
+XA7yRGsMTD4OBRt0m_e7fQ ക്ലിക്ക് പരിശോധന: സ്റ്റോറേജ് ഉപഭോഗവും വൃത്താകൃതിയിലുള്ള ഡൊമെയ്ൻ ഹിറ്റ് പരിശോധനയ്ക്കും വേണ്ട സമയം മൂല്യനിർണയം ചെയ്യുക
+@README.md/mn/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw Гэрэлтэх бөөмс сонголтын CAPTCHA үүсгэх, бөөмс рендерлэх, WebP анимацийг кодлох болон товшилтын баталгаажуулалтын эцсээс эцэс хүртэлх гүйцэтгэлийн стандарт багц.
+MUwv2F0LMFpXJ6XRKCmCUw Гол сан нь [captcha](https://github.com/anydb-run/api/tree/main/captcha) дээр байрладаг бөгөөд харьцуулалтын үзүүлэлтүүдийг гол сангийн баримт бичгийн гүйцэтгэлийн үнэлгээний хэсгээс үзнэ үү.
+ApWoN7zEQ8LUiQJViX-Ssg # Ажиллуулах арга
+3SzU1XO4OTgPn7_WoNwR0g Native болон Wasm-GC-ийн эцсээс эцэс хүртэлх гүйцэтгэлийн стандарт тестийг ажиллуулах:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g MoonBit болон Rust-ын эцсээс эцэс хүртэлх харьцуулалтын стандарт тестийг ажиллуулж, үр дүнг гаргах:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Самбарлах болон дисассемблийн хэрэгслээр идэвхтэй функцүүдийг шинжлэх:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Үнэлгээний төслүүд
+FDUkEF7jmI2IirrWjtqURg Бүрэн үүсгэлтийн сорилт: хэсэг төлөвлөх, тэнгэрийн гэрлийн интерполяци хийх, бөөмс рендерлэх болон WebP анимацийг кодлох нийт зарцуулах хугацааг хамарна
+o-dC97nW3nuoaKv7GKYByg Зөвхөн бөөмс рендерлэх: `targets` хэсэг төлөвлөлт болон кадр тутамд бөөмс, дэвсгэрийг нэгтгэх зарцуулах хугацааг тусгаарлан тооцоолох
+ZC-WwRMnefYVwNnyHnB8zQ Зөвхөн байршил тодорхойлох: цэвэр BLAKE3 болон WyRand ашиглан координат гарган авах зарцуулах хугацааг үнэлэх
+XA7yRGsMTD4OBRt0m_e7fQ Товшилтын баталгаажуулалт: хадгалалтын хэрэглээ болон дугуй мужид таарсан тохиолдлын баталгаажуулалтын зарцуулах хугацааг үнэлэх
+@README.md/mr/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw प्रवाही कण-आधारित क्लिक कॅप्चा निर्मिती, कण रेंडरिंग, WebP अ‍ॅनिमेशन एन्कोडिंग आणि क्लिक पडताळणी यांचा एंड-टू-एंड कार्यक्षमता बेचमार्क संच.
+MUwv2F0LMFpXJ6XRKCmCUw मूळ लायब्ररी [captcha](https://github.com/anydb-run/api/tree/main/captcha) येथे आहे; तुलनात्मक निर्देशांकांसाठी मूळ लायब्ररीच्या दस्तऐवजातील कार्यक्षमता मूल्यमापन विभाग पाहा.
+ApWoN7zEQ8LUiQJViX-Ssg # चालवण्याचा मार्ग
+3SzU1XO4OTgPn7_WoNwR0g Native आणि Wasm-GC एंड-टू-एंड बेचमार्क चाचण्या चालवा:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g MoonBit आणि Rust यांच्या एंड-टू-एंड तुलनात्मक बेचमार्क चालवून निकाल तयार करा:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ हॉटस्पॉट फंक्शनचे विश्लेषण करण्यासाठी सॅम्पलिंग व डिसअॅसंबली टूल्स वापरा:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # मूल्यमापन घटक
+FDUkEF7jmI2IirrWjtqURg संपूर्ण चॅलेंज निर्मिती: लेआउट नियोजन, दिवसप्रकाश अंतर्वेशन, कण रेंडरिंग आणि WebP अ‍ॅनिमेशन एन्कोडिंग यांचा एकूण वेळ
+o-dC97nW3nuoaKv7GKYByg फक्त कण रेंडरिंग: `targets` लेआउट व प्रति-फ्रेम कण व पार्श्वभूमी संमिश्रणाचा वेळ वैयक्तिकरित्या मोजा
+ZC-WwRMnefYVwNnyHnB8zQ फक्त लक्ष्य निष्कर्षण: शुद्ध BLAKE3 व WyRand निर्देशांक व्युत्पत्तीसाठी लागणारा वेळ मूल्यमापन करा
+XA7yRGsMTD4OBRt0m_e7fQ क्लिक पडताळणी: स्टोरेज वापर व वर्तुळ-क्षेत्र हिट पडताळणीसाठी लागणारा वेळ मूल्यमापन करा
+@README.md/ms/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw Kit penanda aras prestasi hujung ke hujung untuk penjanaan CAPTCHA zarah bercahaya, pemaparan zarah, pengekodan animasi WebP, dan pengesahan klik.
+MUwv2F0LMFpXJ6XRKCmCUw Pustaka teras terletak di [captcha](https://github.com/anydb-run/api/tree/main/captcha); metrik perbandingan boleh didapati dalam bab penilaian prestasi pada dokumentasi pustaka teras.
+ApWoN7zEQ8LUiQJViX-Ssg # Cara menjalankan
+3SzU1XO4OTgPn7_WoNwR0g Jalankan ujian penanda aras hujung ke hujung Native dan Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g Jalankan penanda aras perbandingan hujung ke hujung MoonBit dan Rust serta jana hasilnya:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Gunakan alat pensampelan dan nyahhimpunan untuk menganalisis fungsi tumpuan:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Item penilaian
+FDUkEF7jmI2IirrWjtqURg Penjanaan penuh cabaran: jumlah masa yang diambil merangkumi perancangan susun atur, interpolasi cahaya langit, pemaparan zarah, dan pengekodan animasi WebP
+o-dC97nW3nuoaKv7GKYByg Pemaparan zarah sahaja: asingkan dan ukur masa susun atur `targets` serta sintesis zarah dan latar belakang bagi setiap bingkai
+ZC-WwRMnefYVwNnyHnB8zQ Penurunan sasaran sahaja: nilai masa terbitan koordinat menggunakan BLAKE3 dan WyRand tulen
+XA7yRGsMTD4OBRt0m_e7fQ Pengesahan klik: nilai penggunaan storan dan masa pengesahan hit domain bulatan
+@README.md/my/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw အလင်းစီးဆင်းသော အမှုန်များဖြင့် နှိပ်ရွေးချယ်သည့် အတည်ပြုကုဒ် ဖန်တီးခြင်း၊ အမှုန်ရုပ်ထွက်ဖန်တီးခြင်း၊ WebP အန်နီမေးရှင်း ကုဒ်ပြောင်းခြင်းနှင့် နှိပ်ခြင်းအတည်ပြုမှုတို့ကို အစမှအဆုံး စစ်ဆေးသည့် စွမ်းဆောင်ရည်စံချိန်တင်းအစု။
+MUwv2F0LMFpXJ6XRKCmCUw အဓိက လိုင်ဘရာရီသည် [captcha](https://github.com/anydb-run/api/tree/main/captcha) တွင် ရှိပြီး နှိုင်းယှဉ်မှုညွှန်းကိန်းများကို အဓိက လိုင်ဘရာရီစာတမ်းများရှိ စွမ်းဆောင်ရည်အကဲဖြတ်မှု အပိုင်းတွင် ကြည့်နိုင်သည်။
+ApWoN7zEQ8LUiQJViX-Ssg # လည်ပတ်နည်း
+3SzU1XO4OTgPn7_WoNwR0g Native နှင့် Wasm-GC အစမှအဆုံး စစ်ဆေးမှုများကို လည်ပတ်ခြင်း-
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g MoonBit နှင့် Rust အစမှအဆုံး နှိုင်းယှဉ်စစ်ဆေးမှုများကို လည်ပတ်ပြီး ရလဒ်များကို ဖန်တီးခြင်း-
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ နမူနာယူခြင်းနှင့် ပြန်လည်အဆင့်ခွဲသုံးသပ်ခြင်း ကိရိယာများဖြင့် အဓိကအချိန်ကုန်သော ဖန်ရှင်များကို ဆန်းစစ်ခြင်း-
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # အကဲဖြတ်မှုပရောဂျက်များ
+FDUkEF7jmI2IirrWjtqURg အပြည့်အစုံ ဖန်တီးမှု စိန်ခေါ်မှု- ဖွဲ့စည်းပုံစီမံခြင်း၊ ကောင်းကင်အလင်း အင်တာပိုလေးရှင်း၊ အမှုန်ရုပ်ထွက်ဖန်တီးခြင်းနှင့် WebP အန်နီမေးရှင်း ကုဒ်ပြောင်းခြင်းတို့အပါအဝင် စုစုပေါင်းကုန်ချိန်
+o-dC97nW3nuoaKv7GKYByg အမှုန်ရုပ်ထွက်ဖန်တီးခြင်းသာ- `targets` ဖွဲ့စည်းပုံနှင့် ဖရိမ်တစ်ခုစီရှိ အမှုန်များ၊ နောက်ခံတို့ကို ပေါင်းစပ်ခြင်းအတွက် ကုန်ချိန်ကို သီးခြားစာရင်းကောက်ခြင်း
+ZC-WwRMnefYVwNnyHnB8zQ ပစ်မှတ်ကိုယ်ရပ်ကြမ်းသာ- BLAKE3 နှင့် WyRand ကိုယ်ရပ်ကြမ်းများဖြင့် ကိုဩဒိနိတ်များကို ဖန်တီးရာတွင် ကုန်ချိန်ကို အကဲဖြတ်ခြင်း
+XA7yRGsMTD4OBRt0m_e7fQ နှိပ်ခြင်းအတည်ပြုမှု- သိုလှောင်မှုအသုံးပြုမှုနှင့် စက်ဝိုင်းနယ်ပယ်တွင် တွေ့ရှိမှု အတည်ပြုရာတွင် ကုန်ချိန်ကို အကဲဖြတ်ခြင်း
+@README.md/ne/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw प्रवाही कण क्लिक-आधारित क्याप्चा जनन, कण रेन्डरिङ, WebP एनिमेसन एन्कोडिङ र क्लिक सत्यापनको समग्र प्रदर्शन बेन्चमार्क सुइट।
+MUwv2F0LMFpXJ6XRKCmCUw मुख्य लाइब्रेरी [captcha](https://github.com/anydb-run/api/tree/main/captcha) मा छ, तुलनात्मक मापदण्डहरूका लागि मुख्य लाइब्रेरीको दस्तावेजमा रहेको प्रदर्शन मूल्याङ्कन खण्ड हेर्नुहोस्।
+ApWoN7zEQ8LUiQJViX-Ssg # सञ्चालन विधि
+3SzU1XO4OTgPn7_WoNwR0g Native र Wasm-GC का समग्र बेन्चमार्क परीक्षणहरू सञ्चालन गर्नुहोस्:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g MoonBit र Rust का समग्र तुलनात्मक बेन्चमार्कहरू सञ्चालन गरी परिणामहरू उत्पन्न गर्नुहोस्:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ स्याम्पलिङ र डिसअसेम्बली उपकरणहरू प्रयोग गरी हटस्पट फलनहरूको विश्लेषण गर्नुहोस्:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # मूल्याङ्कन आयामहरू
+FDUkEF7jmI2IirrWjtqURg पूर्ण चुनौती जनन: लेआट योजना, दिव्य प्रकाश इन्टरपोलेसन, कण रेन्डरिङ र WebP एनिमेसन एन्कोडिङ समेटेर लाग्ने कुल समय
+o-dC97nW3nuoaKv7GKYByg केवल कण रेन्डरिङ: `targets` लेआट तथा प्रत्येक फ्रेमका कण र पृष्ठभूमि संश्लेषणमा लाग्ने समय छुट्टाछुट्टै गणना गर्नु
+ZC-WwRMnefYVwNnyHnB8zQ केवल लक्ष्य व्युत्पत्ति: शुद्ध BLAKE3 र WyRand को निर्देशाङ्क व्युत्पत्तिमा लाग्ने समयको मूल्याङ्कन गर्नु
+XA7yRGsMTD4OBRt0m_e7fQ क्लिक सत्यापन: भण्डारण उपभोग र वृत्तीय क्षेत्र हिट सत्यापनमा लाग्ने समयको मूल्याङ्कन गर्नु
+@README.md/nl/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw End-to-end prestatiebenchmarkpakket voor de generatie van click-to-select captchas met stromende lichtdeeltjes, deeltjesrendering, WebP-animatiecodering en klikverificatie.
+MUwv2F0LMFpXJ6XRKCmCUw De kernbibliotheek bevindt zich in [captcha](https://github.com/anydb-run/api/tree/main/captcha). De vergelijkingsindicatoren staan in het hoofdstuk over prestatie-evaluatie in de documentatie van de kernbibliotheek.
+ApWoN7zEQ8LUiQJViX-Ssg # Uitvoeringswijze
+3SzU1XO4OTgPn7_WoNwR0g Voer de end-to-end benchmarks voor Native en Wasm-GC uit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g Voer de end-to-end vergelijkingsbenchmark voor MoonBit en Rust uit en genereer de resultaten:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Analyseer hotspotfuncties met behulp van sampling- en disassemblertools:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Evaluatieonderdelen
+FDUkEF7jmI2IirrWjtqURg Volledige uitdaging genereren: de totale tijd voor lay-outplanning, daglichtinterpolatie, deeltjesrendering en WebP-animatiecodering
+o-dC97nW3nuoaKv7GKYByg Alleen deeltjesrendering: geïsoleerde meting van de tijd voor de `targets`-lay-out en de compositie van deeltjes en achtergrond per frame
+ZC-WwRMnefYVwNnyHnB8zQ Alleen doelfiguur-afleiding: evalueer de tijd voor coördinaatafleiding met puur BLAKE3 en WyRand
+XA7yRGsMTD4OBRt0m_e7fQ Klikverificatie: evalueer het geheugengebruik en de tijd voor verificatie van treffers in het cirkelveld
+@README.md/nn/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw Eit ende-til-ende ytingsbenchmark-sett for generering av klikkbaserte CAPTCHA-ar med straumande partiklar, partikkelrendering, WebP-animasjonskoding og klikkverifisering.
+MUwv2F0LMFpXJ6XRKCmCUw Kjernebiblioteket ligg i [captcha](https://github.com/anydb-run/api/tree/main/captcha), og samanlikningsmåla finn du i kapittelet om ytingsvurdering i dokumentasjonen til kjernebiblioteket.
+ApWoN7zEQ8LUiQJViX-Ssg # Køyremåtar
+3SzU1XO4OTgPn7_WoNwR0g Køyr ende-til-ende-benchmarkar for Native og Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g Køyr ende-til-ende-samanlikningsbenchmarkar for MoonBit og Rust og generer resultata:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Bruk sampling- og disassembleringsverktøy til å analysere heite funksjonar:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Evalueringspunkt
+FDUkEF7jmI2IirrWjtqURg Fullstendig generering av utfordringa: omfattar total tid for layoutplanlegging, himmellysinterpolering, partikkelrendering og WebP-animasjonskoding
+o-dC97nW3nuoaKv7GKYByg Berre partikkelrendering: isolert statistikk for `targets`-oppsett og tida for partikkel- og bakgrunnssamansetting per biletrute
+ZC-WwRMnefYVwNnyHnB8zQ Berre målavleiing: vurder tida for rein BLAKE3- og WyRand-koordinatavleiing
+XA7yRGsMTD4OBRt0m_e7fQ Klikkverifisering: vurder lagringsforbruk og tid for verifisering av treff i sirkelområdet
+@README.md/no/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw Komplett ytelsesbenchmarksett for end-to-end-generering av lyspartikkel-captcha ved klikk, partikkelrendering, WebP-animasjonskoding og klikkverifisering.
+MUwv2F0LMFpXJ6XRKCmCUw Kjernebiblioteket ligger i [captcha](https://github.com/anydb-run/api/tree/main/captcha). Sammenligningsindikatorer finnes i kapittelet om ytelsesvurdering i kjernebibliotekets dokumentasjon.
+ApWoN7zEQ8LUiQJViX-Ssg # Kjøremåte
+3SzU1XO4OTgPn7_WoNwR0g Kjør end-to-end-benchmarktester for Native og Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g Kjør end-to-end-sammenligningsbenchmarker for MoonBit og Rust, og generer resultatene:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Bruk sampling- og disassembleringsverktøy for å analysere hotte funksjoner:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Vurderingspunkter
+FDUkEF7jmI2IirrWjtqURg Fullstendig generering: Samlet tid for layoutplanlegging, himmellysinterpolasjon, partikkelrendering og WebP-animasjonskoding
+o-dC97nW3nuoaKv7GKYByg Bare partikkelrendering: Isolert måling av tid for `targets`-layout og syntese av partikler og bakgrunn per bilderamme
+ZC-WwRMnefYVwNnyHnB8zQ Bare målutledning: Vurdering av tidsforbruk for koordinatutledning med kun BLAKE3 og WyRand
+XA7yRGsMTD4OBRt0m_e7fQ Klikkverifisering: Vurdering av tidsforbruk for lagringsforbruk og treffverifisering i sirkelområdet
+@README.md/or/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw ପ୍ରବାହମାନୀ ପ୍ରକାଶ କଣିକା ଆଧାରିତ କ୍ଲିକ୍-ଚୟନ କ୍ୟାପ୍ଚା ଉତ୍ପାଦନ, କଣିକା ରେଣ୍ଡରିଂ, WebP ଆନିମେସନ୍ ଏନ୍‌କୋଡିଂ ଓ କ୍ଲିକ୍ ଯାଞ୍ଚର ଏଣ୍ଡ-ଟୁ-ଏଣ୍ଡ ପ୍ରଦର୍ଶନ ବେଞ୍ଚମାର୍କ ସୁଟ୍।
+MUwv2F0LMFpXJ6XRKCmCUw ମୁଖ୍ୟ ଲାଇବ୍ରେରିଟି [captcha](https://github.com/anydb-run/api/tree/main/captcha) ରେ ଅବସ୍ଥିତ; ତୁଳନାତ୍ମକ ସୂଚକ ପାଇଁ ମୁଖ୍ୟ ଲାଇବ୍ରେରି ଦସ୍ତାବେଜର ପ୍ରଦର୍ଶନ ମୂଲ୍ୟାୟନ ଅଧ୍ୟାୟ ଦେଖନ୍ତୁ।
+ApWoN7zEQ8LUiQJViX-Ssg # ଚାଲାଇବା ପଦ୍ଧତି
+3SzU1XO4OTgPn7_WoNwR0g Native ଓ Wasm-GC ର ଏଣ୍ଡ-ଟୁ-ଏଣ୍ଡ ବେଞ୍ଚମାର୍କ ପରୀକ୍ଷା ଚାଲାନ୍ତୁ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g MoonBit ଓ Rust ର ଏଣ୍ଡ-ଟୁ-ଏଣ୍ଡ ତୁଳନାତ୍ମକ ବେଞ୍ଚମାର୍କ ଚାଲାଇ ଫଳାଫଳ ସୃଷ୍ଟି କରନ୍ତୁ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ ସ୍ୟାମ୍ପଲିଂ ଓ ଡିଅସେମ୍ବଲି ଉପକରଣ ବ୍ୟବହାର କରି ହଟ୍‌ସ୍ପଟ୍ ଫଙ୍କସନ୍‌ଗୁଡ଼ିକୁ ବିଶ୍ଳେଷଣ କରନ୍ତୁ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # ମୂଲ୍ୟାୟନ ପ୍ରକଳ୍ପ
+FDUkEF7jmI2IirrWjtqURg ସମ୍ପୂର୍ଣ୍ଣ ଜେନେରେସନ୍ ଚ୍ୟାଲେଞ୍ଜ: ଲେଆଉଟ୍ ଯୋଜନା, ଆମ୍ବିଏଣ୍ଟ୍ ଲାଇଟ୍ ଇଣ୍ଟରପୋଲେସନ୍, କଣିକା ରେଣ୍ଡରିଂ ଓ WebP ଆନିମେସନ୍ ଏନ୍‌କୋଡିଂକୁ ମିଶାଇ ମୋଟ ସମୟ
+o-dC97nW3nuoaKv7GKYByg କେବଳ କଣିକା ରେଣ୍ଡରିଂ: `targets` ଲେଆଉଟ୍ ଓ ପ୍ରତି ଫ୍ରେମ୍‌ର କଣିକା ଓ ପୃଷ୍ଠଭୂମି ସିନ୍ଥେସିସ୍‌ର ସମୟକୁ ଅଲଗା ଭାବେ ଗଣନା
+ZC-WwRMnefYVwNnyHnB8zQ କେବଳ ଲକ୍ଷ୍ୟ ନିର୍ଣ୍ଣୟ: ଶୁଦ୍ଧ BLAKE3 ଓ WyRand କୋଅର୍ଡିନେଟ୍ ଡେରିଭେସନ୍‌ର ସମୟ ମୂଲ୍ୟାୟନ
+XA7yRGsMTD4OBRt0m_e7fQ କ୍ଲିକ୍ ଯାଞ୍ଚ: ଷ୍ଟୋରେଜ୍ ବ୍ୟବହାର ଓ ବୃତ୍ତୀୟ ଡୋମେନ୍ ହିଟ୍ ଯାଞ୍ଚର ସମୟ ମୂଲ୍ୟାୟନ
+@README.md/pa/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw ਚਮਕਦਾਰ ਕਣਾਂ ਵਾਲੇ ਕਲਿੱਕ-ਚੋਣ ਕੈਪਚਾ ਜਨਰੇਸ਼ਨ, ਕਣ ਰੈਂਡਰਿੰਗ, WebP ਐਨੀਮੇਸ਼ਨ ਕੋਡਿੰਗ ਅਤੇ ਕਲਿੱਕ ਵੈਰੀਫਿਕੇਸ਼ਨ ਲਈ ਸਰਵ-ਅੰਤ ਪ੍ਰਦਰਸ਼ਨ ਬੈਂਚਮਾਰਕ ਸੂਟ।
+MUwv2F0LMFpXJ6XRKCmCUw ਮੁੱਖ ਲਾਇਬ੍ਰੇਰੀ [captcha](https://github.com/anydb-run/api/tree/main/captcha) ਵਿੱਚ ਹੈ; ਤੁਲਨਾਤਮਕ ਮਾਪਦੰਡਾਂ ਲਈ ਮੁੱਖ ਲਾਇਬ੍ਰੇਰੀ ਦੇ ਦਸਤਾਵੇਜ਼ਾਂ ਵਿੱਚ ਪ੍ਰਦਰਸ਼ਨ ਮੁਲਾਂਕਣ ਭਾਗ ਵੇਖੋ।
+ApWoN7zEQ8LUiQJViX-Ssg # ਚਲਾਉਣ ਦਾ ਢੰਗ
+3SzU1XO4OTgPn7_WoNwR0g Native ਅਤੇ Wasm-GC ਦੇ ਸਰਵ-ਅੰਤ ਬੈਂਚਮਾਰਕ ਟੈਸਟ ਚਲਾਓ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g MoonBit ਅਤੇ Rust ਦੇ ਸਰਵ-ਅੰਤ ਤੁਲਨਾਤਮਕ ਬੈਂਚਮਾਰਕ ਚਲਾਓ ਅਤੇ ਨਤੀਜੇ ਤਿਆਰ ਕਰੋ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ ਸੈਂਪਲਿੰਗ ਅਤੇ ਡੀਅਸੈਂਬਲੀ ਟੂਲਾਂ ਨਾਲ ਹਾਟਸਪਾਟ ਫੰਕਸ਼ਨਾਂ ਦਾ ਵਿਸ਼ਲੇਸ਼ਣ ਕਰੋ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # ਮੁਲਾਂਕਣ ਆਈਟਮ
+FDUkEF7jmI2IirrWjtqURg ਪੂਰੀ ਚੁਣੌਤੀ ਜਨਰੇਸ਼ਨ: ਲੇਆਉਟ ਯੋਜਨਾ, ਆਕਾਸ਼-ਪ੍ਰਕਾਸ਼ ਇੰਟਰਪੋਲੇਸ਼ਨ, ਕਣ ਰੈਂਡਰਿੰਗ ਅਤੇ WebP ਐਨੀਮੇਸ਼ਨ ਕੋਡਿੰਗ ਸਮੇਤ ਕੁੱਲ ਸਮਾਂ
+o-dC97nW3nuoaKv7GKYByg ਕੇਵਲ ਕਣ ਰੈਂਡਰਿੰਗ: `targets` ਲੇਆਉਟ ਅਤੇ ਹਰ ਫਰੇਮ ਵਿੱਚ ਕਣਾਂ ਤੇ ਪਿਛੋਕੜ ਦੀ ਸਿੰਥੇਸਿਸ ਲਈ ਲੱਗੇ ਸਮੇਂ ਦਾ ਵੱਖਰਾ ਅੰਕੜਾ
+ZC-WwRMnefYVwNnyHnB8zQ ਕੇਵਲ ਟਾਰਗੇਟ ਨਿਰਧਾਰਣ: ਸ਼ੁੱਧ BLAKE3 ਅਤੇ WyRand ਨਾਲ ਨਿਰਦੇਸ਼ਾਂਕਾਂ ਦੇ ਨਿਰਮਾਣ ਵਿੱਚ ਲੱਗੇ ਸਮੇਂ ਦਾ ਮੁਲਾਂਕਣ
+XA7yRGsMTD4OBRt0m_e7fQ ਕਲਿੱਕ ਵੈਰੀਫਿਕੇਸ਼ਨ: ਸਟੋਰੇਜ ਖਪਤ ਅਤੇ ਗੋਲ-ਖੇਤਰ ਹਿੱਟ ਵੈਰੀਫਿਕੇਸ਼ਨ ਵਿੱਚ ਲੱਗੇ ਸਮੇਂ ਦਾ ਮੁਲਾਂਕਣ
+@README.md/pl/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw Kompletny zestaw testów wydajności end-to-end dla generowania CAPTCHA z dynamicznymi cząsteczkami, renderowania cząsteczek, kodowania animacji WebP oraz weryfikacji kliknięć.
+MUwv2F0LMFpXJ6XRKCmCUw Główne biblioteki znajdują się w [captcha](https://github.com/anydb-run/api/tree/main/captcha), a wskaźniki porównawcze opisano w rozdziale dotyczącym oceny wydajności w dokumentacji głównych bibliotek.
+ApWoN7zEQ8LUiQJViX-Ssg # Sposób uruchamiania
+3SzU1XO4OTgPn7_WoNwR0g Uruchomienie testów wydajności end-to-end dla wersji Native i Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g Uruchomienie porównawczych testów wydajności end-to-end dla MoonBit i Rust oraz wygenerowanie wyników:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Analiza gorących funkcji za pomocą narzędzi do próbkowania i deasemblacji:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Zakres oceny
+FDUkEF7jmI2IirrWjtqURg Pełne generowanie wyzwania: całkowity czas obejmujący planowanie układu, interpolację światła nieba, renderowanie cząsteczek oraz kodowanie animacji WebP
+o-dC97nW3nuoaKv7GKYByg Tylko renderowanie cząsteczek: izolowany pomiar czasu układu `targets` oraz kompozycji cząsteczek i tła w każdej klatce
+ZC-WwRMnefYVwNnyHnB8zQ Tylko wyprowadzanie celów: ocena czasu generowania współrzędnych wyłącznie za pomocą BLAKE3 i WyRand
+XA7yRGsMTD4OBRt0m_e7fQ Weryfikacja kliknięcia: ocena zużycia pamięci oraz czasu weryfikacji trafienia w obszar kołowy
+@README.md/pt/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw Suite de benchmark de ponta a ponta para geração de CAPTCHA por seleção de partículas de luz fluente, renderização de partículas, codificação de animação WebP e verificação por clique.
+MUwv2F0LMFpXJ6XRKCmCUw A biblioteca principal está localizada em [captcha](https://github.com/anydb-run/api/tree/main/captcha); os métricas de comparação estão na seção de avaliação de desempenho da documentação da biblioteca principal.
+ApWoN7zEQ8LUiQJViX-Ssg # Como executar
+3SzU1XO4OTgPn7_WoNwR0g Executar os testes de benchmark de ponta a ponta em Native e Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g Executar o benchmark comparativo de ponta a ponta entre MoonBit e Rust e gerar os resultados:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Analisar funções críticas com ferramentas de amostragem e desmontagem:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Itens avaliados
+FDUkEF7jmI2IirrWjtqURg Geração completa do desafio: tempo total que abrange planejamento do layout, interpolação de luz ambiente, renderização de partículas e codificação de animação WebP
+o-dC97nW3nuoaKv7GKYByg Apenas renderização de partículas: estatísticas isoladas do layout `targets` e do tempo de composição de partículas e fundo por quadro
+ZC-WwRMnefYVwNnyHnB8zQ Apenas derivação de alvos: avaliar o tempo de derivação de coordenadas usando apenas BLAKE3 e WyRand
+XA7yRGsMTD4OBRt0m_e7fQ Verificação de clique: avaliar o consumo de armazenamento e o tempo de verificação de acerto em região circular
+@README.md/ro/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw Suită de benchmark end-to-end pentru generarea captcha-urilor de verificare prin clic cu particule luminoase, randarea particulelor, codificarea animațiilor WebP și verificarea clicurilor.
+MUwv2F0LMFpXJ6XRKCmCUw Biblioteca principală se află în [captcha](https://github.com/anydb-run/api/tree/main/captcha); indicatorii de comparație sunt disponibili în secțiunea de evaluare a performanței din documentația bibliotecii principale.
+ApWoN7zEQ8LUiQJViX-Ssg # Mod de rulare
+3SzU1XO4OTgPn7_WoNwR0g Rulați testele de benchmark end-to-end pentru Native și Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g Rulați testele de benchmark comparative end-to-end pentru MoonBit și Rust și generați rezultatele:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Utilizați instrumentele de eșantionare și dezasamblare pentru a analiza funcțiile critice:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Elemente evaluate
+FDUkEF7jmI2IirrWjtqURg Generarea completă a provocării: timpul total pentru planificarea layout-ului, interpolarea luminii ambientale, randarea particulelor și codificarea animațiilor WebP
+o-dC97nW3nuoaKv7GKYByg Doar randarea particulelor: statistici izolate pentru timpul de layout al `targets` și de compunere a particulelor și a fundalului pe fiecare cadru
+ZC-WwRMnefYVwNnyHnB8zQ Doar derivarea țintelor: evaluarea timpului de derivare a coordonatelor exclusiv cu BLAKE3 și WyRand
+XA7yRGsMTD4OBRt0m_e7fQ Verificarea clicului: evaluarea consumului de stocare și a timpului de verificare a potrivirii în zona circulară
+@README.md/ru/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw Сводный комплекс сквозного тестирования производительности: генерация капчи со светящимися частицами и выбором кликом, рендеринг частиц, кодирование WebP-анимации и проверка кликов.
+MUwv2F0LMFpXJ6XRKCmCUw Основная библиотека находится по адресу [captcha](https://github.com/anydb-run/api/tree/main/captcha), сравнительные показатели приведены в разделе оценки производительности документации основной библиотеки.
+ApWoN7zEQ8LUiQJViX-Ssg # Способ запуска
+3SzU1XO4OTgPn7_WoNwR0g Запуск сквозных бенчмарков для Native и Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g Запуск сравнительных сквозных бенчмарков для MoonBit и Rust и генерация результатов:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Анализ горячих функций с помощью инструментов выборки и дизассемблирования:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Объекты оценки
+FDUkEF7jmI2IirrWjtqURg Полная генерация задания: общее время, охватывающее планирование макета, интерполяцию неба, рендеринг частиц и кодирование WebP-анимации.
+o-dC97nW3nuoaKv7GKYByg Только рендеринг частиц: изолированное измерение времени на макет `targets`, а также на синтез частиц и фона для каждого кадра.
+ZC-WwRMnefYVwNnyHnB8zQ Только вывод координат: оценка времени на генерацию координат исключительно с помощью BLAKE3 и WyRand.
+XA7yRGsMTD4OBRt0m_e7fQ Проверка клика: оценка потребления памяти и времени на проверку попадания в круговую область.
+@README.md/si/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw ආලෝක-ප්‍රවාහ අංශු මත ක්ලික් කිරීමෙන් සත්‍යාපන කේත ජනනය, අංශු රෙන්ඩරින්, WebP ඇනිමේෂන් කේතනය සහ ක්ලික් සත්‍යාපනය ඇතුළත් අන්ත-අන්ත කාර්යසාධන මිනුම් කට්ටලය.
+MUwv2F0LMFpXJ6XRKCmCUw මූලික පුස්තකාලය [captcha](https://github.com/anydb-run/api/tree/main/captcha) හි පිහිටා ඇත; සංසන්දන මිනුම් සඳහා මූලික පුස්තකාල ලේඛනයේ කාර්යසාධන ඇගයීම් වගන්තිය බලන්න.
+ApWoN7zEQ8LUiQJViX-Ssg # ක්‍රියාත්මක කිරීමේ ක්‍රම
+3SzU1XO4OTgPn7_WoNwR0g Native සහ Wasm-GC අන්ත-අන්ත මිනුම් පරීක්ෂණ ධාවනය කිරීම:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g MoonBit සහ Rust අන්ත-අන්ත සංසන්දන මිනුම් ධාවනය කර ප්‍රතිඵල ජනනය කිරීම:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ නියැදි ගැනීමේ සහ ප්‍රති-සංයෝජන මෙවලම් භාවිතයෙන් උණුසුම් ශ්‍රිත විශ්ලේෂණය කිරීම:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # ඇගයීම් විෂයයන්
+FDUkEF7jmI2IirrWjtqURg සම්පූර්ණ අභියෝග ජනනය: විස්තාර සැලසුම, අහස් ආලෝක අන්තර්වේෂණය, අංශු රෙන්ඩරින් සහ WebP ඇනිමේෂන් කේතනය ඇතුළත් සමස්ත කාලය
+o-dC97nW3nuoaKv7GKYByg අංශු රෙන්ඩරින් පමණක්: `targets` විස්තාර සහ සෑම ෆ්‍රේමයකම අංශු හා පසුබිම් සංයෝජනයට ගතවන කාලය වෙන් කර මැනීම
+ZC-WwRMnefYVwNnyHnB8zQ ඉලක්ක ව්‍යුත්පත්තිය පමණක්: පිරිසිදු BLAKE3 සහ WyRand ඛණ්ඩාංක ව්‍යුත්පත්තියට ගතවන කාලය ඇගයීම
+XA7yRGsMTD4OBRt0m_e7fQ ක්ලික් සත්‍යාපනය: ගබඩා පරිභෝජනය සහ වෘත්ත කලාප ගැටුම් සත්‍යාපනයට ගතවන කාලය ඇගයීම
+@README.md/sk/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw Kompletná sada na benchmarkovanie výkonu od začiatku do konca pre generovanie overovacích kódov kliknutím pomocou časticových efektov, vykresľovanie častíc, kódovanie animácií vo formáte WebP a overovanie kliknutí.
+MUwv2F0LMFpXJ6XRKCmCUw Hlavná knižnica sa nachádza v priečinku [captcha](https://github.com/anydb-run/api/tree/main/captcha); ukazovatele porovnania nájdete v časti hodnotenia výkonu v dokumentácii hlavnej knižnice.
+ApWoN7zEQ8LUiQJViX-Ssg # Spôsob spustenia
+3SzU1XO4OTgPn7_WoNwR0g Spustenie end-to-end benchmarkov pre Native a Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g Spustenie end-to-end porovnávacích benchmarkov pre MoonBit a Rust a vygenerovanie výsledkov:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Analýza najviac využívaných funkcií pomocou nástrojov na vzorkovanie a disasembláciu:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Hodnotené položky
+FDUkEF7jmI2IirrWjtqURg Úplné generovanie výzvy: celkový čas potrebný na plánovanie rozloženia, interpoláciu okolitého osvetlenia, vykresľovanie častíc a kódovanie animácie vo formáte WebP
+o-dC97nW3nuoaKv7GKYByg Iba vykresľovanie častíc: izolované meranie času potrebného na rozloženie `targets` a na zostavenie častíc a pozadia v každom snímku
+ZC-WwRMnefYVwNnyHnB8zQ Iba odvodzovanie cieľa: hodnotenie času potrebného na odvodenie súradníc pomocou čistých algoritmov BLAKE3 a WyRand
+XA7yRGsMTD4OBRt0m_e7fQ Overenie kliknutia: hodnotenie spotreby úložiska a času potrebného na overenie zásahu do kruhovej oblasti
+@README.md/sl/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw Celovita merilna orodja za končno-to-končno primerjavo zmogljivosti pri generiranju CAPTCHA-jev z izbiranjem svetlobnih delcev, upodabljanju delcev, kodiranju animacij v formatu WebP in preverjanju klikov.
+MUwv2F0LMFpXJ6XRKCmCUw Glavna knjižnica je v [captcha](https://github.com/anydb-run/api/tree/main/captcha), primerjalne kazalnike pa najdete v razdelku za ocenjevanje zmogljivosti v dokumentaciji glavne knjižnice.
+ApWoN7zEQ8LUiQJViX-Ssg # Način izvajanja
+3SzU1XO4OTgPn7_WoNwR0g Izvedite končno-to-končna merilna testiranja za Native in Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g Izvedite končno-to-končno primerjalno merilno testiranje za MoonBit in Rust ter ustvarite rezultate:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Z orodji za vzorčenje in razasemblo analizirajte najpogosteje klicane funkcije:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Predmeti ocenjevanja
+FDUkEF7jmI2IirrWjtqURg Celovito generiranje izziva: skupni čas, ki vključuje načrtovanje postavitve, interpolacijo okoljske svetlobe, upodabljanje delcev in kodiranje animacij v formatu WebP
+o-dC97nW3nuoaKv7GKYByg Samo upodabljanje delcev: izolirano beleženje časa za postavitev `targets` ter za sintezo delcev in ozadja pri vsakem sličiču
+ZC-WwRMnefYVwNnyHnB8zQ Samo izpeljava ciljev: ocenitev časa za izpeljavo koordinat zgolj z BLAKE3 in WyRand
+XA7yRGsMTD4OBRt0m_e7fQ Preverjanje klikov: ocenitev porabe pomnilnika in časa za preverjanje zadetkov v krožnem območju
+@README.md/sq/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw Suite përfunduar e matjeve të performancës për gjenerimin e CAPTCHA-së me klikim të grimcave me dritë rrjedhëse, renderimin e grimcave, kodimin e animacionit WebP dhe verifikimin e klikimit.
+MUwv2F0LMFpXJ6XRKCmCUw Biblioteka kryesore ndodhet te [captcha](https://github.com/anydb-run/api/tree/main/captcha), treguesit e krahasimit shihen në seksionin e vlerësimit të performancës në dokumentacionin e bibliotekës kryesore.
+ApWoN7zEQ8LUiQJViX-Ssg # Metoda e ekzekutimit
+3SzU1XO4OTgPn7_WoNwR0g Ekshekuto matjet e përfunduar të performancës Native dhe Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g Ekshekuto matjet e përfunduar të krahasimit midis MoonBit dhe Rust dhe gjenero rezultatat:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Përdorni mjete kampionimi dhe disasemble për të analizuar funksionet kryesore:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Projekti i vlerësimit
+FDUkEF7jmI2IirrWjtqURg Gjenerim i plotë i sfidës: koha totale që përfshin planifikimin e dizajnit, interpolimin e dritës së qiellit, renderimin e grimcave dhe kodimin e animacionit WebP
+o-dC97nW3nuoaKv7GKYByg Vetëm renderimi i grimcave: matje e izoluar e kohës për renditjen e `targets` dhe kompozimin e grimcave dhe sfondit për çdo kuadër
+ZC-WwRMnefYVwNnyHnB8zQ Vetëm derivimi i objektivave: vlerësimi i kohës së derivimit të koordinatave me BLAKE3 dhe WyRand
+XA7yRGsMTD4OBRt0m_e7fQ Verifikimi i klikimit: vlerësimi i kohës së konsumit të ruajtjes dhe verifikimit të goditjes në zonën rrethore
+@README.md/sr/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw Комплет за крај-до-крај перформансне процене генерисања каптчеа кликом на светлосне честице, рендеровања честица, кодирања WebP анимација и верификације кликова.
+MUwv2F0LMFpXJ6XRKCmCUw Основна библиотека се налази у [captcha](https://github.com/anydb-run/api/tree/main/captcha), а упоредни показатељи описани су у одељку о процени перформанси у документацији основне библиотеке.
+ApWoN7zEQ8LUiQJViX-Ssg # Начин покретања
+3SzU1XO4OTgPn7_WoNwR0g Покретање крај-до-крај перформансних тестова за Native и Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g Покретање крај-до-крај упоредног бенчмарка MoonBit и Rust и генерисање резултата:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Анализирање најзаузетих функција помоћу алата за узорковање и дизасемблирање:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Ставке процене
+FDUkEF7jmI2IirrWjtqURg Пуна генерација изазова: укупно време које обухвата планирање распореда, интерполацију небеског осветљења, рендеровање честица и кодирање WebP анимације
+o-dC97nW3nuoaKv7GKYByg Само рендеровање честица: издвојено праћење времена за распоред `targets` и синтезу честица и позадине по оквиру
+ZC-WwRMnefYVwNnyHnB8zQ Само извођење циљева: процена времена за извођење координата помоћу BLAKE3 и WyRand
+XA7yRGsMTD4OBRt0m_e7fQ Верификација клика: процена потрошње меморије и времена за потврђивање поготка у кружном домену
+@README.md/sv/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw End-to-end-prestandabenchmarksut för CAPTCHA-generering med ljusflödespartiklar vid klick, partikelrendering, WebP-animationskodning samt klickverifiering.
+MUwv2F0LMFpXJ6XRKCmCUw Kärnbiblioteket finns i [captcha](https://github.com/anydb-run/api/tree/main/captcha). Jämförelseindikatorer finns i avsnittet om prestandautvärdering i kärnbibliotekets dokumentation.
+ApWoN7zEQ8LUiQJViX-Ssg # Körning
+3SzU1XO4OTgPn7_WoNwR0g Kör end-to-end-prestandatester för Native och Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g Kör end-to-end-jämförelsebenchmarks för MoonBit och Rust och generera resultat:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Analysera heta funktioner med samplings- och disassembleringsverktyg:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Utvärderingsmoment
+FDUkEF7jmI2IirrWjtqURg Fullständig utmaningsgenerering: Total tid för layoutplanering, himmelsljusinterpolation, partikelrendering och WebP-animationskodning
+o-dC97nW3nuoaKv7GKYByg Endast partikelrendering: Isolerad mätning av `targets`-layout samt sammansättning av partiklar och bakgrund per bildruta
+ZC-WwRMnefYVwNnyHnB8zQ Endast målutledning: Utvärdera exekveringstid för ren BLAKE3- och WyRand-baserad koordinatderivning
+XA7yRGsMTD4OBRt0m_e7fQ Klickverifiering: Utvärdera minnesförbrukning samt tid för verifiering av träffar inom cirkelområden
+@README.md/sw/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw Kikoa cha vipimo vya utendaji mwisho-hadi-mwisho cha kuzalisha uthibitisho wa kuchagua chembechembe za mwanga, urendishaji wa chembechembe, uwekaji msimbo wa uhuishaji wa WebP na uthibitishaji wa kubofya.
+MUwv2F0LMFpXJ6XRKCmCUw Maktaba kuu iko katika [captcha](https://github.com/anydb-run/api/tree/main/captcha); viashiria vya ulinganisho vinapatikana katika sehemu ya tathmini ya utendaji katika hati za maktaba kuu.
+ApWoN7zEQ8LUiQJViX-Ssg # Jinsi ya kuendesha
+3SzU1XO4OTgPn7_WoNwR0g Endesha majaribio ya vipimo vya mwisho-hadi-mwisho ya Native na Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g Endesha ulinganisho wa vipimo vya mwisho-hadi-mwisho kati ya MoonBit na Rust na utoe matokeo:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Tumia zana za sampuli na za kufuruta msimbo ili kuchanganua vitendaji vinavyotumika sana:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Vipimo vya tathmini
+FDUkEF7jmI2IirrWjtqURg Uzalishaji kamili wa changamoto: muda wa jumla unaohitajika kwa upangaji mpangilio, usawa wa mwanga wa anga, urendishaji wa chembechembe na uwekaji msimbo wa uhuishaji wa WebP
+o-dC97nW3nuoaKv7GKYByg Urendishaji wa chembechembe pekee: kipimo cha kipekee cha mpangilio wa `targets` na muda wa muunganisho wa chembechembe na mandhari kwa fremu kila moja
+ZC-WwRMnefYVwNnyHnB8zQ Utoaji wa malengo pekee: tathmini muda wa kutoa viwianishi kwa kutumia BLAKE3 na WyRand pekee
+XA7yRGsMTD4OBRt0m_e7fQ Uthibitishaji wa kubofya: tathmini matumizi ya hifadhi na muda wa kuthibitisha kugonga eneo la duara
+@README.md/ta/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw ஒளிப்பாய்வுத் துகள் கிளிக்-தேர்வு சரிபார்ப்புக் குறியீடு உருவாக்கம், துகள் விளக்கம், WebP அனிமேஷன் குறியாக்கம் மற்றும் கிளிக் சரிபார்ப்பு ஆகியவற்றை உள்ளடக்கிய முனை-முனை செயல்திறன் அளவீட்டுத் தொகுப்பு.
+MUwv2F0LMFpXJ6XRKCmCUw முக்கிய நூலகம் [captcha](https://github.com/anydb-run/api/tree/main/captcha) இல் உள்ளது; ஒப்பீட்டு அளவுகோல்களுக்கு முக்கிய நூலக ஆவணத்தில் உள்ள செயல்திறன் மதிப்பீட்டுப் பகுதியைப் பார்க்கவும்.
+ApWoN7zEQ8LUiQJViX-Ssg # இயக்கும் முறை
+3SzU1XO4OTgPn7_WoNwR0g Native மற்றும் Wasm-GC முனை-முனை அளவீட்டுச் சோதனைகளை இயக்குதல்:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g MoonBit மற்றும் Rust முனை-முனை ஒப்பீட்டு அளவீட்டை இயக்கி முடிவுகளை உருவாக்குதல்:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ மாதிரி எடுத்தல் மற்றும் எதிர்குறியாக்கக் கருவிகளைப் பயன்படுத்தி hotspot சார்புகளைப் பகுப்பாய்வு செய்தல்:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # மதிப்பீட்டுப் பிரிவுகள்
+FDUkEF7jmI2IirrWjtqURg முழு உருவாக்கச் சவால்: வடிவமைப்புத் திட்டமிடல், வானொளி இடைச்சேர்க்கை, துகள் விளக்கம் மற்றும் WebP அனிமேஷன் குறியாக்கம் ஆகியவற்றை உள்ளடக்கிய மொத்த நேரம்
+o-dC97nW3nuoaKv7GKYByg துகள் விளக்கம் மட்டும்: `targets` வடிவமைப்பு மற்றும் ஒவ்வொரு காட்சித் துண்டின் துகள்-பின்னணி ஒருங்கிணைப்புக்கு ஆகும் நேரத்தைத் தனித்துப் புள்ளிவிவரப்படுத்துதல்
+ZC-WwRMnefYVwNnyHnB8zQ இலக்கு வருவிப்பு மட்டும்: BLAKE3 மற்றும் WyRand ஆகியவற்றால் ஆயத்தொலைவுகளை உருவாக்குவதற்கு ஆகும் நேரத்தை மதிப்பிடுதல்
+XA7yRGsMTD4OBRt0m_e7fQ கிளிக் சரிபார்ப்பு: சேமிப்பு நுகர்வு மற்றும் வட்டப்பகுதி மோதல் சரிபார்ப்புக்கு ஆகும் நேரத்தை மதிப்பிடுதல்
+@README.md/te/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw ప్రకాశ కణాల క్లిక్ క్యాప్చా జనరేషన్, కణ రెండరింగ్, WebP యానిమేషన్ ఎన్‌కోడింగ్ మరియు క్లిక్ ధృవీకరణలకు సంబంధించిన ఎండ్-టు-ఎండ్ పనితీరు బెంచ్‌మార్క్ సూట్.
+MUwv2F0LMFpXJ6XRKCmCUw ప్రధాన లైబ్రరీ [captcha](https://github.com/anydb-run/api/tree/main/captcha)లో ఉంది; పోలిక సూచికల కోసం ప్రధాన లైబ్రరీ డాక్యుమెంటేషన్‌లోని పనితీరు మూల్యాంకన అధ్యాయాన్ని చూడండి.
+ApWoN7zEQ8LUiQJViX-Ssg # నిర్వహణ విధానం
+3SzU1XO4OTgPn7_WoNwR0g Native మరియు Wasm-GC ఎండ్-టు-ఎండ్ బెంచ్‌మార్క్ పరీక్షలను నిర్వహించడం:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g MoonBit మరియు Rust ఎండ్-టు-ఎండ్ పోలిక బెంచ్‌మార్క్‌లను నిర్వహించి ఫలితాలను రూపొందించడం:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ హాట్‌స్పాట్ ఫంక్షన్‌లను విశ్లేషించడానికి సాంప్లింగ్ మరియు డీఅసెంబ్లీ సాధనాలను ఉపయోగించడం:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # మూల్యాంకన అంశాలు
+FDUkEF7jmI2IirrWjtqURg పూర్తి సవాలు జనరేషన్: లేఅవుట్ ప్లానింగ్, ఆకాశ-కాంతి ఇంటర్‌పొలేషన్, కణ రెండరింగ్ మరియు WebP యానిమేషన్ ఎన్‌కోడింగ్‌లను కలిపిన మొత్తం సమయం
+o-dC97nW3nuoaKv7GKYByg కేవలం కణ రెండరింగ్: `targets` లేఅవుట్, ప్రతి ఫ్రేమ్‌లోని కణాలు మరియు నేపథ్య సంయోజనానికి పట్టే సమయాన్ని వేరుచేసి గణించడం
+ZC-WwRMnefYVwNnyHnB8zQ కేవలం లక్ష్య నిర్ధారణ: ప్రత్యేకంగా BLAKE3 మరియు WyRand కోఆర్డినేట్ వ్యుత్పత్తికి పట్టే సమయాన్ని మూల్యాంకనం చేయడం
+XA7yRGsMTD4OBRt0m_e7fQ క్లిక్ ధృవీకరణ: నిల్వ వినియోగం మరియు వృత్త-ప్రాంత హిట్ ధృవీకరణకు పట్టే సమయాన్ని మూల్యాంకనం చేయడం
+@README.md/tg/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw Маҷмӯи меъёрҳои саросарӣ барои арзёбии самаранокии тавлиди каптчаро бо интихоби зарраҳои равшан, рендеринги зарраҳо, рамзгузории аниматсияи WebP ва санҷиши кликҳо.
+MUwv2F0LMFpXJ6XRKCmCUw Китобхонаи асосӣ дар [captcha](https://github.com/anydb-run/api/tree/main/captcha) ҷойгир аст; нишондиҳандаҳои муқоисавиро дар фасли арзёбии самаранокии ҳуҷҷатҳои китобхонаи асосӣ бинед.
+ApWoN7zEQ8LUiQJViX-Ssg # Тарзи иҷро
+3SzU1XO4OTgPn7_WoNwR0g Иҷрои санҷишҳои меъёрии саросарии Native ва Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g Иҷрои санҷишҳои меъёрии муқоисавии саросарии MoonBit ва Rust ва тавлиди натиҷаҳо:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Истифодаи абзорҳои намунабардорӣ ва декодсозии ассемблер барои таҳлили функсияҳои серистеъмол:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Бандҳои арзёбӣ
+FDUkEF7jmI2IirrWjtqURg Тавлиди пурраи чалланҷ: вақти умумии иҷрои тарҳрезии ҷойгиркунӣ, интерполятсияи рӯшноии фазоӣ, рендеринги зарраҳо ва рамзгузории аниматсияи WebP
+o-dC97nW3nuoaKv7GKYByg Фақат рендеринги зарраҳо: ҷудо кардани омори вақти тарҳрезии `targets` ва вақти комбинатсияи зарраҳо ва замина дар ҳар кадр
+ZC-WwRMnefYVwNnyHnB8zQ Фақат ҳосил кардани ҳадаф: арзёбии вақти ҳосил кардани координатаҳо бо BLAKE3 ва WyRand
+XA7yRGsMTD4OBRt0m_e7fQ Санҷиши клик: арзёбии истеъмоли хотира ва вақти санҷиши мувофиқат ба доираи ҳадаф
+@README.md/th/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw ชุดเครื่องมือวัดประสิทธิภาพแบบครบวงจรสำหรับการสร้าง CAPTCHA อนุภาคแสงแบบคลิก การเรนเดอร์อนุภาค การเข้ารหัสแอนิเมชัน WebP และการตรวจสอบการคลิก
+MUwv2F0LMFpXJ6XRKCmCUw ไลบรารีหลักอยู่ที่ [captcha](https://github.com/anydb-run/api/tree/main/captcha) ตัวชี้วัดเปรียบเทียบดูในบทประเมินประสิทธิภาพของเอกสารไลบรารีหลัก
+ApWoN7zEQ8LUiQJViX-Ssg # วิธีการรัน
+3SzU1XO4OTgPn7_WoNwR0g รันการทดสอบประสิทธิภาพแบบครบวงจร Native และ Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g รันการทดสอบเปรียบเทียบประสิทธิภาพแบบครบวงจร MoonBit กับ Rust และสร้างผลลัพธ์:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ ใช้เครื่องมือเก็บตัวอย่างและถอดรหัสกลับเพื่อวิเคราะห์ฟังก์ชันที่ใช้งานหนัก:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # รายการที่ประเมิน
+FDUkEF7jmI2IirrWjtqURg การสร้างแบบสมบูรณ์: รวมเวลาทั้งหมดที่ครอบคลุมการวางแผนเลย์เอาต์ การประมาณค่ากลางของแสงท้องฟ้า การเรนเดอร์อนุภาค และการเข้ารหัสแอนิเมชัน WebP
+o-dC97nW3nuoaKv7GKYByg เฉพาะการเรนเดอร์อนุภาค: แยกสถิติเวลาที่ใช้ในการวางเลย์เอาต์ `targets` และการรวมอนุภาคกับพื้นหลังในแต่ละเฟรม
+ZC-WwRMnefYVwNnyHnB8zQ เฉพาะการคำนวณเป้าหมาย: ประเมินเวลาที่ใช้ในการสร้างพิกัดด้วย BLAKE3 และ WyRand เพียงอย่างเดียว
+XA7yRGsMTD4OBRt0m_e7fQ การตรวจสอบการคลิก: ประเมินเวลาที่ใช้ในการใช้หน่วยความจำและการตรวจสอบโดเมนวงกลม
+@README.md/tl/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw Isang end-to-end performance benchmark suite para sa pagbuo ng CAPTCHA gamit ang kumikinang na particle sa pamamagitan ng pag-click, particle rendering, WebP animation encoding, at pag-verify ng click.
+MUwv2F0LMFpXJ6XRKCmCUw Nasa [captcha](https://github.com/anydb-run/api/tree/main/captcha) ang pangunahing library; tingnan ang seksyon ng performance evaluation sa dokumentasyon ng pangunahing library para sa mga panukat na panghahambing.
+ApWoN7zEQ8LUiQJViX-Ssg # Paraan ng pagpapatakbo
+3SzU1XO4OTgPn7_WoNwR0g Patakbuhin ang end-to-end benchmark test para sa Native at Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g Patakbuhin ang end-to-end comparison benchmark para sa MoonBit at Rust at i-generate ang mga resulta:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Gamitin ang mga tool para sa sampling at disassembly upang suriin ang mga hot function:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Mga item sa pagsusuri
+FDUkEF7jmI2IirrWjtqURg Buong proseso ng pagbuo ng challenge: kabuuang oras na kinakailangan para sa layout planning, skylight interpolation, particle rendering, at WebP animation encoding
+o-dC97nW3nuoaKv7GKYByg Particle rendering lamang: hiwalay na pagtatala ng oras para sa `targets` layout at sa pagsasama ng particle at background sa bawat frame
+ZC-WwRMnefYVwNnyHnB8zQ Pagkuha ng target lamang: pagsusuri sa oras na kinakailangan para sa pagbuo ng coordinate gamit ang purong BLAKE3 at WyRand
+XA7yRGsMTD4OBRt0m_e7fQ Pag-verify ng click: pagsusuri sa pagkonsumo ng storage at oras na kinakailangan para sa pag-verify ng pagtugma sa bilog na domain
+@README.md/tr/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw İşık parçacığı tabanlı tıklama CAPTCHA oluşturma, parçacık işleme, WebP animasyon kodlama ve tıklama doğrulama için uçtan uca performans kıyaslama seti.
+MUwv2F0LMFpXJ6XRKCmCUw Çekirdek kütüphane [captcha](https://github.com/anydb-run/api/tree/main/captcha) konumundadır; karşılaştırma metrikleri için çekirdek kütüphane belgelerindeki performans değerlendirme bölümüne bakın.
+ApWoN7zEQ8LUiQJViX-Ssg # Çalıştırma Yöntemleri
+3SzU1XO4OTgPn7_WoNwR0g Native ve Wasm-GC uçtan uca kıyaslama testlerini çalıştırma:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g MoonBit ve Rust uçtan uca karşılaştırmalı kıyaslama testlerini çalıştırma ve sonuçları oluşturma:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Yoğun kullanılan fonksiyonları analiz etmek için örnekleme ve ters derleme araçlarını kullanma:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Değerlendirme Başlıkları
+FDUkEF7jmI2IirrWjtqURg Challenge tam oluşturma: Düzen planlaması, gökyüzü ışığı enterpolasyonu, parçacık işleme ve WebP animasyon kodlamayı kapsayan toplam süre
+o-dC97nW3nuoaKv7GKYByg Yalnızca parçacık işleme: `targets` düzeni ile kare başına parçacık ve arka plan kompozitleme sürelerinin ayrı istatistikleri
+ZC-WwRMnefYVwNnyHnB8zQ Yalnızca hedef türetme: Saf BLAKE3 ve WyRand koordinat türetme sürelerinin değerlendirilmesi
+XA7yRGsMTD4OBRt0m_e7fQ Tıklama doğrulaması: Depolama tüketimi ile dairesel alan isabet doğrulama sürelerinin değerlendirilmesi
+@README.md/tt/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw Яктылык кисәкчекләре нигезендә басма капча (captcha) булдыру, кисәкчекләрне рендерлау, WebP анимациясен кодлау һәм басуны тикшерү очтан-очка җитештерүчәнлек үлчәү комплекты.
+MUwv2F0LMFpXJ6XRKCmCUw Төп китапханә [captcha](https://github.com/anydb-run/api/tree/main/captcha) каталогында урнашкан; чагыштыру күрсәткечләрен төп китапханә документациясенең җитештерүчәнлекне бәяләү бүлегеннән карагыз.
+ApWoN7zEQ8LUiQJViX-Ssg # Эшләтү ысулы
+3SzU1XO4OTgPn7_WoNwR0g Native һәм Wasm-GC очтан-очка үлчәү сынауларын эшләтү:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g MoonBit һәм Rust очтан-очка чагыштыру үлчәүләрен эшләтеп нәтиҗәләрне булдыру:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Җыелма алу һәм дизассемблер кораллары ярдәмендә актив функцияләрне анализлау:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Бәяләү пунктлары
+FDUkEF7jmI2IirrWjtqURg Бөтенләй булдыру: урнаштыруны планлаштыру, асман яктысы интерполяциясе, кисәкчекләрне рендерлау һәм WebP анимациясен кодлау өчен гомуми вакытны үз эченә ала
+o-dC97nW3nuoaKv7GKYByg Кисәкчекләрне рендерлау гына: `targets` урнаштыруын һәм һәр кадрдагы кисәкчекләрне һәм фонны синтезлау вакытын аерым исәпләү
+ZC-WwRMnefYVwNnyHnB8zQ Максат координаталарын чыгару гына: чиста BLAKE3 һәм WyRand координаталарын чыгару вакытын бәяләү
+XA7yRGsMTD4OBRt0m_e7fQ Басуны тикшерү: саклау ресурслары куллануын һәм түгәрәк өлкәдә табылуны тикшерү вакытын бәяләү
+@README.md/ug/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw يورۇقلۇق زەررىچىلىرىگە ئاساسلانغان تاللاش كاپتچاسى ياراتىش، زەررىچە رەسىمگە ئېلىش، WebP ئانىماتسىيەسىنى كودلاش ۋە چېكىپ تەكشۈرۈشنى ئۆز ئىچىگە ئالغان ئۇچتىن-ئۇچقا ئىقتىدار ئۆلچەملىك توپلىمى.
+MUwv2F0LMFpXJ6XRKCmCUw ئاساسلىق كۇتۇپخانا [captcha](https://github.com/anydb-run/api/tree/main/captcha) دا، سېلىشتۇرۇش كۆرسەتكۈچلىرىنى ئاساسلىق كۇتۇپخانا ھۆججىتىدىكى ئىقتىدار باھالاش بۆلۈمىدىن كۆرۈڭ.
+ApWoN7zEQ8LUiQJViX-Ssg # ئىجرا قىلىش ئۇسۇلى
+3SzU1XO4OTgPn7_WoNwR0g Native ۋە Wasm-GC نىڭ ئۇچتىن-ئۇچقا ئىقتىدار سىنىقىنى ئىجرا قىلىش:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g MoonBit ۋە Rust نىڭ ئۇچتىن-ئۇچقا سېلىشتۇرۇش سىنىقىنى ئىجرا قىلىپ نەتىجىلەرنى ھاسىل قىلىش:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ ئەۋرىشكە ئېلىش ۋە قايتا ئاسمىلاش قوراللىرى بىلەن نۇقتىلىق فۇنكسىيەلەرنى تەھلىل قىلىش:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # باھالاش تۈرلىرى
+FDUkEF7jmI2IirrWjtqURg تولۇق ياراتىش سىنىقى: لايىھە پىلانلاش، ئاسمان يورۇقلۇقىنى ئىنتېرپولاتسىيە قىلىش، زەررىچە رەسىمگە ئېلىش ۋە WebP ئانىماتسىيەسىنى كودلاشنى ئۆز ئىچىگە ئالغان ئومۇمىي سەرپ قىلىنغان ۋاقىت
+o-dC97nW3nuoaKv7GKYByg پەقەت زەررىچە رەسىمگە ئېلىش: `targets` لايىھەسى ۋە ھەر بىر كادردىكى زەررىچە بىلەن ئارقا كۆرۈنۈشنى بىرلەشتۈرۈشكە كېتىدىغان ۋاقىتنى ئايرىپ ھېسابلاش
+ZC-WwRMnefYVwNnyHnB8zQ پەقەت نىشان ھاسىل قىلىش: ساپ BLAKE3 ۋە WyRand ئارقىلىق كوئوردىناتا ھاسىل قىلىشقا كېتىدىغان ۋاقىتنى باھالاش
+XA7yRGsMTD4OBRt0m_e7fQ چەكىپ تەكشۈرۈش: ساقلاش سەرپىياتى ۋە ئاي دائىرىسىگە توغرا كېلىشنى تەكشۈرۈشكە كېتىدىغان ۋاقىتنى باھالاش
+@README.md/uk/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw Енд-ту-енд бенчмарк-комплекс продуктивності для генерації капчі з вибором світлових частинок, рендерингу частинок, кодування анімацій WebP та перевірки натискань.
+MUwv2F0LMFpXJ6XRKCmCUw Основна бібліотека розташована за адресою [captcha](https://github.com/anydb-run/api/tree/main/captcha); показники для порівняння наведено в розділі оцінювання продуктивності документації основної бібліотеки.
+ApWoN7zEQ8LUiQJViX-Ssg # Спосіб запуску
+3SzU1XO4OTgPn7_WoNwR0g Запуск енд-ту-енд бенчмарків Native та Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g Запуск енд-ту-енд порівняльного бенчмарку MoonBit і Rust та генерація результатів:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Аналіз гарячих функцій за допомогою інструментів вибірки та дизасемблювання:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Об'єкти оцінювання
+FDUkEF7jmI2IirrWjtqURg Повна генерація завдання: загальний час, що охоплює планування макета, інтерполяцію неба, рендеринг частинок і кодування анімації WebP
+o-dC97nW3nuoaKv7GKYByg Тільки рендеринг частинок: окреме вимірювання часу макету `targets`, а також складання частинок і фону для кожного кадру
+ZC-WwRMnefYVwNnyHnB8zQ Тільки виведення координат: оцінка часу виведення координат за допомогою чистого BLAKE3 і WyRand
+XA7yRGsMTD4OBRt0m_e7fQ Перевірка натискання: оцінка споживання пам'яті та часу перевірки влучання в кругову область
+@README.md/ur/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw روشنی کے ذرات پر مبنی کلک کیپچا تیار کرنے، ذرات کی رینڈرنگ، WebP اینیمیشن کوڈنگ اور کلک تصدیق کے لیے سر تا سر کارکردگی بنچ مارکنگ سوٹ۔
+MUwv2F0LMFpXJ6XRKCmCUw مرکزی لائبریری [captcha](https://github.com/anydb-run/api/tree/main/captcha) میں موجود ہے؛ تقابلی پیمانے کے لیے مرکزی لائبریری کی دستاویزات میں کارکردگی جائزے کا باب دیکھیں۔
+ApWoN7zEQ8LUiQJViX-Ssg # چلانے کا طریقہ
+3SzU1XO4OTgPn7_WoNwR0g Native اور Wasm-GC کے سر تا سر بنچ مارک ٹیسٹ چلائیں:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g MoonBit اور Rust کے سر تا سر تقابلی بنچ مارک چلا کر نتائج تیار کریں:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ سامپلنگ اور ڈی اسیمبلر ٹولز کے ذریعے ہاٹ اسپاٹ فنکشنز کا تجزیہ کریں:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # جائزے کے پیمانے
+FDUkEF7jmI2IirrWjtqURg مکمل تیاری کا چیلنج: لی آؤٹ پلاننگ، آسمانی روشنی کی انٹرپولیشن، ذرات کی رینڈرنگ اور WebP اینیمیشن کوڈنگ کے مجموعی وقت کو شامل کرتا ہے
+o-dC97nW3nuoaKv7GKYByg صرف ذرات کی رینڈرنگ: `targets` لی آؤٹ، ہر فریم کے ذرات اور پس منظر کی کمپوزٹنگ کے وقت کا الگ سے شمار
+ZC-WwRMnefYVwNnyHnB8zQ صرف ہدفی کوآرڈینیٹس کا اخذ: خالص BLAKE3 اور WyRand سے کوآرڈینیٹس اخذ کرنے کے وقت کا جائزہ
+XA7yRGsMTD4OBRt0m_e7fQ کلک تصدیق: اسٹوریج استعمال اور دائرے میں میچ کی تصدیق کے وقت کا جائزہ
+@README.md/uz/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw Yorug'lik zarrachali bosib tanlash CAPTCHA yaratish, zarrachalarni renderlash, WebP animatsiya kodlash hamda bosishni tekshirishni qamrab olgan boshidan oxirigacha unumdorlik mezonlari to'plami.
+MUwv2F0LMFpXJ6XRKCmCUw Asosiy kutubxona [captcha](https://github.com/anydb-run/api/tree/main/captcha) manzilida joylashgan; taqqoslash ko'rsatkichlari asosiy kutubxona hujjatlaridagi unumdorlikni baholash bo'limida keltirilgan.
+ApWoN7zEQ8LUiQJViX-Ssg # Ishga tushirish usuli
+3SzU1XO4OTgPn7_WoNwR0g Native va Wasm-GC boshidan oxirigacha mezon testlarini ishga tushirish:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g MoonBit va Rust boshidan oxirigacha taqqoslash mezonlarini ishga tushirib natijalarni shakllantirish:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Samplash va disasmblash vositalaridan foydalanib faol funksiyalarni tahlil qilish:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Baholash yo'nalishlari
+FDUkEF7jmI2IirrWjtqURg Sinov to'liq generatsiyasi: joylashuvni rejalash, tabiiy yorug'lik interpolatsiyasi, zarrachalarni renderlash va WebP animatsiya kodlashga ketgan umumiy vaqt
+o-dC97nW3nuoaKv7GKYByg Faqat zarrachalarni renderlash: `targets` joylashuvi hamda har bir kadrda zarrachalar va fon sinteziga ketgan vaqtni ajratib hisobga olish
+ZC-WwRMnefYVwNnyHnB8zQ Faqat nishon koordinatalarini chiqarish: sof BLAKE3 va WyRand orqali koordinatalarni hosil qilishga ketgan vaqtni baholash
+XA7yRGsMTD4OBRt0m_e7fQ Bosishni tekshirish: saqlash xarajatlari va doiraviy soha mosligini tasdiqlashga ketgan vaqtni baholash
+@README.md/vi/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw Bộ công cụ đo hiệu năng đầu cuối cho tạo mã xác nhấp chọn hạt ánh sáng, kết xuất hạt, mã hóa hoạt ảnh WebP và xác minh nhấp chuột.
+MUwv2F0LMFpXJ6XRKCmCUw Thư viện cốt lõi nằm tại [captcha](https://github.com/anydb-run/api/tree/main/captcha), chỉ số so sánh xem trong phần đánh giá hiệu năng của tài liệu thư viện cốt lõi.
+ApWoN7zEQ8LUiQJViX-Ssg # Cách chạy
+3SzU1XO4OTgPn7_WoNwR0g Chạy bài kiểm tra hiệu năng đầu cuối Native và Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g Chạy bài kiểm tra so sánh đầu cuối MoonBit và Rust rồi tạo kết quả:
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ Sử dụng công cụ lấy mẫu và dịch ngược để phân tích các hàm nóng:
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Hạng mục đánh giá
+FDUkEF7jmI2IirrWjtqURg Tạo thử thách hoàn chỉnh: tổng thời gian bao gồm lập kế hoạch bố cục, nội suy ánh sáng môi trường, kết xuất hạt và mã hóa hoạt ảnh WebP
+o-dC97nW3nuoaKv7GKYByg Chỉ kết xuất hạt: thống kê riêng thời gian bố cục `targets` và tổng hợp hạt cùng nền ở mỗi khung hình
+ZC-WwRMnefYVwNnyHnB8zQ Chỉ suy luận mục tiêu: đánh giá thời gian suy ra tọa độ thuần bằng BLAKE3 và WyRand
+XA7yRGsMTD4OBRt0m_e7fQ Xác minh nhấp chuột: đánh giá thời gian tiêu thụ lưu trữ và kiểm tra khớp vùng tròn
+@README.md/zh-TW/KAwR3xvaQ45HrDA9URPuuw
+PBegi1ZlKnqEDHGAX9JWIg # captcha/bench
+zlinog4jIPuu8JWdHb_8uw 流光粒子點選驗證碼生成、粒子渲染、WebP 動畫編碼及點擊核驗端到端效能基準套件。
+MUwv2F0LMFpXJ6XRKCmCUw 核心函式庫位於 [captcha](https://github.com/anydb-run/api/tree/main/captcha)，對比指標請參閱核心函式庫文件中的效能評測章節。
+ApWoN7zEQ8LUiQJViX-Ssg # 運行方式
+3SzU1XO4OTgPn7_WoNwR0g 運行 Native 與 Wasm-GC 端到端基準測試：
+84MNbPqybBXcVFq6tDEmOA ```bash
+NqnAHuC1QxZcfuXsimOMjw ./native.release.js captcha/bench
+IvOUKgx9Mot269D54L5v-w ./wasm.gc.release.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IcUkS4Ibhvp7xO24_jNv8g 運行 MoonBit 與 Rust 端到端對比基準並產生結果：
+84MNbPqybBXcVFq6tDEmOA ```bash
+qoNybWnvkvWhKJ2XfLqLLQ bun ./captcha/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RS7XVRIOZibimgCa1XgjKQ 使用採樣與反組譯工具分析熱點函式：
+84MNbPqybBXcVFq6tDEmOA ```bash
+sXwAkkE9g-mrA-83vzLCuw ./tool/prof.js captcha/bench
+DnczU3IGQw3MnNq7mTm6tw ./tool/wat.js captcha/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # 評測項目
+FDUkEF7jmI2IirrWjtqURg 挑戰完整生成：涵蓋佈局規劃、天光插值、粒子渲染及 WebP 動畫編碼的總耗時
+o-dC97nW3nuoaKv7GKYByg 僅粒子渲染：隔離統計 `targets` 佈局與每幀粒子及背景合成耗時
+ZC-WwRMnefYVwNnyHnB8zQ 僅目標推導：評估純 BLAKE3 與 WyRand 座標衍生耗時
+XA7yRGsMTD4OBRt0m_e7fQ 點擊校驗：評估儲存消費與圓域命中核驗耗時

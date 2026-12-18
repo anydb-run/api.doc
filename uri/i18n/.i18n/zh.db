@@ -1,0 +1,72 @@
+$r_M2C1oQcGsGtOhXAkZl1Q
+5xr8wbMZ2uk-xMoHVChDyw # uri
+D7sohGcq3ZBtMNs3qsldcA 纯 MoonBit 实现的通用 RFC 3986 连接串解析与百分号编解码库，依赖 [buf](https://atomgit.com/anydb/api/tree/main/buf)，同时支持 Native、Wasm-GC、Wasm 与 JS 目标。
+Lz3CnMi-xnEw5br3boEBRQ 支持主机端口解析、IPv6 方括号地址、逗号分隔多主机列表、只填密码的认证段、多字节 UTF-8 安全百分号解码，以及查询参数快捷读取。
+TavC9qa-0VxLnyqVAHBTug # 使用示例
+5ShwIt-qYNgEi1LgxqVB8A 在 `moon.pkg` 中引入：
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+MA9873z750w9fOd-YPh33g "anydb/api/uri",
+j9puHgaNvpb1sY_XsgqlVw ```
+gp61P1TltbEtg3HoGFm7ig 解析连接串与提取主机、查询参数：
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+mXnRr2VVe9EvrZL6Ls7uag // 解析含用户密码、多主机与查询参数的连接串
+A6SPvT-sZjORjJgZpPEBNA let u = @uri.Uri::parse(
+2NBq8CZFif-Fu1pIsKyc0w "postgres://alice:p%2Bw@db1.internal:5433,db2.internal/app?sslmode=require&connect_timeout=5",
+P3iGhyPo0hNO-9o8_DiXzQ let primary_host = u.host()
+CZIm7aIllOPgzZoLz5W6Lg let primary_port = u.port(default=5432)
+6wB503NnbdvI0cvSNS7WsQ let sslmode = u.query_get("sslmode")
+JMAbilVMWJWXw_Paahp2cQ let timeout = u.query_int("connect_timeout")
+2phZTh5xotoDZZWuOYGe9Q // 单独解析主机端口（支持 IPv6 方括号与默认端口）
+Dz2o93E0Sn07HetgygiiBw let hp = @uri.HostPort::parse("[::1]:6380", default_port=6379)
+j9puHgaNvpb1sY_XsgqlVw ```
+9x1IXidMgdBJUDuu_vl4UQ # 设计与优化
+eFlFqD-Tw4PZcrq86Q8z5Q `percent_decode` 在不含转义字符时直接切片返回，零额外字节分配
+IMFmJpElncHL8a1Iq9wPLQ 含有 `%XX` 转义时先按字节写入 `ByteBuf` 再统一按 UTF-8 解码，确保中文与多字节字符不乱码，并校验截断与非法 UTF-8 序列
+3uJnkkzQQUYxZpsHjv3EBQ 查询串在 `query_get` 中将加号按空格解码，路径与认证密码中的加号保留原字符（常见于 Base64 密钥）
+W5RoG9RiPq57Km0_NDO9cQ # 接口说明
+29UyUxD4a2E5BSwocIJbpA # 主机与连接串类型
+KtppsUR_kAnffq0fOpAJNg `HostPort::parse(raw, default_port?)`：解析主机与端口字符串，校验端口区间并支持 IPv6
+Q6tYyoxvCteaNGCgw8UYeQ `Uri::parse(raw)`：解析完整 URI，输出小写的 `scheme`、可选的 `username`/`password`、`hosts` 列表、`path`、`query` 键值列表与 `fragment`
+m7KXMvYixNVCIn5eXCF9_g `Uri::host()` / `Uri::port(default~)`：获取首个主机及带默认回退的端口
+WxZLH-bbSFXq6qtlRljJFw `Uri::query_get(key)` / `Uri::query_all(key)` / `Uri::query_int(key)` / `Uri::query_bool(key)`：读取单值、多值、整数与布尔查询参数
+d5BKS95fUtAmez2LMoCldg # 百分号编解码与错误
+J-W3Fui0eNg0J5rsBY-Q7g `percent_decode(s, plus_as_space?)` / `percent_encode(s)`：UTF-8 安全的 RFC 3986 编解码
+gPZd9HlhF2JNzRR7fCoDPg `UriError`：包含 `InvalidUri`、`InvalidHostPort` 与 `InvalidPercentEncoding`，提供 `message()` 方法
+lehHx5tmdsCyvSu2TR8TXw 源码与测试见 [uri](https://atomgit.com/anydb/api/tree/main/uri)。
+@README.md/en/r_M2C1oQcGsGtOhXAkZl1Q
+5xr8wbMZ2uk-xMoHVChDyw # uri
+D7sohGcq3ZBtMNs3qsldcA A general-purpose RFC 3986 connection string parser and percent-encoding/decoding library implemented entirely in MoonBit, depending on [buf](https://atomgit.com/anydb/api/tree/main/buf), with support for Native, Wasm-GC, Wasm, and JS targets.
+Lz3CnMi-xnEw5br3boEBRQ Supports host-port parsing, IPv6 bracketed addresses, comma-separated multi-host lists, authentication segments with only a password, multi-byte UTF-8-safe percent decoding, and quick access to query parameters.
+TavC9qa-0VxLnyqVAHBTug # Usage Example
+5ShwIt-qYNgEi1LgxqVB8A Import in `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+MA9873z750w9fOd-YPh33g "anydb/api/uri",
+j9puHgaNvpb1sY_XsgqlVw ```
+gp61P1TltbEtg3HoGFm7ig Parse a connection string and extract the host and query parameters:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+mXnRr2VVe9EvrZL6Ls7uag // Parse a connection string containing user, password, multiple hosts, and query parameters
+A6SPvT-sZjORjJgZpPEBNA let u = @uri.Uri::parse(
+2NBq8CZFif-Fu1pIsKyc0w "postgres://alice:p%2Bw@db1.internal:5433,db2.internal/app?sslmode=require&connect_timeout=5",
+P3iGhyPo0hNO-9o8_DiXzQ let primary_host = u.host()
+CZIm7aIllOPgzZoLz5W6Lg let primary_port = u.port(default=5432)
+6wB503NnbdvI0cvSNS7WsQ let sslmode = u.query_get("sslmode")
+JMAbilVMWJWXw_Paahp2cQ let timeout = u.query_int("connect_timeout")
+2phZTh5xotoDZZWuOYGe9Q // Parse host and port only (supports IPv6 brackets and default ports)
+Dz2o93E0Sn07HetgygiiBw let hp = @uri.HostPort::parse("[::1]:6380", default_port=6379)
+j9puHgaNvpb1sY_XsgqlVw ```
+9x1IXidMgdBJUDuu_vl4UQ # Design and Optimization
+eFlFqD-Tw4PZcrq86Q8z5Q `percent_decode` returns a direct slice when no escape characters are present, with zero extra byte allocation
+IMFmJpElncHL8a1Iq9wPLQ When `%XX` escapes are present, data is first written byte-by-byte into a `ByteBuf`, then uniformly decoded as UTF-8 to prevent garbling of Chinese and multi-byte characters, while also validating against truncation and invalid UTF-8 sequences
+3uJnkkzQQUYxZpsHjv3EBQ In query strings, `query_get` decodes plus signs as spaces; plus signs in paths and authentication passwords are preserved as-is (common in Base64 keys)
+W5RoG9RiPq57Km0_NDO9cQ # API Reference
+29UyUxD4a2E5BSwocIJbpA # Host and Connection String Types
+KtppsUR_kAnffq0fOpAJNg `HostPort::parse(raw, default_port?)`: Parses a host and port string, validates the port range, and supports IPv6
+Q6tYyoxvCteaNGCgw8UYeQ `Uri::parse(raw)` parses a complete URI and returns the lowercase `scheme`, optional `username`/`password`, a list of `hosts`, `path`, a list of `query` key-value pairs, and `fragment`.
+m7KXMvYixNVCIn5eXCF9_g `Uri::host()` / `Uri::port(default~)`: Gets the first host and the port with a default fallback
+WxZLH-bbSFXq6qtlRljJFw `Uri::query_get(key)` / `Uri::query_all(key)` / `Uri::query_int(key)` / `Uri::query_bool(key)`: Reads single-value, multi-value, integer, and boolean query parameters
+d5BKS95fUtAmez2LMoCldg # Percent Encoding/Decoding and Errors
+J-W3Fui0eNg0J5rsBY-Q7g `percent_decode(s, plus_as_space?)` / `percent_encode(s)`: UTF-8-safe RFC 3986 encoding and decoding
+gPZd9HlhF2JNzRR7fCoDPg `UriError`: Includes `InvalidUri`, `InvalidHostPort`, and `InvalidPercentEncoding`, and provides a `message()` method
+lehHx5tmdsCyvSu2TR8TXw See [uri](https://atomgit.com/anydb/api/tree/main/uri) for the source code and tests.

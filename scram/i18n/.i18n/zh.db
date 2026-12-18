@@ -1,0 +1,74 @@
+$7MjyIvdh9EdesPITibsp5Q
+Zn4nTDLT_BcaARC2_t7VDw # scram
+v1pqZkI6B6hpt54O02b85g 纯 MoonBit 实现的 RFC 5802 / RFC 7677 SCRAM-SHA-256 认证状态机，依赖 [crypto](https://github.com/anydb-run/api/tree/main/crypto) 与 [lru](https://github.com/anydb-run/api/tree/main/lru)，同时支持 Native、Wasm-GC、Wasm 与 JS 目标。
+SMC97g6Sr5LZV3GWoJM3RA 以类型状态机在编译期约束握手调用顺序，并通过可选的盐析密钥缓存避免高频短连接重连时重复执行 PBKDF2 迭代计算。
+TavC9qa-0VxLnyqVAHBTug # 使用示例
+5ShwIt-qYNgEi1LgxqVB8A 在 `moon.pkg` 中引入：
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+8-bnSrwiOMDzoh4oC0Jmhg "anydb/api/scram",
+j9puHgaNvpb1sY_XsgqlVw ```
+qwffpC7dPg3_YJBmd1w21Q 使用类型状态机完成 SCRAM-SHA-256 双向认证：
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+YYOIndXXEKQr1v7NluheSQ // 可选：跨连接复用 PBKDF2 派生结果，降低重连 CPU 开销
+sFjV8Yyt-VzqpN2AyynlsA let cache = @scram.SaltedCache(capacity=32)
+Jzx5Emf2c1xjZqPKWNNjQQ // 初始化握手，生成客户端首条消息并进入 WaitServerFirst 状态
+Q8P3BAByt_n6nf1TzDEcSg let (st1, client_first) = @scram.start("pencil", username="user")
+idHKoD3EipoKa4u2t5Nflw // 校验服务端首条消息、派生密钥并生成客户端终条消息
+OXTqNoAquiMUSpxW2D_mrQ let (st2, client_final) = st1.step(server_first, cache=cache)
+La6WKJnbrhf0DhwRqP7mWg // 常量时间校验服务端签名
+fw8mhny4pebCImjogzC5tQ let verified = st2.verify(server_final)
+rIyYrm0axaTGwfc3jNo67g let _ = (client_first, client_final, verified)
+j9puHgaNvpb1sY_XsgqlVw ```
+MPXR9C-77OizAcMHDYlmRQ # 安全与优化
+sb_d75Noob8GX_Z27bCbTw 类型状态机 `WaitServerFirst -> WaitServerFinal` 在编译期约束 `step` 与 `verify` 调用顺序
+rh1LK0yb462Movs6l7RaJQ `sasl_escape` 按标准对用户名中的等号与逗号转义，无特殊字符时不产生额外分配
+d8fI2fo7YRoSFUI9_tEWWw 校验服务端随机串前缀扩展长度与最大迭代次数上限，防止服务端诱导过量计算或降级
+4VMr8Y7urXmh-1yGsm5syw 构造待签名报文时仅执行一次 UTF-8 编码，并使用常量时间字节比较核对服务端签名
+W5RoG9RiPq57Km0_NDO9cQ # 接口说明
+Y5vAtpzVXfbeoQhkhNvFfg # 状态机与缓存
+jZW1zBtARVHJv8GxCJ1I9A `start(password, username?, nonce?)`：初始化握手并返回 `(WaitServerFirst, client_first_message)`
+M-e3yHYawlbZlDVVATeEpw `WaitServerFirst::step(server_first, max_iterations?, cache?)`：解析服务端盐值与迭代数并返回 `(WaitServerFinal, client_final_message)`
+KakKsfAd9U1HmhFmZcGlsw `WaitServerFinal::verify(server_final)`：核对服务端 `v=` 签名，识别 `e=` 错误字段
+sbAC2wB4JCzb--t3Ow2hKA `SaltedCache(capacity?)` / `length()` / `clear()`：构建与管理受容量限制的 PBKDF2 盐析缓存
+B1bvi7HmY2X1RSPt7fhVRQ `sasl_escape(username)`：按 SASLprep 规则转义用户名中的特殊字符
+IwPpsMi12VvpzJQf80JFng # 错误类型
+rMuKUOW0u5y04AHXcDmsQw `ScramError`：包含 `InvalidMessage`、`InvalidNonce`、`InvalidIterations`、`InvalidBase64` 与 `ServerError`，提供 `message()` 方法
+HgHp8KpuPNmnIvQtPzLZRQ 源码与测试见 [scram](https://github.com/anydb-run/api/tree/main/scram)。
+@README.md/en/7MjyIvdh9EdesPITibsp5Q
+Zn4nTDLT_BcaARC2_t7VDw # scram
+v1pqZkI6B6hpt54O02b85g A pure MoonBit implementation of the RFC 5802 / RFC 7677 SCRAM-SHA-256 authentication state machine, depending on [crypto](https://github.com/anydb-run/api/tree/main/crypto) and [lru](https://github.com/anydb-run/api/tree/main/lru), with support for Native, Wasm-GC, Wasm, and JS targets.
+SMC97g6Sr5LZV3GWoJM3RA Enforces handshake call order at compile time via a type-level state machine, and optionally caches salted keys to avoid redundant PBKDF2 iteration during frequent short-connection reconnects.
+TavC9qa-0VxLnyqVAHBTug # Usage Example
+5ShwIt-qYNgEi1LgxqVB8A Import in `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+8-bnSrwiOMDzoh4oC0Jmhg "anydb/api/scram",
+j9puHgaNvpb1sY_XsgqlVw ```
+qwffpC7dPg3_YJBmd1w21Q Completes SCRAM-SHA-256 mutual authentication using a type-level state machine:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+YYOIndXXEKQr1v7NluheSQ // Optional: reuse PBKDF2-derived results across connections to reduce CPU overhead on reconnect
+sFjV8Yyt-VzqpN2AyynlsA let cache = @scram.SaltedCache(capacity=32)
+Jzx5Emf2c1xjZqPKWNNjQQ // Initialize the handshake, generate the client's first message, and enter the WaitServerFirst state
+Q8P3BAByt_n6nf1TzDEcSg let (st1, client_first) = @scram.start("pencil", username="user")
+idHKoD3EipoKa4u2t5Nflw // Validate the server's first message, derive the key, and generate the client's final message
+OXTqNoAquiMUSpxW2D_mrQ let (st2, client_final) = st1.step(server_first, cache=cache)
+La6WKJnbrhf0DhwRqP7mWg // Verify the server's signature in constant time
+fw8mhny4pebCImjogzC5tQ let verified = st2.verify(server_final)
+rIyYrm0axaTGwfc3jNo67g let _ = (client_first, client_final, verified)
+j9puHgaNvpb1sY_XsgqlVw ```
+MPXR9C-77OizAcMHDYlmRQ # Security & Optimization
+sb_d75Noob8GX_Z27bCbTw The type-level state machine `WaitServerFirst -> WaitServerFinal` constrains the call order of `step` and `verify` at compile time
+rh1LK0yb462Movs6l7RaJQ `sasl_escape` escapes equals signs and commas in usernames per the standard; no extra allocation is made when no special characters are present
+d8fI2fo7YRoSFUI9_tEWWw Validates the server's nonce prefix extension length and enforces a maximum iteration count cap, preventing the server from inducing excessive computation or downgrades
+4VMr8Y7urXmh-1yGsm5syw The message to be signed is UTF-8 encoded only once, and the server signature is verified using constant-time byte comparison
+W5RoG9RiPq57Km0_NDO9cQ # API Reference
+Y5vAtpzVXfbeoQhkhNvFfg # State Machine & Cache
+jZW1zBtARVHJv8GxCJ1I9A `start(password, username?, nonce?)`: initializes the handshake and returns `(WaitServerFirst, client_first_message)`
+M-e3yHYawlbZlDVVATeEpw `WaitServerFirst::step(server_first, max_iterations?, cache?)`: parses the server's salt and iteration count and returns `(WaitServerFinal, client_final_message)`
+KakKsfAd9U1HmhFmZcGlsw `WaitServerFinal::verify(server_final)`: verifies the server's `v=` signature and detects `e=` error fields
+sbAC2wB4JCzb--t3Ow2hKA `SaltedCache(capacity?)` / `length()` / `clear()`: build and manage a capacity-limited PBKDF2 salted-key cache
+B1bvi7HmY2X1RSPt7fhVRQ `sasl_escape(username)`: escapes special characters in the username per SASLprep rules
+IwPpsMi12VvpzJQf80JFng # Error Types
+rMuKUOW0u5y04AHXcDmsQw `ScramError`: includes `InvalidMessage`, `InvalidNonce`, `InvalidIterations`, `InvalidBase64`, and `ServerError`, with a `message()` method
+HgHp8KpuPNmnIvQtPzLZRQ See [scram](https://github.com/anydb-run/api/tree/main/scram) for source code and tests.

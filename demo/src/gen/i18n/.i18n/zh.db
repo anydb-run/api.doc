@@ -1,0 +1,1494 @@
+$b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA 由 [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) 为示例应用自动生成的 RPC 路由分发与参数编解码胶水包，请勿手动编辑。
+_Rs6B55_MK_8RNYf9B1Zmw 汇总 [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) 与 [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe) 中的所有公开异步函数，提供稳定的数字函数 ID 常量、服务端点适配器及一键挂载函数。
+EmZiDNKIPADokhVMklk-9w # 重新生成
+jHX83n1pgO-JcClk90AWXQ 修改 `demo/app/api` 下的接口定义后，运行代码生成器刷新本包及前端声明：
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # 导出接口
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`：将 `PUT /todo` 与 `PUT /probe` 路由挂载到 `@srv.Router` 并返回路由器
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`：分别构造对应分组的 `@core.RpcService` 实例
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`：实现 `@core.RpcHandler` 的静态分发器类型
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`：各远程过程对应的 `UInt32` 函数 ID 常量
+@README.md/af/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA Otogegenereerde RPC-roetesverspreidings- en parameterkodeer/-ontkoderingsplakpakket deur [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) vir die voorbeeldtoepassing; moenie handmatig wysig nie.
+_Rs6B55_MK_8RNYf9B1Zmw Bundel al die openbare asinsinkrone funksies in [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) en [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe) saam en verskaf stabiele numeriese funksie-ID-konstantes, dienspuntadaptere en eenklik-koppel-funksies.
+EmZiDNKIPADokhVMklk-9w # Hergegenereer
+jHX83n1pgO-JcClk90AWXQ Wysig die koppelvlakdefinisies onder `demo/app/api` en voer dan die kodegenerator uit om hierdie pakket en die front-end-verklarings op te dateer:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Koppelvlakke
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: Koppel die `PUT /todo`- en `PUT /probe`-roetes aan `@srv.Router` en gee die roete terug
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: Skep onderskeidelik die ooreenstemmende `@core.RpcService`-instansie vir die betrokke groep
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: Statische verspreidertipes wat `@core.RpcHandler` implementeer
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: `UInt32`-funksie-ID-konstantes vir elke betrokke afgeleë proses
+@README.md/am/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA በ [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) ለምሳሌ አፕሊኬሽን በራስ-ጥገን የተፈጠረ የRPC ሮውት ስርጭትና የመለኪያ ኢንኮድ/ዲኮድ ግሉ ፓኬጅ ነው፤ በእጅ አትጻፉ።
+_Rs6B55_MK_8RNYf9B1Zmw [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) እና [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe) ውስጥ ያሉትን ሁሉንም የተጋለጡ አሲንክሮኒስ ፋንክሽኖች በማጠቃለል፣ የተረጋጋ የቁጥር ፋንክሽን ID ቋሚዎችን፣ የሰርቨር ኤንድፖይንት አዳፕተሮችን እና በአንድ ጊዜ ለማስተገጃጀት የሚያስችሉ ፋንክሽኖችን ይሰጣል።
+EmZiDNKIPADokhVMklk-9w # እንደገና አፈጭት
+jHX83n1pgO-JcClk90AWXQ `demo/app/api` ሥር ያሉትን የኢንተርፌስ ትርጓሜዎች ከቀየርክ በኋላ፣ ይህን ፓኬጅ እና የፊት-ገጽ መግለጫዎችን ለማዘመን የኮድ ጀነሬተሩን አሠራጅ፦
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # የተጋለጠ ኢንተርፌስ
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`፦ `PUT /todo` እና `PUT /probe` ሮውቶችን ወደ `@srv.Router` ያስተገጃጅላል እና ሮውተሩን ይመልሳል
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`፦ ለእያንዳንዱ ግሩፕ የ`@core.RpcService` ኢንስታንሶችን ይፈጥራሉ
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`፦ የ`@core.RpcHandler`ን የስታቲክ ስርጭት ዓይነት ያፈጽማሉ
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`፦ ለእያንዳንዱ ሩቅ ሂደት የሚዛመዱ የ`UInt32` ፋንክሽን ID ቋሚዎች
+@README.md/ar/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA حزمة ربط لتوزيع مسارات RPC وتشفير/فكّ ترميز المعلمات، تم توليدها تلقائيًا بواسطة [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) للتطبيق النموذجي، لا تَعَدِّلها يدويًا.
+_Rs6B55_MK_8RNYf9B1Zmw تجمع جميع الدوال غير المتزامنة العامة في [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) و [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe)، وتوفّر ثوابت معرفات دوال رقمية مستقرة، ومحوّلات نقاط نهاية الخادم، ودالة تثبيت بنقرة واحدة.
+EmZiDNKIPADokhVMklk-9w # إعادة التوليد
+jHX83n1pgO-JcClk90AWXQ بعد تعديل تعريفات الواجهات في `demo/app/api`، شغّل مولّد الكود لتحديث هذه الحزمة وإعلانات الواجهة الأمامية:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # تصدير الواجهات
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: يثبّت مساري `PUT /todo` و`PUT /probe` على `@srv.Router` ويعيد الراوتر
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: تنشئ على التوالي مثيلات `@core.RpcService` للمجموعتين المقابلتين
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: نوعان موزِّعان ثابتان يحققان `@core.RpcHandler`
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: ثوابت معرفات الدوال من نوع `UInt32` لكل إجراء عن بُعد
+@README.md/as/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) দ্বাৰা উদাহৰণমূলক এপ্লিকেচনৰ বাবে স্বয়ংক্ৰিয়ভাৱে জেনেৰেট কৰা RPC ৰুট বিতৰণ আৰু পেৰামিটাৰ এনকোডিং/ডিকোডিং গ্লু পেকেজ; দয়াকৈ হাতেৰে সম্পাদনা নকৰিব।
+_Rs6B55_MK_8RNYf9B1Zmw [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) আৰু [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe) ৰ সকলো প্ৰকাশিত এছিংক্ৰনাছ ফাংচন সংকলন কৰি স্থিৰ সংখ্যাত্মক ফাংচন ID কনষ্টেণ্ট, ছাৰ্ভাৰ এণ্ডপইণ্ট এডাপ্টাৰ আৰু এক ক্লিকত মাউণ্ট কৰিব পৰা ফাংচন প্ৰদান কৰে।
+EmZiDNKIPADokhVMklk-9w # পুনৰ জেনেৰেট কৰক
+jHX83n1pgO-JcClk90AWXQ `demo/app/api`-ৰ অধীনস্থ ইণ্টাৰফেচ সংজ্ঞা সলনি কৰাৰ পিছত, কোড জেনেৰেটাৰ চলাই এই পেকেজ আৰু ফ্ৰণ্টএণ্ড ঘোষণাসমূহ পুনৰ্নিৰ্মাণ কৰক:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ইণ্টাৰফেচ এক্সপ'ৰ্ট কৰক
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: `PUT /todo` আৰু `PUT /probe` ৰুটসমূহ `@srv.Router`-ত মাউণ্ট কৰি ৰাউটাৰ ঘূৰাই দিয়ে
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: ক্ৰমে সংশ্লিষ্ট গ্ৰুপৰ `@core.RpcService` ইনষ্টেন্স নিৰ্মাণ কৰে
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: `@core.RpcHandler`-ৰ ষ্টেটিক ডিছ্পেচাৰ টাইপ বাস্তৱায়ন কৰে
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: প্ৰতিটো দূৰৱৰ্তী প্ৰক্ৰিয়াৰ সংশ্লিষ্ট `UInt32` ফাংচন ID কনষ্টেণ্টসমূহ
+@README.md/az/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) tərəfindən nümunə tətbiq üçün avtomatik yaradılmış RPC marşrutlaşdırma və parameter kodlaşdırma/çözmə köməkçi paketidir, əl ilə redaktə etməyin.
+_Rs6B55_MK_8RNYf9B1Zmw [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) və [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe) qovşaqlarındakı bütün ictimai asinxron funksiyaları ümumiləşdirir; sabit rəqəmsal funksiya ID sabitləri, server ucu adapterləri və tək kliklə qoşma funksiyası təqdim edir.
+EmZiDNKIPADokhVMklk-9w # Yenidən generasiya edin
+jHX83n1pgO-JcClk90AWXQ `demo/app/api` altındakı interfeys təriflərini dəyişdikdən sonra kod generatorunu işə salaraq bu paket və frontend bəyanatlarını yeniləyin:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # İxrac olunan interfeys
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: `PUT /todo` və `PUT /probe` marşrutlarını `@srv.Router`-a qoşur və marşrutlaşdırıcını qaytarır
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: müvafiq qruplara aid `@core.RpcService` nümunələrini yaradır
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: `@core.RpcHandler`-i həyata keçirən statik paylayıcı tipləri
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: hər bir uzaq prosedura uyğun `UInt32` funksiya ID sabitləri
+@README.md/be/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA RPC-пакет для размеркавання маршрутаў і серыялізацыі/дэсэрыялізацыі параметраў, аўтаматычна згенераваны [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) для прыкладной праграмы; не рэдагуйце яго ўручную.
+_Rs6B55_MK_8RNYf9B1Zmw Аглядае ўсе публічныя асінкронныя функцыі ў [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) і [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe), прапануе стабільныя лікавыя канстанты ідэнтыфікатараў функцый, адаптары серверных канцавых пунктаў і функцыю мацавання ў адзін клік.
+EmZiDNKIPADokhVMklk-9w # Паўторная генерацыя
+jHX83n1pgO-JcClk90AWXQ Пасля змянення азначэнняў інтэрфейсаў у `demo/app/api` запусціце генератар кода, каб абнавіць гэты пакет і дэкларацыі фронтэнду:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Экспарт інтэрфейсаў
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: мацуе маршруты `PUT /todo` і `PUT /probe` да `@srv.Router` і вяртае маршрутызатар
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: ствараюць асобнікі `@core.RpcService` для адпаведнай групы
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: статычныя тыпы размеркавальнікаў, якія рэалізуюць `@core.RpcHandler`
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: канстанты ідэнтыфікатараў функцый `UInt32` для кожнай аддаленай працэдуры
+@README.md/bg/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA Пакет за RPC маршрутизация и сериализация/десериализация на параметри, автоматично генериран от [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) за демонстрационното приложение. Не го редактирайте ръчно.
+_Rs6B55_MK_8RNYf9B1Zmw Обединява всички публични асинхронни функции от [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) и [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe), като предоставя стабилни константи за числови ID на функции, адаптери за сървърни крайни точки и функция за монтиране с един клик.
+EmZiDNKIPADokhVMklk-9w # Прегенериране
+jHX83n1pgO-JcClk90AWXQ След промяна на дефинициите на интерфейсите в `demo/app/api`, стартирайте генератора на код, за да актуализирате този пакет и декларациите на фронтенда:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Експортирани интерфейси
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: Монтира маршрутите `PUT /todo` и `PUT /probe` към `@srv.Router` и връща рутера
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: Създават съответни екземпляри на `@core.RpcService` за всяка група
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: Статични типове дистрибутори, реализиращи `@core.RpcHandler`
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: Константи от тип `UInt32` – ID на функциите за съответните отдалечени процедури
+@README.md/bn/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) দ্বারা উদাহরণ অ্যাপ্লিকেশনের জন্য স্বয়ংক্রিয়ভাবে জেনারেট করা RPC রুট ডিসপ্যাচ ও প্যারামিটার এনকোড-ডিকোড গ্লু প্যাকেজ, অনুগ্রহ করে ম্যানুয়ালি সম্পাদনা করবেন না।
+_Rs6B55_MK_8RNYf9B1Zmw [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) এবং [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe) -এর সমস্ত পাবলিক অ্যাসিঙ্ক ফাংশন সম্মিলিত করে স্থিতিশীল সংখ্যাগত ফাংশন ID কনস্ট্যান্ট, সার্ভার এন্ডপয়েন্ট অ্যাডাপ্টার এবং এক-ক্লিক মাউন্ট ফাংশন প্রদান করে।
+EmZiDNKIPADokhVMklk-9w # পুনরায় জেনারেট
+jHX83n1pgO-JcClk90AWXQ `demo/app/api`-এর ইন্টারফেস সংজ্ঞা পরিবর্তন করার পর কোড জেনারেটর চালিয়ে এই প্যাকেজ ও ফ্রন্টএন্ড ঘোষণা রিফ্রেশ করুন:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ইন্টারফেস এক্সপোর্ট
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: `PUT /todo` ও `PUT /probe` রুট `@srv.Router`-এ মাউন্ট করে রাউটার রিটার্ন করে
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: যথাক্রমে সংশ্লিষ্ট গ্রুপের `@core.RpcService` ইনস্ট্যান্স তৈরি করে
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: `@core.RpcHandler`-এর স্ট্যাটিক ডিসপ্যাচারার টাইপ
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: প্রতিটি রিমোট প্রসেসের সংশ্লিষ্ট `UInt32` ফাংশন ID কনস্ট্যান্ট
+@README.md/ca/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA Paquet d'encaix per a la distribució de rutes RPC i la codificació/descodificació de paràmetres, generat automàticament per [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) per a l'aplicació d'exemple; no l'editeu manualment.
+_Rs6B55_MK_8RNYf9B1Zmw Recull totes les funcions asíncrones públiques de [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) i [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe), i proporciona constants estables d'ID de funció numèriques, adaptadors de punts finals del servidor i funcions de muntatge amb un sol clic.
+EmZiDNKIPADokhVMklk-9w # Regenerar
+jHX83n1pgO-JcClk90AWXQ Després de modificar les definicions d'interfície a `demo/app/api`, executeu el generador de codi per actualitzar aquest paquet i les declaracions del front-termina:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Interfícies exportades
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: munta les rutes `PUT /todo` i `PUT /probe` a `@srv.Router` i retorna el router
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: construeixen, respectivament, les instàncies de `@core.RpcService` dels grups corresponents
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: tipus de distribuïdors estàtics que implementen `@core.RpcHandler`
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: constants d'ID de funció de tipus `UInt32` per a cada procediment remot
+@README.md/ckb/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA پاکێجی چەسپێنەری دابەشکردنی ڕێڕەوی RPC و کۆدکەر/کۆدشکێنەری پارامیتەر کە بە شێوەی خۆکار لەلایەن [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) بۆ ئەپی نموونە دروستکراوە، بە دەست دەستکاری مەکە.
+_Rs6B55_MK_8RNYf9B1Zmw هەموو فەنکشنە ئاسینکرۆنە گشتییەکانی [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) و [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe) کۆدەکاتەوە، وە ثابتی ئایدی فەنکشنی ژمارەیی جێگیر، ئاداپتەری خاڵی سەرڤیس و فەنکشنی هاوپێچکردنی یەک‌کلیک پێشکەش دەکات.
+EmZiDNKIPADokhVMklk-9w # دروستکردنەوەی نوێ
+jHX83n1pgO-JcClk90AWXQ دوای دەستکاریکردنی پێناسەکانی ڕووکاری ژێر `demo/app/api`، ژێرەوەری کۆدەکە بەڕێوەببە بۆ نوێکردنەوەی ئەم پاکێجە و ڕاگەیێنەرەکانی پێشەوە:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ڕووکاری هەناردەکراو
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: ڕێڕەوی `PUT /todo` و `PUT /probe` لە `@srv.Router` هاوپێچ دەکات و ڕاوتەرەکە دەگەڕێنێتەوە
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: بە جیاوازی نموونەی `@core.RpcService` بۆ گرووپی هاوتا دروست دەکات
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: جۆری دابەشکەری وێستایی کە `@core.RpcHandler` جێبەجێ دەکات
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: ثابتی ئایدی فەنکشنی `UInt32` ی هاوتا بۆ هەر پرۆسەیەکی دوور
+@README.md/cs/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA Balíček lepidla pro distribuci RPC tras a kódování/dekódování parametrů, automaticky vygenerovaný nástrojem [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) pro ukázkovou aplikaci. Neměňte ručně.
+_Rs6B55_MK_8RNYf9B1Zmw Shromažďuje všechny veřejné asynchronní funkce z [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) a [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe) a poskytuje stabilní číselné konstanty ID funkcí, adaptéry koncových bodů služeb a funkce pro připojení jedním krokem.
+EmZiDNKIPADokhVMklk-9w # Přegenerování
+jHX83n1pgO-JcClk90AWXQ Po úpravě definic rozhraní v `demo/app/api` spusťte generátor kódu pro obnovení tohoto balíčku a deklarací frontendu:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Exportovaná rozhraní
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: Připojí trasy `PUT /todo` a `PUT /probe` do `@srv.Router` a vrátí router
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: Vytvoří instance `@core.RpcService` pro příslušné skupiny
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: Statické typy dispečerů implementující `@core.RpcHandler`
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: Konstanty `UInt32` ID funkcí odpovídající jednotlivým vzdáleným procedurám
+@README.md/cy/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA Pecyn glw a gynhyrchwyd yn awtomatig gan [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) ar gyfer y gweithrediad enghraifft, ar gyfer dosbarthu fforddau RPC a chodi/dadgodi paramedrau; peidiwch â'i olygu â llaw.
+_Rs6B55_MK_8RNYf9B1Zmw Casglu pob ffwythiant asyncron cyhoeddus o [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) a [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe), gan ddarparu cysonion ID ffwythiant digidol sefydlog, addaswyr terfynell gweinyddol a ffwythiant mowntio ag un clym.
+EmZiDNKIPADokhVMklk-9w # Ail-gynhyrchu
+jHX83n1pgO-JcClk90AWXQ Ar ôl newid y diffiniadau rhyngwyneb o dan `demo/app/api`, rhedwch y cynhyrchydd cod i ddiweddaru'r pecyn hwn a'r datganiadau blaenol:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Rhyngwynebau esgyn
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: Mowntio'r fforddau `PUT /todo` a `PUT /probe` i `@srv.Router` a dychwelyd y router
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: Adeiladu enghreifftiau o `@core.RpcService` ar gyfer pob grŵp yn y drefn honno
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: Mathau dosbarthu sefydlog sy'n gweithredu `@core.RpcHandler`
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: Cysonion ID ffwythiant `UInt32` sy'n cyfategu i bob broses bell
+@README.md/da/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA Et RPC-routefordelings- og parameterkodnings-/dekodningsgluebibliotek, der automatisk genereres af [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) til eksempelapplikationen. Undlad at redigere manuelt.
+_Rs6B55_MK_8RNYf9B1Zmw Samler alle offentlige asynkrone funktioner i [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) og [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe) og tilbyder stabile numeriske konstanter for funktions-ID'er, serverendpoints-adaptere samt én-klik-montagefunktion.
+EmZiDNKIPADokhVMklk-9w # Regenerer
+jHX83n1pgO-JcClk90AWXQ Efter at have ændret grænsefladedefinitionerne under `demo/app/api`, kør kodegeneratoren for at opdatere dette bibliotek og frontend-deklarationerne:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksporterede grænseflader
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: Monter ruterne `PUT /todo` og `PUT /probe` på `@srv.Router` og returnerer routeren
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: Konstruerer henholdsvis `@core.RpcService`-instanser for de tilhørende grupper
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: Statiske fordelingstyper, der implementerer `@core.RpcHandler`
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: `UInt32`-konstanter for funktions-ID'er, der svarer til hver fjernprocedure
+@README.md/de/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA Von [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) automatisch generiertes Glue-Paket für RPC-Router-Dispatching und Parameter-Kodierung/-Dekodierung der Beispielanwendung – nicht manuell bearbeiten.
+_Rs6B55_MK_8RNYf9B1Zmw Fasst alle öffentlichen asynchronen Funktionen aus [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) und [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe) zusammen und stellt stabile numerische Funktions-ID-Konstanten, Server-Endpunkt-Adapter sowie eine Ein-Klick-Mount-Funktion bereit.
+EmZiDNKIPADokhVMklk-9w # Neu generieren
+jHX83n1pgO-JcClk90AWXQ Nach Änderungen an den Schnittstellendefinitionen unter `demo/app/api` den Code-Generator ausführen, um dieses Paket und die Frontend-Deklarationen zu aktualisieren:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Exportierte Schnittstellen
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: Mountet die Routen `PUT /todo` und `PUT /probe` auf `@srv.Router` und gibt den Router zurück
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: Erzeugt jeweils eine `@core.RpcService`-Instanz für die entsprechende Gruppe
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: Statische Dispatcher-Typen, die `@core.RpcHandler` implementieren
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: `UInt32`-Funktions-ID-Konstanten für die jeweiligen Remote-Prozesse
+@README.md/el/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA Αυτόματο πακέτο συγκολλητικής ύλης για διανομή διαδρομών RPC και κωδικοποίηση–αποκωδικοποίηση παραμέτρων, που δημιουργήθηκε από το [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) για την εφαρμογή παραδείγματος· μην το επεξεργάζεστε χειροκίνητα.
+_Rs6B55_MK_8RNYf9B1Zmw Συγκεντρώνει όλες τις δημόσιες ασύγχρονες συναρτήσεις από τα [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) και [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe) και παρέχει σταθερές αριθμητικές σταθερές αναγνωριστικών συναρτήσεων, προσαρμογείς σημείων τελικού διακομιστή και συναρτήσεις ενοποίησης με ένα κλικ.
+EmZiDNKIPADokhVMklk-9w # Επαναδημιουργία
+jHX83n1pgO-JcClk90AWXQ Μετά την τροποποίηση των ορισμών διεπαφής κάτω από τον `demo/app/api`, εκτελέστε τον γεννήτρια κώδικα για την ανανέωση του πακέτου και των δηλώσεων του εμπρόσθιου μέρους:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Εξερχόμενες διεπαφές
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: Ενοποιεί τις διαδρομές `PUT /todo` και `PUT /probe` στον `@srv.Router` και επιστρέφει τον δρομολογητή
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: Δημιουργούν αντίστοιχα το περιβάλλον `@core.RpcService` για κάθε ομάδα
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: Στατικοί τύποι διανομής που υλοποιούν το `@core.RpcHandler`
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: Σταθερές αναγνωριστικών συναρτήσεων τύπου `UInt32` που αντιστοιχούν σε κάθε απομακρυσμένη διαδικασία
+@README.md/en/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA Auto-generated RPC route dispatch and parameter codec glue package for the demo app, produced by [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen). Do not edit manually.
+_Rs6B55_MK_8RNYf9B1Zmw Aggregates all public async functions from [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) and [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe), providing stable numeric function ID constants, server endpoint adapters, and a one-shot mount function.
+EmZiDNKIPADokhVMklk-9w # Regenerate
+jHX83n1pgO-JcClk90AWXQ After modifying the interface definitions under `demo/app/api`, run the code generator to refresh this package and the front-end declarations:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Exported Interfaces
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: mounts the `PUT /todo` and `PUT /probe` routes onto `@srv.Router` and returns the router
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: constructs an `@core.RpcService` instance for the corresponding group
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: static dispatcher types implementing `@core.RpcHandler`
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: `UInt32` function ID constants for each remote procedure
+@README.md/eo/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA Glupako por la distribuo de RPC-rutoj kaj la enkodado/dekodado de parametroj, aŭtomate generita per [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) por la ekzempla aplikaĵo; ne redaktu ĝin permane.
+_Rs6B55_MK_8RNYf9B1Zmw Resumas ĉiujn publikajn asinkronajn funkciojn en [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) kaj [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe), kaj provizas stabilajn numerajn konstantojn de funkcio-ID-oj, servofinpunktajn adaptantojn kaj unuklakan montadon.
+EmZiDNKIPADokhVMklk-9w # Regeneri
+jHX83n1pgO-JcClk90AWXQ Post la modifo de la interfacaĵaj difinoj sub `demo/app/api`, rulu la kodgenerilon por ĝisdatigi ĉi tiun pakon kaj la antaŭendajn deklarojn:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksporti interfacojn
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: montas la rutojn `PUT /todo` kaj `PUT /probe` al `@srv.Router` kaj revenas la ruton
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: konstruas respektive la `@core.RpcService`-instancojn por la korespondaj grupoj
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: statikaj distribuintaj tipoj, kiuj efikas `@core.RpcHandler`
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: `UInt32`-konstantoj de funkcio-ID-oj por la respektivaj malproksimaj proceduroj
+@README.md/es/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA Paquete de conexión para la distribución de rutas RPC y la codificación/decodificación de parámetros, generado automáticamente por [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) para la aplicación de ejemplo. No lo edite manualmente.
+_Rs6B55_MK_8RNYf9B1Zmw Recopila todas las funciones asíncronas públicas de [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) y [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe), proporcionando constantes estables de ID numérico de función, adaptadores de puntos finales del servidor y funciones de montaje con un solo clic.
+EmZiDNKIPADokhVMklk-9w # Regenerar
+jHX83n1pgO-JcClk90AWXQ Tras modificar las definiciones de interfaz en `demo/app/api`, ejecute el generador de código para actualizar este paquete y las declaraciones del frontend:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Interfaces exportadas
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: monta las rutas `PUT /todo` y `PUT /probe` en `@srv.Router` y devuelve el enrutador
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: construye las instancias de `@core.RpcService` de cada grupo correspondiente
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: tipos de distribuidores estáticos que implementan `@core.RpcHandler`
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: constantes de ID de función de tipo `UInt32` para cada procedimiento remoto
+@README.md/et/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) poolt näidise rakenduse jaoks automaatselt genereeritud RPC-ruuteri jaotuse ja parameetrite kodeerimise/dekodeerimise abipakett, ärge muutke seda käsitsi.
+_Rs6B55_MK_8RNYf9B1Zmw Kogub kokku kõik avalikud asünkroonsed funktsioonid [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) ja [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe) kataloogidest ning pakub stabiilseid numbralisi funktsiooni-ID konstante, serveriotsapunkti adaptereid ja üheklõpsuga kinnitamise funktsioone.
+EmZiDNKIPADokhVMklk-9w # Regeneeri
+jHX83n1pgO-JcClk90AWXQ Pärast `demo/app/api` all olevate liidesemääratluste muutmist käivitage koodigeneraator, et värskendada seda paketti ja frontendi deklaratsioone:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Ekspordi liidesed
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: kinnitab ruuterid `PUT /todo` ja `PUT /probe` objektile `@srv.Router` ning tagastab ruuteri
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: loovad vastavalt oma rühma `@core.RpcService` instantsi
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: staatilised jaotustüübid, mis rakendavad `@core.RpcHandler`
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: iga kaugmenetlusele vastavad `UInt32` funktsiooni-ID konstandid
+@README.md/eu/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) bidez adibideko aplikaziorako automatikoki sortutako RPC bideratze-banaketa eta parametroen kodetze-deskodetze lotura-paketea; ez editatu eskuz.
+_Rs6B55_MK_8RNYf9B1Zmw [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) eta [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe) direktorioetako funtzio asinkrono publiko guztiak bildu, funtzio-ID zenbatsko konstante egonkorrak, zerbitzariaren mutur-egokigailuak eta muntaketa-funtzio bakarraren bidez muntatzeko aukera eskainiz.
+EmZiDNKIPADokhVMklk-9w # Berriz sortu
+jHX83n1pgO-JcClk90AWXQ `demo/app/api` azpiko interfaze-definizioak aldatu ondoren, exekutatu kode-sortzailea pakete hau eta aurrealdeko deklarazioak freskatzeko:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Esportatu interfazea
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: `PUT /todo` eta `PUT /probe` bideratzeak `@srv.Router`-ean muntatu, eta bideratzailea itzuli.
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: eraiki, hurrenez hurren, dagokien taldeko `@core.RpcService` instantziak.
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: `@core.RpcHandler`-en banaketa-estatico motak.
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: urruneko prozedura bakoitzari dagokion `UInt32` funtzio-ID konstanteak.
+@README.md/fa/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA بستهٔ چسب برای توزیع مسیریابی RPC و رمزگذاری/رمزگشایی پارامترها، به‌صورت خودکار توسط [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) برای برنامهٔ نمونه ساخته شده است؛ لطفاً به‌صورت دستی آن را ویرایش نکنید.
+_Rs6B55_MK_8RNYf9B1Zmw خلاصه‌ای از تمام توابع ناهمگام عمومی در [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) و [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe) است؛ ثابت‌های شناسهٔ عددی پایدار، سازگارکنندهٔ نقاط پایانی سمت سرور و تابع اتصال یک‌کلیکی را ارائه می‌دهد.
+EmZiDNKIPADokhVMklk-9w # بازتولید
+jHX83n1pgO-JcClk90AWXQ پس از ویرایش تعریف رابط در `demo/app/api`، مولد کد را اجرا کنید تا این بسته و تعاریف سمت کاربر به‌روزرسانی شوند:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # رابط‌های خروجی
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)` مسیرهای `PUT /todo` و `PUT /probe` را به `@srv.Router` متصل می‌کند و روتر را برمی‌گرداند
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)` به‌ترتیب نمونهٔ `@core.RpcService` مربوط به هر گروه را می‌سازند
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler` انواع توزیع‌کنندهٔ ایستا هستند که `@core.RpcHandler` را پیاده‌سازی می‌کنند
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS` ثابت‌های شناسهٔ تابع از نوع `UInt32`، یک‌به‌یک متناظر با هر فراخوان از راه دور
+@README.md/fi/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) -paketilla esimerkkisovellukselle automaattisesti generoitu RPC-reitityksen jakelu- ja parametrien koodaus-/dekoodausliimapaketti. Älä muokkaa tätä manuaalisesti.
+_Rs6B55_MK_8RNYf9B1Zmw Koostaa kaikki julkiset asynkroniset funktiot osoitteista [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) ja [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe), ja tarjoaa vakaita numeraalisia funktio-ID-vakioita, palvelinpäätepisteiden sovittimia sekä yhden avauksen kiinnitysfunctiot.
+EmZiDNKIPADokhVMklk-9w # Regeneroi
+jHX83n1pgO-JcClk90AWXQ Kun olet muokannut kansion `demo/app/api` alla olevia rajapintamäärittelyitä, suorita koodigeneraattori päivittääksesi tämän paketin ja etukäytön määrittelyt:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Vietut rajapinnat
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: kiinnittää reitit `PUT /todo` ja `PUT /probe` kohteeseen `@srv.Router` ja palauttaa reitittimen
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: luovat kunkin ryhmänsä `@core.RpcService`-instanssin
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: `@core.RpcHandler`:n staattiset jakelintyypit
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: kunkin etämenettelyn vastaavat `UInt32`-funktio-ID-vakiot
+@README.md/fr/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA Paquet de liaison généré automatiquement par [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) pour la distribution des routes RPC et le codage-décodage des paramètres de l'application d'exemple. Ne pas modifier manuellement.
+_Rs6B55_MK_8RNYf9B1Zmw Regroupe toutes les fonctions asynchrones publiques de [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) et [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe), et fournit des constantes stables d'ID de fonction numériques, des adaptateurs de points de terminaison serveur et des fonctions de montage en un clic.
+EmZiDNKIPADokhVMklk-9w # Régénérer
+jHX83n1pgO-JcClk90AWXQ Après modification des définitions d'interface sous `demo/app/api`, exécutez le générateur de code pour actualiser ce paquet et les déclarations front-end :
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Interfaces exportées
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)` : monte les routes `PUT /todo` et `PUT /probe` sur `@srv.Router` et renvoie le routeur
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)` : construit respectivement les instances `@core.RpcService` des groupes correspondants
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler` : types de répartiteurs statiques implémentant `@core.RpcHandler`
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS` : constantes `UInt32` d'ID de fonction correspondant à chaque procédure distante
+@README.md/ga/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA Pacáiste gluinge do dháileadh bealaigh RPC agus d'ionchódú/dhíghnéitheú paraiméadar, a ghintear go huathoibríoch do chur láimhseachán samplach ag [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen); ná hoibrigh leis go lámhach.
+_Rs6B55_MK_8RNYf9B1Zmw Comhtháthaítear na feidhmeanna asioncronacha poiblí uile in [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) agus [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe), agus soláthraítear tairisigh tairbheachta d'IDanna feidhme, comhshóirí deiridh freastalaí agus feidhm le naisc le haon chliceáil.
+EmZiDNKIPADokhVMklk-9w # Athghiniúint
+jHX83n1pgO-JcClk90AWXQ Tar éis sainmhínithe na gcomhéadan faoi `demo/app/api` a mhodhnú, reáchtáil an gineadóir cód chun an pacáiste seo agus na dearbhuithe tosaigh a nuashonrú:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Comhéadan eascairthe
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: naisc na bealaigh `PUT /todo` agus `PUT /probe` le `@srv.Router` agus tabhair an ródaitheoir ar ais
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: cruthaigh samplaí `@core.RpcService` don ghrúpa comhfhreagrach faoi seach
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: cineálacha seasta dáileora a chomhlíonann `@core.RpcHandler`
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: tairisigh `UInt32` d'IDanna feidhme do gach próiseas iargúlta
+@README.md/gd/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA Pasgan-gluing airson sgaoileadh rathaidean RPC agus còdachadh/de-chòdachadh paramadairean, air a ghineadh gu fèin-obrachail le [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) airson an aplacaid eisimpleir; na deasaich gu làimh.
+_Rs6B55_MK_8RNYf9B1Zmw A' cruinneachadh nan gnìomhan asioncronach fosgailte uile ann an [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) agus [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe), a' toirt seachad cunbhalan ID gnìomh àireamhaile seasmhach, co-aoisean deireadh-fhrithealaidh, agus gnìomhan ceangail aon bhriogaidh.
+EmZiDNKIPADokhVMklk-9w # Ath-ghineadh
+jHX83n1pgO-JcClk90AWXQ Às dèidh do mhìneachaidhean eadar-aghaidh fo `demo/app/api` atharrachadh, ruith an gineadair-còd gus am pasgan seo agus na mìneachaidhean aghaidh-roinn ùrachadh:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eadar-aghaidhean a-mach
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: Ceanglaich rathaidean `PUT /todo` agus `PUT /probe` ri `@srv.Router` agus till an router
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: Cruthaich còpanan de `@core.RpcService` airson gach buidhinn, fa leth
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: Seòrsaichean sgaoilidh stèidhichte a tha a' coileanadh `@core.RpcHandler`
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: Cunbhalan ID gnìomh `UInt32` airson gach pròiseas iomallach
+@README.md/gl/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA Paquete de cola xerado automaticamente por [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) para a distribución de rutas RPC e a codificación/descodificación de parámetros da aplicación de exemplo; non o edites manualmente.
+_Rs6B55_MK_8RNYf9B1Zmw Resume todas as funcións asíncronas públicas de [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) e [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe), proporcionando constantes estables de ID numérico de función, adaptadores de puntos finais do servidor e funcións de montaxe nun só clic.
+EmZiDNKIPADokhVMklk-9w # Rexerar
+jHX83n1pgO-JcClk90AWXQ Tras modificar as definicións de interface baixo `demo/app/api`, executa o xerador de código para actualizar este paquete e as declaracións do frontend:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Exportar interfaces
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: monta as rutas `PUT /todo` e `PUT /probe` en `@srv.Router` e devolve o enrutador
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: constrúe, respectivamente, as instancias de `@core.RpcService` dos grupos correspondentes
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: tipos de distribuidor estático que implementa `@core.RpcHandler`
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: constantes de ID de función `UInt32` para cada procedemento remoto
+@README.md/gu/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) દ્વારા ઉદાહરણ એપ્લિકેશન માટે સ્વચાલિત રીતે જનરેટ કરાયેલ RPC રૂટ ડિસ્પેચિંગ અને પેરામીટર એન્કોડિંગ/ડિકોડિંગ ગ્લૂ પેકેજ, કૃપા કરીને હાથે સંપાદિત ન કરો.
+_Rs6B55_MK_8RNYf9B1Zmw [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) અને [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe) માંના તમામ જાહેર એસિંક ફંક્શનનો સંકલન કરી, સ્થિર સંખ્યાત્મક ફંક્શન ID કોન્સ્ટન્ટ્સ, સર્વર એન્ડપોઇન્ટ એડેપ્ટર અને વન-ક્રિક માઉન્ટ ફંક્શન પૂરો પાડે છે.
+EmZiDNKIPADokhVMklk-9w # ફરીથી જનરેટ કરો
+jHX83n1pgO-JcClk90AWXQ `demo/app/api` હેઠળના ઇન્ટરફેસ વ્યાખ્યામાં ફેરફાર કર્યા પછી, કોડ જનરેટર ચલાવી આ પેકેજ અને ફ્રન્ટએન્ડ ડિક્લેરેશનની ફરESH કરો:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ઇન્ટરફેસ એક્સપોર્ટ કરો
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: `PUT /todo` અને `PUT /probe` રૂટ્સને `@srv.Router` પર માઉન્ટ કરે છે અને રાઉટર પાછો આપે છે
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: અનુક્રમે સંબંધિત ગ્રુપ માટેના `@core.RpcService` ઇન્સ્ટન્સ રચે છે
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: `@core.RpcHandler` નું સ્ટેટિક ડિસ્પેચર ટાઇપ અમલ કરે છે
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: દરેક રિમોટ પ્રોસિજર માટેના `UInt32` ફંક્શન ID કોન્સ્ટન્ટ્સ
+@README.md/he/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA חבילת דבק אוטומטית ליצירת הפצת מסלולי RPC וקידוד/פירוק פרמטרים עבור יישום הדוגמה, שנוצרה על ידי [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen). אין לערוך ידנית.
+_Rs6B55_MK_8RNYf9B1Zmw מרכזת את כל הפונקציות האסינכרוניות הציבוריות מ-[demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) ומ-[demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe), ומספקת קבועים יציבים של מזהי פונקציות מספרים, מתאמי נקודות קצה לצד השרת ופונקציות התקנה בלחיצה אחת.
+EmZiDNKIPADokhVMklk-9w # יצירה מחדש
+jHX83n1pgO-JcClk90AWXQ לאחר שינוי הגדרות הממשק תחת `demo/app/api`, הפעילו את יוצר הקוד כדי לעדכן חבילה זו ואת ההצהרות בצד הלקוח:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # יצוא ממשקים
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: מתקינה את המסלולים `PUT /todo` ו-`PUT /probe` על `@srv.Router` ומחזירה את הנתב.
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: בונה בהתאמה את מופעי `@core.RpcService` של כל קבוצה.
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: מיישמת את סוגי המפצים הסטטיים של `@core.RpcHandler`.
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: קבועי מזהי פונקציה מסוג `UInt32` עבור כל פונקציה מרוחקת.
+@README.md/hi/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) द्वारा उदाहरण एप्लिकेशन के लिए स्वचालित रूप से उत्पन्न RPC रूट डिस्पैच और पैरामीटर एन्कोडिंग/डिकोडिंग ग्लू पैकेज, कृपया इसे मैन्युअल रूप से संपादित न करें।
+_Rs6B55_MK_8RNYf9B1Zmw [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) और [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe) में सभी सार्वजनिक असिंक्रोनस फ़ंक्शनों का सारांश; स्थिर अंक फ़ंक्शन ID कॉन्स्टेंट, सर्वर-एंडपॉइंट एडेप्टर और वन-क्लिक माउंट फ़ंक्शन प्रदान करता है।
+EmZiDNKIPADokhVMklk-9w # पुनः उत्पन्न करें
+jHX83n1pgO-JcClk90AWXQ `demo/app/api` के तहत इंटरफ़ेस परिभाषाओं में परिवर्तन करने के बाद, इस पैकेज और फ्रंट-एंड घोषणाओं को रिफ़्रेश करने के लिए कोड जनरेटर चलाएँ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # निर्यातित इंटरफ़ेस
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: `PUT /todo` और `PUT /probe` रूट्स को `@srv.Router` पर माउंट करता है और राउटर लौटाता है
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: क्रमशः संबंधित समूहों के लिए `@core.RpcService` इंस्टेंस बनाते हैं
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: `@core.RpcHandler` के स्टैटिक डिस्पैचर टाइप जो लागू करते हैं
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: प्रत्येक रिमोट प्रोसीजर के लिए संबंधित `UInt32` फ़ंक्शन ID कॉन्स्टेंट
+@README.md/hr/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA RPC paket za distribuciju ruta i enkodiranje/dekodiranje parametara koji je automatski generirao [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) za primjernu aplikaciju; nemojte ga ručno uređivati.
+_Rs6B55_MK_8RNYf9B1Zmw Objedinjuje sve javne asinkrone funkcije iz [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) i [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe), pružajući stabilne numeričke konstante ID-ova funkcija, adaptere krajnjih točaka servera te funkciju za montažu jednim klikom.
+EmZiDNKIPADokhVMklk-9w # Ponovna generacija
+jHX83n1pgO-JcClk90AWXQ Nakon izmjene definicija sučelja u `demo/app/api`, pokrenite generator koda za osvježavanje ovog paketa i frontend deklaracija:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Izvoz sučelja
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: montira rute `PUT /todo` i `PUT /probe` na `@srv.Router` te vraća ruter
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: izrađuju instance `@core.RpcService` za odgovarajuće grupe
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: statičke distribucijske tipove koji implementiraju `@core.RpcHandler`
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: konstante ID-ova funkcija tipa `UInt32` za svaki udaljeni postupak
+@README.md/hu/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA A [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) által az mintaalkalmazáshoz automatikusan generált RPC-útvonal-elosztó és paraméter-kódoló/kódfejtő segédcsomag; kézi szerkesztés tilos.
+_Rs6B55_MK_8RNYf9B1Zmw Összegzi a [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) és a [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe) összes nyilvános aszinkron függvényét, és stabil numerikus függvényazonosító-állandókat, szerveroldali illesztőprogramokat, valamint egy kattintással használható függvénybekötést biztosít.
+EmZiDNKIPADokhVMklk-9w # Újragenerálás
+jHX83n1pgO-JcClk90AWXQ A `demo/app/api` alatti interfészdefiníciók módosítása után futtassa a kódgenerátort a jelen csomag és a front-end deklarációk frissítéséhez:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Exportált interfész
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: a `PUT /todo` és a `PUT /probe` útvonalakat a `@srv.Router` alaphoz rendeli, majd visszaadja az útvonalkezelőt
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: külön-külön létrehozza az adott csoporthoz tartozó `@core.RpcService` példányokat
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: az `@core.RpcHandler` statikus elosztó típusainak megvalósítása
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: az egyes távoli eljárásokhoz tartozó `UInt32` függvényazonosító-állandók
+@README.md/hy/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA Սա [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen)-ի կողմից օրինակ կիրառության համար ավտոմատ ստեղծված RPC ուղղորդման բաշխման և պարամետրերի կոդավորման/վերծանման օժանդակ փաթեթն է․ խնդրում ենք ձեռքով չխմբագրել։
+_Rs6B55_MK_8RNYf9B1Zmw Ամփոփում է [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) և [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe) փաթեթների բոլոր հրապարակված ասինխրոն ֆունկցիաները՝ ապահովելով ֆունկցիաների կայուն թվային ID հաստատուններ, սերվերային կետերի ադապտերներ և ֆունկցիաների մեկ սեղմումով կցման հնարավորություն։
+EmZiDNKIPADokhVMklk-9w # Վերաստեղծել
+jHX83n1pgO-JcClk90AWXQ Խմբագրելուց հետո `demo/app/api`-ի ինտերֆեյսի սահմանումները գործարկեք կոդի գեներատորը՝ այս փաթեթն ու ֆրոնտենդի հայտարարությունները թարմացնելու համար․
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Արտածել ինտերֆեյսները
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`․ կցում է `PUT /todo` և `PUT /probe` ուղղորդումները `@srv.Router`-ին և վերադարձնում ուղղորդիչը
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`․ համապատասխանաբար ստեղծում են համապատասխան խմբերի `@core.RpcService` օրինակները
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`․ իրականացնում են `@core.RpcHandler`-ի ստատիկ բաշխիչ տիպերը
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`․ հեռակա գործընթացների համապատասխան `UInt32` ֆունկցիայի ID հաստատունները
+@README.md/id/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA Paket glue untuk distribusi rute RPC dan enkode/dekode parameter yang dibuat otomatis oleh [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) untuk aplikasi contoh. Jangan diedit secara manual.
+_Rs6B55_MK_8RNYf9B1Zmw Merangkum semua fungsi asinkron publik dari [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) dan [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe), menyediakan konstanta ID fungsi numerik yang stabil, adaptor titik akhir server, serta fungsi pemasangan sekali klik.
+EmZiDNKIPADokhVMklk-9w # Bangun ulang
+jHX83n1pgO-JcClk90AWXQ Setelah mengubah definisi antarmuka di bawah `demo/app/api`, jalankan generator kode untuk memperbarui paket ini dan deklarasi frontend:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Antarmuka yang diekspor
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: Memasang rute `PUT /todo` dan `PUT /probe` ke `@srv.Router` dan mengembalikan router
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: Masing-masing membuat instans `@core.RpcService` untuk grup yang bersangkutan
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: Tipe pengatur lalu lintas statis yang mengimplementasikan `@core.RpcHandler`
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: Konstanta ID fungsi `UInt32` untuk masing-masing prosedur jarak jauh
+@README.md/is/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA Rásadreifingar- og gagnaþýðingarpakki fyrir RPC-rásir, sjálfkrafa gerður af [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) fyrir sýnishugbúnað; ekki breyta handvirkt.
+_Rs6B55_MK_8RNYf9B1Zmw Sameinar allar opinberu ósamhliðu aðgerðir úr [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) og [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe) og býður stöðugar tölulegar stöðugildir fyrir aðgerðarauðkenni, aðlögunartæki fyrir þjónustuaðstaður og sjálfvirk festingaraðgerð.
+EmZiDNKIPADokhVMklk-9w # Endurgerð
+jHX83n1pgO-JcClk90AWXQ Eftir að breytt hefur verið viðmótsyfirlýsingunum undir `demo/app/api`, keyrðu kóðagerðartækið til að uppfæra þennan pakka og framenda-yfirlýsingar:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Útflutningsviðmót
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: Festir `PUT /todo` og `PUT /probe` rásirnar við `@srv.Router` og skilar rásastýringunni
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: Mynda `@core.RpcService`-stofnanir fyrir viðeigandi hópa
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: Kyrrstæðar dreifingarsterðir sem innleiða `@core.RpcHandler`
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: `UInt32`-stöðugildir fyrir aðgerðarauðkenni hvers fjarverkferlis
+@README.md/it/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA Pacchetto di colla per la distribuzione dei routing RPC e la codifica/decodifica dei parametri, generato automaticamente da [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) per l'applicazione di esempio. Non modificarlo manualmente.
+_Rs6B55_MK_8RNYf9B1Zmw Riassume tutte le funzioni asincrone pubbliche in [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) e [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe), fornendo costanti stabili per gli ID numerici delle funzioni, adattatori per gli endpoint server e funzioni di montaggio con un solo comando.
+EmZiDNKIPADokhVMklk-9w # Rigenerazione
+jHX83n1pgO-JcClk90AWXQ Dopo aver modificato le definizioni delle interfacce in `demo/app/api`, eseguire il generatore di codice per aggiornare questo pacchetto e le dichiarazioni del frontend:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Esportazione delle interfacce
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: monta i routing `PUT /todo` e `PUT /probe` su `@srv.Router` e restituisce il router
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: costruisce rispettivamente le istanze di `@core.RpcService` per i gruppi corrispondenti
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: tipi di distributore statico che implementa `@core.RpcHandler`
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: costanti `UInt32` degli ID delle funzioni corrispondenti a ciascuna procedura remota
+@README.md/ja/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) によりサンプルアプリ用に自動生成された RPC ルーティング配信・パラメータ入出力のグルーパッケージです。手動編集しないでください。
+_Rs6B55_MK_8RNYf9B1Zmw [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) と [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe) 内のすべての公開非同期関数をまとめ、安定した数値の関数 ID 定数、サーバーサイドのエンドポイントアダプター、およびワンクリックで関数をマウントする機能を提供します。
+EmZiDNKIPADokhVMklk-9w # 再生成
+jHX83n1pgO-JcClk90AWXQ `demo/app/api` 配下のインターフェース定義を変更した後、コード生成器を実行して本パッケージおよびフロントエンドの宣言を更新してください：
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # エクスポートインターフェース
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`：`PUT /todo` と `PUT /probe` のルーティングを `@srv.Router` にマウントし、ルーターを返します
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`：それぞれ対応するグループの `@core.RpcService` インスタンスを構築します
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`：`@core.RpcHandler` を実装する静的ディスパッチャー型
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`：各リモートプロシージャに対応する `UInt32` 型の関数 ID 定数
+@README.md/ka/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen)-ის მიერ საჩვენებელი აპლიკაციისთვის ავტომატურად გენერირებული RPC მარშრუტების განაწილებისა და პარამეტრების კოდირების/დეკოდირების წებოვანი პაკეტია, ხელით არ რედაქტირდეს.
+_Rs6B55_MK_8RNYf9B1Zmw აჯამებს [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) და [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe)-ში არსებულ ყველა საჯარო ასინქრონულ ფუნქციას და უზრუნველყოფს მდგრად ციფრული ფუნქციის ID-ის მუდმივებს, სერვისის წერტილის ადაპტერებსა და ერთი ღილაკით მიბმის ფუნქციას.
+EmZiDNKIPADokhVMklk-9w # ხელახლა გენერირება
+jHX83n1pgO-JcClk90AWXQ `demo/app/api`-ქვეშ არსებული ინტერფეისის განსაზღვრებების შეცვლის შემდეგ, გაუშვით კოდის გენერატორი ამ პაკეტისა და ფრონტენდის დეკლარაციების გასაახლებლად:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ექსპორტირებული ინტერფეისი
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: `PUT /todo` და `PUT /probe` მარშრუტებს უმაგრებს `@srv.Router`-ს და აბრუნებს როუტერს
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: შესაბამისად ქმნის შესაბამისი ჯგუფის `@core.RpcService` ინსტანსებს
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: ახორციელებს `@core.RpcHandler`-ის სტატიკური განაწილების ტიპებს
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: თითოეული შორეული პროცედურის შესაბამისი `UInt32` ფუნქციის ID-ის მუდმივები
+@README.md/kk/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) арқылы мысал қолданба үшін автоматты түрде жасалған RPC жолдарын тарату және параметрлерді кодтау-кодтан шығару жасасы пакеті, қолмен өңдемеңіз.
+_Rs6B55_MK_8RNYf9B1Zmw [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) және [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe) ішіндегі барлық ашық асинхронды функцияларды жинақтап, тұрақты сандық функция ID константаларын, серверлік нүкте адаптерлерін және функцияларды бір батырмамен тіркеу мүмкіндігін ұсынады.
+EmZiDNKIPADokhVMklk-9w # Қайта жасау
+jHX83n1pgO-JcClk90AWXQ `demo/app/api` ішіндегі интерфейстер анықтамаларын өзгерткеннен кейін, осы пакет пен фронтенд мәлімдемелерін жаңарту үшін код жасаушыны іске қосыңыз:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Интерфейсті экспорттау
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: `PUT /todo` және `PUT /probe` жолдарын `@srv.Router` объектісіне тіркеп, роутерді қайтарады
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: тиісті топтарға арналған `@core.RpcService` инстанстарын құрады
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: `@core.RpcHandler` интерфейсінің статикалық таратушы типтерін іске асырады
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: әрбір қашықтан орындалатын процесске сәйкес `UInt32` функция ID константалары
+@README.md/km/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA វគ្គកូដភ្ជាប់សម្រាប់បំបែកផ្លូវ RPC និងកូដ/ដកកូដប៉ារ៉ាម៉ែត្រ ដែលត្រូវបានបង្កើតដោយស្វ័យប្រវត្តិដោយ [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) សម្រាប់កម្មវិធីត្រាប់តាម។ សូមកុំកែសម្រួលដោយដៃ។
+_Rs6B55_MK_8RNYf9B1Zmw ប្រមូលផ្តុំអនុគមន៍អស៊ីនគ្រប់មុខដែលបើកចំហនៅក្នុង [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) និង [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe) ដោយផ្តល់នូវថេរ ID អនុគមន៍លេខដែលមានស្ថិរភាព អាដាប់ទ័រចំណុចបញ្ចប់ផ្នែកម៉ាស៊ីនមេ និងអនុគមន៍ដំឡើងដោយចុចមួយដង។
+EmZiDNKIPADokhVMklk-9w # បង្កើតឡើងវិញ
+jHX83n1pgO-JcClk90AWXQ បន្ទាប់ពីកែសម្រួលការកំណត់ចំណុចប្រទាក់នៅក្រោម `demo/app/api` សូមដំណើរការឧបករណ៍បង្កើតកូដដើម្បីធ្វើបច្ចុប្បន្នភាពវគ្គកូដនេះ និងការប្រកាសផ្នែកមុខ៖
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # រួចចេញនូវចំណុចប្រទាក់
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`៖ ដំឡើងផ្លូវ `PUT /todo` និង `PUT /probe` ទៅលើ `@srv.Router` ហើយប្រគល់រ៉ោតទ័រត្រឡប់មកវិញ
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`៖ បង្កើតអ៊ីនស្តង់ស៍ `@core.RpcService` សម្រាប់ក្រុមដែលត្រូវគ្នា រៀងៗខ្លួន
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`៖ ប្រភេទឧបករណ៍បំបែកថេរដែលអនុវត្ត `@core.RpcHandler`
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`៖ ថេរ ID អនុគមន៍ប្រភេទ `UInt32` សម្រាប់ប្រតិបត្តិការពីចម្ងាយនីមួយៗ
+@README.md/kn/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) ನಿಂದ ಉದಾಹರಣೆ ಅಪ್ಲಿಕೇಶನ್‌ಗಾಗಿ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ರಚಿಸಲಾದ RPC ರೂಟಿಂಗ್ ವಿತರಣೆ ಮತ್ತು ಪ್ಯಾರಾಮೀಟರ್ ಎನ್‌ಕೋಡಿಂಗ್/ಡಿಕೋಡಿಂಗ್ ಗ್ಲೂ ಪ್ಯಾಕೇಜ್; ದಯವಿಟ್ಟು ಕೈಯಿಂದ ಸಂಪಾದಿಸಬೇಡಿ.
+_Rs6B55_MK_8RNYf9B1Zmw [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) ಮತ್ತು [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe) ನಲ್ಲಿರುವ ಎಲ್ಲ ಸಾರ್ವಜನಿಕ ಅಸಿಂಕ್ರೋನಸ್ ಫಂಕ್ಷನ್‌ಗಳನ್ನು ಸಂಕಲಿಸಿ, ಸ್ಥಿರ ಸಂಖ್ಯಾತ್ಮಕ ಫಂಕ್ಷನ್ ID ಸ್ಥಿರಾಂಕಗಳು, ಸರ್ವರ್ ಎಂಡ್‌ಪಾಯಿಂಟ್ ಅಡಾಪ್ಟರ್‌ಗಳು ಮತ್ತು ಒಂದು-ಕ್ಲಿಕ್ ಫಂಕ್ಷನ್ ಮೌಂಟಿಂಗ್ ಅನ್ನು ಒದಗಿಸುತ್ತದೆ.
+EmZiDNKIPADokhVMklk-9w # ಮರು-ರಚಿಸಿ
+jHX83n1pgO-JcClk90AWXQ `demo/app/api` ಅಡಿಯಲ್ಲಿರುವ ಇಂಟರ್‌ಫೇಸ್ ವ್ಯಾಖ್ಯಾನಗಳನ್ನು ತಿದ್ದುಪಡಿ ಮಾಡಿದ ನಂತರ, ಈ ಪ್ಯಾಕೇಜ್ ಮತ್ತು ಫ್ರಂಟೆಂಡ್ ಘೋಷಣೆಗಳನ್ನು ನವೀಕರಿಸಲು ಕೋಡ್ ಜನರೇಟರ್ ಅನ್ನು ನಿರ್ವಹಿಸಿ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ಇಂಟರ್‌ಫೇಸ್ ರಫ್ತು ಮಾಡಿ
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: `PUT /todo` ಮತ್ತು `PUT /probe` ರೂಟ್‌ಗಳನ್ನು `@srv.Router` ಗೆ ಮೌಂಟ್ ಮಾಡಿ ರೂಟರ್ ಅನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: ಕ್ರಮವಾಗಿ ಸಂಬಂಧಿತ ಗುಂಪುಗಳ `@core.RpcService` ಇನ್‌ಸ್ಟಾನ್ಸ್‌ಗಳನ್ನು ನಿರ್ಮಿಸುತ್ತದೆ
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: `@core.RpcHandler` ಅನ್ನು ಅನುಷ್ಠಾನಗೊಳಿಸುವ ಸ್ಥಿರ ವಿತರಕ ಪ್ರಕಾರಗಳು
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: ಪ್ರತಿಯೊಂದು ದೂರಸ್ಥ ಪ್ರಕ್ರಿಯೆಗೆ ಸಂಬಂಧಿಸಿದ `UInt32` ಫಂಕ್ಷನ್ ID ಸ್ಥಿರಾಂಕಗಳು
+@README.md/ko/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen)에서 샘플 애플리케이션을 위해 자동 생성된 RPC 라우팅 분배 및 파라미터 인코딩/디코딩 연결 패키지입니다. 수동으로 편집하지 마세요.
+_Rs6B55_MK_8RNYf9B1Zmw [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo)와 [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe)의 모든 공개 비동기 함수를 집계하여 안정적인 숫자 함수 ID 상수, 서비스 엔드포인트 어댑터 및 원클릭 마운트 함수를 제공합니다.
+EmZiDNKIPADokhVMklk-9w # 다시 생성
+jHX83n1pgO-JcClk90AWXQ `demo/app/api` 아래의 인터페이스 정의를 수정한 후 코드 생성기를 실행하여 이 패키지 및 프론트엔드 선언을 갱신하세요.
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # 내보내는 인터페이스
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: `PUT /todo` 및 `PUT /probe` 라우트를 `@srv.Router`에 마운트하고 라우터를 반환합니다
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: 각각 해당 그룹의 `@core.RpcService` 인스턴스를 생성합니다
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: `@core.RpcHandler`를 구현하는 정적 분배기 타입입니다
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: 각 원격 프로시저에 해당하는 `UInt32` 함수 ID 상수입니다
+@README.md/ku/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA Pakêta glue ya belavkirina rêyên RPC û kodkirin-dekodkirina parametreyan e ku ji aliyê [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) ve ji bo sepana nimûneyî bi awayekî otomatîk hatiye çêkirin; ji kerema xwe bi destan neguherînin.
+_Rs6B55_MK_8RNYf9B1Zmw Hemû fonksiyonên asînkron ên giştî yên di [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) û [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe) de kom dike, û ji bo wan ID-yên fonksiyonê yên hejmarî yên stabîl, adaptörên xalên dawiyê yên serverê û fonksiyonên bi yek-klikê ve girêdanê peyda dike.
+EmZiDNKIPADokhVMklk-9w # Ji nû ve çêkirin
+jHX83n1pgO-JcClk90AWXQ Piştî ku hûn pênaseyên interfeysê di bin `demo/app/api` de guherandin, generatora kodê bixebitînin da ku ev pakêt û pênaseyên aliyê pêşîn nûve bikin:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Derxistina interfeysan
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: rêyên `PUT /todo` û `PUT /probe` li `@srv.Router` ve girêdide û routerê vedigere
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: bi rêzê ve mînakên `@core.RpcService` ên komekên têkildar ava dikin
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: cureyên belavker ên statîk ên `@core.RpcHandler` pêk tînin
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: ID-yên fonksiyonê yên `UInt32` ên ji bo her pêvajoya dûr
+@README.md/ky/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) тарабынан мисал колдонмолор үчүн автоматтык түрдө генерацияланган RPC жолдорун бөлүштүрүү жана параметрлерди коддоо-декоддоо боюнча байланыштыруучу пакет, кол менен өзгөртпөңүз.
+_Rs6B55_MK_8RNYf9B1Zmw [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) жана [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe) каталогдорундагы бардык ачык асинхрондук функцияларды жыйнап, туруктуу санарип функция ID константаларын, сервердик чекит адаптерлерин жана бир баскыч менен орнотуу функциясын сунуштайт.
+EmZiDNKIPADokhVMklk-9w # Кайра генерациялоо
+jHX83n1pgO-JcClk90AWXQ `demo/app/api` астындагы интерфейс аныктамаларын өзгөрткөндөн кийин, бул пакетти жана фронтенд аныктамаларын жаңыртуу үчүн код генераторун иштетиңиз:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Экспорттолгон интерфейс
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: `PUT /todo` жана `PUT /probe` жолдорун `@srv.Router`'го байланыштырып, роутерди кайтарат
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: тиешелүү топторго таандык `@core.RpcService` инстанстарын түзөт
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: `@core.RpcHandler`'ди ишке ашырган статикалык бөлүштүрүүчү типтер
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: ар бир алыскы процесске тиешелүү `UInt32` функция ID константалары
+@README.md/lo/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA ແປກກາງສຳລັບການຈັດສັນເສັ້ນທາງ RPC ແລະ ການເຂົ້າລະຫັດ/ຖອດລະຫັດພາລາມິເຕີ ທີ່ [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) ສ້າງຂຶ້ນໂດຍອັດຕະໂນມັດສຳລັບແອັບພລິເຄຊັນຕົວຢ່າງ, ກະລຸນາບໍ່ແກ້ໄຂດ້ວຍມື.
+_Rs6B55_MK_8RNYf9B1Zmw ລວບລວມຟັງຊັນ asynchronous ທີ່ເປີດສາທາລະນະທັງໝົດໃນ [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) ແລະ [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe), ສະໜອງຄ່າຄົງທີ່ ID ຟັງຊັນແບບຕົວເລກທີ່ໝັ້ນຄົງ, ແອດັບເຕີຈຸດເຂົ້າຝັ່ງເຊີບເວີ ແລະ ຟັງຊັນການຕິດຕັ້ງດ້ວຍຄລິກດຽວ.
+EmZiDNKIPADokhVMklk-9w # ສ້າງຄືນໃໝ່
+jHX83n1pgO-JcClk90AWXQ ຫຼັງຈາກແກ້ໄຂການກຳນົດໄອເຕີເຟສ໌ໃນ `demo/app/api` ແລ້ວ, ໃຫ້ດຳເນີນການເຄື່ອງມືສ້າງໂຄດເພື່ອອັບເດດແປກນີ້ ແລະ ການປະກາດຝັ່ງໜ້າ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ອັກຊອບໄອເຕີເຟສ໌
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`：ຕິດຕັ້ງເສັ້ນທາງ `PUT /todo` ແລະ `PUT /probe` ເຂົ້າກັບ `@srv.Router` ແລະ ສົ່ງຄືນໄຣເກີ
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`：ສ້າງອິນສະແຕນซ์ `@core.RpcService` ສຳລັບແຕ່ລະກຸ່ມຕາມລຳດັບ
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`：ປະເພດຕົວແຈກຈ່າຍແບບສະຖຽນ ທີ່ປະຕິບັດ `@core.RpcHandler`
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`：ຄ່າຄົງທີ່ ID ຟັງຊັນ `UInt32` ສຳລັບຂະບວນການໄລຍະໄກແຕ່ລະຕົວ
+@README.md/lt/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA Automatiškai sukurta pavyzdinei programai skirta RPC maršrutų paskirstymo ir parametrų kodavimo/dekodavimo jungiamoji biblioteka, generuojama naudojant [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen). Rankiniu būdu nekeiskite.
+_Rs6B55_MK_8RNYf9B1Zmw Apibendrina visas viešas asinchronines funkcijas iš [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) ir [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe), teikdama stabilias skaitmenines funkcijų ID konstantas, serverio galinių taškų adapterius bei vieno veiksmo prijungimo funkciją.
+EmZiDNKIPADokhVMklk-9w # Regeneruoti
+jHX83n1pgO-JcClk90AWXQ Pakeitę sąsajos apibrėžimus kataloge `demo/app/api`, paleiskite kodo generatorių, kad atnaujintumėte šią biblioteką ir frontendo deklaracijas:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksportuojama sąsaja
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: prijungia maršrutus `PUT /todo` ir `PUT /probe` prie `@srv.Router` ir grąžina maršrutizatorių
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: atitinkamai sukuria atitinkamos grupės `@core.RpcService` egzempliorių
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: statinio paskirstymo tipo klasės, įgyvendinančios `@core.RpcHandler`
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: kiekvienam nuotoliniam procesui priskirtos `UInt32` funkcijos ID konstantos
+@README.md/lv/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA Automātiski ar [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) ģenerēta RPC maršrutu izsaukumu sadalīšanas un parametru kodēšanas/dekodēšanas sasaistes pakotne parauglietojumprogrammai; lūdzu, nerediģējiet to manuāli.
+_Rs6B55_MK_8RNYf9B1Zmw Apkopj visas publiskās asinhronās funkcijas no [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) un [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe), nodrošinot stabilas skaitliskas funkciju ID konstantes, servera galapunktu adapterus un viena izsaukuma pieslēgšanas funkciju.
+EmZiDNKIPADokhVMklk-9w # Atkārtota ģenerēšana
+jHX83n1pgO-JcClk90AWXQ Pēc saskarņu definīciju izmaiņām `demo/app/api` palaidiet koda ģeneratoru, lai atjauninātu šo pakotni un klientpuses deklarācijas:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksportētās saskarnes
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: pieslēdz maršrutus `PUT /todo` un `PUT /probe` maršrutētājam `@srv.Router` un atgriež maršrutētāju
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: attiecīgi izveido atbilstošo grupu `@core.RpcService` eksemplārus
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: statiskie dispečeru tipi, kas īsteno `@core.RpcHandler`
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: katrai attālinātajai procedūrai atbilstošās `UInt32` funkcijas ID konstantes
+@README.md/mk/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA Овој пакет за RPC-рутирање и серијализација/десеријализација на параметри е автоматски генериран од [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) за примерната апликација; не го уредувајте рачно.
+_Rs6B55_MK_8RNYf9B1Zmw Ја агрегира сите јавни асинхрони функции од [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) и [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe), обезбедувајќи константи со стабилни нумерички ID-ја на функции, адаптери за серверски крајни точки и функција за монтирање со еден клик.
+EmZiDNKIPADokhVMklk-9w # Повторно генерирање
+jHX83n1pgO-JcClk90AWXQ По измената на дефинициите на интерфејсите во `demo/app/api`, извршете го генераторот на код за да го ажурирате овој пакет и декларациите на frontend-от:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Извезување на интерфејсите
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: ги монтира рутите `PUT /todo` и `PUT /probe` на `@srv.Router` и го враќа рутерот
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: конструираат инстанци на `@core.RpcService` за секоја соодветна група
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: статички дистрибутерски типови кои го имплементираат `@core.RpcHandler`
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: константи од типот `UInt32` со ID-ја на функции за секоја далечна процедура
+@README.md/ml/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) ഉപയോഗിച്ച് ഉദാഹരണ ആപ്പിനായി സ്വയമേവ ജനറേറ്റ് ചെയ്ത RPC റൂട്ട് ഡിസ്പാച്ചും പാരാമീറ്റർ എൻകോഡിംഗ്/ഡീകോഡിംഗ് ഗ്ലൂ പാക്കേജാണിത്; കൈകൊണ്ട് എഡിറ്റ് ചെയ്യരുത്.
+_Rs6B55_MK_8RNYf9B1Zmw [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo), [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe) എന്നിവയിലെ എല്ലാ പബ്ലിക് അസിങ്ക് ഫൺഷനുകളും സംഗ്രഹിച്ച്, സ്ഥിരതയുള്ള ഡിജിറ്റൽ ഫൺഷൻ ID കോൺസ്റ്റന്റുകളും സർവർ എൻഡ്‌പോയിന്റ് അഡാപ്റ്ററുകളും ഒറ്റ-ക്ലിക്ക് മൗണ്ട് ഫൺഷനുകളും നൽകുന്നു.
+EmZiDNKIPADokhVMklk-9w # പുനഃസൃഷ്ടിക്കുക
+jHX83n1pgO-JcClk90AWXQ `demo/app/api`-യിലെ ഇന്റർഫേസ് നിർവചനങ്ങൾ മാറ്റിയശേഷം, ഈ പാക്കേജും ഫ്രണ്ട്‌എൻഡ് ഡിക്ലറേഷനുകളും അപ്ഡേറ്റ് ചെയ്യാൻ കോഡ് ജനറേറ്റർ റണ്ണാക്കുക:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ഇന്റർഫേസ് എക്സ്പോർട്ട് ചെയ്യുക
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: `PUT /todo`, `PUT /probe` റൂട്ടുകൾ `@srv.Router`-ലേക്ക് മൗണ്ട് ചെയ്ത് റൂട്ടർ തിരികെ നൽകുന്നു
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: യഥാക്രമം അനുബന്ധ ഗ്രൂപ്പുകളുടെ `@core.RpcService` ഇൻസ്റ്റൻസുകൾ നിർമിക്കുന്നു
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: `@core.RpcHandler` നടപ്പിലാക്കുന്ന സ്റ്റാറ്റിക് ഡിസ്പാച്ചർ ടൈപ്പുകൾ
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: ഓരോ റിമോട്ട് പ്രൊസീജറിനും അനുബന്ധമായ `UInt32` ഫൺഷൻ ID കോൺസ്റ്റന്റുകൾ
+@README.md/mn/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) хэсгээс жишээ аппликэйшнд зориулж автоматаар үүсгэсэн RPC маршрутын тархалт болон параметрийн кодлол/декодлолын холбогч багц бөгөөд гараар засварлах хэрэггүй.
+_Rs6B55_MK_8RNYf9B1Zmw [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) болон [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe) хэсгүүд дэх бүх нээлттэй асинхрон функцийг нэгтгэн, тогтвортой тооны функцийн ID тогтмолууд, серверийн төгсгөл цэгийн адаптерууд болон нэг товшилтоор холбох функцийг хангана.
+EmZiDNKIPADokhVMklk-9w # Дахин үүсгэх
+jHX83n1pgO-JcClk90AWXQ `demo/app/api` дорх интерфэйсийн тодорхойлолтыг өөрчилсөн үед кодын үүсгэгчийг ажиллуулж, энэ багц болон фронтендийн мэдэгдлийг шинэчлэнэ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Экспортолсон интерфэйсүүд
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: `PUT /todo` болон `PUT /probe` маршрутуудыг `@srv.Router`-д холбож, маршрутизаторыг буцаан өгнө
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: харгалзах бүлэгт зориулсан `@core.RpcService` инстансыг бүтээнэ
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: `@core.RpcHandler`-ийг хэрэгжүүлсэн статик тархалтын төрлүүд
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: алсын процесс тус бүрт харгалзах `UInt32` функцийн ID тогтмолууд
+@README.md/mr/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) द्वारे उदाहरण ऍप्लिकेशनसाठी स्वयंचलितपणे तयार केलेले RPC राउट वितरण आणि पैरामीटर एन्कोडिंग/डिकोडिंग ग्लू पॅकेज, कृपया हाताने संपादित करू नका.
+_Rs6B55_MK_8RNYf9B1Zmw [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) आणि [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe) मधील सर्व सार्वजनिक असिंक फलनेंचा समावेश करून, स्थिर संख्यात्मक फलन ID स्थिरांक, सर्वर एंडपॉइंट अॅडॅप्टर आणि एक-क्लिक माउंट फलन प्रदान करते.
+EmZiDNKIPADokhVMklk-9w # पुन्हा जनरेट करा
+jHX83n1pgO-JcClk90AWXQ `demo/app/api` खालील इंटरफेस व्याख्यांमध्ये बदल केल्यानंतर, कोड जनरेटर चालवून या पॅकेज आणि फ्रंटएंड घोषणा अद्यता करा:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # इंटरफेस निर्यात
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: `PUT /todo` आणि `PUT /probe` राउट्स `@srv.Router` वर माउंट करून राउटर परत करते
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: अनुक्रमे संबंधित गटांचे `@core.RpcService` उदाहरण तयार करतात
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: `@core.RpcHandler` लागू करणारा स्टॅटिक डिस्पॅचर प्रकार
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: प्रत्येक रिमोट प्रोसेसशी संबंधित `UInt32` फलन ID स्थिरांक
+@README.md/ms/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA Pakej gam pengagihan laluan RPC dan pengekodan/penyahkodan parameter yang dijana secara automatik oleh [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) untuk aplikasi contoh, jangan sunting secara manual.
+_Rs6B55_MK_8RNYf9B1Zmw Merumuskan semua fungsi asinkron awam dalam [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) dan [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe), menyediakan pemalar ID fungsi berangka yang stabil, penyesuai titik hujung pelayan, serta fungsi pemasangan sekali klik.
+EmZiDNKIPADokhVMklk-9w # Jana semula
+jHX83n1pgO-JcClk90AWXQ Selepas mengubah suai definisi antara muka di bawah `demo/app/api`, jalankan penjana kod untuk menyegarkan pakej ini dan pengisytiharan hadapan:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksport antara muka
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`：Memasang laluan `PUT /todo` dan `PUT /probe` ke `@srv.Router` dan mengembalikan penghala
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`：Membina instans `@core.RpcService` bagi kumpulan masing-masing
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`：Jenis pengagih statik yang melaksanakan `@core.RpcHandler`
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`：Pemalar ID fungsi `UInt32` bagi setiap proses jarak jauh
+@README.md/my/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) မှ နမူနာအက်ပ်အတွက် အလိုအလျောက်ဖန်တီးထားသော RPC လမ်းကြောင်းဖြန့်ဝေမှုနှင့် ပါရာမီတာအင်ကုဒ်/ဒီကုဒ်ပြုလုပ်သည့် ဆက်စပ်ပက်ကေ့ချ်ဖြစ်ပြီး လက်ဖြင့်မပြင်ပါနှင့်။
+_Rs6B55_MK_8RNYf9B1Zmw [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) နှင့် [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe) တို့ရှိ အသုံးပြုနိုင်သော async ဖန်ရှင်အားလုံးကို စုစည်းပေးပြီး တည်ငြိမ်သော ဖန်ရှင် ID ကိန်းသေများ၊ ဆာဗာအဆုံးသတ်အဒက်တာများနှင့် တစ်ချက်တည်းဖြင့် တပ်ဆင်နိုင်သည့် ဖန်ရှင်များကို ပံ့ပိုးပေးသည်။
+EmZiDNKIPADokhVMklk-9w # ပြန်လည်ဖန်တီးခြင်း
+jHX83n1pgO-JcClk90AWXQ `demo/app/api` အောက်ရှိ အင်တာဖေ့စ်သတ်မှတ်ချက်များကို ပြင်ဆင်ပြီးနောက် ကုဒ်ဖန်တီးစက်ကို လည်ပတ်၍ ဤပက်ကေ့ချ်နှင့် ဖရန့်အင်ဒ်ကြေညာချက်များကို အသစ်ပြန်လည်ရေးသားပါ။
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # အင်တာဖေ့စ်တင်ပို့ချက်များ
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`：`PUT /todo` နှင့် `PUT /probe` လမ်းကြောင်းများကို `@srv.Router` တွင် တပ်ဆင်ပြီး ရိုက်တာကို ပြန်ပေးသည်
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`：အသီးသီးသော အုပ်စုနှင့်သက်ဆိုင်သည့် `@core.RpcService` အင်စတန်စ်များကို ဖန်တီးသည်
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`：`@core.RpcHandler` ကို အကောင်အထည်ဖော်ထားသော တည်ငြိမ်ဖြန့်ဝေသည့် အမျိုးအစားများ
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`：ရှေးရှုခင်းဖန်ရှင်တစ်ခုစီနှင့် သက်ဆိုင်သော `UInt32` ဖန်ရှင် ID ကိန်းသေများ
+@README.md/ne/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) ले उदाहरण एपका लागि स्वचालित रूपमा जनरेट गरेको RPC राउट डिस्प्याच र प्यारामिटर कोडिङ/डिकोडिङ ग्लु प्याकेज हो, कृपया हातले सम्पादन नगर्नुहोस्।
+_Rs6B55_MK_8RNYf9B1Zmw [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) र [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe) मा सबै सार्वजनिक असिङ्क्रोनस फलनहरू सङ्कलन गरी स्थिर सङ्ख्यात्मक फलन ID स्थिरांक, सर्भर एन्डपాయిन्ट एडाप्टर तथा एक-क्लिक माउन्ट फलन प्रदान गर्छ।
+EmZiDNKIPADokhVMklk-9w # पुनः जनरेट गर्नुहोस्
+jHX83n1pgO-JcClk90AWXQ `demo/app/api` अन्तर्गतका इन्टरफेस परिभाषाहरू परिमार्जन गरेपछि, कोड जनरेटर चलाएर यो प्याकेज र फ्रन्ट-एन्ड घोषणाहरू ताजा गर्नुहोस्:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # इन्टरफेस निर्यात
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: `PUT /todo` र `PUT /probe` राउटहरू `@srv.Router` मा माउन्ट गरी राउटर फिर्ता गर्छ
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: क्रमशः सम्बन्धित समूहका `@core.RpcService` उदाहरणहरू निर्माण गर्छ
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: `@core.RpcHandler` को स्ट्याटिक डिस्प्याचर प्रकार कार्यान्वयन
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: प्रत्येक रिमोट प्रोसिजरसँग सम्बन्धित `UInt32` फलन ID स्थिरांकहरू
+@README.md/nl/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA Door [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) automatisch gegenereerd plamuurpakket voor RPC-routeverdeling en parametercodering/-decodering van de voorbeeldapplicatie; niet handmatig bewerken.
+_Rs6B55_MK_8RNYf9B1Zmw Vat alle openbare asynchrone functies uit [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) en [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe) samen en biedt stabiele numerieke functie-ID-constanten, serverendpuntadapters en montagfuncties.
+EmZiDNKIPADokhVMklk-9w # Opnieuw genereren
+jHX83n1pgO-JcClk90AWXQ Na wijziging van de interface-definities onder `demo/app/api`, voert u de codegenerator uit om dit pakket en de front-end-declaraties bij te werken:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Geëxporteerde interface
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: monteert de routes `PUT /todo` en `PUT /probe` op `@srv.Router` en geeft de router terug
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: construeert respectievelijk de `@core.RpcService`-instantie voor de bijbehorende groep
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: statische dispatcher-types die `@core.RpcHandler` implementeren
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: `UInt32`-functie-ID-constanten voor elk remote procedureaanroep
+@README.md/nn/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA RPC-rutingfordelings- og parameterkodingspakke som er automatisk generert av [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) for ei demosøknad. Ikkje endra manuelt.
+_Rs6B55_MK_8RNYf9B1Zmw Sammar alle offentlege asynkrone funksjonar i [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) og [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe), og gjer tilgjengelege stabile numeriske funksjons-ID-konstantar, tenestepunktadapterar og monteringsfunksjon med eitt klikk.
+EmZiDNKIPADokhVMklk-9w # Regenerer
+jHX83n1pgO-JcClk90AWXQ Etter endringar av grensesnittdefinisjonane under `demo/app/api`, køyr kodegeneratoren for å oppdatere denne pakka og frontend-deklarasjonane:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksporterte grensesnitt
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: Monter routingane `PUT /todo` og `PUT /probe` på `@srv.Router` og returnerer ruteren
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: Konstruerer høvesvis instansar av `@core.RpcService` for kvar sin gruppe
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: Statiske distributørtypar som implementerer `@core.RpcHandler`
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: `UInt32`-funksjons-ID-konstantar for kvart fjernprosedyre
+@README.md/no/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA En automatisk generert RPC-ruterfordelings- og parameterkoding-/dekodingspakke for eksempeleverktøyet, laget av [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen). Ikke rediger denne manuelt.
+_Rs6B55_MK_8RNYf9B1Zmw Samler alle offentlige asynkrone funksjoner i [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) og [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe), og tilbyr stabile tallkonstanter for funksjons-ID-er, tjenestepunktadaptere og én-klikks monteringsfunksjoner.
+EmZiDNKIPADokhVMklk-9w # Regenerer
+jHX83n1pgO-JcClk90AWXQ Etter at grensesnittdefinisjonene under `demo/app/api` er endret, kjør kodegeneratoren for å oppdatere denne pakken og frontend-deklarasjonene:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksporterte grensesnitt
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: Monterer rutene `PUT /todo` og `PUT /probe` på `@srv.Router` og returnerer ruterobjektet
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: Konstruerer henholdsvis `@core.RpcService`-instanser for de tilhørende gruppene
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: Typer for statisk distributør som implementerer `@core.RpcHandler`
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: `UInt32`-konstanter for funksjons-ID-ene til hver fjernprosedyre
+@README.md/or/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) ଦ୍ୱାରା ଉଦାହରଣ ଆପ୍ଲିକେସନ୍ ପାଇଁ ସ୍ୱୟଂଚାଳିତ ଭାବେ ସଂକଳିତ RPC ରାଉଟ୍ ବିତରଣ ଓ ପାରାମିଟର ଏଣକୋଡିଂ/ଡିକୋଡିଂ ଗ୍ଲୁ ପ୍ୟାକେଜ୍; କୃପାକରି ହାତରେ ସମ୍ପାଦନା କରନ୍ତୁ ନାହିଁ।
+_Rs6B55_MK_8RNYf9B1Zmw [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) ଏବଂ [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe) ର ସମସ୍ତ ସାର୍ବଜନିକ ଆସିଙ୍କ୍ରୋନସ୍ ଫଙ୍କସନ୍ ସଂକଳନ କରି, ସ୍ଥିର ସଂଖ୍ୟାତ୍ମକ ଫଙ୍କସନ୍ ID କନଷ୍ଟାଣ୍ଟ, ସର୍ଭର୍ ଏଣ୍ଡପଏଣ୍ଟ୍ ଆଡାପ୍ଟର ଏବଂ ଗୋ-କ୍ଲିକ୍ ମାଉଣ୍ଟ୍ ଫଙ୍କସନ୍ ପ୍ରଦାନ କରେ।
+EmZiDNKIPADokhVMklk-9w # ପୁନଃ ସଂକଳନ
+jHX83n1pgO-JcClk90AWXQ `demo/app/api` ଅଧୀନରେ ଥିବା ଇଣ୍ଟରଫେସ୍ ଡିଫିନିସନ୍ ପରିବର୍ତ୍ତନ କରିବା ପରେ, କୋଡ୍ ଜେନେରେଟର ଚାଳିତ କରି ଏହି ପ୍ୟାକେଜ୍ ଏବଂ ଫ୍ରଣ୍ଟେଣ୍ଡ୍ ଡିକ୍ଲେରେସନ୍କୁ ରିଫ୍ରେସ୍ କରନ୍ତୁ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ନିର୍ଗତ ଇଣ୍ଟରଫେସ୍
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: `PUT /todo` ଏବଂ `PUT /probe` ରାଉଟ୍‌ଗୁଡ଼ିକୁ `@srv.Router` ରେ ମାଉଣ୍ଟ୍ କରି ରାଉଟରକୁ ଫେରାଇ ଦିଏ
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: ଯଥାକ୍ରମେ ପ୍ରତ୍ୟେକ ଗ୍ରୁପ୍ ପାଇଁ ସମ୍ପୃକ୍ତ `@core.RpcService` ଇନ୍ଷ୍ଟାନ୍ସ୍ ତିଆରି କରେ
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: `@core.RpcHandler` ବ୍ୟବହାର କରୁଥିବା ଷ୍ଟାଟିକ୍ ଡିଷ୍ଟ୍ରିବ୍ୟୁଟର ଟାଇପ୍
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: ପ୍ରତ୍ୟେକ ରିମୋଟ୍ ପ୍ରୋସିଜରର ସମ୍ପୃକ୍ତ `UInt32` ଫଙ୍କସନ୍ ID କନଷ୍ଟାଣ୍ଟ
+@README.md/pa/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) ਵੱਲੋਂ ਉਦਾਹਰਨ ਐਪਲੀਕੇਸ਼ਨ ਲਈ ਆਪਣੇ ਆਪ ਜਨਰੇਟ ਕੀਤਾ RPC ਰੂਟ ਡਿਸਟ੍ਰੀਬਿਊਸ਼ਨ ਅਤੇ ਪੈਰਾਮੀਟਰ ਐਨਕੋਡ/ਡੀਕੋਡ ਗਲੂ ਪੈਕੇਜ, ਕਿਰਪਾ ਕਰਕੇ ਇਸਨੂੰ ਹੱਥੀਂ ਸੰਪਾਦਿਤ ਨਾ ਕਰੋ।
+_Rs6B55_MK_8RNYf9B1Zmw [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) ਅਤੇ [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe) ਵਿੱਚ ਸਾਰੇ ਜਨਤਕ ਅਸਿੰਕਰਨਸ ਫੰਕਸ਼ਨਾਂ ਨੂੰ ਸੰਗ੍ਰਹਿਤ ਕਰਦਾ ਹੈ, ਸਥਿਰ ਡਿਜ਼ਿਟਲ ਫੰਕਸ਼ਨ ID ਕਾਨਸਟੈਂਟ, ਸਰਵਰ-ਸਾਈਡ ਐਂਡਪੁਆਇੰਟ ਐਡੈਪਟਰ ਅਤੇ ਇੱਕ-ਕਲਿੱਕ ਮਾਊਂਟ ਫੰਕਸ਼ਨ ਪ੍ਰਦਾਨ ਕਰਦਾ ਹੈ।
+EmZiDNKIPADokhVMklk-9w # ਮੁੜ ਜਨਰੇਟ ਕਰੋ
+jHX83n1pgO-JcClk90AWXQ `demo/app/api` ਅਧੀਨ ਇੰਟਰਫੇਸ ਪਰਿਭਾਸ਼ਾਵਾਂ ਨੂੰ ਬਦਲਣ ਤੋਂ ਬਾਅਦ, ਕੋਡ ਜਨਰੇਟਰ ਚਲਾ ਕੇ ਇਸ ਪੈਕੇਜ ਅਤੇ ਫਰੰਟ-ਐਂਡ ਡੀਕਲਰੇਸ਼ਨਾਂ ਨੂੰ ਰਿਫਰੈਸ਼ ਕਰੋ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ਇੰਟਰਫੇਸ ਐਕਸਪੋਰਟ ਕਰੋ
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`：`PUT /todo` ਅਤੇ `PUT /probe` ਰੂਟਾਂ ਨੂੰ `@srv.Router` ਉੱਤੇ ਮਾਊਂਟ ਕਰਦਾ ਹੈ ਅਤੇ ਰਾਊਟਰ ਵਾਪਸ ਕਰਦਾ ਹੈ
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`：ਕ੍ਰਮਵਾਰ ਸੰਬੰਧਿਤ ਗਰੁੱਪਾਂ ਲਈ `@core.RpcService` ਇੰਸਟੈਂਸ ਬਣਾਉਂਦੇ ਹਨ
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`：`@core.RpcHandler` ਦੇ ਸਟੈਟਿਕ ਡਿਸਪੈਚਰ ਟਾਈਪਾਂ ਨੂੰ ਲਾਗੂ ਕਰਦੇ ਹਨ
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`：ਹਰੇਕ ਰਿਮੋਟ ਪ੍ਰਕਿਰਿਆ ਲਈ `UInt32` ਫੰਕਸ਼ਨ ID ਕਾਨਸਟੈਂਟ
+@README.md/pl/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA Pakiet pomocniczy do dystrybucji tras RPC oraz kodowania i dekodowania parametrów, automatycznie generowany przez [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) dla aplikacji przykładowej — nie edytować ręcznie.
+_Rs6B55_MK_8RNYf9B1Zmw Agreguje wszystkie publiczne funkcje asynchroniczne z [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) oraz [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe), udostępniając stabilne stałe identyfikatorów funkcji numerycznych, adaptery punktów końcowych serwera oraz funkcję montowania jednym poleceniem.
+EmZiDNKIPADokhVMklk-9w # Regeneracja
+jHX83n1pgO-JcClk90AWXQ Po modyfikacji definicji interfejsów w `demo/app/api` uruchom generator kodu, aby zaktualizować ten pakiet oraz deklaracje frontendowe:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Eksportowane interfejsy
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: montuje trasy `PUT /todo` i `PUT /probe` do `@srv.Router` i zwraca router
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: tworzą odpowiednio instancje `@core.RpcService` dla poszczególnych grup
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: statyczne typy dystrybutorów implementujące `@core.RpcHandler`
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: stałe identyfikatorów funkcji typu `UInt32` odpowiadające poszczególnym zdalnym procedurom
+@README.md/pt/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA Pacote de cola para roteamento RPC e codificação/decodificação de parâmetros, gerado automaticamente pelo [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) para a aplicação de exemplo. Não edite manualmente.
+_Rs6B55_MK_8RNYf9B1Zmw Agrupa todas as funções assíncronas públicas em [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) e [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe), fornecendo constantes de ID de função numérica estáveis, adaptadores de endpoint de servidor e funções de montagem em um clique.
+EmZiDNKIPADokhVMklk-9w # Regenerar
+jHX83n1pgO-JcClk90AWXQ Após modificar as definições de interface em `demo/app/api`, execute o gerador de código para atualizar este pacote e as declarações do frontend:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Exportações
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: monta as rotas `PUT /todo` e `PUT /probe` no `@srv.Router` e retorna o roteador
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: constroem, respectivamente, instâncias de `@core.RpcService` para os grupos correspondentes
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: tipos de distribuidor estático que implementam `@core.RpcHandler`
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: constantes de ID de função `UInt32` para cada procedimento remoto
+@README.md/ro/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA Un pachet de legătură pentru distribuirea rutelor RPC și codarea/decodarea parametrilor, generat automat de [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) pentru aplicația de exemplu; nu îl editați manual.
+_Rs6B55_MK_8RNYf9B1Zmw Reunește toate funcțiile asincrone publice din [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) și [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe), oferind constante stabile pentru ID-urile numerice ale funcțiilor, adaptoare pentru endpoint-uri de server și funcții de montare cu un singur clic.
+EmZiDNKIPADokhVMklk-9w # Regenerare
+jHX83n1pgO-JcClk90AWXQ După modificarea definițiilor de interfață din `demo/app/api`, rulați generatorul de cod pentru a actualiza acest pachet și declarațiile frontend:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Exportare interfețe
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: montează rutele `PUT /todo` și `PUT /probe` la `@srv.Router` și returnează routerul
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: construiesc, respectiv, instanțe `@core.RpcService` pentru grupurile corespunzătoare
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: tipuri de distribuitori statici care implementează `@core.RpcHandler`
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: constante `UInt32` pentru ID-urile funcțiilor corespunzătoare fiecărui apel de procedură la distanță
+@README.md/ru/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA Автоматически сгенерированный пакет-«клей» [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) для маршрутизации RPC и кодирования/декодирования параметров в демонстрационном приложении. Не редактируйте вручную.
+_Rs6B55_MK_8RNYf9B1Zmw Агрегирует все публичные асинхронные функции из [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) и [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe), предоставляя стабильные числовые константы ID функций, адаптеры серверных точек и функцию монтирования в один клик.
+EmZiDNKIPADokhVMklk-9w # Пересоздание
+jHX83n1pgO-JcClk90AWXQ После изменения определений интерфейсов в `demo/app/api` запустите генератор кода для обновления данного пакета и фронтенд-деклараций:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Экспортируемые интерфейсы
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: монтирует маршруты `PUT /todo` и `PUT /probe` в `@srv.Router` и возвращает маршрутизатор
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: создают экземпляры `@core.RpcService` для соответствующих групп
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: статические типы-диспетчеры, реализующие `@core.RpcHandler`
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: константы ID функций типа `UInt32` для каждого удалённого вызова
+@README.md/si/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) විසින් උදාහරණ යෙදුම සඳහා ස්වයංක්‍රීයව ජනනය කරන ලද RPC මාර්ග ව්‍යාප්තය සහ පරාමිති කේතනය/විකේතනය සඳහා ග්ලූ පැකේජයකි; අත්කර සංස්කරණය නොකරන්න.
+_Rs6B55_MK_8RNYf9B1Zmw [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) සහ [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe) යන දෙකෙහි ඇති සියලුම ප්‍රසිද්ධ අසමකාලික ශ්‍රිත සාරාංශ කර, ස්ථාවර සංඛ්‍යාත්මක ශ්‍රිත ID නියත, සේවා-පැත්තේ අනුවාදක සහ එක්-ක්ලික් ශ්‍රිත සවි කිරීම සපයයි.
+EmZiDNKIPADokhVMklk-9w # නැවත ජනනය කරන්න
+jHX83n1pgO-JcClk90AWXQ `demo/app/api` යටතේ ඇති අතුරුමුහුණත් අර්ථ දැක්වීම් වෙනස් කළ පසු, මෙම පැකේජය සහ පෙරපැත්තේ නිවේදන යාවත්කාලීන කිරීමට කේඩ් ජනකය ධාවනය කරන්න:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # අතුරුමුහුණත් අපනයනය කරන්න
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: `PUT /todo` සහ `PUT /probe` මාර්ග `@srv.Router` වෙත සවි කර, රවුටරය ආපසු ලබා දෙයි
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: පිළිවෙළින් අදාළ කාණ්ඩයන් සඳහා `@core.RpcService` උදාහරණ ගොඩනඟයි
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: `@core.RpcHandler` ක්‍රියාත්මක කරන ස්ථිතික ව්‍යාප්තිකරණ වර්ග වේ
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: එක් එක් දුරස්ථ ක්‍රියාවට අදාළ `UInt32` ශ්‍රිත ID නියත වේ
+@README.md/sk/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA Prepojovací balík na distribúciu RPC trás a kódovanie/dekódovanie parametrov, automaticky vygenerovaný nástrojom [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) pre ukážkovú aplikáciu; neupravujte ho ručne.
+_Rs6B55_MK_8RNYf9B1Zmw Zhrnie všetky verejné asynchrónne funkcie z [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) a [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe) a poskytne stabilné číselné konštanty ID funkcií, adaptéry serverových koncových bodov a funkcie na pripojenie jedným príkazom.
+EmZiDNKIPADokhVMklk-9w # Znovuvygenerovanie
+jHX83n1pgO-JcClk90AWXQ Po úprave definícií rozhraní v priečinku `demo/app/api` spustite generátor kódu a tým obnovte tento balík aj deklarácie na strane klienta:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Export rozhraní
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: pripojí trasy `PUT /todo` a `PUT /probe` k `@srv.Router` a vráti router
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: vytvoria príslušné inštancie `@core.RpcService` pre jednotlivé skupiny
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: statické typy distribútorov implementujúce `@core.RpcHandler`
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: konštanty ID funkcií typu `UInt32` pre jednotlivé vzdialené procedúry
+@README.md/sl/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA RPC povezovalni paket za razporejanje poti in kodiranje/dekodiranje parametrov, ki ga je za zgledno aplikacijo samodejno ustvaril [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen); ne urejajte ga ročno.
+_Rs6B55_MK_8RNYf9B1Zmw Povzame vse javne asinhrone funkcije iz [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) in [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe), ter zagotavlja stabilne številčne konstante ID-jev funkcij, posrednike končnih točk strežnika in funkcijo za namestitev s samodejnim klicem.
+EmZiDNKIPADokhVMklk-9w # Ponovna generacija
+jHX83n1pgO-JcClk90AWXQ Po spremembi definicij vmesnikov v `demo/app/api` zaženite generator kode, da osvežite ta paket in izjave za odjemalca:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Izvoz vmesnikov
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: namesti poti `PUT /todo` in `PUT /probe` na `@srv.Router` ter vrne usmerjevalnik
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: ustvarita instanci `@core.RpcService` za ustrezena skupini
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: statična tipa razporejevalnika, ki implementirata `@core.RpcHandler`
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: številčne konstante ID-jev funkcij tipa `UInt32` za posamezne oddaljene postopke
+@README.md/sq/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA Paketi i lidhjes për shpërndarjen e rrugëtimeve RPC dhe kodimin/dekodimin e parametrave, i gjeneruar automatikisht nga [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) për aplikacionin shembullor; mos e redaktoni manualisht.
+_Rs6B55_MK_8RNYf9B1Zmw Përmbledh të gjitha funksionet asinkrone publike nga [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) dhe [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe), duke ofruar konstante të qëndrueshme të ID-ve numerike të funksioneve, përshtatës të pikave të fundit të serverit dhe funksione montimi me një klikim.
+EmZiDNKIPADokhVMklk-9w # Ri-gjenerimi
+jHX83n1pgO-JcClk90AWXQ Pas ndryshimit të përkufizimeve të ndërfaqeve nën `demo/app/api`, ekzekutoni gjeneratorin e kodit për të përditësuar këtë paketë dhe deklaratat e frontend-it:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Ndërfaqet e eksportuara
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: Monton rrugëtimet `PUT /todo` dhe `PUT /probe` te `@srv.Router` dhe kthen router-in
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: Ndërtojnë përkatësisht instancat e `@core.RpcService` për grupet përkatëse
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: Llojet statike të shpërndarësve që realizojnë `@core.RpcHandler`
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: Konstantet `UInt32` të ID-ve të funksioneve përkatëse të proceseve të largëta
+@README.md/sr/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA Pomoćni paket za distribuciju RPC ruta i enkodovanje/dekodovanje parametara, automatski generisan od strane [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) za primer aplikacije; nemojte ručno menjati.
+_Rs6B55_MK_8RNYf9B1Zmw Objedinjuje sve javne asinhrone funkcije iz [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) i [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe), pružajući stabilne numeričke konstante ID-ova funkcija, adaptere krajnjih tačaka na serveru i funkcije za montažu jednim klikom.
+EmZiDNKIPADokhVMklk-9w # Ponovna generacija
+jHX83n1pgO-JcClk90AWXQ Nakon izmene definicija interfejsa u `demo/app/api`, pokrenite generator koda da ažurira ovaj paket i deklaracije na front-endu:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Izvoz interfejsa
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: montira rute `PUT /todo` i `PUT /probe` na `@srv.Router` i vraća rutera
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: konstruišu instance `@core.RpcService` za odgovarajuće grupe
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: statički distributerni tipovi koji implementiraju `@core.RpcHandler`
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: konstante `UInt32` ID-ova funkcija za svaku udaljenu proceduru
+@README.md/sv/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA Ett kopplingspaket för RPC-routning, anropsdispatch samt kodning och avkodning av parametrar, som automatiskt genererats av [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) för exempelappen. Redigera inte manuellt.
+_Rs6B55_MK_8RNYf9B1Zmw Samlar alla offentliga asynkrona funktioner i [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) och [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe) och tillhandahåller stabila konstanter för numeriska funktions-ID:n, serverändpunktsadaptrar samt en funktion för montering med ett klick.
+EmZiDNKIPADokhVMklk-9w # Generera om
+jHX83n1pgO-JcClk90AWXQ När gränssnittsdefinitionerna under `demo/app/api` har ändrats kör du kodgeneratorn för att uppdatera detta paket och frontenddeklarationerna:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Exporterat API
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: Monterar rutterna `PUT /todo` och `PUT /probe` på `@srv.Router` och returnerar routern
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: Skapar varsin instans av `@core.RpcService` för respektive grupp
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: Statiska dispatchertyper som implementerar `@core.RpcHandler`
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: `UInt32`-konstanter med funktions-ID:n för respektive fjärrprocedur
+@README.md/sw/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA Kifurushi cha kuunganisha cha kugawa njia za RPC na kufungua na kufunga vigezo, kilichozalishwa kiotomatiki kwa programu ya mfano na [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen); usihariri kwa mkono.
+_Rs6B55_MK_8RNYf9B1Zmw Inajumuisha kazi zote za asynchronous zilizowekwa wazi katika [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) na [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe), ikitoa vigezo thabiti vya namba za ID za kazi, virekebishishaji vya ncha za huduma za seva, na kazi ya kuunganisha kwa ubofyo mmoja.
+EmZiDNKIPADokhVMklk-9w # Zalianisha upya
+jHX83n1pgO-JcClk90AWXQ Baada ya kubadilisha ufafanuzi wa kiolesura chini ya `demo/app/api`, zindua jenereta ya msimbo ili kusasisha kifurushi hiki na maelezo ya upande wa mbele:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Kiolesura kilichotolewa
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: Huunganisha njia za `PUT /todo` na `PUT /probe` kwenye `@srv.Router` na kurudisha router
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: Hujenga, mtawalia, mifano ya `@core.RpcService` ya kundi kila moja
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: Aina za mgawaji wa stetiki zinazotekeleza `@core.RpcHandler`
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: Vigezo vya `UInt32` vya ID za kazi kinacholingana na mchakato wa mbali kila moja
+@README.md/ta/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) மூலம் மாதிரி பயன்பாட்டிற்காகத் தானாக உருவாக்கப்பட்ட RPC வழிசெலுத்தல் விநியோகம் மற்றும் அளவுரு குறியாக்க/விலக்கல் கிளூக்ஸ் பேக்கேஜ், கையால் திருத்த வேண்டாம்.
+_Rs6B55_MK_8RNYf9B1Zmw [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) மற்றும் [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe) ஆகியவற்றில் உள்ள அனைத்து பொதுவான சமநேரமற்ற செயல்பாடுகளையும் ஒருங்கிணைத்து, நிலையான எண் செயல்பாடு ID மாறிலிகள், சர்வர் எண்ட்பாயிண்ட் அடாப்டர்கள் மற்றும் ஒரு-கிளிக் மவுண்ட் செயல்பாடுகளை வழங்குகிறது.
+EmZiDNKIPADokhVMklk-9w # மறு உருவாக்கம்
+jHX83n1pgO-JcClk90AWXQ `demo/app/api` கீழ உள்ள இடைமுக வரையறைகளைத் திருத்திய பிறகு, இந்தப் பேக்கேஜை முன்புற அறிவிப்புகளுடன் புதுப்பிக்க வார்ப்பு உருவாக்கியை இயக்குங்கள்:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ஏற்றுமதி செய்யப்பட்ட இடைமுகங்கள்
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: `PUT /todo` மற்றும் `PUT /probe` வழிசெலுத்தல்களை `@srv.Router`-இல் மவுண்ட் செய்து, ரூட்டரைத் திருப்பி அளிக்கிறது
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: ஒவ்வொரு தொடர்புடைய குழுக்கும் `@core.RpcService` உதாரணங்களைத் தனித்தனியாக உருவாக்குகிறது
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: `@core.RpcHandler`-ஐச் செயல்படுத்தும் நிலையான விநியோகி வகைகள்
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: ஒவ்வொரு தொலைதூரச் செயல்முறைக்கும் தொடர்புடைய `UInt32` செயல்பாடு ID மாறிலிகள்
+@README.md/te/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) నుండి ఉదాహరణ అనువర్తనం కోసం స్వయంచాలకంగా రూపొందించబడిన RPC రూటింగ్ పంపిణీ మరియు పారామీటర్ ఎన్‌కోడింగ్/డీకోడింగ్ గ్లూ ప్యాకేజీ; దయచేసి చేతితో సవరించవద్దు.
+_Rs6B55_MK_8RNYf9B1Zmw [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) మరియు [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe) లోని అన్ని బహిరంగ అసింక్ ఫంక్షన్‌లను సమీకరించి, స్థిరమైన డిజిటల్ ఫంక్షన్ ID కాన్‌స్టెంట్‌లు, సర్వర్ ఎండ్‌పాయింట్ అడాప్టర్‌లు మరియు ఒక్క క్లిక్‌తో మౌంట్ చేయడానికి ఫంక్షన్‌ను అందిస్తుంది.
+EmZiDNKIPADokhVMklk-9w # మళ్లీ రూపొందించు
+jHX83n1pgO-JcClk90AWXQ `demo/app/api` కింద ఉన్న ఇంటర్‌ఫేస్ నిర్వచనాలను సవరించిన తర్వాత, ఈ ప్యాకేజీ మరియు ఫ్రంటెండ్ డికలరేషన్‌లను అప్‌డేట్‌ చేయడానికి కోడ్ జనరేటర్‌ను నడపండి:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ఇంటర్‌ఫేస్‌లను ఎగుమతి చేయు
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: `PUT /todo` మరియు `PUT /probe` రూట్‌లను `@srv.Router` కు మౌంట్ చేసి, రౌటర్‌ను తిరిగి అందిస్తుంది
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: వరుసగా సంబంధిత గ్రూప్‌లకు చెందిన `@core.RpcService` ఇన్‌స్టాన్స్‌లను నిర్మిస్తుంది
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: `@core.RpcHandler` ను అమలు చేసే స్థిర పంపిణీదారు టైప్‌లు
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: ప్రతి రిమోట్ ప్రాసెస్‌కు సంబంధించిన `UInt32` ఫంక్షన్ ID కాన్‌స్టెంట్‌లు
+@README.md/tg/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA Пакети ёрирасони барои тақсимоти роҳҳои RPC ва рамзгузорӣ/рамзшикании параметрҳо, ки аз ҷониби [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) барои барномаи намунавӣ ба таври худкор тавлид шудааст; лутфан дастӣ таҳрир накунед.
+_Rs6B55_MK_8RNYf9B1Zmw Ҳамаи функсияҳои асинхронии ошкорро аз [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) ва [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe) ҷамъбаст карда, константаҳои устувори ID-и рақамии функсияҳо, адаптерҳои нуқтаҳои ниҳоии серверӣ ва функсияи насби яккаратаро пешниҳод мекунад.
+EmZiDNKIPADokhVMklk-9w # Аз нав тавлид кардан
+jHX83n1pgO-JcClk90AWXQ Пас аз тағйир додани таърифи интерфейсҳо дар зери `demo/app/api`, генератори кодро иҷро карда, ин пакет ва эълоноти фронтендро навсозед:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Содир кардани интерфейсҳо
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: роҳҳои `PUT /todo` ва `PUT /probe`-ро ба `@srv.Router` мебандад ва роутерро бармегардонад
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: мутаносибан намунаҳои `@core.RpcService`-ро барои гурӯҳҳои дахлдор месозанд
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: навъҳои тақсимкунандаи статикӣ, ки `@core.RpcHandler`-ро амалӣ мекунанд
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: константаҳои ID-и функсияи `UInt32`, ки ба ҳар як раванди дурдаст мувофиқанд
+@README.md/th/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA แพ็กเกจตัวเชื่อม (glue) สำหรับการกระจายเส้นทาง RPC และการเข้ารหัส/ถอดรหัสพารามิเตอร์ ที่ [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) สร้างขึ้นโดยอัตโนมัติสำหรับแอปพลิเคชันตัวอย่าง ห้ามแก้ไขด้วยตนเอง
+_Rs6B55_MK_8RNYf9B1Zmw รวบรวมฟังก์ชันอะซิงโครนัสที่เปิดเผยทั้งหมดใน [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) และ [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe) โดยให้ค่าคงที่ ID ฟังก์ชันตัวเลขที่เสถียร อะแดปเตอร์เอนด์พอยต์ฝั่งเซิร์ฟเวอร์ และฟังก์ชันติดตั้งแบบคลิกเดียว
+EmZiDNKIPADokhVMklk-9w # สร้างใหม่
+jHX83n1pgO-JcClk90AWXQ หลังจากแก้ไขคำจำกัดความอินเทอร์เฟซภายใต้ `demo/app/api` แล้ว ให้รันตัวสร้างโค้ดเพื่ออัปเดตแพ็กเกจนี้และคำประกาศฝั่งไคลเอนต์:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # อินเทอร์เฟซส่งออก
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: ติดตั้งเส้นทาง `PUT /todo` และ `PUT /probe` บน `@srv.Router` แล้วคืนค่าเราเตอร์
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: สร้างอินสแตนซ์ `@core.RpcService` สำหรับแต่ละกลุ่มตามลำดับ
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: ประเภทตัวกระจายแบบสแตติกที่ implement `@core.RpcHandler`
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: ค่าคงที่ ID ฟังก์ชัน `UInt32` สำหรับแต่ละกระบวนการระยะไกล
+@README.md/tl/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA Isang awtomatikong binuong RPC routing dispatch at parameter codec glue package para sa sample application gamit ang [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen); huwag itong baguhin nang mano-mano。
+_Rs6B55_MK_8RNYf9B1Zmw Pinagsasama ang lahat ng pampublikong asynchronous function mula sa [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) at [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe), na naglalaman ng matatag na numeric function ID constants, server endpoint adapters, at one-click mount function。
+EmZiDNKIPADokhVMklk-9w # Muling Buuin
+jHX83n1pgO-JcClk90AWXQ Pagkatapos baguhin ang mga interface definition sa ilalim ng `demo/app/api`, patakbuhin ang code generator upang i-refresh ang package na ito at ang mga frontend declaration：
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Exported Interface
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`：Ina-mount ang mga route na `PUT /todo` at `PUT /probe` sa `@srv.Router` at binabalik ang router
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`：Bumubuo ng kaukulang `@core.RpcService` instance para sa bawat grupo
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`：Mga static dispatcher type na nag-i-implement ng `@core.RpcHandler`
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`：Mga `UInt32` function ID constant na kumakatawan sa bawat remote procedure
+@README.md/tr/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) tarafından örnek uygulama için otomatik olarak üretilen RPC yönlendirme dağıtımı ve parametre kodlama/çözme yapıştırıcı paketi; lütfen manuel olarak düzenlemeyin.
+_Rs6B55_MK_8RNYf9B1Zmw [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) ve [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe) altındaki tüm herkese açık asenkron fonksiyonları bir araya getirerek kararlı sayısal fonksiyon kimliği sabitleri, sunucu uç noktası adaptörleri ve tek tuşla bağlama işlevi sunar.
+EmZiDNKIPADokhVMklk-9w # Yeniden oluştur
+jHX83n1pgO-JcClk90AWXQ `demo/app/api` altındaki arayüz tanımlarını değiştirdikten sonra, bu paketi ve ön uç bildirimlerini yenilemek için kod üreticiyi çalıştırın:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Arayüzü dışa aktar
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: `PUT /todo` ve `PUT /probe` yönlendirmelerini `@srv.Router` üzerine bağlar ve yönlendiriciyi döndürür
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: sırasıyla ilgili grupların `@core.RpcService` örneklerini oluşturur
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: `@core.RpcHandler` arayüzünü uygulayan statik dağıtıcı türleri
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: her uzak işlem için karşılık gelen `UInt32` fonksiyon kimliği sabitleri
+@README.md/tt/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) тарафыннан үрнәк кушымта өчен автоматик рәвештә ясалган RPC маршрутларны тарату һәм параметрларны кодлау-декодлау ярыма пакеты; кулдан үзгәртмәгез.
+_Rs6B55_MK_8RNYf9B1Zmw [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) һәм [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe) эчендәге барлык ачык асинхрон функцияләрне берләштерә; тотрыклы санлы функция ID константаларын, сервер очы адаптерларын һәм бер төймә белән тоташтыру функциясен тәкъдим итә.
+EmZiDNKIPADokhVMklk-9w # Яңадан ясау
+jHX83n1pgO-JcClk90AWXQ `demo/app/api` астындагы интерфейс билгеләмәләрен үзгәрткәннән соң, бу пакетны һәм фронтенд белдерүләрен яңарту өчен код генераторын эшләтеп җибәрегез:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Интерфейсларны экспортлау
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: `PUT /todo` һәм `PUT /probe` маршрутларын `@srv.Router`-га тоташтыра һәм маршрутизаторны кайтара
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: тиешле төркемнәр өчен `@core.RpcService` инстансларын аерым-аерым ясый
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: `@core.RpcHandler` өчен статик таратучы типларны гамәлгә ашыра
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: һәр ерак процесска туры килгән `UInt32` функция ID константалары
+@README.md/ug/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) تەرىپىدىن مىساللىق قوللىنىشچان پروگرامما ئۈچۈن ئاپتوماتىك ھاسىل قىلىنغان RPC يول تارقىتىش ۋە پارامېتىر كودلاش-كوددىن ھالقىلىنىش يېپىشما قاپى، قولدا تەھرىرلىمەڭ.
+_Rs6B55_MK_8RNYf9B1Zmw [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) ۋە [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe) دىكى بارلىق ئاشكارا ئاسىنكرون فۇنكسىيەلەرنى يىغىنچاقلاپ، مۇقىم سانلىق فۇنكسىيە ID تۇراقلىق قىممەتلىرى، مۇلازىمەتچى ئۇچ نۇقتا ماسلاشتۇرغۇچلىرى ۋە بىر كۇنۇپكا بىلەن ئورۇنلاشتۇرۇش فۇنكسىيەلىرىنى تەمىنلەيدۇ.
+EmZiDNKIPADokhVMklk-9w # قايتا ھاسىل قىلىش
+jHX83n1pgO-JcClk90AWXQ `demo/app/api` ئاستىدىكى ئارايۈز بەلگىلىمىلىرىنى ئۆزگەرتكەندىن كېيىن، كود ھاسىللىغۇچنى يۈرگۈزۈپ بۇ قاپ ۋە ئالدى تەرەپ بايانلىرىنى يېڭىلاڭ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # ئارايۈزنى ئېكسپورت قىلىش
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: `PUT /todo` ۋە `PUT /probe` يوللىرىنى `@srv.Router` غا ئورۇنلاشتۇرۇپ، يول ئېلېكتورىنى قايتۇرىدۇ
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: ئايرىم-ئايرىم ھالدا مۇناسىۋەتلىك گۇرۇپپىلارنىڭ `@core.RpcService` نۇسخىلىرىنى قۇرىدۇ
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: `@core.RpcHandler` نى ئەمەلگە ئاشۇرىدىغان تۇراقلىق تارقىتىش تىپلىرى
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: ھەر بىر يىراق مەنزىلىك جەريانغا ماس كېلىدىغان `UInt32` فۇنكسىيە ID تۇراقلىق قىممەتلىرى
+@README.md/uk/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA Автоматично згенерований [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) пакет-прокладка для розподілу RPC-маршрутів і кодування/декодування параметрів прикладного застосунку. Не редагуйте вручну.
+_Rs6B55_MK_8RNYf9B1Zmw Збирає всі відкриті асинхронні функції з [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) та [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe), надає стабільні константи з ID функцій, адаптери серверних точок і функцію кріплення одним кроком.
+EmZiDNKIPADokhVMklk-9w # Перегенерувати
+jHX83n1pgO-JcClk90AWXQ Після зміни визначень інтерфейсів у `demo/app/api` запустіть генератор коду, щоб оновити цей пакет та оголошення для фронтенду:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Експортовані інтерфейси
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: прикріплює маршрути `PUT /todo` та `PUT /probe` до `@srv.Router` і повертає маршрутизатор
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: створюють відповідні екземпляри `@core.RpcService` для кожної групи
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: статичні типи розподільників, що реалізують `@core.RpcHandler`
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: константи з ID функцій типу `UInt32` для кожної віддаленої процедури
+@README.md/ur/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) کے ذریعے نمونہ ایپلیکیشن کے لیے خودکار طور پر تیار کردہ RPC روٹنگ تقسیم اور پیرامیٹر انکوڈنگ/ڈیکوڈنگ جلائی پیکج، براہِ کرم اسے دستی طور پر ایڈٹ نہ کریں۔
+_Rs6B55_MK_8RNYf9B1Zmw [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) اور [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe) میں موجود تمام عوامی ایسنک فنکشنز کو یکجا کرتا ہے، مستحکم عددی فنکشن ID مستقلات، سرور سائیڈ اینڈ پوائنٹ ایڈاپٹرز اور ایک کلک سے فنکشنز منسلک کرنے کی سہولت فراہم کرتا ہے۔
+EmZiDNKIPADokhVMklk-9w # دوبارہ تیار کریں
+jHX83n1pgO-JcClk90AWXQ `demo/app/api` کے تحت انٹرفیس کی تعریفوں میں ترمیم کرنے کے بعد، اس پیکج اور فرنٹ اینڈ ڈیکلریشنز کو اپ ڈیٹ کرنے کے لیے کوڈ جنریٹر چلائیں:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # انٹرفیس ایکسپورٹ کریں
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: `PUT /todo` اور `PUT /probe` روٹس کو `@srv.Router` سے منسلک کرتا ہے اور روٹر واپس کرتا ہے
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: بالترتیب متعلقہ گروپس کے لیے `@core.RpcService` انسٹانسز تیار کرتے ہیں
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: `@core.RpcHandler` کی اسٹیٹک ڈسٹریبیوٹر ٹائپس کو نافذ کرتے ہیں
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: ہر ریموٹ پروسیجر کے لیے `UInt32` فنکشن ID مستقلات
+@README.md/uz/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) tomonidan namuna ilovasi uchun avtomatik yaratilgan RPC yo‘llarini taqsimlash va parametrlarni kodlash-dekodlash yordamchi paketi; qo‘lda tahrirlamang.
+_Rs6B55_MK_8RNYf9B1Zmw [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) va [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe) ichidagi barcha ochiq asinxron funksiyalarni umumlashtirib, barqaror raqamli funksiya ID konstantalari, server yo‘lak adapterlari hamda bitta buyruq bilan ulanadigan funksiyalarni taqdim etadi.
+EmZiDNKIPADokhVMklk-9w # Qayta yaratish
+jHX83n1pgO-JcClk90AWXQ `demo/app/api` ostidagi interfeys ta’riflarini o‘zgartirgach, ushbu paket hamda frontend deklaratsiyalarini yangilash uchun kod yaratgichni ishga tushiring:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Interfeyslarni eksport qilish
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: `PUT /todo` va `PUT /probe` yo‘llarini `@srv.Router` ga ulab, router’i qaytaradi
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: mos ravishda tegishli guruhlarning `@core.RpcService` instanslarini tuzadi
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: `@core.RpcHandler` uchun statik taqsimlovchi turlarini amalga oshiradi
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: har bir masofaviy protseduraga oid `UInt32` funksiya ID konstantalari
+@README.md/vi/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA Gói glue tự động được tạo bởi [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) cho ứng dụng mẫu, dùng để phân phát route RPC và mã hóa/giải mã tham số; vui lòng không chỉnh sửa thủ công.
+_Rs6B55_MK_8RNYf9B1Zmw Tổng hợp tất cả các hàm bất đồng bộ công khai trong [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) và [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe), cung cấp các hằng số ID hàm số ổn định, bộ thích ứng điểm cuối máy chủ và hàm gắn kết một chạm.
+EmZiDNKIPADokhVMklk-9w # Tạo lại
+jHX83n1pgO-JcClk90AWXQ Sau khi sửa đổi định nghĩa giao diện dưới `demo/app/api`, chạy trình tạo mã để làm mới gói này và các khai báo phía trước:
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # Giao diện xuất
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`: Gắn các route `PUT /todo` và `PUT /probe` vào `@srv.Router` và trả về router
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`: Lần lượt tạo thực thể `@core.RpcService` tương ứng cho từng nhóm
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`: Các kiểu bộ phân phát tĩnh triển khai `@core.RpcHandler`
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`: Các hằng số ID hàm `UInt32` tương ứng với từng quy trình từ xa
+@README.md/zh-TW/b0na5pAmV4vVSXpn5viD5g
+YZUrDmii-kJS7DYM0-H0ZA # demo/app/gen
+FWw6ItIYX7T6zi55Rpa2QA 由 [hix/gen](https://github.com/anydb-run/api/tree/main/hix/gen) 為示例應用自動生成的 RPC 路由分發與參數編解碼膠水套件，請勿手動編輯。
+_Rs6B55_MK_8RNYf9B1Zmw 彙總 [demo/app/api/todo](https://github.com/anydb-run/api/tree/main/demo/app/api/todo) 與 [demo/app/api/probe](https://github.com/anydb-run/api/tree/main/demo/app/api/probe) 中的所有公開非同步函式，提供穩定的數字函式 ID 常數、伺服端點適配器及一鍵掛載函式。
+EmZiDNKIPADokhVMklk-9w # 重新產生
+jHX83n1pgO-JcClk90AWXQ 修改 `demo/app/api` 下的介面定義後，執行程式碼產生器刷新本套件及前端宣告：
+84MNbPqybBXcVFq6tDEmOA ```bash
+RywmTUs498d7h14m-OUdww moon run hix/gen -- \
+yjVitUs8YD_xFePoFlVHnA --api demo/app/api \
+GbqdUGFHXc6KiEk1S7YMdg --gen demo/app/gen \
+WoMv_jEtNLd18cfBaTIEVA --js demo/web/ui \
+Q1MxDNhy_bFc3D1LZKMcAQ --pkg-prefix anydb/api/demo/app/api
+j9puHgaNvpb1sY_XsgqlVw ```
+IaGrQXFIY-GpDlngX8s1mQ # 匯出介面
+asNgmflJlsBI1m7IdwLP7w `mount(router, cfg?)`：將 `PUT /todo` 與 `PUT /probe` 路由掛載到 `@srv.Router` 並傳回路由器
+fRGHfk4nnGiUn1sv0DrXzA `todo_service(cfg?)` / `probe_service(cfg?)`：分別建構對應分組的 `@core.RpcService` 執行個體
+KwEfqtr4Xl4iJFc1nKebNw `TodoHandler` / `ProbeHandler`：實作 `@core.RpcHandler` 的靜態分發器類型
+5XTpX3cqCvPNCzNjoav4ow `FUNC_TODO_*` / `FUNC_PROBE_STATUS`：各遠端過程對應的 `UInt32` 函式 ID 常數

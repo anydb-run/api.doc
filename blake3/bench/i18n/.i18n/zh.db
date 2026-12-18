@@ -1,0 +1,1992 @@
+$gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3 密码学哈希与分块子树归并性能基准套件，测量跨目标吞吐量并与官方 Rust `blake3` 及 `b3_tree` 对比评测。
+IZcyVEAELNX-ye4OhgoGfQ 核心库位于 [blake3](https://github.com/anydb-run/api/tree/main/blake3)，通用基准工具见 [bench](https://github.com/anydb-run/api/tree/main/bench)。
+ApWoN7zEQ8LUiQJViX-Ssg # 运行方式
+wb4mjXpISRGzhCSZIs7Vmg 在 Native 或 Wasm-GC 下运行 release 基准（输出 JSON 指标）：
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA 运行 Rust 对照组与 MoonBit 跨目标综合评测：
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg 本地预览或生成对比 SVG 图表，以及运行热点采样与 WAT 分析：
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # 评测项目
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`：不同输入规模下的 `@blake3.hash` 单次摘要吞吐量
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`：`@blake3.hash_blocks` 在大块载荷上输出全部子块哈希的耗时
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`：`@blake3.merge_root` 对子块摘要数组执行 Merkle 树归并的耗时
+@README.md/af/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3-kriptografiese hasj- en blokbome-mergingsprestasiebenchmarkpakket wat deurslaaggheid oor teikens meet en met die amptelike Rust `blake3` en `b3_tree` vergelyk.
+IZcyVEAELNX-ye4OhgoGfQ Die kernbiblioteek is by [blake3](https://github.com/anydb-run/api/tree/main/blake3), en die algemene benchmarkwerktuie is by [bench](https://github.com/anydb-run/api/tree/main/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Bedieningsmetode
+wb4mjXpISRGzhCSZIs7Vmg Voer die release-benchmark onder Native of Wasm-GC uit (voer JSON-maatstawwe uit):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Voer die Rust-kontrogroep en die MoonBit-omvattende oorteikenvergelyking uit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Voorskou of genereer plaaslik vergelykende SVG-grafieke, en voer hotspot-staalsnames en WAT-analise uit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Benchmarkprojekte
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: deurslaaggheid van `@blake3.hash` per opsomming by verskillende invoergroottes
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: tyd wat `@blake3.hash_blocks` neem om alle subblokhasse vir groot bloklaaie uit te voer
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: tyd wat `@blake3.merge_root` neem om 'n Merkle-boommerging op 'n array van subblokopsommings uit te voer
+@README.md/am/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ የBLAKE3 ክሪፕቶግራፊክ ሃሽ እና የቁርጥራጭ ንዑስ ዛፍ ማዋሃድ አፈጻጸም መለኪያ ስብስብ፤ በተለያዩ ዒላማዎች ላይ የሚደርሰውን የመተላለፍ ፍጥነት በይፋዊው የRust `blake3` እና `b3_tree` ጋር በማነጻጸር ይመዘግባል።
+IZcyVEAELNX-ye4OhgoGfQ ዋናው ላይብረሪ በ[blake3](https://github.com/anydb-run/api/tree/main/blake3) ላይ ሲገኝ፣ አጠቃላይ የመለኪያ መሣሪያውን ደግሞ በ[bench](https://github.com/anydb-run/api/tree/main/bench) ላይ ይገኛል።
+ApWoN7zEQ8LUiQJViX-Ssg # የማስኬድ ዘዴ
+wb4mjXpISRGzhCSZIs7Vmg በNative ወይም Wasm-GC ሥር የrelease መለኪያውን አስኬዱ (የJSON መለኪያዎችን ያወጣል)፦
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA የRust የንጽጽር ቡድንን እና የMoonBitን በተለያዩ ዒላማዎች ላይ የሚደረግ አጠቃላይ ግምገማ አስኬዱ፦
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg በአካል ይቅርቅሩ ወይም የንጽጽር SVG ሥዕላዊ መግለጫዎችን ይፈጥሩ፤ እንዲሁም የሙቀት ነጥብ ናሙና ማውጣትን እና የWAT ትንተናን አስኬዱ፦
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # የግምገማ ፕሮጀክቶች
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`፦ በተለያዩ የእቀዳ መጠኖች ላይ የ`@blake3.hash` አንድ ጊዜ የሃሽ ማጠቃለያ መተላለፍ ፍጥነት
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`፦ `@blake3.hash_blocks` በትልቅ የጭነት ቁርጥራጮች ላይ ሁሉንም ንዑስ ቁርጥራጭ ሃሾች ለማውጣት የሚወስደው ጊዜ
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`፦ `@blake3.merge_root` ለንዑስ ቁርጥራጭ ማጠቃለያዎች ሰንጠረዥ Merkle ዛፍ ማዋሃድ ሲያከናውን የሚወስደው ጊዜ
+@README.md/ar/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ مجموعة اختبارات أداء التجزئة التشفيرية BLAKE3 ودمج الأشجار الفرعية المقسّمة، تقيس الإنتاجية عبر الأهداف وتُقارن بمكتبتَي Rust الرسميتين `blake3` و`b3_tree`.
+IZcyVEAELNX-ye4OhgoGfQ المكتبة الأساسية في [blake3](https://github.com/anydb-run/api/tree/main/blake3)، وأدوات الاختبارات العامة في [bench](https://github.com/anydb-run/api/tree/main/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # طريقة التشغيل
+wb4mjXpISRGzhCSZIs7Vmg تشغيل اختبارات release تحت Native أو Wasm-GC (يُخرِج مؤشرات بصيغة JSON):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA تشغيل مجموعة Rust المرجعية والتقييم الشامل عبر الأهداف باستخدام MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg المعاينة محليًا أو إنشاء رسوم SVG مقارنة، وتشغيل أخذ عينات النقاط الساخنة وتحليل WAT:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # بنود التقييم
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: إنتاجية التجزئة الفرديّة لـ `@blake3.hash` عند أحجام إدخال مختلفة
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: الوقت الذي يستغرقه `@blake3.hash_blocks` لإخراج جميع تجزئات الكتل الفرعيّة من حمولة كبيرة
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: الوقت الذي يستغرقه `@blake3.merge_root` لتنفيذ دمج شجرة ميركل على مصفوفة تجزئات الكتل الفرعيّة
+@README.md/as/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3 ক্ৰিপ্টোগ্ৰাফিক হেছ আৰু ব্লক-উপবৃক্ষ একত্ৰীকৰণ কাৰ্যক্ষমতা মানদণ্ড সংগ্ৰহ, লক্ষ্য-পৰ্ক্ৰীয়া থ্ৰুপুট পৰিমাপ কৰি আনুষ্ঠানিক Rust `blake3` আৰু `b3_tree`-ৰ সৈতে তুলনামূলক মূল্যায়ন কৰা হয়।
+IZcyVEAELNX-ye4OhgoGfQ মূল লাইব্ৰেৰীটি [blake3](https://github.com/anydb-run/api/tree/main/blake3)-ত আছে, সাধাৰণ মানদণ্ড সঁজুলিটি [bench](https://github.com/anydb-run/api/tree/main/bench)-ত চাওক।
+ApWoN7zEQ8LUiQJViX-Ssg # চলোৱাৰ পদ্ধতি
+wb4mjXpISRGzhCSZIs7Vmg Native বা Wasm-GC-ত release মানদণ্ড চলাওক (JSON সূচক আউটপুট হয়):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust নিয়ন্ত্ৰণ গোট আৰু MoonBit-ৰ লক্ষ্য-অন্তৰ্ভুক্ত সামগ্ৰিক মূল্যায়ন চলাওক:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg স্থানীয়ভাৱে পূৰ্বদৰ্শন কৰক বা তুলনামূলক SVG চাৰ্ট তৈয়াৰ কৰক, লগতে হট-ছ্পট নমুনা সংগ্ৰহ আৰু WAT বিশ্লেষণ চলাওক:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # মূল্যায়ন প্ৰকল্প
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: বিভিন্ন ইনপুট আকাৰত `@blake3.hash`-ৰ একক সাৰাংশ থ্ৰুপুট
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: ডাঙৰ লোডত `@blake3.hash_blocks`-এ সকলো উপব্লক হেছ আউটপুট কৰিবলৈ লোৱা সময়
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: উপব্লক সাৰাংশৰ এৰেৰ ওপৰত `@blake3.merge_root`-এ Merkle বৃক্ষ একত্ৰীকৰণ সম্পন্ন কৰিবলৈ লোৱা সময়
+@README.md/az/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3 kriptoqrafik həşləməsi və bloklar üzrə alt ağac birləşdirməsinin performans benchmark dəsti; hədəflər arası ötürmə qabiliyyətinin ölçülməsi və rəsmi Rust `blake3` və `b3_tree` ilə müqayisəli qiymətləndirilməsi.
+IZcyVEAELNX-ye4OhgoGfQ Əsas kitabxana [blake3](https://github.com/anydb-run/api/tree/main/blake3) ünvanında, universal benchmark aləti isə [bench](https://github.com/anydb-run/api/tree/main/bench) ünvanında yerləşir.
+ApWoN7zEQ8LUiQJViX-Ssg # İşə salma qaydası
+wb4mjXpISRGzhCSZIs7Vmg Native və ya Wasm-GC altında release benchmarkını işə salın (JSON formatında göstəricilər çıxarılır):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust müqayisə qrupunu və MoonBit-in hədəflərarası əhatəli qiymətləndirməsini işə salın:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Müqayisə SVG diaqramını yerli olaraq nəzərdən keçirin və ya yaradın, həmçinin hotspot nümunələməsini və WAT təhlilini işə salın:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Qiymətləndirmə göstəriciləri
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: müxtəlif giriş ölçülərində `@blake3.hash` funksiyasının vahid xülasə ötürmə qabiliyyəti
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: `@blake3.hash_blocks` funksiyasının böyük yük bloklarında bütün alt blokların həşlərini çıxarmaq üçün sərf olunan vaxt
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: `@blake3.merge_root` funksiyasının alt blokların xülasələri massivini Merkle ağacında birləşdirmək üçün sərf olunan vaxt
+@README.md/be/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3: набор для бенчмаркінгу прадукцыйнасці крыптаграфічнага хэшавання і аб'яднання паддрэваў па блоках, які вымярае прасоўванне паміж рознымі мэтавымі платформамі і параўноўвае яго з афіцыйнымі Rust `blake3` і `b3_tree`.
+IZcyVEAELNX-ye4OhgoGfQ Асноўная бібліятэка размяшчана ў [blake3](https://github.com/anydb-run/api/tree/main/blake3), агульны інструмент для бенчмаркінгу — у [bench](https://github.com/anydb-run/api/tree/main/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Спосаб запуску
+wb4mjXpISRGzhCSZIs7Vmg Запуск release-бенчмарку ў Native або Wasm-GC (вывад паказчыкаў у JSON):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Запуск кантрольнай групы на Rust і комплекснага крос-платформавага тэставання MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Лакальнае прасоўванне або генерацыя параўнальных SVG-дыяграм, а таксама запуск прафільравання гарачых участкаў і аналізу WAT:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Паказчыкі даследавання
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: прадукцыйнасць аднаразовага вылічэння хэша праз `@blake3.hash` для розных памераў уваходных даных
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: час вылічэння ўсіх хэшаў падблокаў праз `@blake3.hash_blocks` на вялікім аб'ёме даных
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: час выканання Merkle-аб'яднання масіву хэшаў падблокаў праз `@blake3.merge_root`
+@README.md/bg/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3 — набор от бенчмарки за криптографско хеширане и обединяване на поддървета по блокове, измерващ пропускателната способност между цели и сравняващ резултатите с официалните Rust `blake3` и `b3_tree`.
+IZcyVEAELNX-ye4OhgoGfQ Основната библиотека се намира в [blake3](https://github.com/anydb-run/api/tree/main/blake3), а универсалният инструмент за бенчмаркиране — в [bench](https://github.com/anydb-run/api/tree/main/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Начин на изпълнение
+wb4mjXpISRGzhCSZIs7Vmg Изпълнете release бенчмарка в Native или Wasm-GC (резултатите се извеждат като JSON показатели):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Изпълнете контролната група в Rust и комплексното сравнително тестване между цели в MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Прегледете локално или генерирайте сравнителна SVG диаграма, както и изпълнете профилиране на горещите точки и анализ на WAT:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Тествани показатели
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: пропускателна способност на едноично изчисляване на хеш чрез `@blake3.hash` при различни размери на входните данни
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: времето, необходимо на `@blake3.hash_blocks` да изчисли хешовете на всички подблокове при обработка на голям блок данни
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: времето, необходимо на `@blake3.merge_root` да извърши обединяване по Меркъл-дърво на масив от хешове на подблокове
+@README.md/bn/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3 ক্রিপ্টোগ্রাফিক হ্যাশিং ও ব্লক-সাবট্রি মার্জিং পারফরম্যান্স বেঞ্চমার্ক স্যুট, যেটি ক্রস-টার্গেট থ্রুপুট পরিমাপ করে এবং অফিসিয়াল Rust `blake3` ও `b3_tree`-এর সঙ্গে তুলনামূলক মূল্যায়ন করে।
+IZcyVEAELNX-ye4OhgoGfQ মূল লাইব্রেরিটি [blake3](https://github.com/anydb-run/api/tree/main/blake3)-এ অবস্থিত; সাধারণ বেঞ্চমার্ক টুল দেখুন [bench](https://github.com/anydb-run/api/tree/main/bench)।
+ApWoN7zEQ8LUiQJViX-Ssg # চালানোর পদ্ধতি
+wb4mjXpISRGzhCSZIs7Vmg Native বা Wasm-GC-এর অধীনে release বেঞ্চমার্ক চালান করুন (JSON মেট্রিক আউটপুট হবে):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust নিয়ন্ত্রণ গ্রুপ এবং MoonBit ক্রস-টার্গেট সমন্বিত মূল্যায়ন চালান করুন:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg স্থানীয়ভাবে প্রিভিউ করুন বা তুলনামূলক SVG চার্ট তৈরি করুন, এছাড়া হটস্পট স্যাম্পলিং ও WAT বিশ্লেষণ চালান করুন:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # মূল্যায়নের বিষয়সমূহ
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: বিভিন্ন ইনপুট আকারে `@blake3.hash`-এর একক ডাইজেস্ট থ্রুপুট
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: বড় পেলোডে `@blake3.hash_blocks` দ্বারা সব সাবব্লক হ্যাশ আউটপুট করতে সময় লাগে
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: `@blake3.merge_root` দ্বারা সাবব্লক ডাইজেস্ট অ্যারেতে Merkle ট্রি মার্জিং সম্পন্ন করতে সময় লাগে
+@README.md/ca/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ Conjunt de proves de rendiment per a l'hasheig criptogràfic de BLAKE3 i la fusió de subarbres per blocs; mesura el rendiment entre plataformes i el compara amb les implementacions oficials de Rust `blake3` i `b3_tree`.
+IZcyVEAELNX-ye4OhgoGfQ La biblioteca principal es troba a [blake3](https://github.com/anydb-run/api/tree/main/blake3); les eines genèriques de benchmarking es troben a [bench](https://github.com/anydb-run/api/tree/main/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Com executar-lo
+wb4mjXpISRGzhCSZIs7Vmg Executeu el benchmark de versió release sota Native o Wasm-GC (genera mètriques en JSON):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Executeu el grup de referència de Rust i la comparativa integral entre plataformes de MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Visualitzeu localment o genereu gràfics SVG comparatius, i executeu mostres de punts calents i anàlisi WAT:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Proves incloses
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: rendiment per segon d'una única ressenya de `@blake3.hash` amb diferents mides d'entrada
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: temps necessari perquè `@blake3.hash_blocks` generi els hashs de tots els subblocs en càrregues de dades grans
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: temps necessari perquè `@blake3.merge_root` executi la fusió en arbre de Merkle sobre una matriu de ressenyes de subblocs
+@README.md/ckb/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ کیتێکی بنچمارکی کارای هاشکردنی کریپتۆگرافی و یەکخستنی دارە لاوەکییە بلۆکییەکانی BLAKE3، کە توانای گواستنەوەی داتای نێوان ئامانجە جیاوازەکان پێوانە دەکات و بەراوردی بە وەشانە فەرمییەکانی Rustی `blake3` و `b3_tree` دەکات.
+IZcyVEAELNX-ye4OhgoGfQ کتێبخانەی سەرەکی لە [blake3](https://github.com/anydb-run/api/tree/main/blake3) هەڵکەوتووە، ئامرازی گشتیی بنچمارکیش لە [bench](https://github.com/anydb-run/api/tree/main/bench) دەبینرێت.
+ApWoN7zEQ8LUiQJViX-Ssg # شێوازی کارپێکردن
+wb4mjXpISRGzhCSZIs7Vmg لە ژێر Native یان Wasm-GC بنچمارکی release بەڕێوە ببە (پێوەرەکان بە شێوەی JSON دەردەچن)：
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA گرووپی بەراوردی Rust و هەڵسەنگاندنی گشتگیری نێوان‌ئامانجی MoonBit بەڕێوە ببە：
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg پێشبینینێکی ناوخۆیی بکە یان هێڵکاری SVGی بەراوردی دروست بکە، هەروەها نموونەگرتنی خاڵە گەرمەکان و شیکاری WAT بەڕێوە ببە：
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # بابەتەکانی هەڵسەنگاندن
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`：توانای گواستنەوەی داتای هەر جارەکی هاشی `@blake3.hash` لە پێوانە جیاوازەکانی هەڵبژاردندا
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`：کاتی پێویست بۆ `@blake3.hash_blocks` بۆ دەرچوونی هاشی هەموو بلۆکە لاوەکییەکان لەسەر بارێکی گەورە
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`：کاتی پێویست بۆ `@blake3.merge_root` بۆ یەکخستنی ئارایەی هاشە لاوەکییەکان بە پێی داری Merkle
+@README.md/cs/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3 kryptografický hashovací benchmark a sada pro měření výkonu slučování podstromů, která měří propustnost napříci cíli a porovnává ji s oficiálními Rustovými knihovnami `blake3` a `b3_tree`.
+IZcyVEAELNX-ye4OhgoGfQ Hlavní knihovna se nachází v [blake3](https://github.com/anydb-run/api/tree/main/blake3), univerzální benchmarkovací nástroj najdete v [bench](https://github.com/anydb-run/api/tree/main/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Spuštění
+wb4mjXpISRGzhCSZIs7Vmg Spusťte release benchmark v prostředí Native nebo Wasm-GC (výstupem jsou metrika ve formátu JSON):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Spusťte srovnávací testy v Rustu a komplexní testy napříci cíli v MoonBitu:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Prohlédněte si lokálně nebo vygenerujte srovnávací diagramy ve formátu SVG a spusťte profilování hotspotů a analýzu WAT:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Testované položky
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: propustnost jednorázového výpočtu hashe pomocí `@blake3.hash` při různých velikostech vstupu
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: doba potřebná k výpočtu všech hashtů podbloků pomocí `@blake3.hash_blocks` pro velké bloky dat
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: doba potřebná k provedení Merkleova slučování pole hashtů podbloků pomocí `@blake3.merge_root`
+@README.md/cy/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ Pecyn mesur perfformiad BLAKE3 ar gyfer hacio criptograffig a chyfuno is-gloeddi coed, sy'n mesur trwythiant ar draws targedau ac yn cymharu â'r llyfrau swyddogol Rust `blake3` a `b3_tree`.
+IZcyVEAELNX-ye4OhgoGfQ Mae'r llyfr craidd yn [blake3](https://github.com/anydb-run/api/tree/main/blake3), a'r offeryn mesur cyffredinol yn [bench](https://github.com/anydb-run/api/tree/main/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Sut i redeg
+wb4mjXpISRGzhCSZIs7Vmg Rhedeg y mesur ar gyflwr rhyddhau dan Native neu Wasm-GC (gan allbynnu metrigau JSON):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rhedeg y grŵp cymharol Rust a'r mesur cyffredinol ar draws targedau MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Rhagolwg neu gynhyrchu diagramau SVG cymharol yn lleol, yn ogystal â rhedeg samplu pwyntiau poeth a dadansoddiad WAT:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Prosiectau mesur
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: trwythiant un crynodeb o `@blake3.hash` ar draws gwahanol feintiau mewnbwn
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: yr amser a gymryd i `@blake3.hash_blocks` allbynnu hacio'r holl is-flociau ar lawdarn fawr
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: yr amser a gymryd i `@blake3.merge_root` gyfuno trefniant crynodebau is-flociau yn goed Merkle
+@README.md/da/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3-kryptografisk hash- og benchmarkpakke til ydeevne ved deltræ-sammenføjning og blokdivision, der måler gennemstrømning på tværs af mål og sammenligner med de officielle Rust-biblioteker `blake3` og `b3_tree`.
+IZcyVEAELNX-ye4OhgoGfQ Kernebiblioteket findes i [blake3](https://github.com/anydb-run/api/tree/main/blake3), mens det generelle benchmarkværktøj findes i [bench](https://github.com/anydb-run/api/tree/main/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Sådan køres det
+wb4mjXpISRGzhCSZIs7Vmg Kør release-benchmarken under Native eller Wasm-GC (output som JSON-målinger):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Kør Rust-kontrolgruppen og den omfattende tværmåls-evaluering for MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Vis en lokal forhåndsvisning eller generer sammenligningsdiagrammer i SVG, samt kør hotspot-sampling og WAT-analyse:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Benchmarkpunkter
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: gennemstrømning pr. enkelt hash-opslag med `@blake3.hash` ved forskellige inputstørrelser
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: tid til at `@blake3.hash_blocks` udskriver hashes for alle delblokke ved behandling af store datamængder
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: tid til at `@blake3.merge_root` udfører en Merkle-træ-sammenføjning af et array med delblokkens hashes
+@README.md/de/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3-Kryptohash- und Teilbaum-Zusammenführungs-Benchmark-Suite zur Messung des plattformübergreifenden Durchsatzes mit Vergleich zu den offiziellen Rust-Bibliotheken `blake3` und `b3_tree`.
+IZcyVEAELNX-ye4OhgoGfQ Die Kernbibliothek befindet sich unter [blake3](https://github.com/anydb-run/api/tree/main/blake3), das allgemeine Benchmark-Tool unter [bench](https://github.com/anydb-run/api/tree/main/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Ausführung
+wb4mjXpISRGzhCSZIs7Vmg Release-Benchmarks unter Native oder Wasm-GC ausführen (gibt JSON-Metriken aus):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust-Kontrollgruppe und MoonBit-Querschnittstest über alle Zielplattformen ausführen:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Lokale Vorschau oder Generierung eines vergleichenden SVG-Diagramms sowie Hotspot-Sampling und WAT-Analyse:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Benchmarks
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: Durchsatz einzelner Hash-Berechnungen von `@blake3.hash` bei unterschiedlichen Eingabegrößen
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: Zeitbedarf von `@blake3.hash_blocks` für die Ausgabe aller Teilblock-Hashes bei großen Datenlasten
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: Zeitbedarf von `@blake3.merge_root` für die Merkle-Baum-Zusammenführung eines Arrays von Teilblock-Hashes
+@README.md/el/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ Σετ δοκιμών επιδόσεων για το κρυπτογραφικό κατακερματισμό BLAKE3 και τη συγχώνευση υποδέντρων ανά μπλοκ, που μετρά τη διασυλλογική απόδοση και τη συγκρίνει με τις επίσημες βιβλιοθήκες Rust `blake3` και `b3_tree`.
+IZcyVEAELNX-ye4OhgoGfQ Η βασική βιβλιοθήκη βρίσκεται στο [blake3](https://github.com/anydb-run/api/tree/main/blake3), ενώ τα γενικά εργαλεία δοκιμών επιδόσεων βρίσκονται στο [bench](https://github.com/anydb-run/api/tree/main/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Τρόπος εκτέλεσης
+wb4mjXpISRGzhCSZIs7Vmg Εκτέλεση δοκιμής επιδόσεων σε λειτουργία release σε περιβάλλον Native ή Wasm-GC (παράγει δείκτες σε μορφή JSON):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Εκτέλεση της ομάδας ελέγχου Rust και της συνολικής διασυλλογικής αξιολόγησης του MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Τοπική προεπισκόπηση ή δημιουργία συγκριτικών διαγραμμάτων SVG, καθώς και δειγματοληψία κρίσιμων σημείων και ανάλυση WAT:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Στοιχεία αξιολόγησης
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: διασυλλογική απόδοση ανά επανάληψη του `@blake3.hash` για διαφορετικά μεγέθη εισόδου
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: χρόνος που απαιτείται από το `@blake3.hash_blocks` για την παραγωγή των κατακερματισμών όλων των υπομπλοκ σε φορτίο μεγάλου μεγέθους
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: χρόνος που απαιτείται από το `@blake3.merge_root` για τη συγχώνευση μιας συστοιχίας κατακερματισμών υπομπλοκ σε δέντρο Merkle
+@README.md/en/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3 cryptographic hashing and chunked subtree merging performance benchmark suite, measuring cross-target throughput and comparing against the official Rust `blake3` and `b3_tree` implementations.
+IZcyVEAELNX-ye4OhgoGfQ The core library is located at [blake3](https://github.com/anydb-run/api/tree/main/blake3); see [bench](https://github.com/anydb-run/api/tree/main/bench) for the general-purpose benchmarking tools.
+ApWoN7zEQ8LUiQJViX-Ssg # How to Run
+wb4mjXpISRGzhCSZIs7Vmg Run the release benchmark under Native or Wasm-GC (outputs JSON metrics):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Run the Rust control group and MoonBit cross-target comprehensive evaluation:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Preview or generate comparison SVG charts locally, and run hotspot sampling and WAT analysis:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Benchmark Items
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: single-digest throughput of `@blake3.hash` at varying input sizes
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: time taken for `@blake3.hash_blocks` to emit all subblock hashes over a large payload
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: time taken for `@blake3.merge_root` to perform Merkle tree merging on an array of subblock digests
+@README.md/eo/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3 kriptografia hakaĵa kaj fragmentsubarba kunfanda rendimentbaza testaro, mezuranta transcelan trafluon kaj kompare mezuranta ĝin kun la oficialaj Rustaj `blake3` kaj `b3_tree`.
+IZcyVEAELNX-ye4OhgoGfQ La ĉefa biblioteko troviĝas ĉe [blake3](https://github.com/anydb-run/api/tree/main/blake3), kaj la ĝenerala baztestilo troviĝas ĉe [bench](https://github.com/anydb-run/api/tree/main/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Maniero funkciigi
+wb4mjXpISRGzhCSZIs7Vmg Funkciigu la release-baztestadon sub Native aŭ Wasm-GC (eldonante JSON-indikilojn):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Funkciigu la Rustan kontrolgrupon kaj la MoonBit-an transcelan komparan mezuradon:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Loĝe antaŭrigardu aŭ generu komparan SVG-grafikon, kaj funkciigu pintlokan specadon kaj WAT-analizon:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Mezurataj projektoj
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: unufoja resuma trafluo de `@blake3.hash` por diversaj enigaĵaj grandecoj
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: daŭro de `@blake3.hash_blocks` por eldoni ĉiujn subblokajn hakaĵojn de granda ŝarĝo
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: daŭro de `@blake3.merge_root` por Merkle-arba kunfando de subblokaj resumaĵoj
+@README.md/es/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ Suite de benchmark de rendimiento para el hash criptográfico BLAKE3 y la consolidación de subárboles por bloques; mide el rendimiento a través de distintos objetivos y lo compara con las implementaciones oficiales de Rust `blake3` y `b3_tree`.
+IZcyVEAELNX-ye4OhgoGfQ La biblioteca principal se encuentra en [blake3](https://github.com/anydb-run/api/tree/main/blake3); la herramienta de benchmark genérica está en [bench](https://github.com/anydb-run/api/tree/main/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Modo de ejecución
+wb4mjXpISRGzhCSZIs7Vmg Ejecutar el benchmark en modo release bajo Native o Wasm-GC (genera métricas en JSON):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Ejecutar el grupo de control de Rust y la evaluación integral multiobjetivo de MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Vista previa local o generación de gráficos SVG comparativos, así como muestreo de puntos críticos y análisis WAT:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Elementos evaluados
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: rendimiento por solicitud del resumen con `@blake3.hash` para distintos tamaños de entrada
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: tiempo que tarda `@blake3.hash_blocks` en generar los hashes de todos los subbloques a partir de una carga útil de gran tamaño
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: tiempo que tarda `@blake3.merge_root` en realizar la consolidación del árbol de Merkle sobre un array de resúmenes de subbloques
+@README.md/et/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3 krüptograafilise haši ja plokkaluste alampuude ühendamise jõudluse võrdluskomplekt, mis mõõdab sihtplatvormidevahelist läbilaskevõimet ning võrdleb ametlike Rusti `blake3` ja `b3_tree` rakendustega.
+IZcyVEAELNX-ye4OhgoGfQ Põhiraamatukogu asub aadressil [blake3](https://github.com/anydb-run/api/tree/main/blake3), universaalne võrdlustööriist asub aadressil [bench](https://github.com/anydb-run/api/tree/main/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Käivitamine
+wb4mjXpISRGzhCSZIs7Vmg Käivitage release-võrdlus Native'is või Wasm-GC-is (väljund on JSON-mõõdikud):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Käivitage Rusti võrdlusgrupp ja MoonBiti sihtplatvormidevaheline terviklik hindamine:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Eelvaadake kohapeal või genereerige võrdlev SVG-diagramm ning käivitage kuumakohaproovivõtt ja WAT-analüüs:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Hindamisprojektid
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: `@blake3.hash` ühekordse kokkuvõtte läbilaskevõime erineva sisendmahtu korral
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: `@blake3.hash_blocks` suurte plokkidega kõigi alamblokkide hašide väljundamiseks kuluv aeg
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: `@blake3.merge_root` alamblokkide kokkuvõtete massiivi Merkle'ipuu ühendamiseks kuluv aeg
+@README.md/eu/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3 kriptografia-hash eta bloke-subzurreen batuketa errendimendu-benchmark multzoa, helburu arteko zabalera neurtzen duena eta Rusteko ofizial `blake3` eta `b3_tree`-ren aurka konparatzen duena.
+IZcyVEAELNX-ye4OhgoGfQ Liburutegi nuklearra [blake3](https://github.com/anydb-run/api/tree/main/blake3) kokapenean dago; benchmark-tresna orokorrak, berriz, [bench](https://github.com/anydb-run/api/tree/main/bench) kokapenean.
+ApWoN7zEQ8LUiQJViX-Ssg # Exekuzio-modua
+wb4mjXpISRGzhCSZIs7Vmg Exekutatu release benchmarka Native edo Wasm-GC moduan (JSON adierazleak emanez):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Exekutatu Rusteko kontrol-taldea eta MoonBit-en helburu anitzeko ebaluazio orokorra:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Aurrebista edo sortu tokian bertan alderaketa-SVG grafikoa, baita exekutatu beroen laginketa eta WAT analisia ere:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Ebaluazio-probak
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: sarrera-tamaina desberdinetan `@blake3.hash`-en laburpen bakarreko zabalera
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: `@blake3.hash_blocks`-ek bloke handiko karga batean azpibloke guztien hashak emateko behar duen denbora
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: `@blake3.merge_root`-ek azpibloke-laburpenen array bati Merkle-zuhaitz-batueta egiteko behar duen denbora
+@README.md/fa/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ مجموعهٔ محک‌های عملکرد برای هش رمزنگاری BLAKE3 و ادغام درخت‌های فرعی قطعه‌بندی‌شده، که توان عملیاتی را در اهداف مختلف اندازه‌گیری می‌کند و با `blake3` رسمی Rust و `b3_tree` ارزیابی و مقایسه می‌کند.
+IZcyVEAELNX-ye4OhgoGfQ کتابخانهٔ اصلی در [blake3](https://github.com/anydb-run/api/tree/main/blake3) قرار دارد و ابزارهای عمومی محک‌زنی را می‌توانید در [bench](https://github.com/anydb-run/api/tree/main/bench) بیابید.
+ApWoN7zEQ8LUiQJViX-Ssg # نحوهٔ اجرا
+wb4mjXpISRGzhCSZIs7Vmg اجرای محک‌های release در Native یا Wasm-GC (با خروجی شاخص‌های JSON):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA اجرای گروه مرجع Rust و ارزیابی جامع MoonBit در اهداف مختلف:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg پیش‌نمایش محلی یا تولید نمودارهای SVG مقایسه‌ای، و نیز اجرای نمونه‌برداری از نقاط داغ و تحلیل WAT:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # موارد ارزیابی
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: توان عملیاتی خلاصه‌سازی یک‌بارهٔ `@blake3.hash` برای اندازه‌های مختلف ورودی
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: زمان لازم برای تولید هش همهٔ زیربلوک‌ها توسط `@blake3.hash_blocks` روی بار دادهٔ بزرگ
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: زمان لازم برای ادغام درخت Merkle آرایه‌ای از خلاصه‌های زیربلوک توسط `@blake3.merge_root`
+@README.md/fi/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3 kryptografisen haun ja lohkoalipuiden yhdistelyn suorituskykyvertailusarja, joka mittaa monikohdeläpäisykyvyn ja vertaa sitä virallisiin Rustin `blake3`- ja `b3_tree`-kirjastoihin.
+IZcyVEAELNX-ye4OhgoGfQ Ydinkirjasto sijaitsee osoitteessa [blake3](https://github.com/anydb-run/api/tree/main/blake3), ja yleinen vertailutyökalu löytyy osoitteesta [bench](https://github.com/anydb-run/api/tree/main/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Käyttö
+wb4mjXpISRGzhCSZIs7Vmg Suorita julkaisuversion vertailu Native- tai Wasm-GC-ympäristössä (JSON-mittarit tulostena):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Suorita Rustin vertailuryhmä sekä MoonBitin monikohdekokonaisvertailu:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Esikatsele paikallisesti tai luo vertailu-SVG-kaavioita sekä suorita kuumapisteiden näytteenottoa ja WAT-analyysia:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Arviointikohteet
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: `@blake3.hash`-toiminnon yhden tiivisteen läpäisykyky eri syötekokoilla
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: `@blake3.hash_blocks`-toiminnon suorittama aika, kun kaikki alilohkojen haubit tuotetaan suuresta kuormasta
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: `@blake3.merge_root`-toiminnon suorittama aika, kun alilohkojen tiivistejono yhdistetään Merkle-puuksi
+@README.md/fr/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ Suite de benchmarking des performances de hachage cryptographique et de fusion d'arbres de sous-blocs BLAKE3, mesurant le débit inter-cibles et comparant les résultats avec les bibliothèques officielles Rust `blake3` et `b3_tree`.
+IZcyVEAELNX-ye4OhgoGfQ La bibliothèque principale se trouve dans [blake3](https://github.com/anydb-run/api/tree/main/blake3), et l'outil de benchmarking générique est disponible dans [bench](https://github.com/anydb-run/api/tree/main/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Mode d'exécution
+wb4mjXpISRGzhCSZIs7Vmg Exécuter le benchmark en mode release sous Native ou Wasm-GC (affiche les métriques au format JSON) :
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Exécuter le groupe de comparaison Rust ainsi que l'évaluation complète inter-cibles MoonBit :
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Apercevoir localement ou générer des graphiques SVG comparatifs, ainsi qu'exécuter l'échantillonnage des points chauds et l'analyse WAT :
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Éléments évalués
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m` : débit par appel de `@blake3.hash` pour différentes tailles d'entrée
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m` : temps nécessaire à `@blake3.hash_blocks` pour produire les hachages de tous les sous-blocs sur une charge utile volumineuse
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root` : temps nécessaire à `@blake3.merge_root` pour effectuer la fusion en arbre de Merkle d'un tableau de résumés de sous-blocs
+@README.md/ga/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ Suite bhainisteachta feidhmíochta BLAKE3 do chript-shnáithithe agus do chomhcheangal crann fo-chodanna, a thomhaiseann trastonnachas idir spriocanna agus a dhéanann comparáid leis an gcláirlib oifigiúil Rust `blake3` agus `b3_tree`.
+IZcyVEAELNX-ye4OhgoGfQ Tá an príomhleabharlann le fáil in [blake3](https://github.com/anydb-run/api/tree/main/blake3), agus tá an uirlis ghinearálta tástála le fáil in [bench](https://github.com/anydb-run/api/tree/main/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Conas é a rith
+wb4mjXpISRGzhCSZIs7Vmg Rith an tástáil le haghaidh leagan release faoi Native nó Wasm-GC (táirgeann sé méadrachtaí JSON):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rith an grúpa comhfhreagrach Rust agus an tástáil iomlán idirsprioc MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Réamhamharc áitiúil nó táibléid SVG comparáide a ghiniúint, chomh maith le sampláil phointí teasa agus anailís WAT a rith:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Táscairí tástála
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: trastonnachas aon-toraidh `@blake3.hash` ag scálaí ionchuir éagsúla
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: an t-am a thógann sé ar `@blake3.hash_blocks` snaidhmeanna fo-chodanna uile a tháirgeadh ar phéisteanna móra
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: an t-am a thógann sé ar `@blake3.merge_root` crann Merkle a chomhcheangal ó sheichimh snaidhmeanna fo-chodanna
+@README.md/gd/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ Suite tomhas-labhaird coileanta BLAKE3 airson criopta-shuathadh agus co-aonadh crann fo-ghreim, a' tomhas trafaig thar amasan agus ga choimeas ris na h-oifigeil Rust `blake3` agus `b3_tree`.
+IZcyVEAELNX-ye4OhgoGfQ Tha am prìomh leabharlann aig [blake3](https://github.com/anydb-run/api/tree/main/blake3), agus chìthear an inneal tomhais coitcheann aig [bench](https://github.com/anydb-run/api/tree/main/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Dòigh obrachaidh
+wb4mjXpISRGzhCSZIs7Vmg Ruirig an tomhas release fo Native no Wasm-GC (a' toirt a-mach tomhasan JSON):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Ruirig an t-sreath Rust airson coimeas agus an deuchainn iomlan thar amasan aig MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Ro-shealladh no cruthaich grafaichean SVG coimeasail gu h-ionadail, agus ruirig samplachadh puingean-teine agus anailis WAT:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Pròiseactan an deuchainn
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: trafaig aon-ghreim `@blake3.hash` fo sgèilean inntrigidh eadar-dhealaichte
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: an ùine a bheir e do `@blake3.hash_blocks` suathaidhean nam fo-ghreim uile a thoirt a-mach air luchdan mòra
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: an ùine a bheir e do `@blake3.merge_root` co-aonadh crann Merkle a dhèanamh air sreath de shuathaidhean fo-ghreim
+@README.md/gl/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ Conxunto de probas de rendemento para o hash criptográfico e a fusión de subárbores por bloques de BLAKE3, que mide o ancho de banda entre obxectivos e o compara coas bibliotecas oficiais de Rust `blake3` e `b3_tree`.
+IZcyVEAELNX-ye4OhgoGfQ A biblioteca principal atópase en [blake3](https://github.com/anydb-run/api/tree/main/blake3), e a ferramenta xeral de probas de rendemento está en [bench](https://github.com/anydb-run/api/tree/main/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Modo de execución
+wb4mjXpISRGzhCSZIs7Vmg Executa as probas de versión release baixo Native ou Wasm-GC (xera métricas en JSON):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Executa o grupo de control de Rust e a avaliación abrangente entre obxectivos de MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Visualiza localmente ou xera gráficos SVG comparativos, así como executa mostraxes dos puntos críticos e análise WAT:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Probas realizadas
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: rendemento por execución dun único resumo con `@blake3.hash` para distintos tamaños de entrada
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: tempo que tarda `@blake3.hash_blocks` en xerar os hashes de todos os subbloques ao procesar cargas útiles de gran tamaño
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: tempo que tarda `@blake3.merge_root` en realizar a fusión mediante unha árbore de Merkle sobre un array de resumos de subbloques
+@README.md/gu/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3 ક્રિપ્ટોગ્રાફિક હેશિંગ અને બ્લોક-સબટ્રી મર્જિંગનું પ્રદર્શન બેન્ચમાર્ક સ્યૂટ, જે વિવિધ ટાર્ગેટ પર થ્રુપુટ માપે છે અને સત્તાવાર Rust `blake3` તથા `b3_tree` સાથે તુલનાત્મક મૂલ્યાંકન કરે છે.
+IZcyVEAELNX-ye4OhgoGfQ મુખ્ય લાઇબ્રેરી [blake3](https://github.com/anydb-run/api/tree/main/blake3)માં છે, સામાન્ય બેન્ચમાર્ક ટૂલ [bench](https://github.com/anydb-run/api/tree/main/bench)માં જોવા મળે છે.
+ApWoN7zEQ8LUiQJViX-Ssg # ચલાવવાની રીત
+wb4mjXpISRGzhCSZIs7Vmg Native અથવા Wasm-GC હેઠળ release બેન્ચમાર્ક ચલાવો (JSON મેટ્રિક્સ આઉટપુટ કરે છે):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust કંટ્રોલ ગ્રુપ અને MoonBit ક્રોસ-ટાર્ગેટ સંકલિત મૂલ્યાંકન ચલાવો:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg સ્થાનિક રીતે પૂર્વાવલોકન કરો અથવા તુલનાત્મક SVG ચાર્ટ બનાવો, તેમજ હોટસ્પોટ સેમ્પલિંગ અને WAT વિશ્લેષણ ચલાવો:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # મૂલ્યાંકન આઇટમ્સ
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: વિવિધ ઇનપુટ કદ હેઠળ `@blake3.hash`ના એક વખતના ડાયજેસ્ટનું થ્રુપુટ
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: મોટા બ્લોક પેલોડ પર `@blake3.hash_blocks` દ્વારા તમામ સબ-બ્લોક હેશ આઉટપુટ કરવામાં લાગતો સમય
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: સબ-બ્લોક ડાયજેસ્ટ એરે પર `@blake3.merge_root` દ્વારા Merkle ટ્રી મર્જિંગ કરવામાં લાગતો સમય
+@README.md/he/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ מערכת בדיקות ביצועים להאש קריפטוגרפי BLAKE3 ולמיזוג עץ תת-מקוטעים, המודדת יבולת בין-פלטפורמית ומשווה אותה עם `blake3` ו-`b3_tree` הרשמיים ב-Rust.
+IZcyVEAELNX-ye4OhgoGfQ הספרייה המרכזית נמצאת ב-[blake3](https://github.com/anydb-run/api/tree/main/blake3), וכלי הבדיקה הכלליים נמצאים ב-[bench](https://github.com/anydb-run/api/tree/main/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # אופן ההפעלה
+wb4mjXpISRGzhCSZIs7Vmg הפעלת בדיקות הביצועים במצב release תחת Native או Wasm-GC (הפלט כולל מדדים ב-JSON):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA הפעלת קבוצת הבקרה ב-Rust והבדיקה המקיפה בין-פלטפורמית ב-MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg תצוגה מקדימה מקומית או יצירת תרשימי SVG להשוואה, וכן הפעלת דגימת נקודות חמות וניתוח WAT:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # פריטי הבדיקה
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: יבולת חישוב בודד של `@blake3.hash` בהיקפי קלט שונים
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: הזמן הנדרש ל-`@blake3.hash_blocks` להפיק את כל האשים של התת-בלוקים בעומס גדול
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: הזמן הנדרש ל-`@blake3.merge_root` לבצע מיזוג עץ Merkle על מערך סיכומי תת-בלוקים
+@README.md/hi/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3 क्रिप्टोग्राफिक हैशिंग और ब्लॉक-सबट्री मर्ज प्रदर्शन बेंचमार्क सूट, जो क्रॉस-टारगेट थ्रूपुट मापता है और आधिकारिक Rust `blake3` तथा `b3_tree` से तुलनात्मक मूल्यांकन करता है।
+IZcyVEAELNX-ye4OhgoGfQ मुख्य लाइब्रेरी [blake3](https://github.com/anydb-run/api/tree/main/blake3) में है, सामान्य बेंचमार्क टूल [bench](https://github.com/anydb-run/api/tree/main/bench) में देखें।
+ApWoN7zEQ8LUiQJViX-Ssg # चलाने का तरीका
+wb4mjXpISRGzhCSZIs7Vmg Native या Wasm-GC के तहत release बेंचमार्क चलाएँ (JSON मेट्रिक्स आउटपुट होता है):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust कंट्रोल ग्रुप और MoonBit क्रॉस-टारगेट समग्र मूल्यांकन चलाएँ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg स्थानीय रूप से पूर्वावलोकन करें या तुलनात्मक SVG चार्ट जेनरेट करें, साथ ही हॉटस्पॉट सैंपलिंग और WAT विश्लेषण भी चलाएँ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # मूल्यांकन आइटम
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: विभिन्न इनपुट आकारों पर `@blake3.hash` का एकल सारांश थ्रूपुट
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: बड़े पेलोड पर `@blake3.hash_blocks` द्वारा सभी सब-ब्लॉक हैश आउटपुट करने में लगने वाला समय
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: `@blake3.merge_root` द्वारा सब-ब्लॉक सारांश ऐरे पर Merkle ट्री मर्ज करने में लगने वाला समय
+@README.md/hr/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3 sučka benchmarka za kriptografsko haširanje i spajanje podstabala po blokovima, mjeri protok između ciljeva te uspoređuje s službenim Rustovim `blake3` i `b3_tree`.
+IZcyVEAELNX-ye4OhgoGfQ Glavna biblioteka nalazi se u [blake3](https://github.com/anydb-run/api/tree/main/blake3), a opći benchmark alat u [bench](https://github.com/anydb-run/api/tree/main/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Način pokretanja
+wb4mjXpISRGzhCSZIs7Vmg Pokretanje release benchmarka u Native ili Wasm-GC okruženju (izlaz: JSON metrike):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Pokretanje Rustove kontrolne skupine i sveobuhvatne međuciljne procjene MoonBita:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Lokalni predgled ili generiranje usporednog SVG grafikona, te pokretanje uzorkovanja vrućih točaka i WAT analize:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Stavke procjene
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: protok pojedinačnog sažetka `@blake3.hash` pri različitim veličinama ulaza
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: vrijeme koje `@blake3.hash_blocks` treba za izlaz svih haševa podblokova na velikim opterećenjima
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: vrijeme koje `@blake3.merge_root` treba za spajanje Merkleova stabla na nizu sažetaka podblokova
+@README.md/hu/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3 kriptográfiai hashelési és blokkos altfa-olvasztási teljesítmény-tesztkészlet, amely a célpontok közötti átviteli sebességet méri, és összehasonlítja a hivatalos Rust `blake3` valamint `b3_tree` implementációval.
+IZcyVEAELNX-ye4OhgoGfQ A magkönyvtár a [blake3](https://github.com/anydb-run/api/tree/main/blake3) úton érhető el, az általános teszteszközöket a [bench](https://github.com/anydb-run/api/tree/main/bench) könyvtárban találja.
+ApWoN7zEQ8LUiQJViX-Ssg # Használat
+wb4mjXpISRGzhCSZIs7Vmg Release teszt futtatása Native vagy Wasm-GC környezetben (JSON-mutatók kimenete):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA A Rust-összehasonlító csoport és a MoonBit célpontokon átívelő átfogó értékelés futtatása:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Helyi előnézet vagy az összehasonlító SVG-diagram generálása, valamint a forró pontok mintavétele és a WAT-elemzés futtatása:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Értékelt tesztek
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: a `@blake3.hash` egyszeri összefoglaló átviteli sebessége különböző bemeneti méretek mellett
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: a `@blake3.hash_blocks` nagy terhelésű adatmellékleten végrehajtott teljes alblokk-hash-kimeneteléséhez szükséges idő
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: a `@blake3.merge_root` alblokk-összefoglaló tömbön végzett Merkle-fa-olvasztáshoz szükséges idő
+@README.md/hy/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3 կրիպտոգրաֆիկ հեշերի և բլոկային ենթատների միաձուլման արդյունավետության չափման հավաքածու, որը չափում է խաչաձև թիրախային անցողունակությունը և համեմատում է պաշտոնական Rust-ի `blake3`-ի ու `b3_tree`-ի հետ։
+IZcyVEAELNX-ye4OhgoGfQ Հիմնական գրադարանը գտնվում է [blake3](https://github.com/anydb-run/api/tree/main/blake3) հասցեում, իսկ ընդհանուր չափման գործիքները՝ [bench](https://github.com/anydb-run/api/tree/main/bench) հասցեում։
+ApWoN7zEQ8LUiQJViX-Ssg # Գործարկման եղանակը
+wb4mjXpISRGzhCSZIs7Vmg Գործարկեք release չափումները Native-ի կամ Wasm-GC-ի մեջ (արտադրվում են JSON ցուցանիշներ)՝
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Գործարկեք Rust-ի համեմատական խումբն ու MoonBit-ի խաչաձև թիրախային համակցված չափումները՝
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Տեղային նախադիտում կամ համեմատական SVG գծապատկերների ստեղծում, ինչպես նաև ակտիվ հատվածների նմուշառումն ու WAT վերլուծություն՝
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Չափման ցուցանիշները
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`՝ տարբեր մուտքային ծավալների դեպքում `@blake3.hash`-ի մեկ անգամյա ամփոփագրի անցողունակություն
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`՝ `@blake3.hash_blocks`-ի կողմից մեծ բեռի վրա բոլոր ենթաբլոկների հեշերն արտադրելու համար պահանջվող ժամանակը
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`՝ `@blake3.merge_root`-ի կողմից ենթաբլոկների ամփոփագրերի շարքի վրա Merkle ծառի միաձուլում կատարելու համար պահանջվող ժամանակը
+@README.md/id/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3 adalah suite benchmark kinerja hash kriptografi dan penggabungan subtrees berbalok, mengukur throughput lintas target dan membandingkannya dengan Rust `blake3` resmi serta `b3_tree`.
+IZcyVEAELNX-ye4OhgoGfQ Library inti berada di [blake3](https://github.com/anydb-run/api/tree/main/blake3), sedangkan alat benchmark umum dapat dilihat di [bench](https://github.com/anydb-run/api/tree/main/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Cara Menjalankan
+wb4mjXpISRGzhCSZIs7Vmg Jalankan benchmark release di bawah Native atau Wasm-GC (menghasilkan metrik JSON):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Jalankan grup kontrol Rust dan evaluasi komprehensif lintas target MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Pratinjau atau hasilkan diagram SVG perbandingan secara lokal, serta jalankan pengambilan sampel hotspot dan analisis WAT:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Item Evaluasi
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: throughput ringkasan tunggal `@blake3.hash` pada berbagai ukuran input
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: waktu yang dibutuhkan `@blake3.hash_blocks` untuk menghasilkan semua hash subblok pada muatan berukuran besar
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: waktu yang dibutuhkan `@blake3.merge_root` untuk melakukan penggabungan pohon Merkle pada array ringkasan subblok
+@README.md/is/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3-afköstsmælingarsetur fyrir kryptógrafíska hash og sameiningu blokkundirtrjáa, mælir umferð yfir margs konar markkerfi og ber saman við opinberu Rust `blake3` og `b3_tree`.
+IZcyVEAELNX-ye4OhgoGfQ Kjarnabókasafnið er í [blake3](https://github.com/anydb-run/api/tree/main/blake3), almenna afköstsmælitækið er í [bench](https://github.com/anydb-run/api/tree/main/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Keyrsluaðferð
+wb4mjXpISRGzhCSZIs7Vmg Keyrðu release-afköstsmælingu á Native eða Wasm-GC (úttak gefur JSON-mælikvarða):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Keyrðu Rust-bekkjarbót og heildstæða MoonBit-mæling yfir margs konar markkerfi:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Forskoðaðu staðla eða búðu til samanburðar-SVG-gróf, og keyrðu hitapunktssöfnun og WAT-greiningu:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Mælikvarðar
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: umferð einrar samantektar `@blake3.hash` við mismunandi inntaksstærðir
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: tíminn sem `@blake3.hash_blocks` notar til að útskrifa öll undirblokkahash á stórum gagnabörum
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: tíminn sem `@blake3.merge_root` notar til að sameina undirblokkasamantektir í Merkle-tré
+@README.md/it/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ Suite di benchmark sulle prestazioni dell'hashing crittografico BLAKE3 e della fusione di sottoalberi a blocchi, che misura il throughput tra target diversi e lo confronta con le implementazioni ufficiali Rust `blake3` e `b3_tree`.
+IZcyVEAELNX-ye4OhgoGfQ La libreria principale si trova in [blake3](https://github.com/anydb-run/api/tree/main/blake3); lo strumento di benchmark generico è disponibile in [bench](https://github.com/anydb-run/api/tree/main/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Modalità di esecuzione
+wb4mjXpISRGzhCSZIs7Vmg Eseguire i benchmark in release su Native o Wasm-GC (output delle metriche in JSON):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Eseguire il gruppo di controllo Rust e la valutazione complessiva cross-target di MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Anteprima locale o generazione di grafici SVG comparativi, nonché esecuzione del profiling dei punti critici e dell'analisi WAT:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Progetti valutati
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: throughput per singola digest di `@blake3.hash` con diverse dimensioni di input
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: tempo impiegato da `@blake3.hash_blocks` per produrre gli hash di tutti i sottoblocchi su un payload di grandi dimensioni
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: tempo impiegato da `@blake3.merge_root` per eseguire la fusione Merkle su un array di digest di sottoblocchi
+@README.md/ja/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3 暗号化ハッシュとチャンク・サブツリーマージの性能ベンチマークスイート。ターゲット横断のスループットを測定し、公式の Rust `blake3` および `b3_tree` と比較評価します。
+IZcyVEAELNX-ye4OhgoGfQ コアライブラリは [blake3](https://github.com/anydb-run/api/tree/main/blake3) に、汎用ベンチマークツールは [bench](https://github.com/anydb-run/api/tree/main/bench) にあります。
+ApWoN7zEQ8LUiQJViX-Ssg # 実行方法
+wb4mjXpISRGzhCSZIs7Vmg Native または Wasm-GC 環境で release ベンチマークを実行します（JSON 形式の指標を出力）：
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust 比較対照と MoonBit のターゲット横断総合評価を実行します：
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg ローカルでプレビューまたは比較 SVG チャートを生成し、ホットスポットサンプリングと WAT 分析を実行します：
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # 評価項目
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`：異なる入力サイズにおける `@blake3.hash` の単一回ダイジェストスループット
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`：`@blake3.hash_blocks` が大規模ペイロードから全サブブロックハッシュを出力するのにかかる時間
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`：`@blake3.merge_root` がサブブロックダイジェスト配列に対して Merkle ツリーマージを実行するのにかかる時間
+@README.md/ka/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3-ის კრიპტოგრაფიული ჰეშებისა და ბლოკური ქვე-ხის შეერთების წარმადობის საბაზისო ნაკრები, რომელიც ზომავს ჯვარედინი მიზნების ტრანსპორტირების ტევადობას და ადარებს ოფიციალურ Rust `blake3`-სა და `b3_tree`-ს.
+IZcyVEAELNX-ye4OhgoGfQ ძირითადი ბიბლიოთეკა მდებარეობს [blake3](https://github.com/anydb-run/api/tree/main/blake3), საყოველთაო საბაზისო ინსტრუმენტები იხილეთ [bench](https://github.com/anydb-run/api/tree/main/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # გაშვების წესი
+wb4mjXpISRGzhCSZIs7Vmg გაუშვით release საბაზისო ტესტი Native ან Wasm-GC რეჟიმში (გამოაქვს JSON მაჩვენებლები):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA გაუშვით Rust საკონტროლო ჯგუფი და MoonBit-ის ჯვარედინი მიზნის სწრაფი შეფასება:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg ლოკალურად წინასწარ ნახეთ ან შექმენით შედარებითი SVG დიაგრამა, ასევე გაუშვით ცხელი წერტილების სემპლინგი და WAT-ანალიზი:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # შეფასების პროექტები
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: სხვადასხვა შესატანი მოცულობისას `@blake3.hash`-ის ერთჯერადი დავალების ტევადობა
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: დიდი ბლოკის ტვირთზე `@blake3.hash_blocks`-ის მიერ ყველა ქვებლოკის ჰეშის გამოსატანად საჭირო დრო
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: `@blake3.merge_root`-ის მიერ ქვებლოკების დავალების მასალაზე Merkle-ის ხის შეერთების შესასრულებლად საჭირო დრო
+@README.md/kk/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3 криптографиялық хэштеуі мен блокталған ішкі ағаштарды біріктіру өнімділігінің бенчмарк жиынтығы; нысаналар арасындағы өткізу қабілетін өлшеп, ресми Rust `blake3` және `b3_tree` нұсқаларымен салыстырады.
+IZcyVEAELNX-ye4OhgoGfQ Негізгі кітапхана [blake3](https://github.com/anydb-run/api/tree/main/blake3) бағытында орналасқан, ал жалпы мақсатты бенчмарк құралдары [bench](https://github.com/anydb-run/api/tree/main/bench) бағытында.
+ApWoN7zEQ8LUiQJViX-Ssg # Іске қосу тәсілі
+wb4mjXpISRGzhCSZIs7Vmg Native немесе Wasm-GC аясында release режиміндегі бенчмаркты іске қосыңыз (JSON көрсеткіштерін шығарады):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust бақылау тобын және MoonBit нысаналары арасындағы кешенді бенчмаркты іске қосыңыз:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Жергілікті алдын ала қарау немесе салыстырмалы SVG диаграммасын жасау, сонымен қатар қызу нүктелерін іріктеу және WAT талдауын жүргізу:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Өлшенетін тақырыптар
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: әртүрлі кіріс көлемдеріндегі `@blake3.hash` қызметінің бір жолғы хэш өткізу қабілеті
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: `@blake3.hash_blocks` қызметінің үлкен көлемді деректерден барлық ішкі блоктардың хэштерін шығаруға кететін уақыты
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: `@blake3.merge_root` қызметінің ішкі блоктар хэштері массивіне Меркл ағашын біріктіру операциясын орындауға кететін уақыты
+@README.md/km/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ ឈុតកំណត់ស្តង់ដារប្រសិទ្ធភាពនៃការហាសគ្រីបតូក្រាហ្វិក BLAKE3 និងការរួមបញ្ចូលដើមឈើរងតាមបំណែក វាស់ថមពហ្យភាពឆ្លងគោលដៅ និងធៀបជាមួយ `blake3` ផ្លូវការរបស់ Rust ព្រមទាំង `b3_tree`។
+IZcyVEAELNX-ye4OhgoGfQ បណ្ណាល័យគ្រឹះស្ថានស្ថិតនៅ [blake3](https://github.com/anydb-run/api/tree/main/blake3) ឧបករណ៍កំណត់ស្តង់ដារទូទៅមើលនៅ [bench](https://github.com/anydb-run/api/tree/main/bench)។
+ApWoN7zEQ8LUiQJViX-Ssg # របៀបដំណើរការ
+wb4mjXpISRGzhCSZIs7Vmg ដំណើរការកំណត់ស្តង់ដារ release ក្រោម Native ឬ Wasm-GC (បញ្ចេញសូចនាករ JSON)៖
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA ដំណើរការក្រុមប្រៀបធៀប Rust និងការវាយតម្លៃសរុបឆ្លងគោលដៅ MoonBit៖
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg មើលជាមុននៅក្នុងម៉ាស៊ីន ឬបង្កើតក្រាប SVG ប្រៀបធៀប ព្រមទាំងដំណើរការការយកសំណាកចំណុចក្តៅ និងវិភាគ WAT៖
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # ក្របខ័ណ្ឌវាយតម្លៃ
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`៖ ថមពហ្យភាពសង្ខេបមួយដងរបស់ `@blake3.hash` ក្នុងទំហំទិន្នន័យបញ្ចូលផ្សេងៗ
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`៖ រយៈពេលដែល `@blake3.hash_blocks` ប្រើសម្រាប់បញ្ចេញហាសរបស់បំណែករងទាំងអស់លើបន្ទុកទិន្នន័យធំ
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`៖ រយៈពេលដែល `@blake3.merge_root` ប្រើសម្រាប់រួមបញ្ចូលស្ពាយសង្ខេបរបស់បំណែករងជាដើមឈើ Merkle
+@README.md/kn/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3 ಕ್ರಿಪ್ಟೋಗ್ರಾಫಿಕ್ ಹ್ಯಾಶ್ ಮತ್ತು ಬ್ಲಾಕ್-ಸಬ್‌ಟ್ರೀ ವಿಲೀನದ ಕಾರ್ಯಕ್ಷಮತಾ ಮಾನದಂಡ ಸಂಗ್ರಹ; ಗುರಿಗಳ ನಡುವಿನ ಥ್ರೂಪುಟ್ ಅನ್ನು ಅಳೆಯುತ್ತದೆ ಮತ್ತು ಅಧಿಕೃತ Rust `blake3` ಹಾಗೂ `b3_tree` ಜೊತೆ ಹೋಲಿಕೆ ಮಾಡುತ್ತದೆ.
+IZcyVEAELNX-ye4OhgoGfQ ಮುಖ್ಯ ಲೈಬ್ರರಿ [blake3](https://github.com/anydb-run/api/tree/main/blake3) ನಲ್ಲಿದೆ; ಸಾಮಾನ್ಯ ಬೆಂಚ್‌ಮಾರ್ಕ್ ಸಾಧನಗಳನ್ನು [bench](https://github.com/anydb-run/api/tree/main/bench) ನಲ್ಲಿ ನೋಡಿ.
+ApWoN7zEQ8LUiQJViX-Ssg # ನಡೆಸುವ ವಿಧಾನ
+wb4mjXpISRGzhCSZIs7Vmg Native ಅಥವಾ Wasm-GC ಅಡಿಯಲ್ಲಿ release ಬೆಂಚ್‌ಮಾರ್ಕ್ ಅನ್ನು ನಡೆಸಿ (JSON ಮೆಟ್ರಿಕ್‌ಗಳನ್ನು ಔಟ್‌ಪುಟ್ ಮಾಡುತ್ತದೆ):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust ನಿಯಂತ್ರಣ ಗುಂಪು ಮತ್ತು MoonBit ಗುರಿ-ಅಂತರಸಂಯೋಜಿತ ಮೌಲ್ಯಮಾಪನವನ್ನು ನಡೆಸಿ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg ಸ್ಥಳೀಯವಾಗಿ ಪೂರ್ವವೀಕ್ಷಣೆ ಮಾಡಿ ಅಥವಾ ಹೋಲಿಕೆ SVG ಚಾರ್ಟ್‌ಗಳನ್ನು ರಚಿಸಿ; ಹಾಟ್‌ಸ್ಪಾಟ್ ಸ್ಯಾಂಪ್ಲಿಂಗ್ ಮತ್ತು WAT ವಿಶ್ಲೇಷಣೆಯನ್ನೂ ನಡೆಸಿ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # ಮೌಲ್ಯಮಾಪನ ವಿಷಯಗಳು
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: ವಿಭಿನ್ನ ಇನ್‌ಪುಟ್ ಗಾತ್ರಗಳಲ್ಲಿ `@blake3.hash` ನ ಒಂದು ಸಾರಾಂಶದ ಥ್ರೂಪುಟ್
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: ದೊಡ್ಡ ಪೇಲೋಡ್‌ಗಳಲ್ಲಿ `@blake3.hash_blocks` ಎಲ್ಲ ಉಪಬ್ಲಾಕ್ ಹ್ಯಾಶ್‌ಗಳನ್ನು ಔಟ್‌ಪುಟ್ ಮಾಡಲು ತೆಗೆದುಕೊಳ್ಳುವ ಸಮಯ
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: ಉಪಬ್ಲಾಕ್ ಸಾರಾಂಶಗಳ ಸರಣಿಯ ಮೇಲೆ `@blake3.merge_root` Merkle ಟ್ರೀ ವಿಲೀನವನ್ನು ನಿರ್ವಹಿಸಲು ತೆಗೆದುಕೊಳ್ಳುವ ಸಮಯ
+@README.md/ko/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3 암호화 해시 및 청크 서브트리 병합 성능 벤치마크 툴킷으로, 대상 간 처리량을 측정하고 공식 Rust `blake3` 및 `b3_tree`와 비교 평가합니다.
+IZcyVEAELNX-ye4OhgoGfQ 핵심 라이브러리는 [blake3](https://github.com/anydb-run/api/tree/main/blake3)에 있으며, 범용 벤치마크 도구는 [bench](https://github.com/anydb-run/api/tree/main/bench)에서 확인할 수 있습니다.
+ApWoN7zEQ8LUiQJViX-Ssg # 실행 방법
+wb4mjXpISRGzhCSZIs7Vmg Native 또는 Wasm-GC 환경에서 release 벤치마크를 실행합니다(JSON 지표 출력):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust 대조군과 MoonBit 대상 간 종합 평가를 실행합니다:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg 로컬에서 미리보거나 비교 SVG 차트를 생성하고, 핫스팟 샘플링 및 WAT 분석을 실행합니다:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # 평가 항목
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: 다양한 입력 크기에서 `@blake3.hash`의 단일 다이제스트 처리량
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: `@blake3.hash_blocks`가 대용량 페이로드에서 모든 서브블록 해시를 출력하는 데 소요되는 시간
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: `@blake3.merge_root`가 서브블록 다이제스트 배열에 대해 Merkle 트리 병합을 실행하는 데 소요되는 시간
+@README.md/ku/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ Kîtê benchmarkê ya performansa hashkirina kriptografîk a BLAKE3 û yekkirina binêdarên parçeyan；kapasîteya derbasbûnê ya li ser armancên cuda dipîve û bi `blake3` û `b3_tree`-a fermî ya Rust re berawird dike.
+IZcyVEAELNX-ye4OhgoGfQ Pirtûkxaneya bingehîn li [blake3](https://github.com/anydb-run/api/tree/main/blake3) ye；amûrên giştî yên benchmarkê li [bench](https://github.com/anydb-run/api/tree/main/bench) bin.
+ApWoN7zEQ8LUiQJViX-Ssg # Awayê xebitandinê
+wb4mjXpISRGzhCSZIs7Vmg Di bin Native an Wasm-GC de benchmarka releaseê bixebitînin（pîvanên JSON derdixin）：
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Koma kontrolê ya Rust û nirxandina giştî ya MoonBit li ser armancên cuda bixebitînin：
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Di herêmî de pêşdîtinê bikin an nexşeyên SVG yên berawirdkirinê çêkin，herwiha nimûnegirtina xalên germ û analîza WAT bixebitînin：
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Projeyên nirxandinê
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`：kapasîteya derbasbûnê ya yekcarî ya `@blake3.hash` bi mezinahiyên cuda yên têketinê
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`：dema ku `@blake3.hash_blocks` hemû hashên binparçeyan ji barê mezin derdixe
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`：dema ku `@blake3.merge_root` yekkirina dara Merkle li ser rêzeke xulasayên binparçeyan pêk tîne
+@README.md/ky/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3 криптографиялык хэши жана блоктук субагачтарды бириктирүүнүн өндүрүмдүүлүгүн өлчөөчү бенчмарк топтом; максаттуу платформалар аралык өткөрүмдүүлүктү өлчөп, расмий Rust `blake3` жана `b3_tree` китепканалары менен салыштырмалуу баалоо жүргүзөт.
+IZcyVEAELNX-ye4OhgoGfQ Негизги китепкана [blake3](https://github.com/anydb-run/api/tree/main/blake3) каталогунда, жалпы бенчмарк куралдары [bench](https://github.com/anydb-run/api/tree/main/bench) каталогунда жайгашкан.
+ApWoN7zEQ8LUiQJViX-Ssg # Иштетүү ыкмасы
+wb4mjXpISRGzhCSZIs7Vmg Native же Wasm-GC режиминде release бенчмарктын иштетилет (JSON көрсөткүчтөр чыгарылат):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust салыштырмалуу тобун жана MoonBit платформалар аралык комплекстүү баалоо иштетилет:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Жергиликтүү алдын ала көрүнүштү же салыштыруучу SVG диаграммасын түзүү, ошондой эле активдүү бөлүктөрдүн профилин жана WAT талдоосун иштетүү:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Баалоо көрсөткүчтөрү
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: ар кандай киргизүү көлөмдөрүндө `@blake3.hash` функциясынын бир жолку хэш чыгаруу өткөрүмдүүлүгү
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: `@blake3.hash_blocks` функциясынын чоң көлөмдүү жүктөмдөн бардык субблок хэштерин чыгарууга кеткен убакыт
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: `@blake3.merge_root` функциясынын субблок хэштеринин массивин Merkle агачы боюнча бириктирүүгө кеткен убакыт
+@README.md/lo/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ ຊຸດທົດສອບປະສິດທິພາບຂອງ BLAKE3 ສຳລັບການຫາຮາຊ໌ແບບຄລິບໂຕແລະການລວມຕົ້ນໄມ້ຍ່ອຍແບບແບ່ງກ້ອນ, ວັດແທກຜ່ານພາບຂໍ້ມູນຂ້າມເປົ້າໝາຍ ແລະ ປຽບທຽບກັບ `blake3` ແລະ `b3_tree` ຂອງ Rust ເວີຊັນທາງການ.
+IZcyVEAELNX-ye4OhgoGfQ ຫ້ອງປະກອບຫຼັກຢູ່ທີ່ [blake3](https://github.com/anydb-run/api/tree/main/blake3), ສ່ວນເຄື່ອງມືທົດສອບປະສິດທິພາບສາກົນຢູ່ທີ່ [bench](https://github.com/anydb-run/api/tree/main/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # ວິທີການເຮັດວຽກ
+wb4mjXpISRGzhCSZIs7Vmg ເຮັດວຽກທົດສອບປະສິດທິພາບເວີຊັນ release ໃຕ້ Native ຫຼື Wasm-GC (ສົ່ງຜົນເປັນຕົວຊີ້ວັດ JSON):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA ເຮັດວຽກກຸ່ມປຽບທຽບຂອງ Rust ແລະ ການທົດສອບລວມຂ້າມເປົ້າໝາຍຂອງ MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg ສະແດງຕົວຢ່າງໃນທ້ອງຖິ່ນ ຫຼື ສ້າງແຜນພາບ SVG ເພື່ອປຽບທຽບ, ພ້ອມທັງເຮັດວຽກເກັບຕົວຢ່າງຈຸດທີ່ໃຊ້ຊັບພະຍາກອນສູງ ແລະ ວິເຄາະ WAT:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # ຂໍ້ມູນທີ່ທົດສອບ
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: ຜ່ານພາບຂໍ້ມູນຕໍ່ເທື່ອຂອງ `@blake3.hash` ໃນຂະໜາດຂໍ້ມູນເຂົ້າທີ່ແຕກຕ່າງກັນ
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: ເວລາທີ່ `@blake3.hash_blocks` ໃຊ້ໃນການສົ່ງຜົນຮາຊ໌ຂອງກ້ອນຍ່ອຍທັງໝົດຈາກຂໍ້ມູນກ້ອນໃຫຍ່
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: ເວລາທີ່ `@blake3.merge_root` ໃຊ້ໃນການລວມຕົ້ນໄມ້ Merkle ຈາກຕົວຢ່າງຂອງກ້ອນຍ່ອຍ
+@README.md/lt/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3 kriptografinio maišymo ir blokų submedžių sujungimo našumo testavimo komplektas, matuojantis tarpinių tikslų protekantį srautą ir palyginantis su oficialiu Rust `blake3` bei `b3_tree`.
+IZcyVEAELNX-ye4OhgoGfQ Pagrindinė biblioteka – [blake3](https://github.com/anydb-run/api/tree/main/blake3), o universalūs testavimo įrankiai – [bench](https://github.com/anydb-run/api/tree/main/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Paleidimas
+wb4mjXpISRGzhCSZIs7Vmg Paleiskite išleidimo versijos testavimą Native arba Wasm-GC aplinkoje (išvestis – JSON rodikliai):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Paleiskite Rust kontrolinę grupę ir visapusišką MoonBit tarpinių tikslų testavimą:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Vietoje peržiūrėkite arba sugeneruokite palyginamąjį SVG diagramą bei paleiskite karštųjų taškų ėminių rinkimą ir WAT analizę:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Testavimo sritys
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: skirtingais įvesties dydžiais apskaičiuojant `@blake3.hash` vienkartinės suvestinės protekantį srautą
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: laikas, per kurį `@blake3.hash_blocks` apdoroja didelės apkrovos blokus ir sugeneruoja visų subblokų maišas
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: laikas, per kurį `@blake3.merge_root` atlieka Merkle medžio sujungimą su subblokų suvestinių masyvu
+@README.md/lv/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3 kriptogrāfiskās hašēšanas un bloku apakškoku apvienošanas veiktspējas salīdzinājuma komplekts, kas mēra caurplūdi starp dažādiem mērķiem un salīdzina ar oficiālajām Rust bibliotēkām `blake3` un `b3_tree`.
+IZcyVEAELNX-ye4OhgoGfQ Galvenā bibliotēka atrodas [blake3](https://github.com/anydb-run/api/tree/main/blake3), vispārīgie salīdzinājuma rīki — [bench](https://github.com/anydb-run/api/tree/main/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Darbināšana
+wb4mjXpISRGzhCSZIs7Vmg Darbiniet izlaiduma (release) salīdzinājumu Native vai Wasm-GC vidē (izvade: JSON rādītāji):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Darbiniet Rust salīdzinājuma grupu un MoonBit visaptverošo salīdzinājumu starp mērķiem:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Skatiet lokāli vai ģenerējiet salīdzinošas SVG diagrammas, kā arī darbiniet karsto punktu profilēšanu un WAT analīzi:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Salīdzinājuma rādītāji
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: `@blake3.hash` hašējuma caurplūds pie dažādiem ieejas apjomiem
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: laiks, kas nepieciešams, lai `@blake3.hash_blocks` lielā slodzes blokā izvadītu visu apakšbloku hašus
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: laiks, kas nepieciešams, lai `@blake3.merge_root` veiktu Merkle koka apvienošanu apakšbloku hašējumu masīvam
+@README.md/mk/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3 комплет за перформанси на криптографско хеширање и спојување на поддрвја по блокови, со мерење на пропусен опсег меѓу цели и споредбена процена со официјалните Rust `blake3` и `b3_tree`.
+IZcyVEAELNX-ye4OhgoGfQ Јадрната библиотека е во [blake3](https://github.com/anydb-run/api/tree/main/blake3), а општата алатка за базни тестирања е во [bench](https://github.com/anydb-run/api/tree/main/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Начин на извршување
+wb4mjXpISRGzhCSZIs7Vmg Извршете release базни тестирања во Native или Wasm-GC (се испишуваат JSON метрики):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Извршете Rust контролна група и сеопфатна меѓуцелна процена со MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Локален преглед или генерирање на споредбени SVG графици, како и извршување на профилување на хот-спотови и WAT анализа:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Предмети на процена
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: пропусен опсег на еден извод на `@blake3.hash` при различни големини на влезот
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: време за `@blake3.hash_blocks` да ги испише сите хешови на подблоковите при големи блок-товари
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: време за `@blake3.merge_root` да изврши Merkle-спојување на низа од хешови на подблоковите
+@README.md/ml/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3 ക്രിപ്റ്റോഗ്രാഫിക് ഹാഷിങ്ങിനും ബ്ലോക്ക്-സബ്‌ട്രീ സംയോജനത്തിനുമുള്ള പ്രകടന ബെഞ്ച്മാർക്ക് സ്യൂട്ട്; ക്രോസ്-ടാർഗെറ്റ് ത്രൂപുട്ട് അളക്കുകയും ഔദ്യോഗിക Rust `blake3`, `b3_tree` എന്നിവയുമായി താരതമ്യം നടത്തുകയും ചെയ്യുന്നു.
+IZcyVEAELNX-ye4OhgoGfQ പ്രധാന ലൈബ്രറി [blake3](https://github.com/anydb-run/api/tree/main/blake3)-ൽ; സാമാന്യ ബെഞ്ച്മാർക്ക് ഉപകരണങ്ങൾ [bench](https://github.com/anydb-run/api/tree/main/bench)-ൽ കാണാം.
+ApWoN7zEQ8LUiQJViX-Ssg # പ്രവർത്തിപ്പിക്കുന്ന രീതി
+wb4mjXpISRGzhCSZIs7Vmg Native അല്ലെങ്കിൽ Wasm-GC പരിസ്ഥിതിയിൽ release ബെഞ്ച്മാർക്ക് പ്രവർത്തിപ്പിക്കുക (JSON മെട്രിക്കുകൾ പുറത്തുവിടും):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust നിയന്ത്രണ സമൂഹവും MoonBit ക്രോസ്-ടാർഗെറ്റ് സമഗ്ര മൂല്യനിർണയവും പ്രവർത്തിപ്പിക്കുക:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg പ്രാദേശികമായി പ്രിവ്യൂ ചെയ്യുകയോ താരതമ്യ SVG ചാർട്ടുകൾ സൃഷ്ടിക്കുകയോ ചെയ്യുക; കൂടാതെ ഹോട്ട്‌സ്പോട്ട് സാമ്പ്ലിങ്ങും WAT വിശകലനവും പ്രവർത്തിപ്പിക്കുക:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # മൂല്യനിർണയ ഘടകങ്ങൾ
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: വ്യത്യസ്ത ഇൻപുട്ട് വലുപ്പങ്ങളിൽ `@blake3.hash`-ന്റെ ഏക ഡൈജസ്റ്റ് ത്രൂപുട്ട്
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: വലിയ പേലോഡിൽ `@blake3.hash_blocks` എല്ലാ ഉപബ്ലോക്ക് ഹാഷുകളും പുറത്തുവിടാൻ എടുക്കുന്ന സമയം
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: ഉപബ്ലോക്ക് ഡൈജസ്റ്റ് അറേയിൽ `@blake3.merge_root` Merkle ട്രീ സംയോജനം നടത്താൻ എടുക്കുന്ന സമയം
+@README.md/mn/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3 криптографийн хэш болон блокуудын дэд модны нэгтгэлтийн гүйцэтгэлийн стандарт тестийн багц, өөр өөр байгуулдам дээрх дамжуулалтын хэмжээг хэмжиж албан ёсны Rust `blake3` болон `b3_tree`-тэй харьцуулж үнэлдэг.
+IZcyVEAELNX-ye4OhgoGfQ Үндсэн сан нь [blake3](https://github.com/anydb-run/api/tree/main/blake3) дээр байрладаг, нийтлэг стандарт тестийн хэрэгслийг [bench](https://github.com/anydb-run/api/tree/main/bench) дээрээс харна уу.
+ApWoN7zEQ8LUiQJViX-Ssg # Ажиллуулах арга
+wb4mjXpISRGzhCSZIs7Vmg Native эсвэл Wasm-GC орчинд release стандарт тестийг ажиллуулна (JSON хэлбэрийн үзүүлэлт гаргана):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust-ын харьцуулалтын багц болон MoonBit-ийн өөр өөр байгуулдам дахь нэгдсэн үнэлгээг ажиллуулна:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Орон нутагт урьдчилан харах эсвэл харьцуулалтын SVG диаграмм үүсгэх, мөн идэвхтэй хэсгүүдийн түүвэрлэлт болон WAT шинжилгээг ажиллуулна:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Үнэлгээний төрлүүд
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: өөр өөр хэмжээтэй оролтын хувьд `@blake3.hash`-ын нэг удаагийн хэшийн дамжуулалтын хэмжээ
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: `@blake3.hash_blocks` том ачаалал дээр бүх дэд блокийн хэшийг гаргахад зарцуулах хугацаа
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: `@blake3.merge_root` дэд блокийн хэшийн массивыг Мерклийн модоор нэгтгэхэд зарцуулах хугацаа
+@README.md/mr/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3 क्रिप्टोग्राफिक हॅशिंग आणि ब्लॉक-सबट्री मर्जिंग कार्यक्षमता बेंचमार्क संच; विविध टार्गेट्सवरील थ्रूपुट मोजून अधिकृत Rust `blake3` आणि `b3_tree` शी तुलनात्मक मूल्यांकन करतो.
+IZcyVEAELNX-ye4OhgoGfQ मुख्य लायब्ररी [blake3](https://github.com/anydb-run/api/tree/main/blake3) मध्ये आहे; सामान्य बेंचमार्क साधन [bench](https://github.com/anydb-run/api/tree/main/bench) मध्ये पहा.
+ApWoN7zEQ8LUiQJViX-Ssg # चालवण्याची पद्धत
+wb4mjXpISRGzhCSZIs7Vmg Native किंवा Wasm-GC खाली release बेंचमार्क चालवा (JSON मेट्रिक्स आउटपुट)：
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust नियंत्रण गट आणि MoonBit चे बहु-टार्गेट संपूर्ण मूल्यांकन चालवा：
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg स्थानिक पूर्वप्रदर्शन किंवा तुलनात्मक SVG आलेख तयार करा, तसेच हॉटस्पॉट सॅम्पलिंग आणि WAT विश्लेषण चालवा：
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # मूल्यांकन प्रकल्प
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`：विविध इनपुट आकारांखाली `@blake3.hash` च्या एकक सारांशाचे थ्रूपुट
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`：मोठ्या ब्लॉक पेलोडवर `@blake3.hash_blocks` द्वारे सर्व सब्लॉक हॅशेस आउटपुट करण्यास लागणारा वेळ
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`：सब्लॉक सारांश सरणीवर `@blake3.merge_root` द्वारे Merkle ट्री मर्जिंग करण्यास लागणारा वेळ
+@README.md/ms/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ Kit penanda aras prestasi cincangan kriptografi BLAKE3 dan penggabungan subpepohon berpasak, mengukur daya pemprosesan rentas sasaran serta membandingkannya dengan pustaka rasmi Rust `blake3` dan `b3_tree`.
+IZcyVEAELNX-ye4OhgoGfQ Pustaka teras terletak di [blake3](https://github.com/anydb-run/api/tree/main/blake3), manakala alat penanda aras serba guna boleh dilihat di [bench](https://github.com/anydb-run/api/tree/main/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Cara Menjalankan
+wb4mjXpISRGzhCSZIs7Vmg Jalankan penanda aras mod pelepasan di bawah Native atau Wasm-GC (mengeluarkan metrik JSON):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Jalankan kumpulan kawalan Rust dan penilaian komprehensif rentas sasaran MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Pratontonkan atau jana carta SVG perbandingan secara setempat, serta jalankan pensampelan titik panas dan analisis WAT:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Item Penilaian
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: daya pemprosesan cincangan tunggal `@blake3.hash` pada pelbagai saiz input
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: masa yang diambil oleh `@blake3.hash_blocks` untuk mengeluarkan semua cincangan subblok pada muatan blok besar
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: masa yang diambil oleh `@blake3.merge_root` untuk melaksanakan penggabungan pokok Merkle ke atas tatasusunan cincangan subblok
+@README.md/my/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3 ခိုင်လုံရေးဆိုင်ရာ ဟက်ရှ်နှင့် အစိတ်အပိုင်းဆိုင်ရာ သစ်တောပေါင်းစပ်မှု စွမ်းဆောင်ရည်စံနှုန်းစစ်ဆေးရေးအစုဖြစ်ပြီး၊ ပစ်မှတ်များစွာအကြား throughput ကို တိုင်းတာကာ တရားဝင် Rust `blake3` နှင့် `b3_tree` တို့နှင့် နှိုင်းယှဉ်စစ်ဆေးသည်။
+IZcyVEAELNX-ye4OhgoGfQ အဓိက လိုင်ဘရာရီသည် [blake3](https://github.com/anydb-run/api/tree/main/blake3) တွင်ရှိပြီး၊ အလုံးစုံ စံနှုန်းစစ်ဆေးရေးကိရိယာကို [bench](https://github.com/anydb-run/api/tree/main/bench) တွင် တွေ့မြင်နိုင်သည်။
+ApWoN7zEQ8LUiQJViX-Ssg # လည်ပတ်နည်း
+wb4mjXpISRGzhCSZIs7Vmg Native သို့မဟုတ် Wasm-GC အောက်တွင် release စံနှုန်းစစ်ဆေးမှုကို လည်ပတ်ပါ (JSON အညွှန်းကိန်းများ ထုတ်ပေးသည်)：
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust ထိန်းချုပ်အုပ်စုနှင့် MoonBit ပစ်မှတ်များစွာအကြား အလုံးစုံ စစ်ဆေးမှုကို လည်ပတ်ပါ：
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg ဒေသတွင်း ကြိုတင်ကြည့်ရှုခြင်း သို့မဟုတ် နှိုင်းယှဉ် SVG ပုံကြမ်းများ ဖန်တီးခြင်း၊ ထို့ပြင် အပူချိန်မြင့်နေရာများ စမ်းသပ်တိုင်းတာခြင်းနှင့် WAT ခွဲခြမ်းစိတ်ဖြာခြင်းတို့ကို လည်ပတ်ပါ：
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # စစ်ဆေးမည့်အကြောင်းအရာများ
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`：သင့်လျော်သော အသုံးပြုမှုအရွယ်အစားများအောက်တွင် `@blake3.hash` ၏ တစ်ကြိမ်သော ဟက်ရှ်ထုတ်လုပ်မှု throughput
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`：`@blake3.hash_blocks` က အကြီးစား payload များပေါ်တွင် အစိတ်အပိုင်းဟက်ရှ်အားလုံးကို ထုတ်ပေးရာတွင် ကုန်ခန်းသောအချိန်
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`：`@blake3.merge_root` က အစိတ်အပိုင်းဟက်ရှ် array များအပေါ် Merkle သစ်တောပေါင်းစပ်မှုကို ဆောင်ရွက်ရာတွင် ကုန်ခန်းသောအချိန်
+@README.md/ne/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3 क्रिप्टोग्राफिक ह्यास र ब्लक-अपवृक्ष संलयन कार्यसम्पादन मापन सेट, विभिन्न लक्ष्यमा थ्रुपुट मापन गरी आधिकारिक Rust `blake3` र `b3_tree` सँग तुलनात्मक मूल्याङ्कन।
+IZcyVEAELNX-ye4OhgoGfQ मुख्य लाइब्रेरी [blake3](https://github.com/anydb-run/api/tree/main/blake3) मा छ, सामान्य मापन उपकरण [bench](https://github.com/anydb-run/api/tree/main/bench) मा पाइन्छ।
+ApWoN7zEQ8LUiQJViX-Ssg # सञ्चालन विधि
+wb4mjXpISRGzhCSZIs7Vmg Native वा Wasm-GC मा release मापन चलाउनुहोस् (JSON सूचक आउटपुट):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust नियन्त्रण समूह र MoonBit को विभिन्न लक्ष्यबीचको समग्र मूल्याङ्कन चलाउनुहोस्:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg स्थानीय पूर्वावलोकन वा तुलनात्मक SVG चार्ट तयार पार्न, साथै हटस्पट स्याम्पलिङ र WAT विश्लेषण चलाउनुहोस्:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # मूल्याङ्कन परियोजनाहरू
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: विभिन्न इनपुट आकारमा `@blake3.hash` को एकपटक सारांश थ्रुपुट
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: ठूलो पेलोडमा `@blake3.hash_blocks` ले सबै उप-ब्लक ह्यास आउटपुट गर्न लाग्ने समय
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: उप-ब्लक सारांश सरणीमा `@blake3.merge_root` ले Merkle वृक्ष संलयन गर्न लाग्ने समय
+@README.md/nl/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ Benchmarksuite voor BLAKE3-cryptografische hashing en prestaties bij het samenvoegen van subbomen in blokken; meet de doorvoer over doelen en vergelijkt met de officiële Rust-bibliotheken `blake3` en `b3_tree`.
+IZcyVEAELNX-ye4OhgoGfQ De kernbibliotheek bevindt zich in [blake3](https://github.com/anydb-run/api/tree/main/blake3); algemene benchmarktools staan in [bench](https://github.com/anydb-run/api/tree/main/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Uitvoeringswijze
+wb4mjXpISRGzhCSZIs7Vmg Voer de release-benchmark uit onder Native of Wasm-GC (JSON-metrieken als uitvoer):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Voer de Rust-controlegroep en de volledige cross-target-evaluatie van MoonBit uit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Locaal weergeven of vergelijkende SVG-diagrammen genereren, en hot-spot-sampling en WAT-analyse uitvoeren:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Te evalueren onderdelen
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: doorvoer per enkele digest van `@blake3.hash` bij verschillende invoergroottes
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: de uitvoeringstijd van `@blake3.hash_blocks` om alle subblokhashes bij grote blokladingen te genereren
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: de uitvoeringstijd van `@blake3.merge_root` voor het samenvoegen van een Merkle-boom over een array van subblokdigests
+@README.md/nn/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3-benchmarkpakke for kryptografisk hashing og samanslåing av deltrær; måler gjennomstrøyming på tvers av mål og samanliknar med offisielle Rust-bibliotek `blake3` og `b3_tree`.
+IZcyVEAELNX-ye4OhgoGfQ Kjernebiblioteket ligg i [blake3](https://github.com/anydb-run/api/tree/main/blake3), dei generelle benchmarkverktøya finst i [bench](https://github.com/anydb-run/api/tree/main/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Korleis køyre
+wb4mjXpISRGzhCSZIs7Vmg Køyre release-benchmarken under Native eller Wasm-GC (skriv ut JSON-måltal):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Køyre Rust-kontrollgruppa og den omfattande tverrmålsutgreiinga for MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Førehandsvis eller generer samanliknande SVG-diagram lokalt, og køyr sampling av varme punkt og WAT-analyse:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Benchmarkpunkt
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: éinseksjons-`@blake3.hash`-gjennomstrøyming ved ulike inndatastorleikar
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: tidsbruken til `@blake3.hash_blocks` for å skrive ut alle delblokkhashane på stor blokklast
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: tidsbruken til `@blake3.merge_root` for å utføre Merkle-tre-samanslåing på delblokk-digest-tabellen
+@README.md/no/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3-kryptografisk hash og blokksubtre-sammenføyings-benchmark-pakke som måler tværmålt gjennomstrømning og sammenligner mot de offisielle Rust-bibliotekene `blake3` og `b3_tree`.
+IZcyVEAELNX-ye4OhgoGfQ Kjernetbiblioteket ligger i [blake3](https://github.com/anydb-run/api/tree/main/blake3), og generelle benchmarkverktøy finnes i [bench](https://github.com/anydb-run/api/tree/main/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Kjøremåte
+wb4mjXpISRGzhCSZIs7Vmg Kjør release-benchmarken i Native eller Wasm-GC (gir ut JSON-målinger):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Kjør Rust-kontrollgruppen og MoonBits omfattende tværmåltevaluering:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Forhåndsvis eller generer sammenlignings-SVG-diagrammer lokalt, samt kjør sampling av flaskehalsområder og WAT-analyse:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Evalueringspunkter
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: engangsgjennomstrømning for `@blake3.hash` ved ulike innstørrelser
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: tid brukt på å skrive ut alle subblokkhashene for `@blake3.hash_blocks` ved store blokkbelastninger
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: tid brukt på å utføre Merkle-tresammenføyning på tabellen av subblokkhasher for `@blake3.merge_root`
+@README.md/or/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3 କ୍ରିପ୍ଟୋଗ୍ରାଫିକ୍ ହ୍ୟାଶ୍ ଓ ବ୍ଲକ୍-ସବ୍‌ଟ୍ରି ମର୍ଜ୍ ପ୍ରଦର୍ଶନ ବେଞ୍ଚମାର୍କ୍ ସୁଟ୍; ବିଭିନ୍ନ ଲକ୍ଷ୍ୟରେ ଥ୍ରୁପୁଟ୍ ମାପି ଅଫିସିଆଲ୍ Rust `blake3` ଓ `b3_tree` ସହ ତୁଳନାତ୍ମକ ମୂଲ୍ୟାୟନ କରେ।
+IZcyVEAELNX-ye4OhgoGfQ ମୁଖ୍ୟ ଲାଇବ୍ରେରି [blake3](https://github.com/anydb-run/api/tree/main/blake3)ରେ ଥିବାବେଳେ, ସାଧାରଣ ବେଞ୍ଚମାର୍କ୍ ଟୁଲ୍ [bench](https://github.com/anydb-run/api/tree/main/bench)ରେ ଉପଲବ୍ଧ।
+ApWoN7zEQ8LUiQJViX-Ssg # ଚାଲାଇବା ପଦ୍ଧତି
+wb4mjXpISRGzhCSZIs7Vmg Native କିମ୍ବା Wasm-GCରେ release ବେଞ୍ଚମାର୍କ୍ ଚାଲାଇ (JSON ସୂଚକାଙ୍କ ଆଉଟପୁଟ୍ କରି):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust ନିୟନ୍ତ୍ରଣ ଗ୍ରୁପ୍ ଓ MoonBitର କ୍ରସ୍-ଟାର୍ଗେଟ୍ ସମନ୍ୱିତ ମୂଲ୍ୟାୟନ ଚାଲାନ୍ତୁ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg ସ୍ଥାନୀୟ ଭାବେ ପୂର୍ବଦର୍ଶନ କରନ୍ତୁ କିମ୍ବା ତୁଳନାତ୍ମକ SVG ଚାର୍ଟ ଜେନେରେଟ୍ କରନ୍ତୁ, ଏବଂ ହଟ୍‌ସ୍ପଟ୍ ସ୍ୟାମ୍ପଲିଂ ଓ WAT ବିଶ୍ଳେଷଣ ଚାଲାନ୍ତୁ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # ମୂଲ୍ୟାୟନ ପ୍ରକଳ୍ପ
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: ବିଭିନ୍ନ ଇନ୍‌ପୁଟ୍ ଆକାରରେ `@blake3.hash`ର ଏକକ ସାରାଂଶ ଥ୍ରୁପୁଟ୍
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: ବଡ଼ ପୋର୍ଟ ଲୋଡ୍‌ରେ `@blake3.hash_blocks` ସମସ୍ତ ସବ୍‌ବ୍ଲକ୍ ହ୍ୟାଶ୍ ଆଉଟପୁଟ୍ କରିବାକୁ ନେଉଥିବା ସମୟ
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: ସବ୍‌ବ୍ଲକ୍ ସାରାଂଶ ଆରେକୁ Merkle ଟ୍ରି ମର୍ଜ୍ କରିବା ପାଇଁ `@blake3.merge_root`କୁ ନେଉଥିବା ସମୟ
+@README.md/pa/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3 ਕ੍ਰਿਪਟੋਗ੍ਰਾਫਿਕ ਹੈਸ਼ਿੰਗ ਅਤੇ ਬਲਾਕ ਵੰਡੀ ਸਬ-ਟ੍ਰੀ ਮਰਜ਼ ਕਾਰਗੁਜ਼ਾਰੀ ਬੈਂਚਮਾਰਕ ਸੂਟ, ਜੋ ਕ੍ਰਾਸ-ਟਾਰਗੇਟ ਥਰੋਊਪੁੱਟ ਮਾਪਦੀ ਹੈ ਅਤੇ ਅਧਿਕਾਰਤ Rust `blake3` ਅਤੇ `b3_tree` ਨਾਲ ਤੁਲਨਾਤਮਕ ਮੁਲਾਂਕਣ ਕਰਦੀ ਹੈ।
+IZcyVEAELNX-ye4OhgoGfQ ਮੁੱਖ ਲਾਇਬ੍ਰੇਰੀ [blake3](https://github.com/anydb-run/api/tree/main/blake3) ਵਿੱਚ ਹੈ, ਜਨਰਲ ਬੈਂਚਮਾਰਕ ਟੂਲ [bench](https://github.com/anydb-run/api/tree/main/bench) ਵਿੱਚ ਦੇਖੋ।
+ApWoN7zEQ8LUiQJViX-Ssg # ਚਲਾਉਣ ਦਾ ਤਰੀਕਾ
+wb4mjXpISRGzhCSZIs7Vmg Native ਜਾਂ Wasm-GC ਹੇਠ release ਬੈਂਚਮਾਰਕ ਚਲਾਓ (JSON ਮੈਟ੍ਰਿਕਸ ਆਉਟਪੁੱਟ):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust ਕੰਟਰੋਲ ਗਰੁੱਪ ਅਤੇ MoonBit ਕ੍ਰਾਸ-ਟਾਰਗੇਟ ਸੰਪੂਰਨ ਮੁਲਾਂਕਣ ਚਲਾਓ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg ਲੋਕਲ ਪ੍ਰੀਵਿਊ ਜਾਂ ਤੁਲਨਾਤਮਕ SVG ਚਾਰਟ ਬਣਾਓ, ਅਤੇ ਹਾਟਸਪਾਟ ਸੈਂਪਲਿੰਗ ਅਤੇ WAT ਵਿਸ਼ਲੇਸ਼ਣ ਚਲਾਓ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # ਮੁਲਾਂਕਣ ਆਈਟਮ
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: ਵੱਖੋ-ਵੱਖਰੇ ਇਨਪੁੱਟ ਸਕੇਲ ਹੇਠ `@blake3.hash` ਦਾ ਇੱਕ-ਵਾਰ ਸੰਖੇਪ ਥਰੋਊਪੁੱਟ
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: ਵੱਡੇ ਬਲਾਕ ਪੇਲੋਡ ਉੱਤੇ `@blake3.hash_blocks` ਵੱਲੋਂ ਸਾਰੇ ਸਬ-ਬਲਾਕ ਹੈਸ਼ ਆਉਟਪੁੱਟ ਕਰਨ ਵਿੱਚ ਲੱਗਿਆ ਸਮਾਂ
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: ਸਬ-ਬਲਾਕ ਸੰਖੇਪ ਐਰੇ ਉੱਤੇ `@blake3.merge_root` ਵੱਲੋਂ Merkle ਟ੍ਰੀ ਮਰਜ਼ ਕਰਨ ਵਿੱਚ ਲੱਗਿਆ ਸਮਾਂ
+@README.md/pl/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ Zestaw benchmarków wydajności kryptograficznego haszowania BLAKE3 i scalania poddrzew blokowych; mierzy przepustowość między celami oraz porównuje z oficjalnymi bibliotekami Rust `blake3` i `b3_tree`.
+IZcyVEAELNX-ye4OhgoGfQ Główna biblioteka znajduje się w [blake3](https://github.com/anydb-run/api/tree/main/blake3), a uniwersalne narzędzie do benchmarków w [bench](https://github.com/anydb-run/api/tree/main/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Sposób uruchamiania
+wb4mjXpISRGzhCSZIs7Vmg Uruchom benchmark w trybie release w środowisku Native lub Wasm-GC (wyniki w formacie JSON):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Uruchom testy porównawcze z Rust oraz kompleksowe testy międzyplatformowe dla MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Podgląd lokalny lub generowanie porównawczych wykresów SVG, a także uruchomienie próbkowania gorących punktów i analizy WAT:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Testowane przypadki
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: przepustowość pojedynczego skrótu `@blake3.hash` dla różnych rozmiarów danych wejściowych
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: czas wygenerowania wszystkich skrótów podbloków przez `@blake3.hash_blocks` przy dużym ładunku danych
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: czas wykonania scalania Merkle'a dla tablicy skrótów podbloków przez `@blake3.merge_root`
+@README.md/pt/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ Suite de benchmarks de desempenho para hash criptográfico BLAKE3 e fusão de subárvores por blocos, medindo a vazão entre alvos e comparando com as bibliotecas oficiais de Rust `blake3` e `b3_tree`.
+IZcyVEAELNX-ye4OhgoGfQ A biblioteca principal está em [blake3](https://github.com/anydb-run/api/tree/main/blake3), e a ferramenta de benchmark genérica está em [bench](https://github.com/anydb-run/api/tree/main/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Como executar
+wb4mjXpISRGzhCSZIs7Vmg Execute o benchmark de release em Native ou Wasm-GC (gera métricas em JSON):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Execute o grupo de controle em Rust e a avaliação abrangente entre alvos em MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Visualize localmente ou gere gráficos comparativos em SVG, além de executar amostragem de hotspots e análise WAT:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Itens avaliados
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: vazão de resumo único de `@blake3.hash` em diferentes tamanhos de entrada
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: tempo de `@blake3.hash_blocks` para gerar os hashes de todos os subblocos em cargas úteis grandes
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: tempo de `@blake3.merge_root` para executar a fusão em árvore de Merkle sobre um array de resumos de subblocos
+@README.md/ro/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3 — un set de benchmark-uri pentru performanța hash-ului criptografic și a fuziunii subarborilor pe blocuri, care măsoară debitul cross-target și îl compară cu implementările oficiale Rust `blake3` și `b3_tree`.
+IZcyVEAELNX-ye4OhgoGfQ Biblioteca principală se află în [blake3](https://github.com/anydb-run/api/tree/main/blake3), iar instrumentul general de benchmarking este disponibil în [bench](https://github.com/anydb-run/api/tree/main/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Mod de rulare
+wb4mjXpISRGzhCSZIs7Vmg Rulați benchmark-ul în modul release pe Native sau Wasm-GC (se vor genera indicatori JSON):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rulați grupul de control Rust și evaluarea completă cross-target pentru MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Previzualizați local sau generați diagrame SVG comparative, precum și rulați profilarea punctelor critice și analiza WAT:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Proiecte evaluate
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: debitul pe o singură rulare al `@blake3.hash` pentru diferite dimensiuni ale datelor de intrare
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: timpul necesar pentru ca `@blake3.hash_blocks` să returneze toate hash-urile sub-blocurilor pe un payload de dimensiuni mari
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: timpul necesar pentru ca `@blake3.merge_root` să execute fuziunea Merkle a unui tablou de rezumate ale sub-blocurilor
+@README.md/ru/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ Набор бенчмарков производительности криптографического хеширования BLAKE3 и слияния поддеревьев с разбивкой на блоки; измеряет межцелевую пропускную способность и сравнивает результаты с официальными Rust `blake3` и `b3_tree`.
+IZcyVEAELNX-ye4OhgoGfQ Основная библиотека находится по адресу [blake3](https://github.com/anydb-run/api/tree/main/blake3), универсальный инструмент для бенчмарков — [bench](https://github.com/anydb-run/api/tree/main/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Как запустить
+wb4mjXpISRGzhCSZIs7Vmg Запустите релизный бенчмарк в среде Native или Wasm-GC (выводятся метрики в формате JSON):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Запустите контрольную группу на Rust и комплексную межцелевую оценку MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Просмотрите локально или сгенерируйте сравнительную SVG-диаграмму, а также выполните профилирование горячих участков и анализ WAT:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Параметры оценки
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: пропускная способность однократного вычисления дайджеста с помощью `@blake3.hash` при различных размерах входных данных
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: время, затрачиваемое `@blake3.hash_blocks` на вывод хэшей всех подблоков при обработке больших объёмов данных
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: время, затрачиваемое `@blake3.merge_root` на выполнение слияния массива дайджестов подблоков в дерево Меркла
+@README.md/si/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3 ක්‍රිප්ටෝග්‍රැෆික් හැෂිකරණ සහ ඛණ්ඩිත උප-වෘක්ෂ ඒකාබද්ධ කිරීමේ කාර්යසාධන මිනුම් කට්ටලයක්; ඉලක්ක පද්ධති හරහා ත්‍රාහිතාව මනිනු ලබා නිල Rust `blake3` සහ `b3_tree` සමඟ සංසන්දනාත්මකව ඇගයීම සිදු කරයි.
+IZcyVEAELNX-ye4OhgoGfQ මූලික පුස්තකාලය [blake3](https://github.com/anydb-run/api/tree/main/blake3) හි පිහිටා ඇති අතර, සාමාන්‍ය මිනුම් මෙවලම [bench](https://github.com/anydb-run/api/tree/main/bench) හි දැක්වේ.
+ApWoN7zEQ8LUiQJViX-Ssg # ක්‍රියාත්මක කිරීමේ ක්‍රම
+wb4mjXpISRGzhCSZIs7Vmg Native හෝ Wasm-GC යටතේ release මිනුම ක්‍රියාත්මක කරන්න (JSON දර්ශක ප්‍රකාශයට පත් කරයි):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust සංසන්දන කණ්ඩායම සහ MoonBit අතර-ඉලක්ක සමස්ත ඇගයීම ක්‍රියාත්මක කරන්න:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg ස්ථානීයව පූර්වාදර්ශනය කරන්න හෝ සංසන්දන SVG ප්‍රස්තාර ජනනය කරන්න, එමෙන්ම උණුසුම්-බින්දු නියැදිගැනීම සහ WAT විශ්ලේෂණය ක්‍රියාත්මක කරන්න:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # ඇගයීමේ විෂයයන්
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: විවිධ ආදාන ප්‍රමාණ යටතේ `@blake3.hash` හි තනි සාරාංශයක ත්‍රාහිතාව
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: විශාල ඛණ්ඩ පැයලෝඩ් මත `@blake3.hash_blocks` සියලු උප-බ්ලොක් හැෂි ප්‍රකාශයට පත් කිරීමට ගතවන කාලය
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: උප-බ්ලොක් සාරාංශ අරාවකට Merkle වෘක්ෂ ඒකාබද්ධ කිරීම සිදු කිරීම සඳහා `@blake3.merge_root` ගතවන කාලය
+@README.md/sk/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3 kryptografický hashovací benchmarkový balík so zlučovaním podstromov a blokov, merajúci prierezovú priepustnosť medzi cieľmi a porovnávajúci s oficiálnymi Rust knižnicami `blake3` a `b3_tree`.
+IZcyVEAELNX-ye4OhgoGfQ Jadrovo knižnica sa nachádza v [blake3](https://github.com/anydb-run/api/tree/main/blake3), univerzálny benchmarkový nástroj v [bench](https://github.com/anydb-run/api/tree/main/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Spustenie
+wb4mjXpISRGzhCSZIs7Vmg Spustenie release benchmarku v prostredí Native alebo Wasm-GC (výstup metrík v JSON):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Spustenie kontrolnej skupiny v Ruste a komplexného medziplatformového testovania MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Lokálne zobrazenie alebo generovanie porovnávacích SVG grafov, ako aj profilovanie horúcich bodov a analýza WAT:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Testované položky
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: priepustnosť jednorazového výpočtu súhrnu `@blake3.hash` pri rôznych veľkostiach vstupu
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: čas potrebný na výpočet všetkých hashov podblokov pomocou `@blake3.hash_blocks` pri veľkých náložkách
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: čas zlučovania pole súhrnov podblokov do Merkleovho stromu pomocou `@blake3.merge_root`
+@README.md/sl/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3 kriptografski hash in združevanje razdeljenih poddreves – merilni sklop za zmogljivosti; meri pretok med cilji in primerja z uradnima Rustovima knjižnicama `blake3` in `b3_tree`.
+IZcyVEAELNX-ye4OhgoGfQ Osnovna knjižnica se nahaja v [blake3](https://github.com/anydb-run/api/tree/main/blake3), splošni benchmark orodji pa v [bench](https://github.com/anydb-run/api/tree/main/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Način zažeganja
+wb4mjXpISRGzhCSZIs7Vmg Zaženite release benchmark v okolju Native ali Wasm-GC (izpis metrik v JSON):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Zaženite Rustov kontrolni sklop in celovito MoonBIT-ovo medciljno ocenitev:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Lokalni predogled ali generiranje primerjalnih SVG grafikonov ter izvedba vzorčenja toplotnih točk in analize WAT:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Postavke ocenjevanja
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: pretok enkratnega povzetka `@blake3.hash` pri različnih velikostih vhodnih podatkov
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: čas izpisa vseh podblokovih hashov s funkcijo `@blake3.hash_blocks` na velikem obsegu podatkov
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: čas izvedbe združevanja Merklejevega drevesa nad poljem povzetkov podblokov s funkcijo `@blake3.merge_root`
+@README.md/sq/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3: paket benchmarkesh për hashet kriptografike dhe bashkimin e nën-pemëve të blloqeve, që mat përftueshmërinë ndërmjet objektivave dhe e krahason me bibliotekat zyrtare të Rust-it `blake3` dhe `b3_tree`.
+IZcyVEAELNX-ye4OhgoGfQ Biblioteka kryesore ndodhet në [blake3](https://github.com/anydb-run/api/tree/main/blake3), mjetet e përgjithshme të benchmarkut gjenden në [bench](https://github.com/anydb-run/api/tree/main/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Mënyra e ekzekutimit
+wb4mjXpISRGzhCSZIs7Vmg Ekzekutojeni benchmarkun e release në Native ose Wasm-GC (prodhon tregues në JSON):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Ekzekutojeni grupin krahasues të Rust-it dhe vlerësimin e përgjithshëm ndërmjet objektivave me MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Shikoni lokalisht ose gjeneroni grafikun krahasues SVG, si dhe ekzekutojeni kampionimin e pikave të nxehta dhe analizën WAT:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Provat e vlerësimit
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: përftueshmëria e një përmbledhjeje të vetme me `@blake3.hash` për madhësi të ndryshme të të dhënave hyrëse
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: koha e nevojshme që `@blake3.hash_blocks` përdor për të prodhuar të gjitha hashet e nën-bloqeve mbi një ngarkesë të madhe
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: koha e nevojshme që `@blake3.merge_root` përdor për të kryer bashkimin e pemës Merkle mbi një varg përmbledhjesh të nën-bloqeve
+@README.md/sr/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3 пакет за бенчмаркинг перформансе криптографског хеша и спајања подстабара по блоковима, мери пропусност међу циљевима и врши упоређујућу процену са званичним Rust `blake3` и `b3_tree`.
+IZcyVEAELNX-ye4OhgoGfQ Основна библиотека се налази у [blake3](https://github.com/anydb-run/api/tree/main/blake3), а универзални алати за бенчмаркинг у [bench](https://github.com/anydb-run/api/tree/main/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Начин покретања
+wb4mjXpISRGzhCSZIs7Vmg Покрените release бенчмарк у Native или Wasm-GC окружењу (излаз JSON метрике):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Покрените Rust контролну групу и свеобухватну међуциљну процену за MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Локално прегледајте или генеришите упоредне SVG графиконе, као и покрените профилирање врућих тачака и WAT анализу:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Ставке процене
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: пропусност једног `@blake3.hash` хеша при различитим величинама улаза
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: време које `@blake3.hash_blocks` траје да изврши све подблоковске хешеве на великом оптерећењу
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: време које `@blake3.merge_root` траје да изврши спајање Merkle стабла над низом подблоковских хешева
+@README.md/sv/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3-kryptografisk hash- och blockträdssammanslagning, prestandabenchsvit som mäter genomströmning över olika mål och jämför med den officiella Rust-biblioteken `blake3` och `b3_tree`.
+IZcyVEAELNX-ye4OhgoGfQ Kärnbiblioteket finns i [blake3](https://github.com/anydb-run/api/tree/main/blake3), och det allmänna benchmark-verktyget finns i [bench](https://github.com/anydb-run/api/tree/main/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Körning
+wb4mjXpISRGzhCSZIs7Vmg Kör release-benchmarks under Native eller Wasm-GC (matrar JSON-matriser):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Kör Rust-kontrollgrupp och MoonBit-övergripande test över olika mål:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Förhandsgranska eller generera jämförande SVG-diagram lokalt, samt kör hotspotprofilering och WAT-analys:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Testobjekt
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: genomströmning för en enskild hashning med `@blake3.hash` vid olika indatamängder
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: tid som `@blake3.hash_blocks` tar för att producera alla delblockshashar från en stor datamängd
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: tid som `@blake3.merge_root` tar för att utföra en Merkle-trädssammanslagning på en array med delblockshashar
+@README.md/sw/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ Kifaa cha kulinganisha utendaji wa heshi za kriptografia na kuunganisha miti ndogo ya vipande vya BLAKE3, kinachopima upitishaji kati ya malengo tofauti na kulinganisha na `blake3` rasmi ya Rust na `b3_tree`.
+IZcyVEAELNX-ye4OhgoGfQ Kitabu cha msingi kiko katika [blake3](https://github.com/anydb-run/api/tree/main/blake3), na zana za jumla za vigezo vya utendaji ziko katika [bench](https://github.com/anydb-run/api/tree/main/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Jinsi ya kuendesha
+wb4mjXpISRGzhCSZIs7Vmg Endesha kipimo cha release chini ya Native au Wasm-GC (husimulia viashiria vya JSON):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Endesha kikundi cha kulinganisha cha Rust na tathmini ya jumla ya malengo tofauti ya MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Ona ramani ya SVG ya kulinganisha au kuzalisha kompyutani, pamoja na kuendesha ukaguzi wa sehemu zenye gharama kubwa na uchanganuzi wa WAT:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Vipimo
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: upitishaji wa mara moja wa `@blake3.hash` kwa ukubwa tofauti wa ingizo
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: muda unaotumika na `@blake3.hash_blocks` kutoa hashi za vipande vyote kwenye mzigo mkubwa
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: muda unaotumika na `@blake3.merge_root` kufanya ulinganishaji wa mti wa Merkle kwenye orodha ya hashi za vipande
+@README.md/ta/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3 கிரிப்டோகிராபிக் ஹேஷிங் மற்றும் துண்டு-மரக் கலப்பு செயல்திறன் அளவீட்டுத் தொகுப்பு; பல இலக்குகளுக்கு இடையிலான ஊடகவீதத்தை அளந்து, அதிகாரப்பூர்வ Rust `blake3` மற்றும் `b3_tree` ஆகியவற்றுடன் ஒப்பிட்டு மதிப்பிடுகிறது.
+IZcyVEAELNX-ye4OhgoGfQ மைய நூலகம் [blake3](https://github.com/anydb-run/api/tree/main/blake3) இல் உள்ளது; பொது அளவீட்டுக் கருவி [bench](https://github.com/anydb-run/api/tree/main/bench) இல் காணலாம்.
+ApWoN7zEQ8LUiQJViX-Ssg # இயக்கும் முறை
+wb4mjXpISRGzhCSZIs7Vmg Native அல்லது Wasm-GC கீழ் release அளவீட்டை இயக்கவும் (JSON அளவுருக்களை வெளியிடுகிறது)：
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust கட்டுப்பாட்டுக் குழு மற்றும் MoonBit பல-இலக்கு மொத்த மதிப்பீட்டை இயக்கவும்：
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg உள்ளூரில் முன்னோட்டமாகப் பார்க்கவும் அல்லது ஒப்பீட்டு SVG வரைபடத்தை உருவாக்கவும்; மேலும் சூட்புப் புள்ளி மாதிரியெடுப்பு மற்றும் WAT பகுப்பாய்வையும் இயக்கவும்：
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # மதிப்பீட்டுப் பிரிவுகள்
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`：வெவ்வேறு உள்ளீட்டு அளவுகளில் `@blake3.hash`-இன் ஒருமுறை சுருக்க ஊடகவீதம்
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`：பெரிய தொகுதிச் சுமையில் `@blake3.hash_blocks` அனைத்து துணைத் தொகுதி ஹேஷ்களையும் வெளியிடுவதற்கு எடுக்கும் நேரம்
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`：துணைத் தொகுதி சுருக்கப் பட்டியலில் Merkle மரக் கலப்பை `@blake3.merge_root` செய்வதற்கு எடுக்கும் நேரம்
+@README.md/te/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3 క్రిప్టోగ్రాఫిక్ హ్యాషింగ్ మరియు బ్లాక్‌ఉప-వృక్ష కండెన్సేషన్ పనితీరు బెంచ్‌మార్క్ సుట్టుపట్లం, లక్ష్యాల మధ్య థ్రూపుట్‌ను కొలిచి అధికారిక Rust `blake3` మరియు `b3_tree`తో పోల్చి మూల్యాంకనం చేస్తుంది.
+IZcyVEAELNX-ye4OhgoGfQ ప్రధాన లైబ్రరీ [blake3](https://github.com/anydb-run/api/tree/main/blake3)లో ఉంది; సాధారణ బెంచ్‌మార్క్ సాధనం [bench](https://github.com/anydb-run/api/tree/main/bench)లో చూడండి.
+ApWoN7zEQ8LUiQJViX-Ssg # నడపడం
+wb4mjXpISRGzhCSZIs7Vmg Native లేదా Wasm-GC కింద release బెంచ్‌మార్క్‌ను నడపండి (JSON మెట్రిక్‌లు అవుట్‌పుట్ అవుతాయి):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust నియంత్రణ సమూహం మరియు MoonBit క్రాస్-టార్గెట్ సమగ్ర మూల్యాంకనాన్ని నడపండి:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg స్థానికంగా పూర్వవీక్షణ చేయండి లేదా పోలిక SVG చార్ట్‌ను రూపొందించండి, అలాగే హాట్‌స్పాట్ సాంప్లింగ్ మరియు WAT విశ్లేషణను నడపండి:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # మూల్యాంకన ప్రాజెక్ట్‌లు
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: వివిధ ఇన్‌పుట్ పరిమాణాల వద్ద `@blake3.hash` యొక్క ఒకసారి సారాంశ థ్రూపుట్
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: `@blake3.hash_blocks` పెద్ద బ్లాక్ పెయిడ్‌లోడ్‌పై అన్ని ఉప-బ్లాక్ హ్యాష్‌లను అవుట్‌పుట్ చేయడానికి పట్టే సమయం
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: `@blake3.merge_root` ఉప-బ్లాక్ సారాంశాల అర్రేపై Merkle వృక్ష కండెన్సేషన్‌ను నిర్వహించడానికి పట్టే సమయం
+@README.md/tg/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ Маҷмӯи санҷишии муқоисавии самаранокии хеш-хешкунии криптографии BLAKE3 ва муттаҳидсозии зердарахтҳои блокӣ, ки гузаронандагии байни ҳадафҳоро чен карда, онро бо китобхонаҳои расмии Rust — `blake3` ва `b3_tree` муқоиса мекунад.
+IZcyVEAELNX-ye4OhgoGfQ Китобхонаи асосӣ дар [blake3](https://github.com/anydb-run/api/tree/main/blake3) ҷойгир аст; абзори умумии санҷиширо дар [bench](https://github.com/anydb-run/api/tree/main/bench) бинед.
+ApWoN7zEQ8LUiQJViX-Ssg # Тарзи иҷро
+wb4mjXpISRGzhCSZIs7Vmg Дар муҳити Native ё Wasm-GC санҷиши версияи release-ро иҷро кунед (нишондиҳандаҳо ба шакли JSON бароварда мешаванд):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Гурӯҳи муқоисавии Rust ва арзёбии ҳамаҷонибаи MoonBit-ро дар байни ҳадафҳои гуногун иҷро кунед:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Дар маҳалл пешнамоиш ё тавлиди диаграммаҳои муқоисавии SVG-ро анҷом диҳед, инчунин намунагирии нуқтаҳои сербор ва таҳлили WAT-ро иҷро кунед:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Мавридҳои арзёбӣ
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: гузаронандагии як маротиба ҳосилкунии хеш бо `@blake3.hash` дар миқёсҳои гуногуни вурудӣ
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: вақти сарфшудаи `@blake3.hash_blocks` барои баровардани хеш-хешкунии ҳамаи блокҳои зерӣ дар борҳои калон
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: вақти сарфшудаи `@blake3.merge_root` барои иҷрои муттаҳидсозии дарахти Merkle рӯйи массиви хеш-хешкуниҳои блокҳои зерӣ
+@README.md/th/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ ชุดทดสอบประสิทธิภาพการแฮชเชิงวิทยาการเข้ารหัส BLAKE3 และการรวมต้นไม้ย่อยแบบแบ่งบล็อก วัดปริมาณงานข้ามเป้าหมายและเปรียบเทียบผลกับ `blake3` และ `b3_tree` อย่างเป็นทางการของ Rust
+IZcyVEAELNX-ye4OhgoGfQ ไลบรารีหลักอยู่ที่ [blake3](https://github.com/anydb-run/api/tree/main/blake3) และเครื่องมือทดสอบประสิทธิภาพทั่วไปดูได้ที่ [bench](https://github.com/anydb-run/api/tree/main/bench)
+ApWoN7zEQ8LUiQJViX-Ssg # วิธีการรัน
+wb4mjXpISRGzhCSZIs7Vmg รันการทดสอบประสิทธิภาพแบบ release ภายใต้ Native หรือ Wasm-GC (ผลลัพธ์เป็นตัวชี้วัด JSON):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA รันชุดควบคุมของ Rust และการประเมินผลข้ามเป้าหมายแบบครอบคลุมของ MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg เปิดดูตัวอย่างในเครื่องหรือสร้างแผนภูมิ SVG เปรียบเทียบ รวมถึงรันการสุ่มตัวอย่างจุดร้อนและการวิเคราะห์ WAT:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # รายการประเมินผล
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`：ปริมาณงานในการสร้างแฮช (digest) ครั้งเดียวของ `@blake3.hash` ที่ขนาดข้อมูลนำเข้าต่างกัน
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`：เวลาที่ใช้ของ `@blake3.hash_blocks` ในการสร้างแฮชของบล็อกย่อยทั้งหมดจากข้อมูลขนาดใหญ่
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`：เวลาที่ใช้ของ `@blake3.merge_root` ในการรวมอาร์เรย์แฮชของบล็อกย่อยเป็นต้นไม้ Merkle
+@README.md/tl/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3 cryptographic hash at block-subtree merging performance benchmark suite; sinusukat ang cross-target throughput at ikinukumpara sa opisyal na Rust `blake3` at `b3_tree`.
+IZcyVEAELNX-ye4OhgoGfQ Ang pangunahing library ay nasa [blake3](https://github.com/anydb-run/api/tree/main/blake3); para sa pangkalahatang benchmark tool, tingnan ang [bench](https://github.com/anydb-run/api/tree/main/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Paraan ng Pagpapatakbo
+wb4mjXpISRGzhCSZIs7Vmg Patakbuhin ang release benchmark sa ilalim ng Native o Wasm-GC (maglalabas ng JSON metrics):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Patakbuhin ang Rust control group at ang MoonBit cross-target comprehensive evaluation:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Mag-preview nang lokal o bumuo ng comparison SVG chart, at patakbuhin ang hotspot sampling at WAT analysis:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Mga Sinusuring Item
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`：single-digest throughput ng `@blake3.hash` sa iba't ibang laki ng input
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`：oras ng `@blake3.hash_blocks` na i-output ang lahat ng sub-block hash sa malalaking payload
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`：oras ng `@blake3.merge_root` na i-merge ang sub-block digest array gamit ang Merkle tree
+@README.md/tr/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3 kriptografik karma ve parçalı alt ağaç birleştirme performans benchmark paketi; hedefler arası iş hacmini ölçerek resmi Rust `blake3` ve `b3_tree` kütüphaneleriyle karşılaştırmalı değerlendirme yapar.
+IZcyVEAELNX-ye4OhgoGfQ Çekirdek kütüphane [blake3](https://github.com/anydb-run/api/tree/main/blake3) adresinde, genel benchmark aracı ise [bench](https://github.com/anydb-run/api/tree/main/bench) adresinde yer almaktadır.
+ApWoN7zEQ8LUiQJViX-Ssg # Çalıştırma Yöntemleri
+wb4mjXpISRGzhCSZIs7Vmg Native veya Wasm-GC altında release benchmark'ını çalıştırın (JSON metrikleri çıktısı):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust karşılaştırma grubunu ve MoonBit hedefler arası kapsamlı değerlendirmesini çalıştırın:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Yerel önizleme yapın veya karşılaştırmalı SVG grafikleri oluşturun; ayrıca sıcak nokta örneklemesi ve WAT analizi çalıştırın:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Değerlendirme Kalemleri
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: farklı girdi boyutlarında `@blake3.hash` tek özet iş hacmi
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: `@blake3.hash_blocks`'in büyük yük parçalarında tüm alt blok karmalarını üretme süresi
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: `@blake3.merge_root`'un alt blok özet dizisi üzerinde Merkle ağacı birleştirme işlemi süresi
+@README.md/tt/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3 криптографик хэшлау һәм блокланган асагачларны берләштерү җитештерүчәнлеген үлчәү комплексы: максат платформалары арасындагы үткәрүчәнлекне үлчи һәм Rust өчен рәсми `blake3` белән `b3_tree` китапханәләренә чагыштыра.
+IZcyVEAELNX-ye4OhgoGfQ Төп китапхана [blake3](https://github.com/anydb-run/api/tree/main/blake3) катлавында урнашкан, универсаль чагыштыру коралларын [bench](https://github.com/anydb-run/api/tree/main/bench) катлавында табып була.
+ApWoN7zEQ8LUiQJViX-Ssg # Эшләтү ысуллары
+wb4mjXpISRGzhCSZIs7Vmg Native яки Wasm-GC мохирендә release режимында чагыштыруны эшләтегез (JSON күрсәткечләрен чыгара):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust контрол төркеме һәм MoonBit максатлар арасындагы комплекс чагыштыруны эшләтегез:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Җирле карау яки чагыштыру SVG диаграммасын төзү, шулай ук актив нокталарны үрнәк белән өлчәү һәм WAT анализын эшләтү:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Чагыштыру юллары
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: төрле кертем зурлыкларында `@blake3.hash` аша бер хэш төзүнең үткәрүчәнлеге
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: `@blake3.hash_blocks` аша зур блок йөкләмәсендә барлык асблок хэшларын чыгару өчен киткән вакыт
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: `@blake3.merge_root` аша асблок хэш массивын Меркл агачы буенча берләштерү өчен киткән вакыт
+@README.md/ug/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3 كرىپتوگرافىيەلىك ھاش ۋە بۆلەكلىك تارماق دەرىخى بىرلەشتۈرۈش ئىقتىدار ئۆلچەش توپلىمى، نىشانلار ئارا ئۆتكۈزۈش مىقدارىنى ئۆلچەپ، رەسمىي Rust `blake3` ۋە `b3_tree` بىلەن سېلىشتۇرۇپ باھالاش.
+IZcyVEAELNX-ye4OhgoGfQ ئاساسىي كىتابخانا [blake3](https://github.com/anydb-run/api/tree/main/blake3) دا، ئومۇمىي ئۆلچەش قورالى بولسا [bench](https://github.com/anydb-run/api/tree/main/bench) دا.
+ApWoN7zEQ8LUiQJViX-Ssg # ئىجرا قىلىش ئۇسۇلى
+wb4mjXpISRGzhCSZIs7Vmg Native ياكى Wasm-GC ئاستىدا release ئۆلچەشنى ئىجرا قىلىڭ (JSON كۆرسەتكۈچلىرى چىقىرىلىدۇ):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust سېلىشتۇرۇش گۇرۇپپىسى ۋە MoonBit نىڭ نىشانلار ئارا ئومۇمىي باھالاشىنى ئىجرا قىلىڭ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg يەرلىك ئالدىن كۆرۈش ياكى سېلىشتۇرۇش SVG گرافىكىنى ھاسىل قىلىڭ، شۇنداقلا قىزىق نۇقتا ئەۋرىشكە ئېلىش ۋە WAT تەھلىلىنى ئىجرا قىلىڭ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # باھالاش تۈرلىرى
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: ئوخشاش بولمىغان كىرگۈزۈش كۆلىمىدە `@blake3.hash` نىڭ بىر قېتىملىق خۇلاسىلەش ئۆتكۈزۈش مىقدارى
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: `@blake3.hash_blocks` نىڭ چوڭ بۆلەك يۈكىدە بارلىق تارماق بۆلەك ھاشلىرىنى چىقىرىشىغا كېتىدىغان ۋاقىت
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: `@blake3.merge_root` نىڭ تارماق بۆلەك خۇلاسىلىرى ماترىتساسىغا Merkle دەرىخى بىرلەشتۈرۈشىنى ئىجرا قىلىشىغا كېتىدىغان ۋاقىت
+@README.md/uk/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ Набір для бенчмаркінгу продуктивності криптографічного хешування BLAKE3 та об'єднання піддерев із блокуванням, що вимірює пропускну здатність між цілями та порівнює результати з офіційними Rust-бібліотеками `blake3` і `b3_tree`.
+IZcyVEAELNX-ye4OhgoGfQ Основна бібліотека розташована за адресою [blake3](https://github.com/anydb-run/api/tree/main/blake3), а універсальний інструмент для бенчмаркінгу — за адресою [bench](https://github.com/anydb-run/api/tree/main/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Спосіб запуску
+wb4mjXpISRGzhCSZIs7Vmg Запустіть бенчмарк у режимі release в середовищі Native або Wasm-GC (виводить метрики у форматі JSON):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Запустіть контрольну групу на Rust та комплексне міжцільове тестування MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Перегляньте локально або згенеруйте порівняльну SVG-діаграму, а також запустіть вибірку гарячих точок та аналіз WAT:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Параметри тестування
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: пропускна здатність одноразового обчислення хешу за допомогою `@blake3.hash` для різних розмірів вхідних даних
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: час, необхідний `@blake3.hash_blocks` для виведення хешів усіх підблоків на великому обсязі даних
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: час, необхідний `@blake3.merge_root` для об'єднання за деревом Меркла масиву хешів підблоків
+@README.md/ur/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3 کریپٹوگرافک ہیش اور بلاک سب ٹری جمع کرنے کی کارکردگی کا معیاری جائزہ، جو کراس ٹارگٹ تھروپٹ کی پیمائش کرتا ہے اور سرکاری Rust `blake3` اور `b3_tree` کے ساتھ موازنہ کرتا ہے۔
+IZcyVEAELNX-ye4OhgoGfQ مرکزی لائبریری [blake3](https://github.com/anydb-run/api/tree/main/blake3) میں موجود ہے، عمومی معیاری ٹول [bench](https://github.com/anydb-run/api/tree/main/bench) میں دیکھا جا سکتا ہے۔
+ApWoN7zEQ8LUiQJViX-Ssg # چلانے کا طریقہ
+wb4mjXpISRGzhCSZIs7Vmg Native یا Wasm-GC کے تحت release معیاری ٹیسٹ چلائیں (JSON پیمانے کے نتائج ظاہر ہوں گے):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust کنٹرول گروپ اور MoonBit کے کراس-ٹارگٹ جامع جائزے چلائیں:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg مقامی طور پر پیشگی پیش کردہ دیکھیں یا موازنہ کرنے والے SVG چارٹ بنائیں، نیز ہاٹ اسپاٹ سمپلنگ اور WAT تجزیہ چلائیں:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # جائزے کے پیمانے
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: مختلف ان پٹ سائز پر `@blake3.hash` کی ایک بار سمری تھروپٹ
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: بڑے پیلوڈ پر `@blake3.hash_blocks` کی جانب سے تمام سب بلاک ہیشز کے اخراج میں لگنے والا وقت
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: سب بلاک سمریز کے ایری کو Merkle ٹری میں جمع کرنے کے لیے `@blake3.merge_root` کو لگنے والا وقت
+@README.md/uz/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3 kriptografik xeshlash va bloklar asosidagi subtreeslarni birlashtirish unumdorligi benchmark to'plami; turli maqsadlar bo'ylab o'tkazish qobiliyatini o'lchab, rasmiy Rust `blake3` hamda `b3_tree` bilan taqqoslab baholaydi.
+IZcyVEAELNX-ye4OhgoGfQ Asosiy kutubxona [blake3](https://github.com/anydb-run/api/tree/main/blake3) da, universal benchmark vositasi esa [bench](https://github.com/anydb-run/api/tree/main/bench) da joylashgan.
+ApWoN7zEQ8LUiQJViX-Ssg # Ishga tushirish usuli
+wb4mjXpISRGzhCSZIs7Vmg Native yoki Wasm-GC muhitida release benchmark'ni ishga tushiring (JSON ko'rsatkichlari chiqariladi):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust nazorat guruhi va MoonBit'ning turli maqsadlar bo'ylab umumiy baholashini ishga tushiring:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Mahalliy oldindan ko'rish yoki taqqoslovchi SVG diagrammasini yaratish, shuningdek, faol joylarni namunalash va WAT tahlilini ishga tushirish:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Baholash ko'rsatkichlari
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: turli kirish hajmlarida `@blake3.hash` ning bir martalik xulosa o'tkazish qobiliyati
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: `@blake3.hash_blocks` ning katta hajmdagi yuklama bo'yicha barcha qismiy bloklar xeshlarini chiqarishga sarflaydigan vaqti
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: `@blake3.merge_root` ning qismiy bloklar xulosalari massiviga Merkle daraxti asosida birlashtirishni bajarishga sarflaydigan vaqti
+@README.md/vi/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ Bộ công cụ đo hiệu năng băm mật mã và hợp nhất cây con theo khối BLAKE3, đo thông lượng đa mục tiêu và so sánh với `blake3` Rust chính thức cùng `b3_tree`.
+IZcyVEAELNX-ye4OhgoGfQ Thư viện cốt lõi nằm tại [blake3](https://github.com/anydb-run/api/tree/main/blake3), công cụ đo chuẩn chung xem tại [bench](https://github.com/anydb-run/api/tree/main/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Cách chạy
+wb4mjXpISRGzhCSZIs7Vmg Chạy đo chuẩn release dưới Native hoặc Wasm-GC (xuất chỉ số JSON):
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Chạy nhóm đối chứng Rust và đánh giá tổng hợp đa mục tiêu MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg Xem trước cục bộ hoặc tạo biểu đồ SVG so sánh, cũng như chạy lấy mẫu điểm nóng và phân tích WAT:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Các hạng mục đánh giá
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`: thông lượng tóm tắt một lần của `@blake3.hash` ở các quy mô đầu vào khác nhau
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`: thời gian `@blake3.hash_blocks` mất để xuất toàn bộ băm khối con trên khối dữ liệu lớn
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`: thời gian `@blake3.merge_root` mất để thực hiện hợp nhất cây Merkle trên mảng tóm tắt khối con
+@README.md/zh-TW/gH_9PJonOYzYRmhLgEfWRQ
+49suTRIurtssSrqas7Gg0Q # blake3/bench
+vLrEs78MAwFpkcYkncWGfQ BLAKE3 密碼學雜湊與區塊子樹合併效能基準套件，量測跨目標吞吐量並與官方 Rust `blake3` 及 `b3_tree` 進行對比評測。
+IZcyVEAELNX-ye4OhgoGfQ 核心函式庫位於 [blake3](https://github.com/anydb-run/api/tree/main/blake3)，通用基準工具請見 [bench](https://github.com/anydb-run/api/tree/main/bench)。
+ApWoN7zEQ8LUiQJViX-Ssg # 執行方式
+wb4mjXpISRGzhCSZIs7Vmg 在 Native 或 Wasm-GC 環境下執行 release 基準測試（輸出 JSON 指標）：
+84MNbPqybBXcVFq6tDEmOA ```bash
+-c92UaO_8zoG-LVGiLdnpw moon run --release --target native blake3/bench
+e40mAUV9yx6g6zSfzOxf1g moon run --release --target wasm-gc blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA 執行 Rust 對照組與 MoonBit 跨目標綜合評測：
+84MNbPqybBXcVFq6tDEmOA ```bash
+2iQzPKV1PRhk5Fsl0nrf-g bun ./blake3/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+RgJT1IkHxvkS3J6qSRmrSg 在本地預覽或產生對比 SVG 圖表，並執行熱點採樣與 WAT 分析：
+84MNbPqybBXcVFq6tDEmOA ```bash
+BsRu8A4sY1G79b6QCp6f2Q bun ./blake3/bench/script/render.js --preview /tmp/svg_preview
+vskz3-1hYxTIXJKadW1j0Q ./tool/prof.js blake3/bench
+AakGr_LIurtSAor00NHMmQ ./tool/wat.js blake3/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # 評測項目
+-FySEpjPO6wtW_Jgtnpc_g `hash_64b` / `hash_1k` / `hash_16k` / `hash_64k` / `hash_1m` / `hash_4m`：不同輸入規模下 `@blake3.hash` 的單次摘要吞吐量
+GZ7L1QJoN737YpGFUZjCQg `hash_blocks_4m`：`@blake3.hash_blocks` 在大區塊負載上輸出全部子區塊雜湊所需的耗時
+BHqJQ1nFn1Yag8N0wmB0cA `merge_root`：`@blake3.merge_root` 對子區塊摘要陣列執行 Merkle 樹合併所需的耗時

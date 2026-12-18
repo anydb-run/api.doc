@@ -1,0 +1,1990 @@
+$pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/af/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/am/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ar/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/as/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/az/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/be/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/bg/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/bn/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ca/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ckb/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/cs/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/cy/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/da/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/de/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/el/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+$3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA 非密码学高速哈希与密钥流生成基准套件，将 [ihash](https://github.com/anydb-run/api/tree/main/ihash) 与 MoonBit 标准库 `Hasher` 及 Rust 参考实现对比吞吐量。
+ApWoN7zEQ8LUiQJViX-Ssg # 运行方式
+mKg2DoYdbJEL2EiE4HT01Q 在 Native 或 Wasm-GC 下运行 release 基准：
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA 运行 Rust 对照组与 MoonBit 跨目标综合评测：
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA 预览或生成对比 SVG 图表，以及运行性能剖析：
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # 评测项目
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`：不同输入字节长度下 `@ihash.hash64` 与标准库 `Hasher` 的摘要吞吐对比
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`：`@ihash.Stream::fill` 连续生成 1 MiB 伪随机密钥流的吞吐量
+@README.md/en/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Non-cryptographic high-speed hashing and keystream generation benchmark suite, comparing [ihash](https://github.com/anydb-run/api/tree/main/ihash) against the MoonBit standard library `Hasher` and a Rust reference implementation for throughput.
+ApWoN7zEQ8LUiQJViX-Ssg # How to Run
+mKg2DoYdbJEL2EiE4HT01Q Run release benchmarks under Native or Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Run the Rust control group and MoonBit cross-target comprehensive evaluation:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Preview or generate comparative SVG charts, and run performance profiling:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Benchmarks
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: Digest throughput comparison of `@ihash.hash64` vs. the standard library `Hasher` at various input byte lengths
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: Throughput of `@ihash.Stream::fill` generating a continuous 1 MiB pseudo-random keystream
+@README.md/eo/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/es/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/et/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/eu/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/fa/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/fi/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/fr/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ga/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/gd/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/gl/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/gu/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/he/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/hi/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/hr/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/hu/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/hy/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/id/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/is/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/it/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ja/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ka/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/kk/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/km/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/kn/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ko/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ku/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ky/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/lo/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/lt/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/lv/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/mk/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ml/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/mn/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/mr/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ms/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/my/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ne/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/nl/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/nn/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/no/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/or/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/pa/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/pl/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/pt/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ro/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ru/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/si/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/sk/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/sl/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/sq/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/sr/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/sv/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/sw/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ta/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/te/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/tg/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/th/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/tl/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/tr/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/tt/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ug/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/uk/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ur/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/uz/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/vi/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/zh-TW/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/bg/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Бенчмарк комплект за високоскоростни некриптографски хешове и генериране на ключови потоци; сравнява пропускателната способност на [ihash](https://github.com/anydb-run/api/tree/main/ihash) със стандартната библиотека `Hasher` на MoonBit и референтната реализация на Rust.
+ApWoN7zEQ8LUiQJViX-Ssg # Начин на изпълнение
+mKg2DoYdbJEL2EiE4HT01Q Изпълнете release бенчмарка в среда Native или Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Изпълнете контролната група на Rust и комплексното междуцелево оценяване на MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Прегледайте или генерирайте сравнителна SVG диаграма, както и изпълнете профилиране на производителността:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Обекти на оценка
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: сравнение на пропускателната способност при генериране на хеш-дайджести между `@ihash.hash64` и стандартната библиотека `Hasher` при различни дължини на входните байтове
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: пропускателна способност при непрекъснато генериране на псевдослучаен ключов поток от 1 MiB чрез `@ihash.Stream::fill`
+@README.md/sr/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Скуп бенчмаркинг тестова за брзо некриптографско хашење и генерисање клучних токова, који пореди пропусност [ihash](https://github.com/anydb-run/api/tree/main/ihash) са `Hasher` из стандардне библиотеке MoonBit и референтном Rust имплементацијом.
+ApWoN7zEQ8LUiQJViX-Ssg # Начин покретања
+mKg2DoYdbJEL2EiE4HT01Q Покрените release бенчмарке у Native или Wasm-GC окружењу:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Покрените Rust контролну групу и свеобухватну крос-таргет процену MoonBit-а:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Прикажите или генеришите SVG графикон поређења, те покрените профил перформанси:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Предмети процене
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: поређење пропусности резимирања `@ihash.hash64` и `Hasher` из стандардне библиотеке за различите дужине улаза у бајтовима
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: пропусност непрекидног генерисања псеудослучајног клучног тока од 1 MiB помоћу `@ihash.Stream::fill`
+@README.md/af/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA ’n Hoëspoed-niekriptografiese hash- en sleutelstroomgenereringsbenchmarkpakket wat [ihash](https://github.com/anydb-run/api/tree/main/ihash) se deurslag met MoonBit se standaardbibliotheek `Hasher` en die Rust-verwysingsimplementasie vergelyk.
+ApWoN7zEQ8LUiQJViX-Ssg # Bedieningsmetode
+mKg2DoYdbJEL2EiE4HT01Q Voer die vrystellingsbenchmark uit onder Native of Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Voer die Rust-kontrolegroep en MoonBit se oorkruisdoel-algehele evaluering uit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Voorskou of genereer die vergelykende SVG-grafieke en voer die prestasie-ontleding uit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Evalueringselemente
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: ’n Vergelyking van die opsommingdeurslag van `@ihash.hash64` en die standaardbibliotheek se `Hasher` by verskillende invoerbytetalgtes
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: Die deurslag waarmee `@ihash.Stream::fill` aaneenlopend 1 MiB se skynwillekeurige sleutelstroom genereer
+@README.md/de/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Nicht-kryptografische Benchmark-Suite für Hochgeschwindigkeits-Hashing und Schlüsselstromgenerierung, die [ihash](https://github.com/anydb-run/api/tree/main/ihash) mit dem `Hasher` der MoonBit-Standardbibliothek und der Rust-Referenzimplementierung hinsichtlich des Durchsatzes vergleicht.
+ApWoN7zEQ8LUiQJViX-Ssg # Ausführung
+mKg2DoYdbJEL2EiE4HT01Q Release-Benchmarks unter Native oder Wasm-GC ausführen:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust-Kontrollgruppe und MoonBit-Querschnittsvergleich über Zielplattformen ausführen:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Vergleichendes SVG-Diagramm anzeigen oder generieren sowie eine Leistungsanalyse ausführen:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Bewertungstests
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: Vergleich des Digest-Durchsatzes von `@ihash.hash64` und dem `Hasher` der Standardbibliothek bei unterschiedlichen Eingabe-Byte-Längen
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: Durchsatz von `@ihash.Stream::fill` bei der kontinuierlichen Generierung eines 1 MiB großen Pseudozufallsschlüsselstroms
+@README.md/hr/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Referentni paket za brzo ne-kriptografsko haširanje i generiranje ključnih tokova; uspoređuje propusnost alata [ihash](https://github.com/anydb-run/api/tree/main/ihash) s propusnošću standardne biblioteke `Hasher` u MoonBitu i referentne implementacije u Rustu.
+ApWoN7zEQ8LUiQJViX-Ssg # Način pokretanja
+mKg2DoYdbJEL2EiE4HT01Q Pokrenite referentne testove u release verziji na Native ili Wasm-GC platformi:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Pokrenite Rust kontrolnu skupinu i sveobuhvatan MoonBit višeciljni test:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Pregledajte ili generirajte usporedni SVG grafikon te pokrenite profiliranje performansi:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Stavke mjerenja
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: usporedba propusnosti izračunavanja sažetka pri različitim duljinama ulaznih bajtova — `@ihash.hash64` naspram standardne biblioteke `Hasher`
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: propusnost kontinuiranog generiranja 1 MiB pseudoslučajnog ključnog toka putem `@ihash.Stream::fill`
+@README.md/fr/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Suite de référence pour le hachage haute vitesse non cryptographique et la génération de flux de clés, comparant le débit de [ihash](https://github.com/anydb-run/api/tree/main/ihash) avec celui de `Hasher` de la bibliothèque standard MoonBit et de l'implémentation de référence en Rust.
+ApWoN7zEQ8LUiQJViX-Ssg # Mode d'exécution
+mKg2DoYdbJEL2EiE4HT01Q Exécuter les benchmarks en version release sous Native ou Wasm-GC :
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Exécuter le groupe de contrôle Rust et l'évaluation complète multi-cibles de MoonBit :
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Aperçu ou génération des diagrammes SVG comparatifs, ainsi que lancement de l'analyse des performances :
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Éléments évalués
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m` : comparaison du débit de hachage de `@ihash.hash64` et de `Hasher` de la bibliothèque standard pour différentes longueurs d'entrée en octets
+tRntM-h5rkea8MZ4kuWU2g `stream_1m` : débit de génération continue d'un flux de clés pseudo-aléatoires de 1 MiB via `@ihash.Stream::fill`
+@README.md/ja/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA 非暗号学的高速ハッシュおよびキーストリーム生成のベンチマークスイートで、[ihash](https://github.com/anydb-run/api/tree/main/ihash) を MoonBit 標準ライブラリの `Hasher` および Rust 参照実装とスループット比較する。
+ApWoN7zEQ8LUiQJViX-Ssg # 実行方法
+mKg2DoYdbJEL2EiE4HT01Q Native または Wasm-GC 環境で release 版のベンチマークを実行：
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust の対照グループと MoonBit のクロスターゲット総合評価を実行：
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA 比較 SVG グラフをプレビューまたは生成し、パフォーマンスプロファイリングを実行：
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # 評価項目
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`：入力バイト長を変化させた場合の `@ihash.hash64` と標準ライブラリ `Hasher` のダイジェストスループット比較
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`：`@ihash.Stream::fill` による 1 MiB の疑似ランダムキーストリームの連続生成スループット
+@README.md/ko/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA 비암호학 고속 해시 및 키 스트림 생성 벤치마크 툴킷으로, [ihash](https://github.com/anydb-run/api/tree/main/ihash)를 MoonBit 표준 라이브러리 `Hasher` 및 Rust 참조 구현과 처리량을 비교합니다.
+ApWoN7zEQ8LUiQJViX-Ssg # 실행 방법
+mKg2DoYdbJEL2EiE4HT01Q Native 또는 Wasm-GC 환경에서 release 벤치마크를 실행합니다:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust 대조군과 MoonBit 교차 타겟 종합 평가를 실행합니다:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA 비교 SVG 차트를 미리 보거나 생성하고 성능 프로파일링을 실행합니다:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # 평가 항목
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: 다양한 입력 바이트 길이에서 `@ihash.hash64`와 표준 라이브러리 `Hasher`의 다이제스트 처리량 비교
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: `@ihash.Stream::fill`이 1 MiB 의사 난수 키 스트림을 연속 생성하는 처리량
+@README.md/pt/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Suite de benchmark de hashing rápido não criptográfico e geração de fluxo de chaves, comparando o throughput do [ihash](https://github.com/anydb-run/api/tree/main/ihash) com o `Hasher` da biblioteca padrão do MoonBit e a implementação de referência em Rust.
+ApWoN7zEQ8LUiQJViX-Ssg # Como executar
+mKg2DoYdbJEL2EiE4HT01Q Execute o benchmark de release em Native ou Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Execute o grupo de controle em Rust e a avaliação abrangente multi-alvo do MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Visualize ou gere gráficos SVG comparativos, além de executar a análise de desempenho:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Itens avaliados
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: comparação do throughput de resumo entre `@ihash.hash64` e o `Hasher` da biblioteca padrão para diferentes comprimentos de entrada em bytes
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: throughput do `@ihash.Stream::fill` ao gerar continuamente 1 MiB de fluxo de chaves pseudoaleatórias
+@README.md/nl/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Benchmark-suite voor niet-cryptografische, snelle hashing en sleutelstroomgeneratie, die de doorvoer van [ihash](https://github.com/anydb-run/api/tree/main/ihash) vergelekt met de `Hasher`-standaardbibliotheek van MoonBit en de referentie-implementatie in Rust.
+ApWoN7zEQ8LUiQJViX-Ssg # Uitvoeringswijze
+mKg2DoYdbJEL2EiE4HT01Q Voer de release-benchmark uit onder Native of Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Voer de Rust-controlegroep en de cross-target-evaluatie van MoonBit uit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Bekijk of genereer de vergelijkende SVG-grafiek en voer de prestatieanalyse uit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Beoordeelde onderdelen
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: vergelijking van de hash-doorvoer tussen `@ihash.hash64` en de standaardbibliotheek `Hasher` bij verschillende invoerlengtes in bytes
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: doorvoer van `@ihash.Stream::fill` bij het continu genereren van 1 MiB pseudowillekeurige sleutelstroom
+@README.md/es/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Suite de referencia para hash de alta velocidad no criptográfico y generación de flujos de claves, que compara el rendimiento de [ihash](https://github.com/anydb-run/api/tree/main/ihash) con el `Hasher` de la biblioteca estándar de MoonBit y la implementación de referencia en Rust.
+ApWoN7zEQ8LUiQJViX-Ssg # Modo de ejecución
+mKg2DoYdbJEL2EiE4HT01Q Ejecutar el benchmark de release en Native o Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Ejecutar el grupo de control en Rust y la evaluación integral multiplataforma de MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Vista previa o generación de gráficos SVG comparativos, así como ejecución del análisis de rendimiento:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Elementos evaluados
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: comparación del rendimiento de resumen de `@ihash.hash64` y el `Hasher` de la biblioteca estándar con diferentes longitudes de entrada en bytes
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: rendimiento de `@ihash.Stream::fill` al generar de forma continua 1 MiB de flujo de claves pseudorandómicas
+@README.md/zh-TW/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA 非密碼學高速雜湊與密鑰流生成基準套件，將 [ihash](https://github.com/anydb-run/api/tree/main/ihash) 與 MoonBit 標準庫 `Hasher` 及 Rust 參考實作比較吞吐量。
+ApWoN7zEQ8LUiQJViX-Ssg # 運行方式
+mKg2DoYdbJEL2EiE4HT01Q 在 Native 或 Wasm-GC 下運行 release 基準：
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA 運行 Rust 對照組與 MoonBit 跨目標綜合評測：
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA 預覽或生成對比 SVG 圖表，以及運行效能剖析：
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # 評測項目
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`：不同輸入位元組長度下 `@ihash.hash64` 與標準庫 `Hasher` 的摘要吞吐量比較
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`：`@ihash.Stream::fill` 連續生成 1 MiB 偽隨機密鑰流的吞吐量
+@README.md/am/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA ከክሪፕቶግራፊ ውጭ ያለው ከፍተኛ ፍጥነት ያለው የሃሽ እና የቁልፍ ፍሰት ማመንጫ መደበኛ ሙከራ ስብስብ፣ [ihash](https://github.com/anydb-run/api/tree/main/ihash)ን ከ MoonBit መደበኛ ላይብረሪ `Hasher` እና ከ Rust የማጣቀሻ አተገባበር ጋር በምርት አቅም ረገድ ያነጻጽራል።
+ApWoN7zEQ8LUiQJViX-Ssg # የማስኬድ ዘዴ
+mKg2DoYdbJEL2EiE4HT01Q በ Native ወይም Wasm-GC ሥር የ release መደበኛ ሙከራን አስኬዱ፦
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA የ Rust የንጽጽር ቡድንን እና የ MoonBitን በተለያዩ ዒላማዎች ላይ የተካሄደ ሁሉንም ያጠቃለለ ግምገማ አስኬዱ፦
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA የንጽጽር SVG ሥዕላዊ መግለጫዎችን ይመልከቱ ወይም ይፈጥሩ፣ እንዲሁም የአፈጻጸም ትንተና አካሂዱ፦
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # የግምገማ ፕሮጀክቶች
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`፦ በተለያዩ የእታወቅ ባይቶች ርዝመቶች ሥር የ `@ihash.hash64` እና የመደበኛ ላይብረሪው `Hasher` የሃሽ ማጠቃለያ ምርት አቅም ንጽጽር
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`፦ `@ihash.Stream::fill` በተከታታይ 1 MiB የግራ መጋባት ቁልፍ ፍሰትን በመፍጠር የሚያሳየው ምርት አቅም
+@README.md/id/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Rangkaian tolok ukur hash berkecepatan tinggi non-kriptografis dan pembangkitan aliran kunci, membandingkan throughput [ihash](https://github.com/anydb-run/api/tree/main/ihash) dengan `Hasher` dari pustaka standar MoonBit serta implementasi referensi Rust.
+ApWoN7zEQ8LUiQJViX-Ssg # Cara Menjalankan
+mKg2DoYdbJEL2EiE4HT01Q Jalankan tolok ukur rilis di bawah Native atau Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Jalankan grup kontrol Rust dan evaluasi komprehensif lintas target MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Pratinjau atau hasilkan diagram SVG perbandingan, serta jalankan profil performa:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Item Evaluasi
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: perbandingan throughput ringkasan antara `@ihash.hash64` dan `Hasher` pustaka standar pada berbagai panjang input byte
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: throughput `@ihash.Stream::fill` untuk menghasilkan aliran kunci pseudo-acak 1 MiB secara berkelanjutan
+@README.md/cy/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Set safonau ar gyfer hashio cyflym heb ddiogelwch cryptograffig a chynhyrchu llif allweddi, gan gymharu trwythiant [ihash](https://github.com/anydb-run/api/tree/main/ihash) â `Hasher` llyfrgell safonol MoonBit a gweithrediad cyfeiriadol Rust.
+ApWoN7zEQ8LUiQJViX-Ssg # Ffordd o redeg
+mKg2DoYdbJEL2EiE4HT01Q Rhedeg y safonau rhyddhau dan Native neu Wasm-GC：
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rhedeg y grŵp cymharol Rust a'r asesiad cyffredinol traws-darged MoonBit：
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Rhagolwg neu gynhyrchu diagramau cymharol SVG, a rhedeg dadansoddiad perfformiad：
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Prosiectau asesiad
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: cymhariaeth trwythiant crynodeb rhwng `@ihash.hash64` a `Hasher` llyfrgell safonol ar hydau bytedd mewnbwn gwahanol
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: trwythiant `@ihash.Stream::fill` wrth gynhyrchu 1 MiB o lif allweddi ffug-arhap yn barhaus
+@README.md/ru/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Бенчмарк-набор некриптографического высокоскоростного хэширования и генерации ключевых потоков: сравнение пропускной способности [ihash](https://github.com/anydb-run/api/tree/main/ihash) со стандартной библиотекой MoonBit `Hasher` и эталонной реализацией на Rust.
+ApWoN7zEQ8LUiQJViX-Ssg # Способ запуска
+mKg2DoYdbJEL2EiE4HT01Q Запустите релизный бенчмарк в режиме Native или Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Запустите контрольную группу на Rust и комплексное сравнение MoonBit для разных целевых платформ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Предпросмотр или генерация сравнительных SVG-диаграмм, а также запуск профилирования производительности:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Тестовые показатели
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: сравнение пропускной способности вычисления хэша `@ihash.hash64` и стандартной библиотеки `Hasher` при разной длине входных данных в байтах
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: пропускная способность непрерывной генерации 1 МиБ псевдослучайного ключевого потока методом `@ihash.Stream::fill`
+@README.md/gd/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Suidheachadh benchmark airson hasachadh luath neo-chript-eòlach is gineadh sruthan iuchrach, a' dèanamh coimeas toraidh eadar [ihash](https://github.com/anydb-run/api/tree/main/ihash), `Hasher` ann an leabharlann stannardach MoonBit, is coileanadh iomraidh Rust.
+ApWoN7zEQ8LUiQJViX-Ssg # Dòigh ruith
+mKg2DoYdbJEL2EiE4HT01Q Ruig an benchmark release fo Native no Wasm-GC：
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Ruig an t-sreath smachd Rust is deuchainn choileanaidh ioma-amasach MoonBit：
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Seall no gin chlàran coimeas SVG, is ruit anailis coileanaidh：
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Pròiseactan deuchainn
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`：coimeas toraidh eadar `@ihash.hash64` is `Hasher` ann an leabharlann stannardach aig diofar fhaidh bhitean inntrigidh
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`：toradh `@ihash.Stream::fill` a' gineadh 1 MiB de shruth iuchrach mì-ghnàthach gu leantainneach
+@README.md/sv/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Benchmarksvit för snabba icke-kryptografiska hashar och nyckelströmgenerering som jämför genomströmning mellan [ihash](https://github.com/anydb-run/api/tree/main/ihash), MoonBits standardbibliotek `Hasher` och referensimplementationen i Rust.
+ApWoN7zEQ8LUiQJViX-Ssg # Körning
+mKg2DoYdbJEL2EiE4HT01Q Kör release-benchmarken i Native eller Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Kör Rust-kontrollgruppen och MoonBits cross-target-utvärdering:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Förhandsgranska eller generera jämförande SVG-diagram samt kör prestandaprofilering:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Utvärderingsmoment
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: Genomströmning av hashning mellan `@ihash.hash64` och standardbibliotekets `Hasher` vid olika indatalängder i byte
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: Genomströmning när `@ihash.Stream::fill` kontinuerligt genererar 1 MiB pseudoslumpmässig nyckelström
+@README.md/no/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Benchmarkssuite for ikke-kryptografisk rasch hashing og nøkkelstrømgenerering, som sammenligner gjennomputten til [ihash](https://github.com/anydb-run/api/tree/main/ihash) med `Hasher` i MoonBit-standardbiblioteket og Rust-referanseimplementeringen.
+ApWoN7zEQ8LUiQJViX-Ssg # Kjøremåte
+mKg2DoYdbJEL2EiE4HT01Q Kjør release-benchmarken under Native eller Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Kjør Rust-kontrollgruppen og den samlede tverrmålstestningen for MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Forhåndsvis eller generer sammenligningsdiagrammer i SVG, og kjør ytelsesprofilering:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Testpunkter
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: Sammenligning av hash-gjennomputt mellom `@ihash.hash64` og standardbibliotekets `Hasher` for ulike inngangslengder i byte
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: Gjennomputten når `@ihash.Stream::fill` kontinuerlig genererer 1 MiB pseudotilfeldig nøkkelstrøm
+@README.md/ga/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Sraith bhunlíne do hasáil ardlas neamhchriptiúil agus giniúint sruth eochracha, ag cur [ihash](https://github.com/anydb-run/api/tree/main/ihash) i gcomparáid le `Hasher` sa leabharlann chaighdeánach MoonBit agus le cur i bhfeidhm tagartha Rust ó thaobh thróipe de.
+ApWoN7zEQ8LUiQJViX-Ssg # Modhanna rite
+mKg2DoYdbJEL2EiE4HT01Q Rith na bunlínte `release` faoi Native nó Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rith an grúpa rialaithe Rust agus an measúnú cuimsitheach tras-thosaigh MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Réamhamharc nó giniúint cairt SVG chomparáideach, agus rith anailíse ar fheidhmíocht:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Táscairí measúnaithe
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: comparáid thróipe digéid idir `@ihash.hash64` agus `Hasher` sa leabharlann chaighdeánach ag fadanna éagsúla beartan ionchuir
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: thrópacht `@ihash.Stream::fill` agus é ag giniúint 1 MiB de shruth eochracha bréagrandamacha go leanúnach
+@README.md/ur/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA غیر کریپٹوگرافک ہائی اسپڈ ہیشنگ اور کی اسٹریم جنریشن کا بنچ مارکنگ سوئٹ، جو [ihash](https://github.com/anydb-run/api/tree/main/ihash) کا تھرو پٹ MoonBit اسٹینڈرڈ لائبریری `Hasher` اور Rust ریفرنس امپلیمنٹیشن کے مقابلے میں دیکھتا ہے۔
+ApWoN7zEQ8LUiQJViX-Ssg # چلانے کا طریقہ
+mKg2DoYdbJEL2EiE4HT01Q Native یا Wasm-GC کے تحت release بنچ مارک چلائیں:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust کنٹرول گروپ اور MoonBit کراس-ٹارگٹ جامع جائزہ چلائیں:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA موازنے کے SVG چارٹس کا پیش منظر دیکھیں یا تیار کریں، نیز پرفارمنس پروفائلنگ چلائیں:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # جائزے کے پیرامیٹرز
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: مختلف ان پٹ بائٹ لمبائیوں پر `@ihash.hash64` اور اسٹینڈرڈ لائبریری `Hasher` کے ڈائجسٹ تھرو پٹ کا موازنہ
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: `@ihash.Stream::fill` کے ذریعے مسلسل 1 MiB تصنعی بے ترتیب کی اسٹریم بنانے کا تھرو پٹ
+@README.md/pl/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Zestaw benchmarków szybkich, niekryptograficznych funkcji skrótu i generowania strumieni kluczy, porównujący przepustowość [ihash](https://github.com/anydb-run/api/tree/main/ihash), `Hasher` ze standardowej biblioteki MoonBit oraz referencyjnej implementacji w języku Rust.
+ApWoN7zEQ8LUiQJViX-Ssg # Sposób uruchamiania
+mKg2DoYdbJEL2EiE4HT01Q Uruchom benchmarki w konfiguracji release dla środowiska Native lub Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Uruchom grupę kontrolną w języku Rust oraz kompleksowy benchmark MoonBit dla różnych platform docelowych:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Wyświetl podgląd lub wygeneruj porównawcze wykresy SVG oraz uruchom profilowanie wydajności:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Testowane elementy
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: porównanie przepustowości obliczania skrótów przez `@ihash.hash64` i `Hasher` ze standardowej biblioteki dla różnych długości danych wejściowych w bajtach
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: przepustowość `@ihash.Stream::fill` podczas ciągłego generowania 1 MiB pseudolosowego strumienia kluczy
+@README.md/it/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Kit di benchmark per l'hashing ad alta velocità non crittografico e la generazione di flussi di chiave, che confronta il throughput di [ihash](https://github.com/anydb-run/api/tree/main/ihash) con il `Hasher` della libreria standard di MoonBit e l'implementazione di riferimento in Rust.
+ApWoN7zEQ8LUiQJViX-Ssg # Modalità di esecuzione
+mKg2DoYdbJEL2EiE4HT01Q Esecuzione dei benchmark in release su Native o Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Esecuzione del gruppo di controllo in Rust e della valutazione complessiva cross-target di MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Anteprima o generazione di grafici SVG di confronto ed esecuzione dell'analisi delle prestazioni:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Voci di valutazione
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: confronto del throughput di digest tra `@ihash.hash64` e il `Hasher` della libreria standard a diverse lunghezze di input in byte
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: throughput di `@ihash.Stream::fill` nella generazione continua di 1 MiB di flusso di chiave pseudo-casuale
+@README.md/uk/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Некриптографічний високошвидкісний комплекс бенчмарків хешування та генерації ключових потоків, що порівнює пропускну здатність [ihash](https://github.com/anydb-run/api/tree/main/ihash) зі стандартною бібліотекою MoonBit `Hasher` і референсною реалізацією на Rust.
+ApWoN7zEQ8LUiQJViX-Ssg # Спосіб запуску
+mKg2DoYdbJEL2EiE4HT01Q Запустіть релізні бенчмарки в середовищі Native або Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Запустіть контрольну групу на Rust та комплексне порівняльне оцінювання MoonBit для різних цільових платформ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Перегляньте або згенеруйте порівняльні SVG-діаграми та запустіть профілювання продуктивності:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Параметри тестування
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: порівняння пропускної здатності генерації хеш-дайджестів `@ihash.hash64` і стандартної бібліотеки `Hasher` за різних довжин вхідних даних у байтах
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: пропускна здатність безперервної генерації 1 MiB псевдовипадкового ключового потоку за допомогою `@ihash.Stream::fill`
+@README.md/tl/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Isang benchmark suite para sa non-cryptographic high-speed hashing at key stream generation, na inihahambing ang throughput ng [ihash](https://github.com/anydb-run/api/tree/main/ihash) sa `Hasher` ng MoonBit standard library at sa reference implementation ng Rust.
+ApWoN7zEQ8LUiQJViX-Ssg # Paraan ng pagpapatakbo
+mKg2DoYdbJEL2EiE4HT01Q Patakbuhin ang release benchmark sa Native o Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Patakbuhin ang Rust control group at ang cross-target comprehensive evaluation ng MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA I-preview o i-generate ang comparison SVG chart, at patakbuhin ang performance profiling:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Mga item sa evaluation
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: paghahambing ng digest throughput sa pagitan ng `@ihash.hash64` at ng `Hasher` ng standard library sa iba't ibang haba ng input byte
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: throughput ng `@ihash.Stream::fill` sa tuloy-tuloy na pagbuo ng 1 MiB na pseudo-random key stream
+@README.md/el/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Πρότυπο δοκιμών για μη κρυπτογραφική ταχεία κατακερματισμό και δημιουργία ροής κλειδιών, που συγκρίνει την απόδοση του [ihash](https://github.com/anydb-run/api/tree/main/ihash) με τον `Hasher` της τυπικής βιβλιοθήκης του MoonBit και την αναφορά υλοποίησης σε Rust.
+ApWoN7zEQ8LUiQJViX-Ssg # Τρόπος εκτέλεσης
+mKg2DoYdbJEL2EiE4HT01Q Εκτελέστε το benchmark σε λειτουργία release σε Native ή Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Εκτελέστε τη σύγκριση αναφοράς σε Rust και τη συνολική αξιολόγηση του MoonBit σε πολλαπλούς στόχους:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Προεπισκοπήστε ή παράγετε συγκριτικά διαγράμματα SVG, καθώς και εκτελέστε ανάλυση απόδοσης:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Στοιχεία αξιολόγησης
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: σύγκριση της απόδοσης κατακερματισμού του `@ihash.hash64` και του `Hasher` της τυπικής βιβλιοθήκης για διαφορετικά μήκη εισόδου σε bytes
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: απόδοση της συνεχούς δημιουργίας ροής ψευδοτυχαίων κλειδιών 1 MiB με το `@ihash.Stream::fill`
+@README.md/ca/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Suite de referència per a hash ràpids no criptogràfics i generació de fluxos de claus, que compara el rendiment de [ihash](https://github.com/anydb-run/api/tree/main/ihash) amb el `Hasher` de la biblioteca estàndard de MoonBit i la implementació de referència en Rust.
+ApWoN7zEQ8LUiQJViX-Ssg # Com executar-lo
+mKg2DoYdbJEL2EiE4HT01Q Executeu el benchmark de versió de publicació en entorn Native o Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Executeu el grup de control en Rust i la comparativa integral entre plataformes de MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Visualitzeu o genereu els gràfics SVG comparatius, així com executeu l'anàlisi de rendiment:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Proves incloses
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: comparativa del rendiment de resum de `@ihash.hash64` i del `Hasher` de la biblioteca estàndard per a diferents longituds d'entrada en bytes
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: rendiment de `@ihash.Stream::fill` en generar contínuament 1 MiB de flux de claus pseudoaleatòries
+@README.md/ms/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Kit penanda aras untuk penjanaan aliran kunci dan cincangan berkelajuan tinggi bukan kriptografi, membandingkan daya pemprosesan antara [ihash](https://github.com/anydb-run/api/tree/main/ihash) dengan pustaka standard MoonBit `Hasher` serta pelaksanaan rujukan Rust.
+ApWoN7zEQ8LUiQJViX-Ssg # Cara menjalankan
+mKg2DoYdbJEL2EiE4HT01Q Jalankan penanda aras mod pelepasan dalam persekitaran Native atau Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Jalankan kumpulan kawalan Rust dan penilaian komprehensif rentas sasaran MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Pratonton atau jana carta SVG perbandingan, serta jalankan analisis prestasi:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Item penilaian
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: perbandingan daya pemprosesan cincangan antara `@ihash.hash64` dengan pustaka standard `Hasher` pada panjang bait input yang berbeza
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: daya pemprosesan `@ihash.Stream::fill` semasa menjana aliran kunci pseudo-rawak bersaiz 1 MiB secara berterusan
+@README.md/tr/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Kriptografik olmayan yüksek hızlı karma ve anahtar akışı üretme karşılaştırma paketi; [ihash](https://github.com/anydb-run/api/tree/main/ihash) ile MoonBit standart kütüphanesindeki `Hasher` ve Rust referans uygulamasının işleme kapasiteleri karşılaştırılır.
+ApWoN7zEQ8LUiQJViX-Ssg # Çalıştırma yöntemleri
+mKg2DoYdbJEL2EiE4HT01Q Native veya Wasm-GC ortamında release karşılaştırmalı testini çalıştırın:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust kontrol grubunu ve MoonBit hedefler arası kapsamlı değerlendirmeyi çalıştırın:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Karşılaştırmalı SVG grafiklerini önizleyin veya oluşturun, ayrıca performans analizini çalıştırın:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Değerlendirme başlıkları
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: Farklı girdi bayt uzunluklarında `@ihash.hash64` ile standart kütüphane `Hasher` arasındaki özet işleme kapasitesi karşılaştırması
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: `@ihash.Stream::fill` ile aralıksız 1 MiB sözde rastgele anahtar akışı oluşturma işleme kapasitesi
+@README.md/he/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA ערכת בדיקת ביצועים לחשבוניות מהירות לא-קריפטוגרפיות ולגנרטת זרמי מפתחות, המשווה את יבולת העיבוד של [ihash](https://github.com/anydb-run/api/tree/main/ihash) מול `Hasher` מספריית התקן של MoonBit ומול יישום ההתייחסות של Rust.
+ApWoN7zEQ8LUiQJViX-Ssg # אופן ההפעלה
+mKg2DoYdbJEL2EiE4HT01Q הפעלת בדיקת הביצועים במצב release תחת Native או Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA הפעלת קבוצת השוואת Rust והבדיקה המקיפה של MoonBit בין יעדים שונים:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA תצוגה מקדימה או יצירת תרשימי SVG להשוואה, וכן הפעלת ניתוח ביצועים:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # פריטי הבדיקה
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: השוואת יבולת התקצירים של `@ihash.hash64` מול `Hasher` מספריית התקן עבור אורכי קלט שונים בבתים
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: יבולת העיבוד של `@ihash.Stream::fill` בעת יצירה רציפה של זרם מפתחות מזויף בגודל 1 MiB
+@README.md/sw/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Seti ya vifaa vya kuzidi kwa hesabu ya kasi ya juu isiyo ya usimbaji siri na uozalishaji wa mtiririko wa funguo, ikilinganisha kasi ya utendaji ya [ihash](https://github.com/anydb-run/api/tree/main/ihash) na `Hasher` ya maktaba sanifu ya MoonBit pamoja na utekelezaji wa marejeo wa Rust.
+ApWoN7zEQ8LUiQJViX-Ssg # Jinsi ya kuendesha
+mKg2DoYdbJEL2EiE4HT01Q Endesha kipimo cha kimaarufu cha release chini ya Native au Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Endesha kikundi cha kulinganisha cha Rust na tathmini ya jumla ya MoonBit kwa matoleo tofauti:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Angalia mapema au zalisha michoro ya SVG ya kulinganisha, na endesha uchanganuzi wa utendaji:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Vipimo vya tathmini
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: kulinganisha kasi ya utendaji ya muhtasari kati ya `@ihash.hash64` na `Hasher` ya maktaba sanifu kwa urefu tofauti wa byte za ingizo
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: kasi ya utendaji ya `@ihash.Stream::fill` inapozalisha mfululuo wa mtiririko wa funguo bandia wa 1 MiB
+@README.md/cs/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Benchmarková sada pro vysokorychlostní nešifrovací hashování a generování klíčových proudů; porovnání propustnosti [ihash](https://github.com/anydb-run/api/tree/main/ihash) se standardní knihovnou `Hasher` v MoonBitu a referenční implementací v Rustu.
+ApWoN7zEQ8LUiQJViX-Ssg # Způsob spuštění
+mKg2DoYdbJEL2EiE4HT01Q Spusťte produkční benchmark v režimu Native nebo Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Spusťte srovací testy Rustu a komplexní hodnocení MoonBitu napříč cíli:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Náhled nebo generování srovnávacích SVG grafů a spuštění profilování výkonu:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Hodnocené položky
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: porovnání propustnosti výpočtu souhrnu mezi `@ihash.hash64` a standardní knihovnou `Hasher` při různých délkách vstupních bajtů
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: propustnost metody `@ihash.Stream::fill` při souvislém generování 1 MiB pseudonáhodného klíčového proudu
+@README.md/da/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Benchmark-sæt til højhastigheds-hashing uden kryptografi og nøglestrømsgenerering, der sammenligner [ihash](https://github.com/anydb-run/api/tree/main/ihash) med MoonBits standardbiblioteks `Hasher` og Rusts referenceimplementering mht. gennemstrømning.
+ApWoN7zEQ8LUiQJViX-Ssg # Sådan køres det
+mKg2DoYdbJEL2EiE4HT01Q Kør release-benchmarken under Native eller Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Kør Rust-kontrolgruppen og MoonBits tværmålsomfattende evaluering:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Se forud eller generer sammenligningsdiagrammer i SVG samt kør ydeevneprofilering:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Evalueringspunkter
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: Sammenligning af hash-gennemstrømning mellem `@ihash.hash64` og standardbibliotekets `Hasher` ved forskellige inputlængder i bytes
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: Gennemstrømning ved kontinuerlig generering af 1 MiB pseudotilfældig nøglestrøm med `@ihash.Stream::fill`
+@README.md/ug/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA شېفىرلەش بولمىغان يۇقىرى سۈرئەتلىك خاش ۋە ئاچقۇچ ئېقىمى ھاسىل قىلىش ئۆلچەملىك توپلىمى؛ [ihash](https://github.com/anydb-run/api/tree/main/ihash) نى MoonBit ئۆلچەملىك كۇتۇپخانىسىدىكى `Hasher` ۋە Rust نىڭ پايدىلىنىش ئەمەلىيلىتىشى بىلەن سېلىشتۇرۇپ ئۆتكۈزۈش مىقدارىنى سىنايدۇ.
+ApWoN7zEQ8LUiQJViX-Ssg # ئىجرا قىلىش ئۇسۇلى
+mKg2DoYdbJEL2EiE4HT01Q Native ياكى Wasm-GC مۇھىتىدا release ھالەتتىكى ئۆلچەم سىنىقىنى ئىجرا قىلىڭ：
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust كونترول گۇرۇپپىسى ۋە MoonBit نىڭ نىشانلار ئارا ئومۇمىي باھالاش سىنىقىنى ئىجرا قىلىڭ：
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA سېلىشتۇرۇش SVG دىئاگراممىسىنى ئالدىن كۆرۈڭ ياكى ھاسىل قىلىڭ، شۇنداقلا ئىقتىدار تەھلىلىنى ئىجرا قىلىڭ：
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # باھالاش تۈرلىرى
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`：كىرگۈزۈلمە بايت ئۇزۇنلۇقى ئوخشاش بولمىغان ئەھۋاللاردا `@ihash.hash64` بىلەن ئۆلچەملىك كۇتۇپخانىدىكى `Hasher` نىڭ خۇلاسىلەش ئۆتكۈزۈش مىقدارىنى سېلىشتۇرۇش
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`：`@ihash.Stream::fill` ئارقىلىق ئۇدا 1 MiB ساختا تاسادىپىي ئاچقۇچ ئېقىمى ھاسىل قىلىش ئۆتكۈزۈش مىقدارى
+@README.md/vi/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Bộ công cụ chuẩn đo hiệu năng cho băm tốc độ cao phi mật mã và tạo luồng khóa, so sánh thông lượng giữa [ihash](https://github.com/anydb-run/api/tree/main/ihash) với `Hasher` của thư viện chuẩn MoonBit và bản tham chiếu Rust.
+ApWoN7zEQ8LUiQJViX-Ssg # Cách chạy
+mKg2DoYdbJEL2EiE4HT01Q Chạy bài chuẩn đo hiệu năng release trên Native hoặc Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Chạy nhóm đối chứng Rust và đánh giá tổng hợp đa mục tiêu MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Xem trước hoặc tạo biểu đồ SVG so sánh, cũng như chạy phân tích hiệu năng:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Các hạng mục đánh giá
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: so sánh thông lượng băm của `@ihash.hash64` và `Hasher` của thư viện chuẩn ở các độ dài đầu vào khác nhau
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: thông lượng của `@ihash.Stream::fill` khi liên tục tạo 1 MiB luồng khóa giả ngẫu nhiên
+@README.md/fi/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Ei-kryptografisen nopean hajautuksen ja avainvirran luonnin suorituskykytestipaketti, joka vertaa [ihash](https://github.com/anydb-run/api/tree/main/ihash)-kirjaston läpimenoa MoonBitin vakiokirjaston `Hasher`-toteutukseen ja Rust-referenssitoteutukseen.
+ApWoN7zEQ8LUiQJViX-Ssg # Suorittaminen
+mKg2DoYdbJEL2EiE4HT01Q Suorita release-vertailutestit Native- tai Wasm-GC-ympäristössä:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Suorita Rust-vertailuryhmä sekä MoonBitin kattava arviointi eri kohdealustoilla:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Esikatsele tai luo vertailevia SVG-kaavioita sekä suorita suorituskykyprofilointi:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Suorituskykytestit
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: `@ihash.hash64`-funktion ja vakiokirjaston `Hasher`-toteutuksen tiivistelaskennan läpimenon vertailu eri syötteen tavupituuksilla
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: `@ihash.Stream::fill`-metodin läpimeno 1 MiB:n pseudosatunnaisen avainvirran jatkuvassa luonnissa
+@README.md/hi/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA गैर-क्रिप्टोग्राफिक हाई-स्पीड हैशिंग और की-स्ट्रीम जनरेशन के लिए बेंचमार्क सूट, जो [ihash](https://github.com/anydb-run/api/tree/main/ihash) की थ्रूपुट की तुलना MoonBit स्टैंडर्ड लाइब्रेरी के `Hasher` और Rust रेफरेंस इम्प्लीमेंटेशन से करता है।
+ApWoN7zEQ8LUiQJViX-Ssg # चलाने का तरीका
+mKg2DoYdbJEL2EiE4HT01Q Native या Wasm-GC के तहत रिलीज़ बेंचमार्क चलाएँ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust कंट्रोल ग्रुप और MoonBit क्रॉस-टारगेट कॉम्प्रिहेंसिव इवैल्यूएशन चलाएँ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA तुलनात्मक SVG चार्ट का पूर्वावलोकन करें या जेनरेट करें, साथ ही परफॉर्मेंस प्रोफाइलिंग भी चलाएँ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # मूल्यांकन आइटम
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: विभिन्न इनपुट बाइट लंबाई पर `@ihash.hash64` और स्टैंडर्ड लाइब्रेरी `Hasher` के डाइजेस्ट थ्रूपुट की तुलना
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: `@ihash.Stream::fill` द्वारा लगातार 1 MiB स्यूडो-रैंडम की-स्ट्रीम जेनरेट करने की थ्रूपुट
+@README.md/ro/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Set de benchmark pentru hash-uri rapide non-criptografice și generarea de fluxuri de chei, comparând debitul dintre [ihash](https://github.com/anydb-run/api/tree/main/ihash), `Hasher` din biblioteca standard MoonBit și implementarea de referință în Rust.
+ApWoN7zEQ8LUiQJViX-Ssg # Mod de rulare
+mKg2DoYdbJEL2EiE4HT01Q Rulați benchmark-ul de release sub Native sau Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rulați grupul de control Rust și evaluarea cuprinzătoare cross-target pentru MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Previzualizați sau generați diagrame SVG comparative și rulați profilarea performanței:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Proiecte evaluate
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: comparația debitului de digest între `@ihash.hash64` și `Hasher` din biblioteca standard pentru diferite lungimi ale datelor de intrare în octeți
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: debitul generării continue a unui flux de chei pseudoaleatorii de 1 MiB prin `@ihash.Stream::fill`
+@README.md/hu/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Nem kriptográfiai, nagysebességű hash- és kulcsfolyam-generálási benchmarkcsomag, amely az [ihash](https://github.com/anydb-run/api/tree/main/ihash) átviteli teljesítményét hasonlítja össze a MoonBit standardkönyvtár `Hasher` moduljával és a Rust referenciaimplementációval.
+ApWoN7zEQ8LUiQJViX-Ssg # Futtatás
+mKg2DoYdbJEL2EiE4HT01Q A release benchmark futtatása Native vagy Wasm-GC környezetben:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA A Rust összehasonlító csoport és a MoonBit több célplatformos értékelés futtatása:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Az összehasonlító SVG-diagram előnézeti megjelenítése vagy generálása, valamint teljesítményprofil futtatása:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Értékelési elemek
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: Különféle bemeneti bájthosszok esetén az `@ihash.hash64` és a standardkönyvtár `Hasher` átviteli teljesítményének összehasonlítása
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: Az `@ihash.Stream::fill` folyamatos 1 MiB-es pszeudováletlen kulcsfolyam-generálásának átviteli teljesítménye
+@README.md/fa/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA مجموعهٔ معیارهای هش‌گذاری سریع غیررمزنگاری و تولید جریان کلید؛ مقایسهٔ میزان پردازش [ihash](https://github.com/anydb-run/api/tree/main/ihash) با `Hasher` کتابخانهٔ استاندارد MoonBit و پیاده‌سازی مرجع Rust.
+ApWoN7zEQ8LUiQJViX-Ssg # نحوهٔ اجرا
+mKg2DoYdbJEL2EiE4HT01Q اجرای معیارهای release در محیط Native یا Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA اجرای گروه کنترل Rust و ارزیابی جامع چندهدفهٔ MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA پیش‌نمایش یا تولید نمودارهای مقایسه‌ای SVG و اجرای تحلیل عملکرد:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # موارد ارزیابی
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: مقایسهٔ میزان پردازش خلاصهٔ `@ihash.hash64` و `Hasher` کتابخانهٔ استاندارد در طول‌های مختلف بایتی ورودی
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: میزان پردازش تولید پیوستهٔ 1 MiB جریان کلید شبه‌تصادفی توسط `@ihash.Stream::fill`
+@README.md/gu/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA ગેર-ક્રિપ્ટોગ્રાફિક હાઈ-સ્પીડ હેશિંગ અને કી-સ્ટ્રીમ જનરેશનનું બેન્ચમાર્કિંગ સૂટ, જે [ihash](https://github.com/anydb-run/api/tree/main/ihash) ની તુલના MoonBit સ્ટાન્ડર્ડ લાઇબ્રેરીના `Hasher` અને Rust રેફરેન્સ ઇમ્પ્લિમેન્ટેશન સાથે થ્રુપુટના આધારે કરે છે.
+ApWoN7zEQ8LUiQJViX-Ssg # ચલાવવાની રીત
+mKg2DoYdbJEL2EiE4HT01Q Native અથવા Wasm-GC હેઠળ release બેન્ચમાર્ક ચલાવો:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust કન્ટ્રોલ ગ્રુપ અને MoonBit ક્રોસ-ટાર્ગેટ સંકલિત મૂલ્યાંકન ચલાવો:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA તુલનાત્મક SVG ચાર્ટનું પ્રીવ્યૂ કરો અથવા તેનું જનરેશન કરો, અને પરફોર્મેન્સ પ્રોફાઇલિંગ ચલાવો:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # મૂલ્યાંકન પ્રોજેક્ટ્સ
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: વિવિધ ઇનપુટ બાઇટ લંબાઈઓ હેઠળ `@ihash.hash64` અને સ્ટાન્ડર્ડ લાઇબ્રેરીના `Hasher` વચ્ચે ડાઈજેસ્ટ થ્રુપુટની તુલના
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: `@ihash.Stream::fill` દ્વારા સતત 1 MiB સ્યુડો-રેન્ડમ કી-સ્ટ્રીમનું જનરેશન થ્રુપુટ
+@README.md/ar/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA مجموعة اختبارات قياسية للتجزئة غير التشفيرية عالية السرعة وتوليد تدفقات المفاتيح، تقارن الإنتاجية بين [ihash](https://github.com/anydb-run/api/tree/main/ihash) و`Hasher` في المكتبة القياسية لـ MoonBit والتنفيذ المرجعي بلغة Rust.
+ApWoN7zEQ8LUiQJViX-Ssg # طريقة التشغيل
+mKg2DoYdbJEL2EiE4HT01Q تشغيل اختبارات الإصدار release في بيئة Native أو Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA تشغيل مجموعة Rust المرجعية والتقييم الشامل لـ MoonBit عبر الأهداف المختلفة:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA معاينة أو إنشاء مخططات SVG مقارنة، بالإضافة إلى تشغيل تحليل الأداء:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # بنود التقييم
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: مقارنة إنتاجية التجزئة بين `@ihash.hash64` و`Hasher` في المكتبة القياسية عند أطوال إدخال مختلفة بالبايتات
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: إنتاجية `@ihash.Stream::fill` عند توليد 1 MiB من تدفق المفاتيح شبه العشوائي بشكل متواصل
+@README.md/mr/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA गैर-क्रिप्टोग्राफिक उच्च-गती हॅशिंग आणि की-स्ट्रीम निर्मितीचा बेंचमार्क संच, ज्यात [ihash](https://github.com/anydb-run/api/tree/main/ihash) च्या थ्रूपुटची MoonBit प्रमाण लायब्ररीतील `Hasher` आणि Rust संदर्भ अंमलबजावणीशी तुलना केली जाते.
+ApWoN7zEQ8LUiQJViX-Ssg # चालवण्याची पद्धत
+mKg2DoYdbJEL2EiE4HT01Q Native किंवा Wasm-GC अंतर्गत release बेंचमार्क चालवा:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust नियंत्रण गट आणि MoonBit क्रॉस-टार्गेट सर्वसमावेशक मूल्यांकन चालवा:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA तुलनात्मक SVG आलेखांचे पूर्वावलोकन किंवा निर्मिती करा, तसेच कार्यक्षमता विश्लेषण चालवा:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # मूल्यांकन प्रकल्प
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: विविध इनपुट बाइट लांबींवर `@ihash.hash64` आणि प्रमाण लायब्ररीतील `Hasher` यांच्या डाइजेस्ट थ्रूपुटची तुलना
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: `@ihash.Stream::fill` द्वारे सलग 1 MiB खोटे-यादृच्छिक की-स्ट्रीम तयार करण्याचा थ्रूपुट
+@README.md/te/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA క్రిప్టోగ్రాఫికేతర అధిక-వేగ హ్యాషింగ్ మరియు కీ-స్ట్రీమ్ ఉత్పత్తి బెంచ్‌మార్క్ సూట్, [ihash](https://github.com/anydb-run/api/tree/main/ihash) ను MoonBit ప్రామాణిక లైబ్రరీ `Hasher` మరియు Rust సూచన అమలుతో పోల్చి థ్రూపుట్‌ను పరిశీలిస్తుంది.
+ApWoN7zEQ8LUiQJViX-Ssg # నడపడం
+mKg2DoYdbJEL2EiE4HT01Q Native లేదా Wasm-GC కింద release బెంచ్‌మార్క్‌ను నడపండి:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust నియంత్రణ సమూహం మరియు MoonBit క్రాస్-టార్గెట్ సమగ్ర మూల్యాంకనాన్ని నడపండి:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA పోలిక SVG చార్టులను ముందుగా చూడండి లేదా ఉత్పత్తి చేయండి, అలాగే పనితీరు ప్రొఫైలింగ్‌ను నడపండి:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # మూల్యాంకన అంశాలు
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: వివిధ ఇన్‌పుట్ బైట్ పొడవుల వద్ద `@ihash.hash64` మరియు ప్రామాణిక లైబ్రరీ `Hasher` డైజెస్ట్ థ్రూపుట్ పోలిక
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: `@ihash.Stream::fill` ద్వారా 1 MiB ప్సూడో-ర్యాండమ్ కీ-స్ట్రీమ్‌ను నిరంతరం ఉత్పత్తి చేయే థ్రూపుట్
+@README.md/uz/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Kriptografik bo‘lmagan yuqori tezlikdagi xeshlash va kalit oqimini yaratish bo‘yicha mezon to‘plami; [ihash](https://github.com/anydb-run/api/tree/main/ihash) ni MoonBit standart kutubxonasidagi `Hasher` hamda Rust’ning referans implementatsiyasi bilan unumdorlik jihatidan taqqoslaydi.
+ApWoN7zEQ8LUiQJViX-Ssg # Ishga tushirish usuli
+mKg2DoYdbJEL2EiE4HT01Q Native yoki Wasm-GC muhitida release mezon testini ishga tushiring:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust nazorat guruhi va MoonBit’ning turli maqsad platformalari bo‘ylab umumiy baholashini ishga tushiring:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Taqqoslovchi SVG diagrammasini oldindan ko‘ring yoki yarating, shuningdek, unumdorlik profillashini ishga tushiring:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Baholash ko‘rsatkichlari
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: turli kirish bayt uzunliklarida `@ihash.hash64` va standart kutubxonadagi `Hasher` xulosa unumdorligini taqqoslash
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: `@ihash.Stream::fill` orqali uzluksiz 1 MiB soxta tasodifiy kalit oqimini yaratish unumdorligi
+@README.md/th/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA ชุดทดสอบประสิทธิภาพสำหรับแฮชความเร็วสูงที่ไม่ใช่เชิงวิทยาการเข้ารหัสและการสร้างสตรีมคีย์ โดยเปรียบเทียบปริมาณงานระหว่าง [ihash](https://github.com/anydb-run/api/tree/main/ihash) กับ `Hasher` ในไลบรารีมาตรฐานของ MoonBit และโค้ดอ้างอิงของ Rust.
+ApWoN7zEQ8LUiQJViX-Ssg # วิธีการรัน
+mKg2DoYdbJEL2EiE4HT01Q รันการทดสอบประสิทธิภาพเวอร์ชัน release ภายใต้ Native หรือ Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA รันกลุ่มเปรียบเทียบของ Rust และการประเมินผลแบบข้ามเป้าหมายของ MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA ดูตัวอย่างหรือสร้างแผนภูมิ SVG แบบเปรียบเทียบ รวมถึงรันการวิเคราะห์ประสิทธิภาพ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # รายการที่ประเมิน
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: การเปรียบเทียบปริมาณงานของแฮชสำหรับ `@ihash.hash64` และ `Hasher` ในไลบรารีมาตรฐานภายใต้ขนาดข้อมูลอินพุตที่ต่างกัน
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: ปริมาณงานของ `@ihash.Stream::fill` ในการสร้างสตรีมคีย์เสมือนสุ่มขนาด 1 MiB อย่างต่อเนื่อง
+@README.md/pa/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA ਗੈਰ-ਕ੍ਰਿਪਟੋਗ੍ਰਾਫਿਕ ਉੱਚ-ਗਤੀ ਹੈਸ਼ ਅਤੇ ਕੁੰਜੀ-ਸਟ੍ਰੀਮ ਜਨਰੇਸ਼ਨ ਬੈਂਚਮਾਰਕ ਸੂਟ, ਜੋ [ihash](https://github.com/anydb-run/api/tree/main/ihash) ਦੀ MoonBit ਮਿਆਰੀ ਲਾਇਬ੍ਰੇਰੀ `Hasher` ਅਤੇ Rust ਰਿਫਰੈਂਸ ਕਾਰਜਾਨਵਨ ਨਾਲ ਥਰੋਪੁਟ ਦੇ ਪੱਖੋਂ ਤੁਲਨਾ ਕਰਦਾ ਹੈ।
+ApWoN7zEQ8LUiQJViX-Ssg # ਚਲਾਉਣ ਦਾ ਢੰਗ
+mKg2DoYdbJEL2EiE4HT01Q Native ਜਾਂ Wasm-GC ਅਧੀਨ release ਬੈਂਚਮਾਰਕ ਚਲਾਓ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust ਨਿਯੰਤਰਣ ਸਮੂਹ ਅਤੇ MoonBit ਕਰਾਸ-ਟਾਰਗੇਟ ਸੰਯੁਕਤ ਮੁਲਾਂਕਣ ਚਲਾਓ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA ਤੁਲਨਾਤਮਕ SVG ਚਾਰਟ ਦਾ ਪੂਰਵ-ਦ੍ਰਿਸ਼ ਵੇਖੋ ਜਾਂ ਉਸਨੂੰ ਜਨਰੇਟ ਕਰੋ, ਅਤੇ ਪ੍ਰਦਰਸ਼ਨ ਪ੍ਰੋਫਾਈਲਿੰਗ ਚਲਾਓ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # ਮੁਲਾਂਕਣ ਪ੍ਰੋਜੈਕਟ
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: ਵੱਖ-ਵੱਖ ਇਨਪੁੱਟ ਬਾਈਟ ਲੰਬਾਈਆਂ 'ਚ `@ihash.hash64` ਅਤੇ ਮਿਆਰੀ ਲਾਇਬ੍ਰੇਰੀ `Hasher` ਦਾ ਡਿਜੈਸਟ ਥਰੋਪੁਟ ਤੁਲਨਾ
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: `@ihash.Stream::fill` ਦੁਆਰਾ ਲਗਾਤਾਰ 1 MiB ਨਕਲੀ-ਯਾਦ੍ਰਿਚਛਿਕ ਕੁੰਜੀ-ਸਟ੍ਰੀਮ ਜਨਰੇਟ ਕਰਨ ਦਾ ਥਰੋਪੁਟ
+@README.md/sk/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Benchmarkový balík pre vysokorýchlostné nešifrovacie hašovanie a generovanie kľúčových tokov, porovnávajúci priepustnosť [ihash](https://github.com/anydb-run/api/tree/main/ihash) so štandardnou knižnicou `Hasher` v MoonBit a referenčnou implementáciou v Ruste.
+ApWoN7zEQ8LUiQJViX-Ssg # Spôb spustenia
+mKg2DoYdbJEL2EiE4HT01Q Spustite release benchmark v prostredí Native alebo Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Spustite kontrolnú skupinu v Ruste a komplexné testovanie MoonBit naprieč cieľmi:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Zobrazte náhľad alebo vygenerujte porovnávací SVG graf a spustite profilovanie výkonu:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Položky testovania
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: Porovnanie priepustnosti hašovania pre `@ihash.hash64` a štandardnú knižnicu `Hasher` pri rôznych dĺžkach vstupných bajtov
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: Priepustnosť pri súvislom generovaní 1 MiB pseudonáhodného kľúčového toku pomocou `@ihash.Stream::fill`
+@README.md/lt/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Nekriptografinio greitojo maišos ir raktų srauto generavimo etaloninių testų rinkinys, palyginantis [ihash](https://github.com/anydb-run/api/tree/main/ihash) našumą su MoonBit standartinės bibliotekos `Hasher` ir Rust etalonine implementacija.
+ApWoN7zEQ8LUiQJViX-Ssg # Paleidimo būdai
+mKg2DoYdbJEL2EiE4HT01Q Paleiskite „release" etaloninius testus Native arba Wasm-GC aplinkoje:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Paleiskite Rust kontrolinę grupę ir išsamų MoonBit vertinimą skirtingoms platformoms:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Peržiūrėkite arba sugeneruokite palyginamąją SVG diagramą bei paleiskite našumos analizę:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Vertinami rodikliai
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: skirtingais įvesties baitų ilgiais `@ihash.hash64` ir standartinės bibliotekos `Hasher` maišos našumo palyginimas
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: `@ihash.Stream::fill` našumas nuosekliai generuojant 1 MiB pseudotikslų raktų srautą
+@README.md/ta/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA அகிரிப்டோகிராஃபிக் அதிவேக ஹேஷிங் மற்றும் சாவி ஸ்ட்ரீம் உருவாக்க அளவீட்டுத் தொகுப்பு; [ihash](https://github.com/anydb-run/api/tree/main/ihash), MoonBit தரநூலக `Hasher` மற்றும் Rust குறிப்பு செயலாக்கத்தின் செயல்திறனை ஒப்பிடுகிறது.
+ApWoN7zEQ8LUiQJViX-Ssg # இயக்கும் முறை
+mKg2DoYdbJEL2EiE4HT01Q Native அல்லது Wasm-GC கீழ் release அளவீட்டை இயக்கவும்:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust கட்டுப்பாட்டுக் குழுவையும் MoonBit குறுக்கு-இலக்கு மொத்த மதிப்பீட்டையும் இயக்கவும்:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA ஒப்பீட்டு SVG வரைபடத்தை முன்னோட்டமாகக் காண அல்லது உருவாக்கவும், மேலும் செயல்திறன் பகுப்பாய்வை இயக்கவும்:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # மதிப்பீட்டுப் பொருட்கள்
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: வெவ்வேறு நுழைவு பைட் நீளங்களில் `@ihash.hash64` மற்றும் தரநூலக `Hasher` ஆகியவற்றின் சுருக்க செயல்திறன் ஒப்பீடு
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: `@ihash.Stream::fill` தொடர்ச்சியாக 1 MiB போலி-வழமை சாவி ஸ்ட்ரீமை உருவாக்கும் செயல்திறன்
+@README.md/gl/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Conxunto de referencia para xeración de hashes rápidos non criptográficos e fluxos de claves; compara o rendemento de [ihash](https://github.com/anydb-run/api/tree/main/ihash) co `Hasher` da biblioteca estándar de MoonBit e coa implementación de referencia en Rust.
+ApWoN7zEQ8LUiQJViX-Ssg # Modo de execución
+mKg2DoYdbJEL2EiE4HT01Q Executa as probas de referencia en modo release baixo Native ou Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Executa o grupo de control en Rust e a avaliación abrangente multiobxectivo de MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Visualiza ou xera gráficos SVG comparativos e executa o perfilado de rendemento:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Probas de avaliación
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: comparación do rendemento de resumo de `@ihash.hash64` e do `Hasher` da biblioteca estándar con distintas lonxitudes de entrada en bytes
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: rendemento de `@ihash.Stream::fill` ao xerar de forma continua 1 MiB de fluxo de claves pseudoaleatorias
+@README.md/bn/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA অ-ক্রিপ্টোগ্রাফিক হাই-স্পিড হ্যাশ ও কী-স্ট্রিম জেনারেশনের বেঞ্চমার্ক স্যুট; [ihash](https://github.com/anydb-run/api/tree/main/ihash)-কে MoonBit স্ট্যান্ডার্ড লাইব্রেরির `Hasher` এবং Rust-এর রেফারেন্স ইমপ্লিমেন্টেশনের সঙ্গে থ্রুপুটের দিক থেকে তুলনা করা হয়।
+ApWoN7zEQ8LUiQJViX-Ssg # চালানোর পদ্ধতি
+mKg2DoYdbJEL2EiE4HT01Q Native বা Wasm-GC-এর অধীনে রিলিজ বেঞ্চমার্ক চালানো:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust-এর নিয়ন্ত্রণ গ্রুপ এবং MoonBit-এর ক্রস-টার্গেট সমন্বিত মূল্যায়ন চালানো:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA তুলনামূলক SVG চার্ট প্রিভিউ বা জেনারেট করা, এবং পারফরম্যান্স প্রোফাইলিং চালানো:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # মূল্যায়নের বিষয়সমূহ
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: বিভিন্ন ইনপুট বাইটের দৈর্ঘ্যে `@ihash.hash64` এবং স্ট্যান্ডার্ড লাইব্রেরির `Hasher`-এর ডাইজেস্ট থ্রুপুটের তুলনা
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: `@ihash.Stream::fill` দিয়ে টানা 1 MiB স্যুডো-র‍্যান্ডম কী-স্ট্রিম তৈরির থ্রুপুট
+@README.md/az/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Şifrələmə ilə əlaqəli olmayan yüksək sürətli həş və açar axını yaradılması üçün etalon dəst; [ihash](https://github.com/anydb-run/api/tree/main/ihash) ilə MoonBit standart kitabxanasındakı `Hasher` və Rust istinad tətbiqi arasındakı məhsuldarlığı müqayisə edir.
+ApWoN7zEQ8LUiQJViX-Ssg # İşəsalma qaydası
+mKg2DoYdbJEL2EiE4HT01Q Native və ya Wasm-GC altında release etalon testini işlətin:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust nəzarət qrupunu və MoonBit-in platformalararası əhatəli qiymətləndirməsini işlədin:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Müqayisə SVG diaqramına nəzər salın və ya onu yaradın, həmçinin performans profilini işlədin:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Qiymətləndirmə maddələri
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: müxtəlif giriş bayt uzunluqlarında `@ihash.hash64` ilə standart kitabxananın `Hasher` alətindən alınan xülasələrin məhsuldarlıq müqayisəsi
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: `@ihash.Stream::fill` vasitəsilə ardıcıl olaraq 1 MiB saxta təsadüfi açar axını yaratmağın məhsuldarlığı
+@README.md/sl/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Benchmarkni komplet za hitro nekriptografsko hashiranje in generiranje ključnih tokov; primerja pretok [ihash](https://github.com/anydb-run/api/tree/main/ihash) s knjižnico `Hasher` v standardni knjižnici MoonBit in referenčno implementacijo v Rustu.
+ApWoN7zEQ8LUiQJViX-Ssg # Način izvajanja
+mKg2DoYdbJEL2EiE4HT01Q Zagon release benchmarkov v Native ali Wasm-GC okolju:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Zagon Rustove kontrolne skupine in celovitega preizkusa prečelnih ciljev MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Predogled ali generiranje primerjalnega SVG grafikona ter zagon profiliranja zmogljivosti:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Testne postavke
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: primerjava pretoka določkov `@ihash.hash64` in knjižnice `Hasher` v standardni knjižnici pri različnih dolžinah vhodnih bajtov
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: pretok neprekinjenega generiranja 1 MiB psevdenačelnega ključnega toka s funkcijo `@ihash.Stream::fill`
+@README.md/tt/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Криптографиягә бәйле булмаган югары тизлектәге хэш һәм ачым агымы генерацияләү эталон комплекты, [ihash](https://github.com/anydb-run/api/tree/main/ihash) белән MoonBit стандарт китапханәсенең `Hasher` классын һәм Rust референс реализациясен чагыштырып җитештерүчәнлекне билгеләү.
+ApWoN7zEQ8LUiQJViX-Ssg # Эшләтү ысулы
+mKg2DoYdbJEL2EiE4HT01Q Native яки Wasm-GC шартларында release эталон сынавын эшләтү:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust контрол төркемен һәм MoonBitның төрле максат платформаларындагы комплекслы бәяләвен эшләтү:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Чагыштыру SVG-диаграммасын алдан карау яки булдыру, шулай ук җитештерүчәнлекне анализлау:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Бәяләү параметрлары
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: төрле кертем байт озынлыкларында `@ihash.hash64` белән стандарт китапханәдәге `Hasher` хэш-агым җитештерүчәнлеген чагыштыру
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: `@ihash.Stream::fill` аша даими 1 MiB ялган очраклы ачым агымы генерацияләү җитештерүчәнлеге
+@README.md/lv/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Ne-kriptogrāfisko augstā ātruma hēša un atslēgu plūsmas ģenerēšanas pamatlikmju komplekts, kas salīdzina [ihash](https://github.com/anydb-run/api/tree/main/ihash), MoonBit standarta bibliotēkas `Hasher` un Rust referenču implementācijas caurlaides jaudu.
+ApWoN7zEQ8LUiQJViX-Ssg # Darbības veids
+mKg2DoYdbJEL2EiE4HT01Q Palaidiet release pamatlikmi Native vai Wasm-GC vidē:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Palaidiet Rust salīdzinājuma grupu un MoonBit visaptverošo novērtējumu visiem mērķu platformām:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Apskatiet vai ģenerējiet salīdzinājuma SVG diagrammu un palaidiet veiktspējas profilēšanu:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Novērtējamie punkti
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: `@ihash.hash64` un standarta bibliotēkas `Hasher` hēša caurlaides jaudas salīdzinājums pie dažādiem ievades baitu garumiem
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: `@ihash.Stream::fill` caurlaides jauda, nepārtraukti ģenerējot 1 MiB pseidogadījuma atslēgu plūsmu
+@README.md/nn/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Benchmarkpakke for ikkje-kryptografisk høg-hastigheits-hashing og nøkkelstraumsgenerering, som samanliknar gjennomstrøyminga til [ihash](https://github.com/anydb-run/api/tree/main/ihash) med `Hasher` i standardbiblioteket til MoonBit og referanseimplementasjonen i Rust.
+ApWoN7zEQ8LUiQJViX-Ssg # Korleis køyre
+mKg2DoYdbJEL2EiE4HT01Q Køyre release-benchmarken under Native eller Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Køyre Rust-kontrollgruppa og den tverrmålsbaserte heilsvurderinga av MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Førehandsvis eller generer SVG-diagram for samanlikning, og køyre ytelsesprofilering:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Vurderingspunkt
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: Samanlikning av gjennomstrøyminga til `@ihash.hash64` og `Hasher` i standardbiblioteket ved ulike inndataleikdar i byte
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: Gjennomstrøyminga når `@ihash.Stream::fill` kontinuerleg genererer 1 MiB med pseudotilfeldig nøkkelstraum
+@README.md/kk/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Криптографиялық емес жоғары жылдамдықтағы хэштеу мен кілт ағынын генерациялау бойынша салыстырмалы сынақ жиынтығы; [ihash](https://github.com/anydb-run/api/tree/main/ihash) өнімділігін MoonBit стандартты кітапханадағы `Hasher` және Rust анықтамалық іске асырылуымен салыстырады.
+ApWoN7zEQ8LUiQJViX-Ssg # Іске қосу тәсілі
+mKg2DoYdbJEL2EiE4HT01Q Native немесе Wasm-GC ортасында release режиміндегі салыстырмалы сынақты іске қосу:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust бақылау тобын және MoonBit-тің нысаналар аралық кешенді бағалауын іске қосу:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Салыстырмалы SVG диаграммасын алдын ала қарау немесе жасау, сондай-ақ өнімділікті талдауды іске қосу:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Бағалау бағыттары
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`：кіріс байттарының әртүрлі ұзындықтарында `@ihash.hash64` пен стандартты кітапханадағы `Hasher` хэш-қорытындыларының өнімділігін салыстыру
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`：`@ihash.Stream::fill` арқылы үздіксіз 1 MiB тұжырымды кездейсоқ кілт ағынын генерациялау өнімділігі
+@README.md/ku/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Kîtê standardê ji bo pîvandina hêza hêşkirina bilez a ne-krîptografîk û hilberîna herikîna mifteyan; berfirehiya xebatê ya [ihash](https://github.com/anydb-run/api/tree/main/ihash) bi `Hasher` a pirtûkxaneya standard a MoonBit û pêkanîna referansê ya Rust re berawird bike.
+ApWoN7zEQ8LUiQJViX-Ssg # Awayê xebitandinê
+mKg2DoYdbJEL2EiE4HT01Q Di bin Native an Wasm-GC de benchmarka release bixebitîne:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Koma kontrolê ya Rust û nirxandina berfireh a MoonBit a li ser armancên cuda bixebitîne:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Nexşeyên SVG yên berawirdkirinê pêşdîtin an çêbike, û profîlkirina performansê bixebitîne:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Pêvajoyên nirxandinê
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: Berawirdkirina berfirehiya xebatê ya xulasên `@ihash.hash64` û `Hasher` a pirtûkxaneya standard di dirêjahiyên cuda yên byteên têketinê de
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: Berfirehiya xebatê ya `@ihash.Stream::fill` di hilberîna berdewam a 1 MiB herikîna mifteyên sexte-rastîn de
+@README.md/eu/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Abiadura handiko hash ez-kriptografikoen eta giltza-fluxuen sortzeko oinarrizko multzoa, [ihash](https://github.com/anydb-run/api/tree/main/ihash) MoonBit-en liburutegi estandarreko `Hasher`-rekin eta Rust-en erreferentzia-inplementazioarekin alderatzen du zama-iragankortasuna.
+ApWoN7zEQ8LUiQJViX-Ssg # Exekuzio-modua
+mKg2DoYdbJEL2EiE4HT01Q Native-n edo Wasm-GC-n kaleratze-oinarrizkoak exekutatu:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust-en kontrol-taldea eta MoonBit-en helburu anitzeko ebaluazio integrala exekutatu:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Alderaketa-SVG grafikoa aurrebista edo sortu, eta errendimendu-profila exekutatu:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Ebaluazio-probak
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: sarrera-byte-luzera desberdinetan `@ihash.hash64`-ren eta liburutegi estandarreko `Hasher`-ren laburpenen zama-iragankortasun alderaketa
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: `@ihash.Stream::fill`-ek jarraian sortutako 1 MiB-ko giltza-fluxu pseudoausazkoaren zama-iragankortasuna
+@README.md/be/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Набор эталонных тэстаў для высокахуткаснага некрыптаграфічнага хэшавання і генерацыі ключавых патокаў, які параўноўвае прадукцыйнасць [ihash](https://github.com/anydb-run/api/tree/main/ihash) са стандартнай бібліятэкай MoonBit `Hasher` і эталоннай рэалізацыяй на Rust.
+ApWoN7zEQ8LUiQJViX-Ssg # Спосаб запуску
+mKg2DoYdbJEL2EiE4HT01Q Запусціце рэлізныя эталонныя тэсты ў Native або Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Запусціце кантрольную групу на Rust і комплексныя эталонныя тэсты MoonBit для розных кампіляцыйных мэт:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Прагляньте або згенеравайце параўнальныя SVG-дыяграмы і запусціце профіляванне прадукцыйнасці:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Раздзелы эталонных тэстаў
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: параўнанне прадукцыйнасці генерацыі дайджэстаў `@ihash.hash64` і стандартнай бібліятэкі `Hasher` пры рознай даўжыні ўваходных даных у байтах
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: прадукцыйнасць бесперапыннай генерацыі 1 MiB псеўдавыпадковага ключавога патока з дапамогай `@ihash.Stream::fill`
+@README.md/tg/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Маҷмӯи меъёриҳои хешакидии баландсуръати ғайрикриптографӣ ва тавлиди ҷараёни калид, самаранокии гузаронидани [ihash](https://github.com/anydb-run/api/tree/main/ihash)-ро бо `Hasher`-и китобхонаи стандартии MoonBit ва иҷрои намунавии Rust муқоиса мекунад.
+ApWoN7zEQ8LUiQJViX-Ssg # Тарзи иҷро
+mKg2DoYdbJEL2EiE4HT01Q Иҷрои меъёри release дар муҳити Native ё Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Иҷрои гурӯҳи назоратии Rust ва арзёбии ҳамаҷонибаи MoonBit дар байни ҳадафҳои гуногун:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Пешнамоиш ё тавлиди диаграммаи SVG-и муқоисавӣ ва иҷрои таҳлили иҷро:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Мавзӯъҳои санҷиш
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: муқоисаи самаранокии гузаронидани хешакидҳо байни `@ihash.hash64` ва `Hasher`-и китобхонаи стандартӣ дар дарозии байтҳои вуруди гуногун
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: самаранокии гузаронидани `@ihash.Stream::fill` ҳангоми тавлиди пайдарпаии 1 MiB ҷараёни калиди псевдотасодуфӣ
+@README.md/is/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Viðmiðunarsafn fyrir hraðan, ódularfræðilegan hlekkjareikning og myndun lyklareyðslu, sem ber saman umsetningu [ihash](https://github.com/anydb-run/api/tree/main/ihash) við `Hasher` í staðalbók MoonBit og viðmiðunarútfærslu í Rust.
+ApWoN7zEQ8LUiQJViX-Ssg # Keyrsluaðferð
+mKg2DoYdbJEL2EiE4HT01Q Keyra release-viðmiðunina í Native eða Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Keyra Rust-stýringshóp og heildsmat MoonBit yfir margs konar markkerfi:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Forskoða eða búa til samanburðar-SVG-gróf og keyra afköstagreiningu:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Mæliatriði
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: samanburður á umsetningu `@ihash.hash64` og `Hasher` úr staðalbókinni við ólíkar lengdir inntaksbahta
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: umsetning þegar `@ihash.Stream::fill` myndar samfellt 1 MiB af skynjanlegri lyklareyðslu
+@README.md/ky/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Криптографиялык эмес жогорку ылдамдыктагы хештөө жана ачкыч агымын түзүү эталондук топтому, [ihash](https://github.com/anydb-run/api/tree/main/ihash) менен MoonBit стандарттык китепканасындагы `Hasher` жана Rust шилтеме ишке ашырылышын өндүрүмдүүлүк жагынан салыштырат.
+ApWoN7zEQ8LUiQJViX-Ssg # Иштетүү ыкмасы
+mKg2DoYdbJEL2EiE4HT01Q Native же Wasm-GC режиминде release эталондук тестин иштетүү:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust салыштырмалуу тобун жана MoonBit'тин ар түрдүү платформалардагы комплекстүү баалоосун иштетүү:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Салыштыруучу SVG диаграммасын алдын ала көрүү же түзүү, ошондой эле өндүрүмдүүлүктү талдоо:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Баалоо көрсөткүчтөрү
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: киргизилген байттардын ар кандай узундугунда `@ihash.hash64` менен стандарттык китепканадагы `Hasher`дин хеш дайымдарын эсептөө ылдамдыгын салыштыруу
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: `@ihash.Stream::fill` аркылуу 1 MiB жасалма кокустук ачкыч агымын үзгүлтүксүз түзүүдөгү өндүрүмдүүлүк
+@README.md/et/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Mittenkrüptograafiline kiirhašimise ja võtmevoo genereerimise võrdluskatsete komplekt, mis võrdleb [ihash](https://github.com/anydb-run/api/tree/main/ihash) läbilaskevõimet MoonBiti standardraamatukogu `Hasher` ja Rusti referentsrakendusega.
+ApWoN7zEQ8LUiQJViX-Ssg # Käivitamine
+mKg2DoYdbJEL2EiE4HT01Q Käivitage väljalaskeversiooni võrdluskatseid Native või Wasm-GC platvormil:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Käivitage Rusti kontrollrühma ja MoonBiti sihtplatvormidevaheline üldine võrdluskatse:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Vaadake eelvaates või genereerige võrdlevad SVG-diagrammid ning käivitage jõudlusanalüüs:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Võrdluskatsete üksused
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: erineva sisendi pikkuse korral `@ihash.hash64` ja standardraamatukogu `Hasher` hašisummade läbilaskevõime võrdlus
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: `@ihash.Stream::fill` läbilaskevõime 1 MiB suuruse pseudojuhusliku võtmevoo pideva genereerimisel
+@README.md/kn/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA ಅಕ್ರಾಂಟೋಗ್ರಾಫಿಕ್ ಹೈ-ಸ್ಪೀಡ್ ಹ್ಯಾಶಿಂಗ್ ಮತ್ತು ಕೀ-ಸ್ಟ್ರೀಮ್ ಜನನದ ಮಾನದಂಡ ಸೆಟ್; [ihash](https://github.com/anydb-run/api/tree/main/ihash) ಅನ್ನು MoonBit ಮಾನಕ ಲೈಬ್ರರಿಯ `Hasher` ಮತ್ತು Rust ಉಲ್ಲೇಖ ಅನುಷ್ಠಾನದೊಂದಿಗೆ ಹೋಲಿಸಿ ಥ್ರೂಪುಟ್ ಅಳೆಯಿರಿ.
+ApWoN7zEQ8LUiQJViX-Ssg # ನಡೆಸುವ ವಿಧಾನ
+mKg2DoYdbJEL2EiE4HT01Q Native ಅಥವಾ Wasm-GC ಅಡಿಯಲ್ಲಿ release ಮಾನದಂಡವನ್ನು ನಡೆಸಿ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust ನಿಯಂತ್ರಣ ಗುಂಪು ಮತ್ತು MoonBit ಅಡ್ಡ-ಗುರಿ ಸಮಗ್ರ ಮೌಲ್ಯಮಾಪನವನ್ನು ನಡೆಸಿ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA ಹೋಲಿಕೆ SVG ಚಾರ್ಟ್‌ಗಳನ್ನು ಪೂರ್ವವೀಕ್ಷಿಸಿ ಅಥವಾ ರಚಿಸಿ, ಜೊತೆಗೆ ಕಾರ್ಯಕ್ಷಮತಾ ವಿಶ್ಲೇಷಣೆಯನ್ನು ನಡೆಸಿ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # ಮೌಲ್ಯಮಾಪನ ವಿಷಯಗಳು
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: ವಿಭಿನ್ನ ಇನ್‌ಪುಟ್ ಬೈಟ್ ಉದ್ದಗಳಲ್ಲಿ `@ihash.hash64` ಮತ್ತು ಮಾನಕ ಲೈಬ್ರರಿಯ `Hasher` ನ ಹ್ಯಾಶ್ ಥ್ರೂಪುಟ್ ಹೋಲಿಕೆ
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: `@ihash.Stream::fill` ನಿರಂತರವಾಗಿ 1 MiB ನಾಣ್ಯ-ಯಾದೃಚ್ಛಿಕ ಕೀ-ಸ್ಟ್ರೀಮ್ ಅನ್ನು ರಚಿಸುವ ಥ್ರೂಪುಟ್
+@README.md/mk/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Сет за споредбени тестови за високобрзинско некриптографско хеширање и генерирање клучен тек, споредувајќи ја проточноста на [ihash](https://github.com/anydb-run/api/tree/main/ihash) со `Hasher` од стандардната библиотека на MoonBit и со референтната имплементација во Rust.
+ApWoN7zEQ8LUiQJViX-Ssg # Начин на извршување
+mKg2DoYdbJEL2EiE4HT01Q Извршете го release тестот во Native или Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Извршете ја контролната група во Rust и сеопфатната меѓуцелна споредба на MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Прегледајте или генерирајте споредбени SVG-графици, како и извршете профил на перформансите:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Предмети на процена
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: споредба на проточноста на дигестот меѓу `@ihash.hash64` и стандардниот `Hasher` при различни должини на влезни бајти
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: проточност при непрекинато генерирање 1 MiB псевдослучаен клучен тек со `@ihash.Stream::fill`
+@README.md/eo/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Nekriptografia altrapideca haŝ- kaj ŝlosilfluogenera bencmarka kompleto, kiu komparas la traktokapablon de [ihash](https://github.com/anydb-run/api/tree/main/ihash) kun la `Hasher` de la norma biblioteko de MoonBit kaj la referenca implemento en Rust.
+ApWoN7zEQ8LUiQJViX-Ssg # Maniero de funkciigo
+mKg2DoYdbJEL2EiE4HT01Q Funkiigu la release-bencmarkon sub Native aŭ Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Funkiigu la Rustan kontrolgrupon kaj la intercelan ĝeneralan bencmarkadon de MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Antaŭrigardu aŭ generu komparajn SVG-diagramojn, kaj funkciigu rendimentan profilon:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Bencmarkaj elementoj
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`：Komparo de la resuma traktokapablo inter `@ihash.hash64` kaj la `Hasher` de la norma biblioteko por diversaj longoj de eniga bajtofluo
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`：La traktokapablo de `@ihash.Stream::fill` por senĉese generi 1 MiB da pseŭdohazarda ŝlosilfluo
+@README.md/mn/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Криптограф бус өндөр хурдны хэш болон түлхүүрийн урсгал үүсгэх үндсэн тестийн багц бөгөөд [ihash](https://github.com/anydb-run/api/tree/main/ihash)-ыг MoonBit стандарт сангийн `Hasher` болон Rust лавлагаа хэрэгжүүлэлттэй харьцуулж гүйцэтгэлийн хэмжээг тодорхойлно.
+ApWoN7zEQ8LUiQJViX-Ssg # Ажиллуулах арга
+mKg2DoYdbJEL2EiE4HT01Q Native эсвэл Wasm-GC орчинд release үндсэн тестийг ажиллуулах:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust харьцуулалтын бүлэг болон MoonBit олон зорилтын нэгдсэн үнэлгээг ажиллуулах:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Харьцуулалтын SVG диаграммыг урьдчилан харах эсвэл үүсгэх, мөн гүйцэтгэлийн шинжилгээг ажиллуулах:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Үнэлгээний төрлүүд
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: оролтын байтын өөр өөр уртад `@ihash.hash64` болон стандарт сангийн `Hasher`-ийн хураангуй гүйцэтгэлийн харьцуулалт
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: `@ihash.Stream::fill` ашиглан тасралтгүй 1 MiB санамсаргүй түлхүүрийн урсгал үүсгэх гүйцэтгэл
+@README.md/ka/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA არაკრიპტოგრაფიული მაღალსიჩქარიანი ჰეშისა და საკვანძო ნაკადის გენერირების საბაზისო შედარებითი პაკეტი, რომელიც [ihash](https://github.com/anydb-run/api/tree/main/ihash)-ს, MoonBit-ის სტანდარტული ბიბლიოთეკის `Hasher`-სა და Rust-ის საცნობარო განხორციელებას შორის გამტარუნარიანობას ადარებს.
+ApWoN7zEQ8LUiQJViX-Ssg # გაშვების წესი
+mKg2DoYdbJEL2EiE4HT01Q გაუშვით release-ის საბაზისო ტესტი Native-ის ან Wasm-GC-ის გარემოში:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA გაუშვით Rust-ის საკონტროლო ჯგუფი და MoonBit-ის ჯვარედინი მიზნების ყოვლისმომცველი შეფასება:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA ნახეთ წინასწარ ან შექმენით შედარებითი SVG გრაფიკი, აგრეთვე გაუშვით წარმადობის ანალიზი:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # შეფასების პარამეტრები
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: სხვადასხვა შესატანი ბაიტის სიგრძის პირობებში `@ihash.hash64`-ისა და სტანდარტული ბიბლიოთეკის `Hasher`-ის დიჯესტის გამტარუნარიანობის შედარება
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: `@ihash.Stream::fill`-ის მიერ უწყვეტად 1 MiB ფსევდოშემთხვევითი საკვანძო ნაკადის გენერირების გამტარუნარიანობა
+@README.md/sq/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Suitë benchmark-esh për hashe jo-kriptografike me shpejtësi të lartë dhe gjenerim rrjedhe çelësh, që krahason prodhimtarinë e [ihash](https://github.com/anydb-run/api/tree/main/ihash) me atë të `Hasher`-it të bibliotekës standarde të MoonBit dhe të implementimit referues të Rust.
+ApWoN7zEQ8LUiQJViX-Ssg # Mënyra e ekzekutimit
+mKg2DoYdbJEL2EiE4HT01Q Ekzekuto benchmark-un e release-it në Native ose Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Ekzekuto grupin kontrollues të Rust dhe vlerësimin e përgjithshëm të MoonBit përmes objektivave:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Pashiko ose gjenero grafikun krahasues SVG dhe ekzekuto analizën e performancës:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Projektet e vlerësimit
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: krahasimi i prodhimtarisë së përmbledhjeve midis `@ihash.hash64` dhe `Hasher`-it të bibliotekës standarde për gjatësi të ndryshme byte-esh të hyrjes
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: prodhimtaria e `@ihash.Stream::fill` gjatë gjenerimit të vazhdueshëm të 1 MiB rrjedhe çelësh pseudorastësorë
+@README.md/ne/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA गैर-क्रिप्टोग्राफिक उच्च-गति ह्यास र कुञ्जी प्रवाह उत्पादनको बेन्चमार्क सुट, [ihash](https://github.com/anydb-run/api/tree/main/ihash) लाई MoonBit मानक लाइब्रेरीको `Hasher` र Rust को सन्दर्भ कार्यान्वयनसँग थ्रुपुट तुलना गर्छ।
+ApWoN7zEQ8LUiQJViX-Ssg # सञ्चालन विधि
+mKg2DoYdbJEL2EiE4HT01Q Native वा Wasm-GC मा release बेन्चमार्क सञ्चालन गर्नुहोस्:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust नियन्त्रण समूह र MoonBit को क्रस-टार्गेट समग्र मूल्याङ्कन सञ्चालन गर्नुहोस्:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA तुलनात्मक SVG चार्टको पूर्वावलोकन वा उत्पादन गर्नुहोस्, र प्रदर्शन विश्लेषण सञ्चालन गर्नुहोस्:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # मूल्याङ्कन आइटम
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: विभिन्न इनपुट बाइट लम्बाइमा `@ihash.hash64` र मानक लाइब्रेरी `Hasher` को सारांश थ्रुपुटको तुलना
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: `@ihash.Stream::fill` द्वारा लगातार 1 MiB कृत्रिम-यादृच्छिक कुञ्जी प्रवाह उत्पादनको थ्रुपुट
+@README.md/or/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA ଅ-କ୍ରିପ୍ଟୋଗ୍ରାଫିକ୍ ଉଚ୍ଚ-ଗତି ହ୍ୟାଶ୍ ଓ କୀ-ଷ୍ଟ୍ରିମ୍ ଜେନେରେସନ୍ ବେଞ୍ଚମାର୍କ ସୁଟ୍; [ihash](https://github.com/anydb-run/api/tree/main/ihash) କୁ MoonBit ମାନକ ଲାଇବ୍ରେରିର `Hasher` ଏବଂ Rust ରେଫରେନ୍ସ କାର୍ଯ୍ୟାନ୍ୱୟନ ସହ ଥ୍ରୁପୁଟ୍ ଦୃଷ୍ଟିରୁ ତୁଳନା କରେ।
+ApWoN7zEQ8LUiQJViX-Ssg # ଚାଲାଇବା ପଦ୍ଧତି
+mKg2DoYdbJEL2EiE4HT01Q Native କିମ୍ବା Wasm-GC ଅଧୀନରେ release ବେଞ୍ଚମାର୍କ ଚାଲାନ୍ତୁ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust ନିୟନ୍ତ୍ରଣ ଗ୍ରୁପ୍ ଏବଂ MoonBit କ୍ରସ୍-ଟାର୍ଗେଟ୍ ସମନ୍ୱିତ ମୂଲ୍ୟାୟନ ଚାଲାନ୍ତୁ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA ତୁଳନାତ୍ମକ SVG ଚାର୍ଟ ପୂର୍ବଦର୍ଶନ କିମ୍ବା ଜେନେରେଟ୍ କରନ୍ତୁ, ଏବଂ ପରଫର୍ମାନ୍ସ ପ୍ରୋଫାଇଲିଂ ଚାଲାନ୍ତୁ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # ମୂଲ୍ୟାୟନ ପ୍ରକଳ୍ପ
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: ବିଭିନ୍ନ ଇନ୍‌ପୁଟ୍ ବାଇଟ୍ ଲମ୍ବରେ `@ihash.hash64` ଏବଂ ମାନକ ଲାଇବ୍ରେରିର `Hasher` ମଧ୍ୟରେ ଡାଇଜେଷ୍ଟ ଥ୍ରୁପୁଟ୍ ତୁଳନା
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: `@ihash.Stream::fill` ଦ୍ୱାରା ଲଗାତାର 1 MiB ସ୍ୟୁଡୋ-ର୍ୟାଣ୍ଡମ୍ କୀ-ଷ୍ଟ୍ରିମ୍ ଜେନେରେଟ୍ କରିବାର ଥ୍ରୁପୁଟ୍
+@README.md/as/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA অ-ক্ৰিপ্টোগ্ৰাফিক উচ্চ-গতি হেছিং আৰু কী-ষ্ট্ৰীম উৎপাদনৰ বেঞ্চমাৰ্ক সেট, যিয়ে [ihash](https://github.com/anydb-run/api/tree/main/ihash) MoonBit-ৰ মানক লাইব্ৰেৰী `Hasher` আৰু Rust-ৰ তুলনামূলক কাৰ্যান্বয়নৰ সৈতে তুলনা কৰি থ্ৰুপুট পৰীক্ষা কৰে।
+ApWoN7zEQ8LUiQJViX-Ssg # চলোৱাৰ পদ্ধতি
+mKg2DoYdbJEL2EiE4HT01Q Native বা Wasm-GC-ত release বেঞ্চমাৰ্ক চলাওক:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust-ৰ নিয়ন্ত্ৰণ গোট আৰু MoonBit-ৰ ক্ৰছ-টাৰ্গেট সমন্বিত মূল্যায়ন চলাওক:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA তুলনামূলক SVG চাৰ্ট পূৰ্বদৰ্শন বা সৃষ্টি কৰক, লগতে পাৰফৰ্মেন্স প্ৰ'ফাইলিং চলাওক:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # মূল্যায়নৰ বিষয়সমূহ
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: বিভিন্ন ইনপুট বাইট দৈৰ্ঘ্যত `@ihash.hash64` আৰু মানক লাইব্ৰেৰী `Hasher`-ৰ ডাইজেষ্ট থ্ৰুপুট তুলনা
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: `@ihash.Stream::fill`-এ একেৰাহে 1 MiB ছদ্ম-যাদৃচ্ছিক কী-ষ্ট্ৰীম উৎপাদন কৰাৰ থ্ৰুপুট
+@README.md/ckb/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA کۆمەڵەی بنەڕەتی هەڵسەنگاندنی خێرای هاشکردنی ناکریپتۆگرافیک و دروستکردنی ڕەوتی کلیلەکان، کە [ihash](https://github.com/anydb-run/api/tree/main/ihash) و `Hasher`ی کتێبخانەی ستانداردی MoonBit و جێبەجێکردنی سەرچاوەی Rust لە ڕووی بەرهەمهێنانەوە بەراورد دەکات.
+ApWoN7zEQ8LUiQJViX-Ssg # شێوازی کارپێکردن
+mKg2DoYdbJEL2EiE4HT01Q لە Native یان Wasm-GC، بنەڕەتی release کارپێ بکە:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA گرووپی بەراوردی Rust و هەڵسەنگاندنی گشتگیری نێوان-ئامانجەکانی MoonBit کارپێ بکە:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA پێشبینین یان دروستکردنی هێڵکاری SVGی بەراورد، هەروەها کارپێکردنی شیکاریی کارایی:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # بابەتەکانی هەڵسەنگاندن
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`：بەراوردی بەرهەمهێنانی هاشی `@ihash.hash64` و `Hasher`ی کتێبخانەی ستاندارد لە درێژاییە جیاوازەکانی بایتی هاتوودا
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`：بەرهەمهێنانی ڕەوتی 1 MiB کلیلە هەڕەمەکییە ساختەکان بە بەردەوامی بە `@ihash.Stream::fill`
+@README.md/lo/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA ຊຸດເຄື່ອງມືວັດແທກປະສິດທິພາບສຳລັບຟັງຊັນແຮຊໄວທີ່ບໍ່ແມ່ນການເຂົ້າລັບ ແລະ ການສ້າງກະແສກູນຈຳລອງ, ປຽບທຽບປະລິມານການປະມວນຜົນຂອງ [ihash](https://github.com/anydb-run/api/tree/main/ihash) ກັບ `Hasher` ໃນຫ້ອງປະກອບມາດຕະຖານຂອງ MoonBit ແລະ ຕົວຢ່າງການນຳສະເໜີຂອງ Rust.
+ApWoN7zEQ8LUiQJViX-Ssg # ວິທີການດຳເນີນການ
+mKg2DoYdbJEL2EiE4HT01Q ດຳເນີນການວັດແທກປະສິດທິພາບ release ໃນ Native ຫຼື Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA ດຳເນີນການປຽບທຽບກັບກຸ່ມຄວບຄຸມ Rust ແລະ ການປະເມີນລວມຂ້າມເປົ້າໝາຍຂອງ MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA ສະແດງຕົວຢ່າງ ຫຼື ສ້າງແຜນພາບ SVG ສຳລັບການປຽບທຽບ, ແລະ ດຳເນີນການວິເຄາະປະສິດທິພາບ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # ຫົວຂໍ້ການປະເມີນ
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: ປຽບທຽບປະລິມານການປະມວນຜົນຂອງຜົນສະຫຼຸບລະຫວ່າງ `@ihash.hash64` ແລະ `Hasher` ຈາກຫ້ອງປະກອບມາດຕະຖານ ເມື່ອໃຊ້ຂໍ້ມູນອິນພຸດທີ່ມີຄວາມຍາວເປັນໄບຕ໌ແຕກຕ່າງກັນ
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: ປະລິມານການປະມວນຜົນຂອງ `@ihash.Stream::fill` ໃນການສ້າງກະແສກູນຈຳລອງປອມແປງຕໍ່ເນື່ອງ 1 MiB
+@README.md/ml/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA ക്രിപ്റ്റോഗ്രാഫിക്-അല്ലാത്ത ഉയർന്ന വേഗതയിലുള്ള ഹാഷിംഗിനും കീ-സ്ട്രീം സൃഷ്ടിക്കലിനുമുള്ള ബെഞ്ച്മാർക്ക് സ്യൂട്ട്; [ihash](https://github.com/anydb-run/api/tree/main/ihash), MoonBit സ്റ്റാൻഡേർഡ് ലൈബ്രറിയുടെ `Hasher`, Rust റഫറൻസ് ഇംപ്ലിമെന്റേഷൻ എന്നിവയുടെ ത്രൂപുട്ട് താരതമ്യം ചെയ്യുന്നു.
+ApWoN7zEQ8LUiQJViX-Ssg # പ്രവർത്തിപ്പിക്കാനുള്ള രീതി
+mKg2DoYdbJEL2EiE4HT01Q Native അല്ലെങ്കിൽ Wasm-GC പരിസ്ഥിതിയിൽ release ബെഞ്ച്മാർക്ക് പ്രവർത്തിപ്പിക്കുക:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust നിയന്ത്രണ ഗ്രൂപ്പും MoonBit ക്രോസ്-ടാർഗറ്റ് സമഗ്ര മൂല്യനിർണയവും പ്രവർത്തിപ്പിക്കുക:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA താരതമ്യ SVG ചാർട്ടുകൾ പ്രിവ്യൂ ചെയ്യുകയോ സൃഷ്ടിക്കുകയോ ചെയ്യുക; പെർഫോർമൻസ് പ്രൊഫൈലിങ്ങും പ്രവർത്തിപ്പിക്കുക:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # മൂല്യനിർണയ ഘടകങ്ങൾ
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: വ്യത്യസ്ത ഇൻപുട്ട് ബൈറ്റ് ദൈർഘ്യങ്ങളിൽ `@ihash.hash64`-ന്റെയും സ്റ്റാൻഡേർഡ് ലൈബ്രറിയുടെ `Hasher`-ന്റെയും ഡൈജസ്റ്റ് ത്രൂപുട്ട് താരതമ്യം
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: `@ihash.Stream::fill` ഉപയോഗിച്ച് തുടർച്ചയായി 1 MiB സ്യൂഡോ-റാൻഡം കീ-സ്ട്രീം സൃഷ്ടിക്കുമ്പോഴുള്ള ത്രൂപുട്ട്
+@README.md/km/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA ឈុតវាស់វែងសម្រាប់ហាសល្បឿនលឿនមិនមែនជាក្រិបតូក្រាហ្វិក និងការបង្កើតលំហូរគន្លឹះ ដោយប្រៀបធៀបបរិមាណដំណើរការរបស់ [ihash](https://github.com/anydb-run/api/tree/main/ihash) ជាមួយ `Hasher` ក្នុងសៀវភៅស្តង់ដាររបស់ MoonBit និងការអនុវត្តយោងរបស់ Rust។
+ApWoN7zEQ8LUiQJViX-Ssg # វិធីដំណើរការ
+mKg2DoYdbJEL2EiE4HT01Q ដំណើរការវាស់វែងកំណែ release ក្រោម Native ឬ Wasm-GC៖
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA ដំណើរការក្រុមប្រៀបធៀប Rust និងការវាយតម្លៃសរុបឆ្លងគោលដៅរបស់ MoonBit៖
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA មើលជាមុន ឬបង្កើតគំនូរតាង SVG ប្រៀបធៀប ព្រមទាំងដំណើរការវិភាគប្រតិបត្តិកម្ម៖
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # ប្រធានបទវាស់វែង
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`៖ ការប្រៀបធៀបបរិមាណដំណើរការរបស់សារសង្ខេបរវាង `@ihash.hash64` និង `Hasher` ក្នុងសៀវភៅស្តង់ដារ នៅពេលប្រើប្រាស់ទិន្នន័យបៃត៍ដែលមានប្រវែងខុសៗគ្នា
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`៖ បរិមាណដំណើរការរបស់ `@ihash.Stream::fill` ក្នុងការបង្កើតលំហូរគន្លឹះក្លែងចៃដន្យចំនួន 1 MiB ជាបន្តបន្ទាប់
+@README.md/si/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA රහස්‍ය නොවන ඉක්මන් හැෂ් සහ යතුරු ප්‍රවාහ ජනන සඳහා පදනම් කට්ටලයක්; [ihash](https://github.com/anydb-run/api/tree/main/ihash) සහ MoonBit ප්‍රමිති පොතේ `Hasher` සහ Rust යොමු ක්‍රියාත්මකය අතර කාර්යසාධන සංසන්දනය කරයි.
+ApWoN7zEQ8LUiQJViX-Ssg # ක්‍රියාත්මක කිරීමේ ක්‍රමය
+mKg2DoYdbJEL2EiE4HT01Q Native හෝ Wasm-GC යටතේ release පදනම් පරීක්ෂණය ක්‍රියාත්මක කරන්න:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust පාලන කණ්ඩායම සහ MoonBit ප්‍රති-ඉලක්ක සමස්ත ඇගයීම ක්‍රියාත්මක කරන්න:
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA සංසන්දන SVG ප්‍රස්තාර පූර්වාපේක්ෂා කරන්න හෝ ජනනය කරන්න, සහ කාර්යසාධන විශ්ලේෂණය ක්‍රියාත්මක කරන්න:
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # ඇගයීම් ව්‍යාපෘති
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`: විවිධ ආදාන බයිට දිගවලදී `@ihash.hash64` සහ ප්‍රමිති පොතේ `Hasher` අතර සාරාංශ කාර්යසාධන සංසන්දනය
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`: `@ihash.Stream::fill` මඟින් අඛණ්ඩව 1 MiB ව්‍යාජ-අහඹු යතුරු ප්‍රවාහයක් ජනනය කිරීමේ කාර්යසාධනය
+@README.md/hy/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA Ոչ կրիպտոգրաֆիկ բարձրարագ փոխանակման և բանալիների հոսքի սինթեզի հենանիշային հավաքածու, որը համեմատում է [ihash](https://github.com/anydb-run/api/tree/main/ihash)-ի, MoonBit-ի ստանդարտ գրադարանի `Hasher`-ի և Rust-ի հղման իրականացման արտադրողականությունը։
+ApWoN7zEQ8LUiQJViX-Ssg # Գործարկման եղանակը
+mKg2DoYdbJEL2EiE4HT01Q Release հենանիշները գործարկել Native կամ Wasm-GC միջավայրում՝
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Գործարկել Rust-ի համեմատական խումբը և MoonBit-ի տարբեր թիրախների համակցված գնահատումը՝
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Կանխատեսել կամ ստեղծել համեմատական SVG գծապատկերներ, ինչպես նաև գործարկել կատարողականության վերլուծությունը՝
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Հենանիշային ցուցանիշները
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`՝ տարբեր մուտքային բայտերի երկարությունների դեպքում `@ihash.hash64`-ի և ստանդարտ գրադարանի `Hasher`-ի ամփոփագրերի արտադրողականության համեմատություն
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`՝ `@ihash.Stream::fill`-ով անընդհատ 1 MiB կեղծ պատահական բանալիների հոսք սինթեզելու արտադրողականություն
+@README.md/my/3147SX1KbBdsakb-GJuDxA
+YLmhHKP_VK-3dKR2T1XZ0g # ihash/bench
+SXLaHLWkRU_HofQpETToXA ကရစ်ပတိုဂရဖီ မဟုတ်သော မြန်နှုန်းမြင့် hash နှင့် key stream ထုတ်လုပ်မှု benchmark suite တစ်ခုဖြစ်ပြီး [ihash](https://github.com/anydb-run/api/tree/main/ihash) ၏ throughput ကို MoonBit standard library ၏ `Hasher` နှင့် Rust reference implementation တို့နှင့် နှိုင်းယှဉ်သည်။
+ApWoN7zEQ8LUiQJViX-Ssg # Run လုပ်နည်း
+mKg2DoYdbJEL2EiE4HT01Q Native သို့မဟုတ် Wasm-GC ပေါ်တွင် release benchmark ကို run ပါ：
+84MNbPqybBXcVFq6tDEmOA ```bash
+Nf5Z2zjNGCa22_msThDXyw moon run --release --target native ihash/bench
+1F2lXWpv1OZ6BX8JANytaQ moon run --release --target wasm-gc ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+8iQJHfT3qUFjSsjCqoS6XA Rust နှိုင်းယှဉ်အုပ်စုနှင့် MoonBit cross-target comprehensive benchmark ကို run ပါ：
+84MNbPqybBXcVFq6tDEmOA ```bash
+LmsNQdHcUfn_nCTT3LRz8w bun ./ihash/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA နှိုင်းယှဉ်ချက် SVG ဇယားများကို preview ကြည့်ရှုခြင်း သို့မဟုတ် generate လုပ်ခြင်းနှင့် performance profiling ကို run ပါ：
+84MNbPqybBXcVFq6tDEmOA ```bash
+yGcxKXRueEMHCdm5cxTvrQ bun ./ihash/bench/script/render.js --preview /tmp/svg_preview
+cbB2ws0KXKfULa1IQ7hsxw ./tool/prof.js ihash/bench
+A9FQcr4ML_z6DAgeSRduKQ ./tool/wat.js ihash/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Benchmark အချက်များ
+H2APC6NYDE69NcuoRhAzjQ `hash_16b` / `hash_64b` / `hash_256b` / `hash_1k` / `hash_16k` / `hash_1m`：မတူညီသော input byte အလျားများအောက်တွင် `@ihash.hash64` နှင့် standard library `Hasher` တို့၏ digest throughput နှိုင်းယှဉ်ချက်
+tRntM-h5rkea8MZ4kuWU2g `stream_1m`：`@ihash.Stream::fill` ဖြင့် 1 MiB pseudo-random key stream ကို ဆက်တိုက်ထုတ်လုပ်ခြင်း၏ throughput

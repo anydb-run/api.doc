@@ -1,0 +1,1162 @@
+$KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w HTTP/1.1 环回 TCP 服务器吞吐对比基准，在同一本机环回并发压测下对比自研 [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) 与官方 `moonbitlang/core/async/http` 服务端性能。
+dgCq76mBkqSXZbnP6NAJyw 内存级微基准见 [http/bench](https://github.com/anydb-run/api/tree/main/http/bench)。
+ApWoN7zEQ8LUiQJViX-Ssg # 运行方式
+i2wQRwNYMzbxeY9vo1ANkg 本基准仅支持 Native 目标，可直接运行或通过汇总脚本输出吞吐对比：
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # 评测项目
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`：单条持久连接连续请求 `GET /health`
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`：多路并发持久连接请求 `GET /health`
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`：多路并发持久连接发送 128 字节载荷的 `PUT /echo` 回显请求
+@README.md/en/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w HTTP/1.1 loopback TCP server throughput benchmark comparing the server performance of the custom [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) implementation with the official `moonbitlang/core/async/http` implementation under concurrent load testing on the same machine's loopback interface.
+dgCq76mBkqSXZbnP6NAJyw For memory-level microbenchmarks, see [http/bench](https://github.com/anydb-run/api/tree/main/http/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # How to Run
+i2wQRwNYMzbxeY9vo1ANkg This benchmark supports only the Native target. You can run it directly or use the summary script to output the throughput comparison:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Benchmark Cases
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: Consecutive `GET /health` requests over a single persistent connection
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: `GET /health` requests over multiple concurrent persistent connections
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: `PUT /echo` requests with 128-byte payloads sent over multiple concurrent persistent connections
+@README.md/gl/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w Benchmark comparativo do caudal dun servidor TCP de bucle HTTP/1.1, que compara o rendemento do lado do servidor de [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) (desenvolvemento interno) co do `moonbitlang/core/async/http` oficial nunha proba de presión concurrente no bucle local do mesmo equipo.
+dgCq76mBkqSXZbnP6NAJyw Para as microprobas a nivel de memoria, ver [http/bench](https://github.com/anydb-run/api/tree/main/http/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Modo de execución
+i2wQRwNYMzbxeY9vo1ANkg Este benchmark so admite o obxectivo Native e pódese executar directamente ou a través dun guión de resumo para obter o comparativo de caudal:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Probas de avaliación
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: solicitudes continuas de `GET /health` nunha única conexión persistente
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: solicitudes de `GET /health` en múltiples conexións persistentes concurrentes
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: solicitudes de eco `PUT /echo` cunha carga de 128 bytes en múltiples conexións persistentes concurrentes
+@README.md/pt/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w Benchmark de comparação de throughput do servidor TCP de loopback HTTP/1.1: sob o mesmo teste de estresse concorrente no loopback local, compara o desempenho do servidor desenvolvido internamente [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) com o oficial `moonbitlang/core/async/http`.
+dgCq76mBkqSXZbnP6NAJyw Para microbenchmarks em nível de memória, consulte [http/bench](https://github.com/anydb-run/api/tree/main/http/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Como executar
+i2wQRwNYMzbxeY9vo1ANkg Este benchmark suporta apenas o alvo Native e pode ser executado diretamente ou gerar a comparação de throughput por meio de um script de agregação:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Itens avaliados
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: solicitações contínuas de `GET /health` por meio de uma única conexão persistente
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: solicitações de `GET /health` por meio de múltiplas conexões persistentes concorrentes
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: solicitações de eco `PUT /echo` com payload de 128 bytes por meio de múltiplas conexões persistentes concorrentes
+@README.md/nl/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w Vergelijkende doorvoerbenchmark voor HTTP/1.1 TCP-servers op de loopback: onder identieke lokale concurrente belastingstoetsen wordt de zelfontwikkelde [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) vergeleken met de officiële `moonbitlang/core/async/http`-server op het gebied van doorvoerprestaties.
+dgCq76mBkqSXZbnP6NAJyw Voor geheugenniveau microbenchmarks, zie [http/bench](https://github.com/anydb-run/api/tree/main/http/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Uitvoeringswijze
+i2wQRwNYMzbxeY9vo1ANkg Deze benchmark ondersteunt uitsluitend het Native-doel en kan rechtstreeks worden uitgevoerd of via een samenvattingscript de doorvergelijking weergeven:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Testprojecten
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: aaneengesloten `GET /health`-verzoeken via één persistente verbinding
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: `GET /health`-verzoeken via meerdere gelijktijdige persistente verbindingen
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: `PUT /echo`-echoverzoeken met een payload van 128 bytes via meerdere gelijktijdige persistente verbindingen
+@README.md/mk/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w Базно споредување на протокот на HTTP/1.1 loopback TCP сервер: при иста локална loopback конкурентна оптоварувачка тест, се споредуваат перформансите на сопствениот [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) и официјалниот `moonbitlang/core/async/http` сервер.
+dgCq76mBkqSXZbnP6NAJyw Микро-базни тестови на ниво на меморија се наоѓаат во [http/bench](https://github.com/anydb-run/api/tree/main/http/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Начин на извршување
+i2wQRwNYMzbxeY9vo1ANkg Овој базен тест поддржува само Native цел и може да се изврши директно или преку скрипта за обединување за да се прикаже споредбата на протокот:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Предмети на оценување
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: непрекинати барања `GET /health` преку една трајна врска
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: барања `GET /health` преку повеќе паралелни трајни врски
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: испраќање `PUT /echo` барања за одраз со корисен товар од 128 бајти преку повеќе паралелни трајни врски
+@README.md/ky/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w HTTP/1.1 локалдык TCP серверинин өткөрүмдүүлүгүн салыштыруу эталону: бирдей жергиликтүү локалдык байланыштагы параллелдүү жүктөө тестинде өзүбүздүн [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) менен расмий `moonbitlang/core/async/http` серверлеринин өндүрүмдүүлүгүн салыштырат.
+dgCq76mBkqSXZbnP6NAJyw Эстутум деңгээлиндеги микро-эталонду [http/bench](https://github.com/anydb-run/api/tree/main/http/bench) бөлүмүндөн караңыз.
+ApWoN7zEQ8LUiQJViX-Ssg # Иштетүү ыкмасы
+i2wQRwNYMzbxeY9vo1ANkg Бул эталон Native максатын гана колдойт; аны түздөн-түз иштетүүгө же жыйынтыктоочу скрипт аркылуу өткөрүмдүүлүктүн салыштырмасын чыгарууга болот:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Сыноо долбоорлору
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: бир туруктуу байланыш аркылуу `GET /health` суроолорун удаалаш жөнөтүү
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: бир нече параллелдүү туруктуу байланыш аркылуу `GET /health` суроолорун жөнөтүү
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: бир нече параллелдүү туруктуу байланыш аркылуу 128 байт жүгү бар `PUT /echo` кайтаруу суроолорун жөнөтүү
+@README.md/zh-TW/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w HTTP/1.1 迴圈 TCP 伺服器吞吐量對比基準，在同一本機迴圈並發壓力測試下，對比自研 [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) 與官方 `moonbitlang/core/async/http` 伺服端的效能。
+dgCq76mBkqSXZbnP6NAJyw 記憶體層級微基準請見 [http/bench](https://github.com/anydb-run/api/tree/main/http/bench)。
+ApWoN7zEQ8LUiQJViX-Ssg # 執行方式
+i2wQRwNYMzbxeY9vo1ANkg 本基準僅支援 Native 目標，可直接執行或透過彙總腳本輸出吞吐量對比：
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # 評測項目
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`：單一持續連線連續請求 `GET /health`
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`：多路並發持續連線請求 `GET /health`
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`：多路並發持續連線傳送 128 位元組負載的 `PUT /echo` 回顯請求
+@README.md/fa/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w معیار مقایسهٔ عملکرد سرور TCP حلقه‌بستهٔ HTTP/1.1؛ در شرایط تست فشار هم‌زمان محلی، عملکرد سرور اختصاصی [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) را با سرور رسمی `moonbitlang/core/async/http` مقایسه می‌کند.
+dgCq76mBkqSXZbnP6NAJyw برای معیارهای میکرو سطح حافظه، به [http/bench](https://github.com/anydb-run/api/tree/main/http/bench) مراجعه کنید.
+ApWoN7zEQ8LUiQJViX-Ssg # نحوهٔ اجرا
+i2wQRwNYMzbxeY9vo1ANkg این معیار تنها هدف Native را پشتیبانی می‌کند؛ می‌توان آن را مستقیماً اجرا کرد یا از طریق اسکریپت جمع‌بندی، خروجی مقایسهٔ عملکرد را دریافت کرد:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # موارد ارزیابی
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: درخواست‌های متوالی `GET /health` از طریق یک اتصال پایدار
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: درخواست‌های `GET /health` از طریق چندین اتصال پایدار و هم‌زمان
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: درخواست‌های اکو `PUT /echo` با بار مفید 128 بایتی از طریق چندین اتصال پایدار و هم‌زمان
+@README.md/km/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w តាងប្រៀបធៀបប្រសិទ្ធភាពបញ្ជូនទិន្នន័យម៉ាស៊ីនមេ TCP loopback របស់ HTTP/1.1 ដោយប្រៀបធៀប [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) ដែលអភិវឌ្ឍដោយខ្លួនឯង ជាមួយ `moonbitlang/core/async/http` ផ្លូវការ ក្រោមការតេស្តសម្ពាធចម្របចម្រះលើ loopback ក្នុងម៉ាស៊ីនដដែល។
+dgCq76mBkqSXZbnP6NAJyw តាងប្រៀបធៀបកម្រិតអង្គចងចាំ សូមមើល [http/bench](https://github.com/anydb-run/api/tree/main/http/bench)។
+ApWoN7zEQ8LUiQJViX-Ssg # របៀបដំណើរការ
+i2wQRwNYMzbxeY9vo1ANkg តាងប្រៀបធៀបនេះគាំទ្រតែគោលដៅ Native ប៉ុណ្ណោះ អាចដំណើរការដោយផ្ទាល់ ឬប្រើស្គ្រីបសរុប ដើម្បីបង្ហាញលទ្ធផលប្រៀបធៀបប្រសិទ្ធភាពបញ្ជូនទិន្នន័យ៖
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # មុខវិធីវាយតម្លៃ
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`៖ សុំ `GET /health` ជាបន្តបន្ទាប់តាមរយៈការតភ្ជាប់រក្សាទុកមួយ
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`៖ សុំ `GET /health` តាមរយៈការតភ្ជាប់រក្សាទុកច្រើន ដំណើរការទាំងស្របគ្នា
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`៖ បញ្ជូនសុំ `PUT /echo` ដែលមានបន្ទុកទិន្នន័យ 128 បាយត តាមរយៈការតភ្ជាប់រក្សាទុកច្រើន ដំណើរការទាំងស្របគ្នា
+@README.md/gd/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w Bun-tomhas coimeas toraidh frithealaichean TCP cearcallach HTTP/1.1 – fo dheuchainn bhrùthaidh cho-shìnte air an t-seirbheis chearcallach aig an inneal aig an taigh, tha e a' dèanamh coimeas eadar an [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) a chaidh a leasachadh sa dhachaigh agus an seirbheis oifigeil `moonbitlang/core/async/http`
+dgCq76mBkqSXZbnP6NAJyw Faic [http/bench](https://github.com/anydb-run/api/tree/main/http/bench) airson bun-tomhasan beaga aig ìre na cuimhne。
+ApWoN7zEQ8LUiQJViX-Ssg # Dòigh obrachaidh
+i2wQRwNYMzbxeY9vo1ANkg Chan eil am bun-tomhas seo a' cur taic ris ach do chin-uidhe Native; faodar a ruith gu dìreach no tro sgriobt cruinneachaidh gus coimeas toraidh a thoirt a-mach：
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Pròiseactan an deuchainn
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`：iarrtasan leantainneach `GET /health` tro aon cheangal maireannach
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`：iarrtasan `GET /health` tro iomadh ceangal maireannach a' ruith aig an aon àm
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`：iarrtasan `PUT /echo` ath-fhulang le luchd 128 bait tro iomadh ceangal maireannach a' ruith aig an aon àm
+@README.md/vi/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w Thang đo so sánh thông lượng máy chủ TCP loopback HTTP/1.1, thực hiện kiểm tra tải đồng thời trên chính máy cục bộ để so sánh hiệu năng phía máy chủ giữa thư viện tự phát triển [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) và thư viện chính thức `moonbitlang/core/async/http`.
+dgCq76mBkqSXZbnP6NAJyw Micro-benchmark cấp bộ nhớ xem tại [http/bench](https://github.com/anydb-run/api/tree/main/http/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Cách chạy
+i2wQRwNYMzbxeY9vo1ANkg Thang đo này chỉ hỗ trợ mục tiêu Native, có thể chạy trực tiếp hoặc thông qua tập lệnh tổng hợp để xuất kết quả so sánh thông lượng:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Các hạng mục đánh giá
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: Yêu cầu liên tục `GET /health` qua một kết nối duy trì
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: Yêu cầu `GET /health` qua nhiều kết nối duy trì đồng thời
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: Yêu cầu echo `PUT /echo` với tải 128 byte qua nhiều kết nối duy trì đồng thời
+@README.md/th/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w เกณฑ์เปรียบเทียบปริมาณงานของเซิร์ฟเวอร์ TCP แบบ loopback สำหรับ HTTP/1.1 ซึ่งเปรียบเทียบประสิทธิภาพของเซิร์ฟเวอร์ที่พัฒนาขึ้นเอง [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) กับ `moonbitlang/core/async/http` ของทางการ ภายใต้การทดสอบแรงกดดันแบบ concurrent ผ่าน loopback บนเครื่องเดียวกัน
+dgCq76mBkqSXZbnP6NAJyw ดูเกณฑ์เปรียบเทียบระดับหน่วยความจำได้ที่ [http/bench](https://github.com/anydb-run/api/tree/main/http/bench)
+ApWoN7zEQ8LUiQJViX-Ssg # วิธีการรัน
+i2wQRwNYMzbxeY9vo1ANkg เกณฑ์เปรียบเทียบนี้รองรับเฉพาะเป้าหมาย Native เท่านั้น สามารถรันได้โดยตรงหรือใช้สคริปต์สรุปผลเพื่อแสดงการเปรียบเทียบปริมาณงาน:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # รายการที่ประเมิน
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: การส่งคำขอ `GET /health` ต่อเนื่องผ่านการเชื่อมต่อแบบคงอยู่เพียงหนึ่งเดียว
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: การส่งคำขอ `GET /health` ผ่านการเชื่อมต่อแบบคงอยู่หลายช่องทางพร้อมกัน
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: การส่งคำขอ echo `PUT /echo` ที่มี payload ขนาด 128 ไบต์ ผ่านการเชื่อมต่อแบบคงอยู่หลายช่องทางพร้อมกัน
+@README.md/ur/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w HTTP/1.1 لوپ بیک TCP سرور کے تھروپٹ کا تقابلی بینچ مارک، ایک ہی مقامی لوپ بیک پر متوازی دباؤ کے ٹیسٹ میں خود تیار کردہ [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) اور سرکاری `moonbitlang/core/async/http` سرور کی کارکردگی کا موازنہ۔
+dgCq76mBkqSXZbnP6NAJyw میموری لیول کے مائیکرو بینچ مارک کے لیے [http/bench](https://github.com/anydb-run/api/tree/main/http/bench) دیکھیں۔
+ApWoN7zEQ8LUiQJViX-Ssg # چلانے کا طریقہ
+i2wQRwNYMzbxeY9vo1ANkg یہ بینچ مارک صرف Native ٹارگٹ سپورٹ کرتا ہے؛ براہِ راست چلا کر یا مجموعی اسکریپٹ کے ذریعے تھروپٹ کا تقابلی نتیجہ اخذ کیا جا سکتا ہے:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # جائزے کے پروجیکٹس
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: ایک مستقل کنکشن پر مسلسل `GET /health` درخواستیں
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: متعدد متوازی مستقل کنکشنز پر `GET /health` درخواستیں
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: متعدد متوازی مستقل کنکشنز پر 128 بائٹس لوڈ کے ساتھ `PUT /echo` ایکو درخواستیں
+@README.md/ca/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w Comparativa de rendiment del servidor TCP de bucle local HTTP/1.1: sota càrrega concurrent al mateix host, es compara el rendiment del servidor desenvolupat internament [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) amb el `moonbitlang/core/async/http` oficial.
+dgCq76mBkqSXZbnP6NAJyw Per a microproves de rendiment a nivell de memòria, vegeu [http/bench](https://github.com/anydb-run/api/tree/main/http/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Com executar-lo
+i2wQRwNYMzbxeY9vo1ANkg Aquesta prova només admet l'objectiu Native; es pot executar directament o generar una comparativa de rendiment mitjançant l'script d'agregació:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Proves incloses
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: sol·licituds `GET /health` contínues a través d'una única connexió persistent
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: sol·licituds `GET /health` mitjançant múltiples connexions persistents concurrents
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: sol·licituds d'eco `PUT /echo` amb una càrrega útil de 128 bytes, enviades a través de múltiples connexions persistents concurrents
+@README.md/my/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w HTTP/1.1 လိုက်ပ် TCP ဆာဗာ ဒတ်တာပို့ဆောင်နှုန်း နှိုင်းယှဉ်စစ်တမ်း။ တစ်ကိုယ်တည်း လိုက်ပ်ကွန်ရက်ပေါ်တွင် တစ်ပြိုင်နက် ဖိအားစမ်းသပ်မှုအောက်တွင် ကိုယ်ပိုင်ဖန်တီးထားသော [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) နှင့် တရားဝင် `moonbitlang/core/async/http` ဆာဗာတို့၏ စွမ်းဆောင်ရည်ကို နှိုင်းယှဉ်သည်။
+dgCq76mBkqSXZbnP6NAJyw မော်မိုရီအဆင့် မိုက်ခရိုစစ်တမ်းကို [http/bench](https://github.com/anydb-run/api/tree/main/http/bench) တွင် ကြည့်ပါ။
+ApWoN7zEQ8LUiQJViX-Ssg # လည်ပတ်နည်း
+i2wQRwNYMzbxeY9vo1ANkg ဤစစ်တမ်းသည် Native ပစ်မှတ်ကိုသာ ထောက်ပံ့ပြီး တိုက်ရိုက်လည်ပတ်နိုင်သကဲ့သို့ စုစည်းရေးစက်ပြုလုပ်ချက်မှတစ်ဆင့်လည်း ဒတ်တာပို့ဆောင်နှုန်း နှိုင်းယှဉ်ရလဒ်များကို ထုတ်ပေးနိုင်သည်။
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # စမ်းသပ်မှုပရောဂျက်များ
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`：တစ်ခုတည်းသော အမြဲတမ်းချိတ်ဆက်မှုမှ `GET /health` ကို ဆက်တိုက်တောင်းဆိုခြင်း
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`：တစ်ပြိုင်နက် အမြဲတမ်းချိတ်ဆက်မှုများဖြင့် `GET /health` ကို တောင်းဆိုခြင်း
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`：တစ်ပြိုင်နက် အမြဲတမ်းချိတ်ဆက်မှုများဖြင့် ဘိုင်တ် 128 ပါသော `PUT /echo` ပြန်လည်ပြသတောင်းဆိုမှုကို ပို့ဆောင်ခြင်း
+@README.md/mr/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w HTTP/1.1 लूपबॅक TCP सर्व्हर थ्रूपुट तुलना बेंचमार्क; समान स्थानिक लूपबॅक समवर्ती दबाव-परीक्षेमध्ये स्वतः विकसित [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) आणि अधिकृत `moonbitlang/core/async/http` सर्व्हर कार्यक्षमतेची तुलना.
+dgCq76mBkqSXZbnP6NAJyw मेमरी-स्तरीय मायक्रो-बेंचमार्कसाठी [http/bench](https://github.com/anydb-run/api/tree/main/http/bench) पाहा.
+ApWoN7zEQ8LUiQJViX-Ssg # चालवण्याची पद्धत
+i2wQRwNYMzbxeY9vo1ANkg हा बेंचमार्क फक्त Native टार्गेटसमर्थित आहे; तो थेट चालवता येतो किंवा सारांश स्क्रिप्टद्वारे थ्रूपुट तुलना आउटपुट मिळवता येते:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # मूल्यमापन घटक
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: एका स्थायी कनेक्शनद्वारे सलग `GET /health` विनंत्या
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: अनेक समवर्ती स्थायी कनेक्शनद्वारे `GET /health` विनंत्या
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: अनेक समवर्ती स्थायी कनेक्शनद्वारे 128 बाइट्स पेलोड असलेल्या `PUT /echo` इको विनंत्या पाठवणे
+@README.md/ru/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w Сравнительный бенчмарк пропускной способности TCP-сервера HTTP/1.1 по петлевому подключению: при одновременном стресс-тестировании на локальной петлевой сети сравнивается производительность собственного сервера [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) и официального `moonbitlang/core/async/http`.
+dgCq76mBkqSXZbnP6NAJyw Микробенчмарки на уровне памяти — см. [http/bench](https://github.com/anydb-run/api/tree/main/http/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Способ запуска
+i2wQRwNYMzbxeY9vo1ANkg Данный бенчмарк поддерживает только целевую платформу Native. Его можно запустить напрямую или с помощью сводного скрипта для вывода сравнения пропускной способности:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Тестовые сценарии
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: непрерывные запросы `GET /health` по одному длительному соединению
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: запросы `GET /health` по нескольким одновременным длительным соединениям
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: эхо-запросы `PUT /echo` с полезной нагрузкой 128 байт по нескольким одновременным длительным соединениям
+@README.md/it/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w Benchmark di confronto del throughput del server TCP loopback HTTP/1.1: confronto delle prestazioni del server sviluppato internamente [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) rispetto a quello ufficiale `moonbitlang/core/async/http`, sotto carico concorrente su loopback locale.
+dgCq76mBkqSXZbnP6NAJyw Per i microbenchmark a livello di memoria, consultare [http/bench](https://github.com/anydb-run/api/tree/main/http/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Modalità di esecuzione
+i2wQRwNYMzbxeY9vo1ANkg Questo benchmark supporta esclusivamente il target Native; può essere eseguito direttamente oppure tramite uno script di aggregazione per il confronto del throughput:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Progetti valutati
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: richieste continue `GET /health` su una singola connessione persistente
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: richieste `GET /health` su più connessioni persistenti concorrenti
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: richieste di eco `PUT /echo` con payload di 128 byte su più connessioni persistenti concorrenti
+@README.md/es/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w Comparativa de rendimiento de un servidor TCP de bucle local HTTP/1.1: bajo pruebas de estrés concurrentes en el mismo bucle local, se comparan los rendimientos del servidor desarrollado internamente [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) y del servidor oficial `moonbitlang/core/async/http`.
+dgCq76mBkqSXZbnP6NAJyw Para micropruebas de referencia a nivel de memoria, consulte [http/bench](https://github.com/anydb-run/api/tree/main/http/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Modo de ejecución
+i2wQRwNYMzbxeY9vo1ANkg Esta prueba de referencia solo es compatible con el objetivo Native. Puede ejecutarse directamente o generar una comparativa de rendimiento mediante el script de agregación:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Casos evaluados
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: solicitudes continuas de `GET /health` a través de una única conexión persistente
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: solicitudes de `GET /health` a través de múltiples conexiones persistentes concurrentes
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: solicitudes de eco `PUT /echo` con una carga útil de 128 bytes a través de múltiples conexiones persistentes concurrentes
+@README.md/ja/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w HTTP/1.1 ループバック TCP サーバーのスループット比較ベンチマーク。同一ローカルループバック環境での並行ロードテストにおいて、自社開発の [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) と公式 `moonbitlang/core/async/http` のサーバー側パフォーマンスを比較します。
+dgCq76mBkqSXZbnP6NAJyw メモリレベルのマイクロベンチマークについては [http/bench](https://github.com/anydb-run/api/tree/main/http/bench) を参照してください。
+ApWoN7zEQ8LUiQJViX-Ssg # 実行方法
+i2wQRwNYMzbxeY9vo1ANkg このベンチマークは Native ターゲットのみをサポートしており、直接実行するか、集計スクリプトを通じてスループットの比較結果を出力できます：
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # 評価項目
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`：単一の永続接続で `GET /health` リクエストを連続送信
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`：複数並列永続接続で `GET /health` リクエストを送信
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`：複数並列永続接続で 128 バイトのペイロードを含む `PUT /echo` エコーリクエストを送信
+@README.md/de/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w HTTP/1.1-Durchsatzvergleich für TCP-Loopback-Server: Unter identischer lokaler Loopback-Konkurrenz wird die Serverleistung des selbst entwickelten [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) mit dem offiziellen `moonbitlang/core/async/http`-Server verglichen.
+dgCq76mBkqSXZbnP6NAJyw Mikrobenchmarks auf Speicherebene siehe [http/bench](https://github.com/anydb-run/api/tree/main/http/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Ausführung
+i2wQRwNYMzbxeY9vo1ANkg Dieser Benchmark unterstützt nur das Native-Ziel und kann direkt ausgeführt oder über ein Zusammenfassungsskript zur Ausgabe des Durchsatzvergleichs genutzt werden:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Testfälle
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: Kontinuierliche `GET /health`-Anfragen über eine einzelne persistente Verbindung
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: Gleichzeitige `GET /health`-Anfragen über mehrere persistente Verbindungen
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: Gleichzeitige `PUT /echo`-Echo-Anfragen mit 128-Byte-Nutzlast über mehrere persistente Verbindungen
+@README.md/id/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w Perbandingan tolok ukur throughput server TCP loopback HTTP/1.1, membandingkan kinerja server buatan sendiri [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) dengan server `moonbitlang/core/async/http` resmi di bawah pengujian tekanan konkuren loopback lokal yang sama.
+dgCq76mBkqSXZbnP6NAJyw Microlenchmark tingkat memori dapat dilihat di [http/bench](https://github.com/anydb-run/api/tree/main/http/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Cara Menjalankan
+i2wQRwNYMzbxeY9vo1ANkg Tolok ukur ini hanya mendukung target Native, dapat dijalankan langsung atau melalui skrip agregasi untuk menampilkan perbandingan throughput:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Item Pengujian
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: Permintaan `GET /health` berkelanjutan melalui satu koneksi persisten
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: Permintaan `GET /health` melalui beberapa koneksi persisten secara konkuren
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: Permintaan echo `PUT /echo` dengan payload 128 byte melalui beberapa koneksi persisten secara konkuren
+@README.md/ko/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w HTTP/1.1 루프백 TCP 서버 처리량 비교 벤치마크. 동일한 로컬 루프백 동시 부하 테스트 환경에서 자체 개발한 [http/h1](https://github.com/anydb-run/api/tree/main/http/h1)과 공식 `moonbitlang/core/async/http` 서버의 성능을 비교합니다.
+dgCq76mBkqSXZbnP6NAJyw 메모리 수준 마이크로 벤치마크는 [http/bench](https://github.com/anydb-run/api/tree/main/http/bench)를 참조하세요.
+ApWoN7zEQ8LUiQJViX-Ssg # 실행 방법
+i2wQRwNYMzbxeY9vo1ANkg 이 벤치마크는 Native 타겟만 지원하며, 직접 실행하거나 통합 스크립트를 통해 처리량 비교 결과를 출력할 수 있습니다:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # 평가 항목
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: 단일 지속 연결로 `GET /health`를 연속 요청
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: 다중 동시 지속 연결로 `GET /health` 요청
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: 다중 동시 지속 연결로 128바이트 페이로드를 전송하는 `PUT /echo` 에코 요청
+@README.md/ar/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w معيار مرجعي لمقارنة إنتاجية خادم TCP عبر HTTP/1.1 على الشبكة المحلية (Loopback)، حيث يقارن أداء الخادم المطوَّر داخليًا [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) مع الخادم الرسمي `moonbitlang/core/async/http` تحت اختبار ضغط متزامن على نفس حلقة الـ Loopback المحلية.
+dgCq76mBkqSXZbnP6NAJyw للمعايير الدقيقة على مستوى الذاكرة، راجع [http/bench](https://github.com/anydb-run/api/tree/main/http/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # طريقة التشغيل
+i2wQRwNYMzbxeY9vo1ANkg يدعم هذا المعيار هدف Native فقط، ويمكن تشغيله مباشرةً أو عبر سكربت التجميع لطباعة مقارنة الإنتاجية:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # بنود التقييم
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: طلبات متتالية لـ `GET /health` عبر اتصال دائم واحد
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: طلبات `GET /health` عبر اتصالات دائمة متعددة ومتزامنة
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: طلبات صدى `PUT /echo` بحمولة 128 بايت عبر اتصالات دائمة متعددة ومتزامنة
+@README.md/lv/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w HTTP/1.1 lokālās cilpas TCP servera caurlaides spējas salīdzinājuma standarta tests: vienādos lokālās cilpas vienlaicīgās slodzes testēšanas apstākļos salīdzina pašu izstrādātā [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) un oficiālā `moonbitlang/core/async/http` servera veiktspēju.
+dgCq76mBkqSXZbnP6NAJyw Atmiņas līmeņa mikrostandarta testus skatīt [http/bench](https://github.com/anydb-run/api/tree/main/http/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Palaišanas veids
+i2wQRwNYMzbxeY9vo1ANkg Šis standarta tests atbalsta tikai Native mērķi; to var palaist tieši vai izmantot apkopošanas skriptu, lai iegūtu caurlaides spējas salīdzinājumu:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Testēšanas projekti
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: viena pastāvīgā savienojuma secīgi nosūtīti `GET /health` pieprasījumi
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: vairāku vienlaicīgu pastāvīgo savienojumu `GET /health` pieprasījumi
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: vairāku vienlaicīgu pastāvīgo savienojumu `PUT /echo` atbalss pieprasījumi ar 128 baitu slodzi
+@README.md/fr/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w Comparaison de référence du débit du serveur TCP en boucle locale HTTP/1.1 : sous le même test de charge concurrentiel local en boucle, comparaison des performances côté serveur entre la solution maison [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) et la bibliothèque officielle `moonbitlang/core/async/http`.
+dgCq76mBkqSXZbnP6NAJyw Pour le micro-benchmark au niveau mémoire, voir [http/bench](https://github.com/anydb-run/api/tree/main/http/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Mode d'exécution
+i2wQRwNYMzbxeY9vo1ANkg Ce benchmark ne prend en charge que la cible Native. Il peut être exécuté directement ou produire un rapport comparatif du débit via le script de synthèse :
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Projets évalués
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300` : requêtes continues `GET /health` sur une seule connexion persistante
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600` : requêtes `GET /health` sur plusieurs connexions persistantes en parallèle
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600` : requêtes d'écho `PUT /echo` avec une charge utile de 128 octets, envoyées sur plusieurs connexions persistantes en parallèle
+@README.md/tr/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w HTTP/1.1 döngüsel TCP sunucu iş hacmi karşılaştırma temel ölçümü; aynı yerel döngüsel eşzamanlı yük testi altında, kendi geliştirdiğimiz [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) ile resmi `moonbitlang/core/async/http` sunucu tarafı performansları karşılaştırılır.
+dgCq76mBkqSXZbnP6NAJyw Bellek seviyesindeki mikro temel ölçümler için [http/bench](https://github.com/anydb-run/api/tree/main/http/bench) adresine bakın.
+ApWoN7zEQ8LUiQJViX-Ssg # Çalıştırma yöntemi
+i2wQRwNYMzbxeY9vo1ANkg Bu temel ölçüm yalnızca Native hedefini destekler; doğrudan çalıştırılabilir veya özetleme betiği aracılığıyla iş hacmi karşılaştırması çıktısı alınabilir:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Değerlendirme projeleri
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: Tek bir kalıcı bağlantı üzerinden ardışık `GET /health` istekleri
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: Çoklu eşzamanlı kalıcı bağlantılar üzerinden `GET /health` istekleri
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: Çoklu eşzamanlı kalıcı bağlantılar üzerinden 128 baytlık yük içeren `PUT /echo` yankılama istekleri
+@README.md/sl/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w Primerjalna meritev prepustnosti HTTP/1.1 TCP-strežnika na povratni zanki; ob sočasnem obremenjevanju prek lokalne povratne zanke primerjamo zmogljivost lastnega [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) in uradnega strežnika `moonbitlang/core/async/http`.
+dgCq76mBkqSXZbnP6NAJyw Memorijske mikromeritve so na voljo v [http/bench](https://github.com/anydb-run/api/tree/main/http/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Način izvajanja
+i2wQRwNYMzbxeY9vo1ANkg Ta meritev podpira le cilj Native; jo lahko izvedete neposredno ali prek zbirnega skripta za prikaz primerjave prepustnosti:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Merilne postavke
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: zaporedne zahteve `GET /health` prek ene trajne povezave
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: zahteve `GET /health` prek več sočasnih trajnih povezav
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: odzivne zahteve `PUT /echo` s 128-bajtnimi podatki prek več sočasnih trajnih povezav
+@README.md/et/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w HTTP/1.1 loopbacki TCP-serveri läbilaskevõime võrdluse baastest: sama kohaliku loopback-ühenduse paralleelse koormustesti korral võrreldakse omatoodud [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) ja ametliku `moonbitlang/core/async/http` serveri jõudlust.
+dgCq76mBkqSXZbnP6NAJyw Mälu taseme mikrobeatsmarkid vt [http/bench](https://github.com/anydb-run/api/tree/main/http/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Käivitamine
+i2wQRwNYMzbxeY9vo1ANkg See baastest toetab ainult Native-sihtmärki ning seda saab käivitada otse või kasutada kokkuvõtva skripti abil läbilaskevõime võrdluse väljastamiseks:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Baastesti juhud
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: ühe püsiva ühenduse järjestikused `GET /health` päringud
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: mitme paralleelse püsiva ühenduse `GET /health` päringud
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: mitme paralleelse püsiva ühenduse kaudu 128-baidse koormusega `PUT /echo` kajastuspäringud
+@README.md/tg/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w Меъёри муқоисавии ҳаҷми гузаронии сервери TCP-и дохилӣ дар HTTP/1.1: дар шароити санҷиши пардаҳгирӣ ва якекҷоа дар ҳамон дастгоҳ (loopback) ҳосилнокии сервери [http/h1](https://github.com/anydb-run/api/tree/main/http/h1)-и таҳияи худӣ бо `moonbitlang/core/async/http`-и расмӣ муқоиса карда мешавад.
+dgCq76mBkqSXZbnP6NAJyw Санҷишҳои хурди сатҳи хотираро дар [http/bench](https://github.com/anydb-run/api/tree/main/http/bench) бинед.
+ApWoN7zEQ8LUiQJViX-Ssg # Тарзи иҷро
+i2wQRwNYMzbxeY9vo1ANkg Ин меъёр танҳо ҳадафи Native-ро дастгирӣ мекунад; метавонед онро мустақиман иҷро кунед ё тавассути скрипти ҷамъбастӣ натиҷаҳои муқоисавии ҳаҷми гузарониро ба даст оваред:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Бандҳои арзёбӣ
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: дархостҳои пайдарпайи `GET /health` аз як пайвастагии доимӣ
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: дархостҳои `GET /health` аз чандин пайвастагии доимии яквақта
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: дархостҳои `PUT /echo` бо борҳои 128-байта аз чандин пайвастагии доимии яквақта
+@README.md/is/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w Mælikvarði fyrir samanburð á umferðargetu HTTP/1.1 hringlástráðs-TCP-þjóna: borinn saman við eigin [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) og formlega `moonbitlang/core/async/http` þjóna á þjónustuhlið undir sömu samþrjótandi álagsprófun yfir staðbundna hringrás.
+dgCq76mBkqSXZbnP6NAJyw Smáumælikvarði á minnisstigi finnst í [http/bench](https://github.com/anydb-run/api/tree/main/http/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Keyrsleið
+i2wQRwNYMzbxeY9vo1ANkg Þessi mælikvarði styður aðeins Native-markmið og má keyra beint eða útgefa samanburð á umferðargetu með samantektarskriftu:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Mælistig
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: samfelldar `GET /health`-beiðnir yfir eina varanlega tengingu
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: samþrjótandi `GET /health`-beiðnir yfir margar varanlegar tengingar
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: samþrjótandi `PUT /echo`-endursýningsbeiðnir yfir margar varanlegar tengingar með 128 bíta álagsbörum
+@README.md/mn/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w HTTP/1.1 локаль TCP серверийн дамжуулах чадварын харьцуулалтын стандарт. Нэгэн машин дээрх локаль зэрэгцээ ачааллын туршилтад өөрсдийн хөгжүүлсэн [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) болон албан ёсны `moonbitlang/core/async/http` серверийн гүйцэтгэлийг харьцуулна.
+dgCq76mBkqSXZbnP6NAJyw Санах ойн түвшний микро стандартыг [http/bench](https://github.com/anydb-run/api/tree/main/http/bench)-аас үзнэ үү.
+ApWoN7zEQ8LUiQJViX-Ssg # Ажиллуулах арга
+i2wQRwNYMzbxeY9vo1ANkg Энэ стандарт зөвхөн Native байгуулалтыг дэмждэг. Шууд ажиллуулах эсвэл нэгтгэх скриптээр дамжуулан дамжуулах чадварын харьцуулалтыг гаргаж болно：
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Үнэлгээний төслүүд
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`：Нэг тогтмол холболтоор `GET /health` хүсэлтийг тасралтгүй илгээх
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`：Олон сувгийн зэрэгцээ тогтмол холболтоор `GET /health` хүсэлт илгээх
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`：Олон сувгийн зэрэгцээ тогтмол холболтоор 128 байт ачаатай `PUT /echo` буцаан харуулах хүсэлт илгээх
+@README.md/ka/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w HTTP/1.1 ლუპბექ TCP სერვერის გამტარუნარიანობის შედარებითი ბაზისური ტესტი, ერთსა და იმავე ადგილობრივ ლუპბექ კონკურენტულ დატვირთვის პირობებში შედარებულია საკუთარი განვითარების [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) და ოფიციალური `moonbitlang/core/async/http` სერვერის წარმადობა.
+dgCq76mBkqSXZbnP6NAJyw მეხსიერის დონის მიკრობაზისური ტესტები იხილეთ [http/bench](https://github.com/anydb-run/api/tree/main/http/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # გაშვების წესი
+i2wQRwNYMzbxeY9vo1ANkg ეს ბაზისური ტესტი მხოლოდ Native მიზანს უჭერს მხარს; შესრულება შესაძლებელია პირდაპირ ან აგრეგატორული სქრიპტის მეშვეობით გამტარუნარიანობის შედარების მისაღებად:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # შეფასების პროექტები
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: ერთი მდგრადი კავშირით ზედიზედ `GET /health` მოთხოვნები
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: მრავალარხიანი კონკურენტული მდგრადი კავშირებით `GET /health` მოთხოვნები
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: მრავალარხიანი კონკურენტული მდგრადი კავშირებით 128 ბაიტის ტვირთის `PUT /echo` ექოს მოთხოვნები
+@README.md/sq/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w Test bazë krahasues i prodhueshmërisë së serverit TCP loopback HTTP/1.1, i cili krahason performancën e serverit të zhvilluar brenda [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) me atë zyrtar `moonbitlang/core/async/http` nën test ngarkese konkurrente lokale të njëjta.
+dgCq76mBkqSXZbnP6NAJyw Testet mikrobazë në nivel memorie shihni në [http/bench](https://github.com/anydb-run/api/tree/main/http/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Mënyra e ekzekutimit
+i2wQRwNYMzbxeY9vo1ANkg Ky test bazë mbështet vetëm objektivin Native dhe mund të ekzekutohet drejtpërdrejt ose përmes skriptit të mbledhjes për të nxjerrë krahasimin e prodhueshmërisë:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Projektet e vlerësimit
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: Kërkesa të vazhdueshme `GET /health` përmes një lidhjeje të vetme të qëndrueshme
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: Kërkesa `GET /health` përmes shumë lidhjesh të qëndrueshme në paralel
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: Kërkesa `PUT /echo` për reflektim me ngarkesë prej 128 bajtesh, përmes shumë lidhjesh të qëndrueshme në paralel
+@README.md/as/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w HTTP/1.1 লুপবেক TCP ছাৰ্ভাৰৰ থ্ৰুপুট তুলনামূলক বেঞ্চমাৰ্ক — একেটা স্থানীয় লুপবেক সমান্তৰাল চাপ পৰীক্ষাত স্ব-বিকাশিত [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) আৰু আনুষ্ঠানিক `moonbitlang/core/async/http` ছাৰ্ভাৰৰ কাৰ্যক্ষমতা তুলনা।
+dgCq76mBkqSXZbnP6NAJyw মেমৰি-স্তৰৰ সূক্ষ্ম বেঞ্চমাৰ্ক [http/bench](https://github.com/anydb-run/api/tree/main/http/bench)ত দেখা যাব।
+ApWoN7zEQ8LUiQJViX-Ssg # চলোৱাৰ পদ্ধতি
+i2wQRwNYMzbxeY9vo1ANkg এই বেঞ্চমাৰ্কে কেৱল Native লক্ষ্য সমৰ্থন কৰে; ইয়াক পোনপটীয়াকৈ চলাব পাৰি অথবা সংকলন স্ক্ৰিপ্টৰে থ্ৰুপুটৰ তুলনা প্ৰদৰ্শন কৰিব পাৰি:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # পৰীক্ষা প্ৰকল্প
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: এটা স্থিৰ সংযোগৰে ক্ৰমে `GET /health` অনুৰোধ পঠোৱা
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: বহু সমান্তৰাল স্থিৰ সংযোগৰে `GET /health` অনুৰোধ পঠোৱা
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: বহু সমান্তৰাল স্থিৰ সংযোগৰে 128 বাইটৰ পেইলোডসহ `PUT /echo` ইক' অনুৰোধ পঠোৱা
+@README.md/eu/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w HTTP/1.1 loopback TCP zerbitzarien zama-ahalmenaren konparazio-erreferentzia. Bertako loopback sarean, presio-proba konkurrente berdin batean, etxeko garapeneko [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) zerbitzariaren eta `moonbitlang/core/async/http` ofizialaren errendimendua alderatzen dira.
+dgCq76mBkqSXZbnP6NAJyw Memoria-mailako mikroerreferentziak [http/bench](https://github.com/anydb-run/api/tree/main/http/bench) direktorioan daude.
+ApWoN7zEQ8LUiQJViX-Ssg # Exekuzio-modua
+i2wQRwNYMzbxeY9vo1ANkg Erreferentzia honek Native helburua baino ez du onartzen; zuzenean exekuta daiteke edo bildutako eskuizkribu baten bidez zama-ahalmenaren konparazioa ateratu:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Ebaluazio-probak
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: konexio iraunkor bakar batean `GET /health` eskaerak egiten jarraitzea
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: konexio iraunkor konkurrente anitzekin `GET /health` eskaerak egitea
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: konexio iraunkor konkurrente anitzekin 128 byteko zama duten `PUT /echo` islapen-eskaerak bidaltzea
+@README.md/tt/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w HTTP/1.1 loopback TCP-сервер үткәрүчәнлек чагыштыру эталоны; шул ук локаль loopback бәйләнештә берьюлы йөкләү сынавында үз эшләнгән [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) һәм рәсми `moonbitlang/core/async/http` сервер җитештерүчәнлеген чагыштыру.
+dgCq76mBkqSXZbnP6NAJyw Хәтер дәрәҗәсендәге микроэталонны [http/bench](https://github.com/anydb-run/api/tree/main/http/bench) карагыз.
+ApWoN7zEQ8LUiQJViX-Ssg # Эшләтү ысулы
+i2wQRwNYMzbxeY9vo1ANkg Бу эталон Native максатын гына хуплый; аны турыдан-туры эшләтергә яки гомумиләштерү скрипты аша үткәрүчәнлек чагыштыруын чыгарырга мөмкин:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Бәяләү проектлары
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`：бер сакланган бәйләнеш аша `GET /health` соравын өзлексез җибәрү
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`：берничә параллель сакланган бәйләнеш аша `GET /health` соравын җибәрү
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`：берничә параллель сакланган бәйләнеш аша 128 байт йөк белән `PUT /echo` яңгырату соравын җибәрү
+@README.md/hy/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w HTTP/1.1 լուպային TCP սերվերի անցունակության համեմատական հենանիշ, որը նույն տեղային լուպային միջավայրում զուգահեռ ծանրաբեռնման ընթացքում համեմատում է ինքնաշեն [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) և պաշտոնական `moonbitlang/core/async/http` սերվերների արդյունավետությունը։
+dgCq76mBkqSXZbnP6NAJyw Հիշողության մակարդակի միկրոհենանիշները տե՛ս [http/bench](https://github.com/anydb-run/api/tree/main/http/bench)։
+ApWoN7zEQ8LUiQJViX-Ssg # Գործարկման եղանակ
+i2wQRwNYMzbxeY9vo1ANkg Այս հենանիշը աջակցում է միայն Native թիրախին և կարող է գործարկվել անմիջապես կամ ամփոփող սկրիպտի միջոցով՝ անցունակության համեմատությունը դուրս բերելու համար՝
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Գնահատման պարամետրեր
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`՝ մեկ մշտական կապով հաջորդական `GET /health` հարցումներ
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`՝ բազմաթիվ զուգահեռ մշտական կապերով `GET /health` հարցումներ
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`՝ բազմաթիվ զուգահեռ մշտական կապերով 128 բայթ բեռնվածությամբ `PUT /echo` արձագանքման հարցումներ
+@README.md/hr/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w HTTP/1.1 – usporedna referentna vrijednost protoka TCP poslužitelja na lokalnoj petlji; u istom lokalnom testu opterećenja s istodobnim zahtjevima na loopbacku uspoređuju se performanse vlastito razvijenog [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) i službenog `moonbitlang/core/async/http` poslužitelja.
+dgCq76mBkqSXZbnP6NAJyw Mikro-referentne testove na razini memorije pogledajte u [http/bench](https://github.com/anydb-run/api/tree/main/http/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Način pokretanja
+i2wQRwNYMzbxeY9vo1ANkg Ova referentna vrijednost podržava samo ciljnu platformu Native te se može izravno pokrenuti ili putem skripte za objedinjavanje prikazati usporedba protoka:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Testirani projekti
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: uzastopni zahtjevi `GET /health` preko jedne trajne veze
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: zahtjevi `GET /health` preko više istodobnih trajnih veza
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: istodobni zahtjevi `PUT /echo` preko više trajnih veza, s korisnim podacima od 128 bajtova (echo)
+@README.md/be/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w Базавы тэст параўнання прадукцыйнасці TCP-сервера HTTP/1.1 праз зваротны канал: пры адначасовым нагрузачным тэставанні на той жа машыне параўноўваецца серверная прадукцыйнасць уласнага [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) і афіцыйнага `moonbitlang/core/async/http`.
+dgCq76mBkqSXZbnP6NAJyw Мікрабазавыя тэсты на ўзроўні памяці — у [http/bench](https://github.com/anydb-run/api/tree/main/http/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Спосаб запуску
+i2wQRwNYMzbxeY9vo1ANkg Гэты базавы тэст падтрымлівае толькі мэтавую платформу Native; яго можна запускаць непасрэдна або праз зводны скрыпт для вываду параўнання прадукцыйнасці:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Пункты ацэнкі
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`：адно пастаяннае злучэнне з паслядоўнымі запытамі `GET /health`
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`：шматканальныя адначасовыя пастаянныя злучэнні запытамі `GET /health`
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`：шматканальныя адначасовыя пастаянныя злучэнні з адпраўкай эха-запытаў `PUT /echo` з загрузкай у 128 байт
+@README.md/sr/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w HTTP/1.1 бенчмарк за упоређивање пропусног опсега TCP сервера на локалној петљи; у истовременом оптерећењу на локалној петљи упоређују се перформансе сопственог [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) и званичног `moonbitlang/core/async/http` сервера.
+dgCq76mBkqSXZbnP6NAJyw Микро-бенчмарк нивоа меморије погледајте у [http/bench](https://github.com/anydb-run/api/tree/main/http/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Најн покретања
+i2wQRwNYMzbxeY9vo1ANkg Овај бенчмарк подржава само циљ Native и може се покренути директно или преко скрипте за сабирање да би се добило упоређење пропусног опсега:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Тестиране сценарије
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: узастопни захтеви `GET /health` преко једне трајне везе
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: захтеви `GET /health` преко више истовремених трајних веза
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: ехо-захтеви `PUT /echo` са оптерећењем од 128 бајтова преко више истовремених трајних веза
+@README.md/af/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w HTTP/1.1 omloop-TCP-bediener deurslagvermoë-vergelykingsbaselyn, onder dieselfde plaaslike omloop-gelyktydige lastoets, vergelyk die selfontwikkelde [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) met die amptelike `moonbitlang/core/async/http`-bediener se werkverrigting.
+dgCq76mBkqSXZbnP6NAJyw Vir geheuevlak-mikrobaselyne, sien [http/bench](https://github.com/anydb-run/api/tree/main/http/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Bedieningsmetode
+i2wQRwNYMzbxeY9vo1ANkg Hierdie baselyn ondersteun slegs die Native-teiken en kan direk uitgevoer word, of die deurslagvermoë-vergelyking kan deur die opsommingsskrips gegenereer word:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Evaluasieprojekte
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: Een volgehoue verbinding wat aaneenlopende `GET /health`-versoekes stuur
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: Meervoudige gelyktydige volgehoue verbindings wat `GET /health`-versoekes stuur
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: Meervoudige gelyktydige volgehoue verbindings wat `PUT /echo`-versoekes met 'n 128-byte lading stuur
+@README.md/az/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w HTTP/1.1 dövrü TCP serverlərinin ötürmə qabiliyyəti müqayisə etalonu: eyni yerli dövrü bağlantıda paralel yük sınağı şəraitində özümüzün hazırladığı [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) serveri ilə rəsmi `moonbitlang/core/async/http` serverinin performansını müqayisə edir.
+dgCq76mBkqSXZbnP6NAJyw Yaddaş səviyyəli mikroetalon üçün [http/bench](https://github.com/anydb-run/api/tree/main/http/bench) bölməsinə baxın.
+ApWoN7zEQ8LUiQJViX-Ssg # İşəsalma qaydası
+i2wQRwNYMzbxeY9vo1ANkg Bu etalon yalnız Native hədəfini dəstəkləyir; birbaşa işlədilə və ya ümumiləşdirici skript vasitəsilə ötürmə qabiliyyəti müqayisəsi çıxışı əldə edilə bilər:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Qiymətləndirmə layihələri
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: bir davamlı bağlantı vasitəsilə ardıcıl `GET /health` sorğuları
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: çoxkanallı paralel davamlı bağlantılar vasitəsilə `GET /health` sorğuları
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: çoxkanallı paralel davamlı bağlantılar vasitəsilə 128 baytlıq yük daşıyan `PUT /echo` əks-səda sorğuları
+@README.md/ku/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w Benchmarka berawirdkirina kapasîteya servera TCP ya loopbackê ya HTTP/1.1; di bin testên stresê yên hevdem ên heman loopbacka herêmî de, performansa servera xwe-pêşxistî ya [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) bi ya fermî ya `moonbitlang/core/async/http` re tê berawirdkirin.
+dgCq76mBkqSXZbnP6NAJyw Ji bo benchmarka mîkro ya asta bîranînê, binêre [http/bench](https://github.com/anydb-run/api/tree/main/http/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Awayê xebitandinê
+i2wQRwNYMzbxeY9vo1ANkg Ev benchmark tenê armancên Native piştgirî dike; dikare rasterast were xebitandin an jî bi skîpta berhevkirinê encamên berawirdkirina kapasîteyê derxin:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Projeyên nirxandinê
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: bi yek girêdana domdar daxwazên li pey hev ên `GET /health`
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: bi gelek girêdanên domdar ên hevdem daxwazên `GET /health`
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: bi gelek girêdanên domdar ên hevdem daxwazên `PUT /echo` yên vegerandinê bi barê faydî yê 128 baytî
+@README.md/lt/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w HTTP/1.1 kilpinio TCP serverio našumo palyginimo bazinis testas – toje pačioje vietinėje kilpinėje lygiagrečioje apkrovos aplinkoje palyginamas nuosavybinio [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) ir oficialaus `moonbitlang/core/async/http` serverių našumas.
+dgCq76mBkqSXZbnP6NAJyw Atminties lygio mikrobazinių testų žr. [http/bench](https://github.com/anydb-run/api/tree/main/http/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Paleidimo būdas
+i2wQRwNYMzbxeY9vo1ANkg Šis bazinis testas palaiko tik Native tikslinę platformą; jį galima paleisti tiesiogiai arba per apibendrinimo scenarijų gauti našumo palyginimo rezultatus:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Vertinami projektai
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: vieno nuolatinio ryšio nuoseklūs `GET /health` užklausimai
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: kelių lygiagrečių nuolatinių ryšių `GET /health` užklausimai
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: kelių lygiagrečių nuolatinių ryšių `PUT /echo` atgarsio užklausimai, siunčiant 128 baitų naudingąją apkrovą
+@README.md/sk/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w HTTP/1.1 Benchmark porovnávajúci priepustnosť loopback TCP servera – pri rovnakom lokálnom konkurenčnom zaťažení porovnáva výkon vlastného [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) a oficiálneho servera `moonbitlang/core/async/http`.
+dgCq76mBkqSXZbnP6NAJyw Memoriový mikrobenchmark nájdete v [http/bench](https://github.com/anydb-run/api/tree/main/http/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Spustenie
+i2wQRwNYMzbxeY9vo1ANkg Tento benchmark podporuje iba cieľ Native; možno ho spustiť priamo alebo prostredníctvom súhrnného skriptu pre porovnanie priepustnosti:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Testované položky
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: Jedno trvalé spojenie s po sebe nasledujúcimi požiadavkami `GET /health`
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: Viaceré konkurenčné trvalé spojenia s požiadavkami `GET /health`
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: Viaceré konkurenčné trvalé spojenia odosielajúce echo požiadavky `PUT /echo` s 128-bajtovou náložou
+@README.md/hu/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w HTTP/1.1 loopback TCP szerverek átviteli sebességének összehasonlító benchmarkja: ugyanazon a helyi loopback kapcsolaton végzett egyidejű terhelés mellett hasonlítja össze a saját fejlesztésű [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) és a hivatalos `moonbitlang/core/async/http` szerverek teljesítményét.
+dgCq76mBkqSXZbnP6NAJyw A memóriaszintű mikrobenchmarkokat lásd itt: [http/bench](https://github.com/anydb-run/api/tree/main/http/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Működtetés
+i2wQRwNYMzbxeY9vo1ANkg Ez a benchmark kizárólag a Native célplatformot támogatja; közvetlenül futtatható, vagy az összesítő szkript segítségével kiíratható az átviteli sebességek összehasonlítása:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Tesztfeladatok
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: egyetlen tartós kapcsolat sorozatos `GET /health` kérései
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: több párhazamos, tartós kapcsolat által indított `GET /health` kérések
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: több párhazamos, tartós kapcsolat által indított, 128 bájtos terheletű `PUT /echo` visszajátszási kérések
+@README.md/cy/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w Benchmark cymharu trwythiant gweinydd TCP cylchdroi HTTP/1.1, sy'n cymharu perfformiad y gweinydd [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) a ddatblygwyd yn fewnol â `moonbitlang/core/async/http` swyddogol, o dan brofion pwysau cydamserol ar y cylchdroi lleol yr un fath.
+dgCq76mBkqSXZbnP6NAJyw Gweler [http/bench](https://github.com/anydb-run/api/tree/main/http/bench) am ficro-benchmarkau lefel cof.
+ApWoN7zEQ8LUiQJViX-Ssg # Ffordd o redeg
+i2wQRwNYMzbxeY9vo1ANkg Mae'r benchmark hwn yn cefnogi'r targed Native yn unig; gellir ei redeg yn uniongyrchol neu ddefnyddio sgript casglu i allbynnu'r cymhariaeth trwythiant:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Eitemau'r asesiad
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: Gofynion `GET /health` dilynol dros un cysylltiad parhaol
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: Gofynion `GET /health` dros sawl cysylltiad parhaol mewn cydamser
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: Gofynion adlewyrchu `PUT /echo` dros sawl cysylltiad parhaol mewn cydamser, gan anfon llwyth o 128 bait
+@README.md/uk/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w Порівняльний бенчмарк пропускної здатності HTTP/1.1 loopback TCP-сервера: порівняння продуктивності власного [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) та офіційного `moonbitlang/core/async/http` за однакових умов локального одночасного навантаження.
+dgCq76mBkqSXZbnP6NAJyw Мікробенчмарк на рівні пам'яті див. у [http/bench](https://github.com/anydb-run/api/tree/main/http/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Спосіб запуску
+i2wQRwNYMzbxeY9vo1ANkg Цей бенчмарк підтримує лише цільову платформу Native; його можна запустити безпосередньо або через зведення скрипта для виведення порівняння пропускної здатності:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Тестові сценарії
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: безперервні запити `GET /health` через єдине постійне з'єднання
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: запити `GET /health` через множинні одночасні постійні з'єднання
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: множинні одночасні постійні з'єднання для відправки ехо-запитів `PUT /echo` із навантаженням у 128 байтів
+@README.md/tl/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w Baseline ng paghahambing ng throughput sa HTTP/1.1 loopback TCP server: sa ilalim ng sabay-sabay na load test sa local loopback, inihahambing ang performance ng sariling binuong [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) at ng opisyal na `moonbitlang/core/async/http` server.
+dgCq76mBkqSXZbnP6NAJyw Para sa memory-level microbenchmark, tingnan ang [http/bench](https://github.com/anydb-run/api/tree/main/http/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Paraan ng pagpapatakbo
+i2wQRwNYMzbxeY9vo1ANkg Sinusuportahan lamang ng baseline na ito ang Native target; maaari itong direktang patakbuhin o gamitin ang summary script para ilabas ang paghahambing ng throughput:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Mga sinusukat na item
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: sunud-sunod na `GET /health` request sa iisang persistent connection
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: sabay-sabay na `GET /health` request mula sa maraming persistent connection
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: sabay-sabay na `PUT /echo` echo request na may 128-byte payload mula sa maraming persistent connection
+@README.md/or/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w HTTP/1.1 ଲୁପ୍‌ବ୍ୟାକ୍ TCP ସର୍ଭର ଥ୍ରୁପୁଟ୍ ତୁଳନାତ୍ମକ ବେଞ୍ଚମାର୍କ—ସମାନ ସ୍ଥାନୀୟ ଲୁପ୍‌ବ୍ୟାକ୍ ସମାନ୍ତାଳ ଚାପ ପରୀକ୍ଷଣରେ ସ୍ୱ-ବିକଶିତ [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) ଏବଂ ଅଫିସିଆଲ୍ `moonbitlang/core/async/http` ସର୍ଭରର କାର୍ଯ୍ୟଦକ୍ଷତା ତୁଳନା କରାଯାଏ।
+dgCq76mBkqSXZbnP6NAJyw ମେମୋରି-ସ୍ତରୀୟ ମାଇକ୍ରୋ-ବେଞ୍ଚମାର୍କ ପାଇଁ [http/bench](https://github.com/anydb-run/api/tree/main/http/bench) ଦେଖନ୍ତୁ।
+ApWoN7zEQ8LUiQJViX-Ssg # ଚାଲାଇବା ପଦ୍ଧତି
+i2wQRwNYMzbxeY9vo1ANkg ଏହି ବେଞ୍ଚମାର୍କ କେବଳ Native ଲକ୍ଷ୍ୟକୁ ସମର୍ଥନ କରେ; ଏହାକୁ ସିଧାସଳଖ ଚଳାଇବା କିମ୍ବା ସଂକ୍ଷିପ୍ତ ସ୍କ୍ରିପ୍ଟ ମାଧ୍ୟମରେ ଥ୍ରୁପୁଟ୍ ତୁଳନା ଫଳାଫଳ ଆଉଟପୁଟ୍ କରାଯାଇପାରେ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # ମୂଲ୍ୟାୟନ ପ୍ରକଳ୍ପ
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`：ଏକକ ସ୍ଥାୟୀ ସଂଯୋଗରେ ଲଗାତାର `GET /health` ଅନୁରୋଧ
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`：ବହୁ-ଚ୍ୟାନେଲ୍ ସମାନ୍ତାଳ ସ୍ଥାୟୀ ସଂଯୋଗରେ `GET /health` ଅନୁରୋଧ
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`：ବହୁ-ଚ୍ୟାନେଲ୍ ସମାନ୍ତାଳ ସ୍ଥାୟୀ ସଂଯୋଗରେ 128 ବାଇଟ୍ ପେଲୋଡ୍‌ଯୁକ୍ତ `PUT /echo` ଇକୋ ଅନୁରୋଧ ପଠାଇବା
+@README.md/sw/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w Kipimo cha kulinganisha utiririshaji wa seva ya TCP ya kurejea ndani ya HTTP/1.1: hulinganisha utendaji wa seva ya [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) iliyotengenezwa wenyewe na ya rasmi ya `moonbitlang/core/async/http` chini ya majaribio ya usukuma wa kimwendo kwenye kurejea ndani ya kompyuta hiyo hiyo.
+dgCq76mBkqSXZbnP6NAJyw Kwa vipimo vidogo vya kiwango cha kumbukumbu, tazama [http/bench](https://github.com/anydb-run/api/tree/main/http/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Jinsi ya Kuendesha
+i2wQRwNYMzbxeY9vo1ANkg Kipimo hiki kinatia lengo la Native pekee; linaweza kuendeshwa moja kwa moja au kupitia skripti ya muhtasari ili kutoa mlinganisho wa utiririshaji:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Vipimo Vilivyohusishwa
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: Uingilio mmoja unaodumu unaofanya maombi ya mfululizo ya `GET /health`
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: Viungo vingi vya kimwendo vinavyodumu vinavyofanya maombi ya `GET /health`
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: Viungo vingi vya kimwendo vinavyodumu vinavyotuma maombi ya `PUT /echo` ya kurudia yenye mzigo wa baiti 128
+@README.md/pl/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w Porównawczy test przepustowości serwera TCP HTTP/1.1 na pętli zwrotnej – w ramach jednoczesnego testu obciążeniowego na tej samej maszynie lokalnej porównano wydajność własnego [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) z oficjalnym serwerem `moonbitlang/core/async/http`.
+dgCq76mBkqSXZbnP6NAJyw Mikrotesty na poziomie pamięci dostępne w [http/bench](https://github.com/anydb-run/api/tree/main/http/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Sposób uruchamiania
+i2wQRwNYMzbxeY9vo1ANkg Niniejszy test obsługuje wyłącznie cel Native; można go uruchomić bezpośrednio lub za pomocą skryptu zbiorczego wygenerować porównanie przepustowości:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Testowane przypadki
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: pojedyncze trwałe połączenie wykonujące kolejne zapytania `GET /health`
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: wiele równoległych trwałych połączeń wykonujących zapytania `GET /health`
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: wiele równoległych trwałych połączeń wysyłających zapytania echo `PUT /echo` z danymi 128-bajtowymi
+@README.md/uz/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w HTTP/1.1 lokal halqa TCP serverining oʻtkazuvchanlikni taqqoslash etaloni: bir xil mahalliy lokal halqa rejimida parallel yuklama sinovlari ostida mustaqil ishlab chiqilgan [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) va rasmiy `moonbitlang/core/async/http` serveri unumdorligi taqqoslanadi.
+dgCq76mBkqSXZbnP6NAJyw Xotira darajasidagi mikro-etalonlar uchun [http/bench](https://github.com/anydb-run/api/tree/main/http/bench) qismiga qarang.
+ApWoN7zEQ8LUiQJViX-Ssg # Ishga tushirish usuli
+i2wQRwNYMzbxeY9vo1ANkg Ushbu etalon faqat Native nishonini qoʻllab-quvvatlaydi; uni toʻgʻridan-toʻgʻri ishga tushirish yoki umumlashtirish skripti orqali oʻtkazuvchanlik taqqoslash natijalarini chiqarish mumkin:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Baholash loyihalari
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: bitta uzoq davom etuvchi ulanish orqali `GET /health` soʻrovlarni uzluksiz yuborish
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: koʻp kanalli parallel uzoq davom etuvchi ulanishlar orqali `GET /health` soʻrovlarni yuborish
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: koʻp kanalli parallel uzoq davom etuvchi ulanishlar orqali 128 baytlik yuk tashuvchiga ega `PUT /echo` aks ettirish soʻrovlarni yuborish
+@README.md/fi/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w HTTP/1.1-kiertoliitännän TCP-palvelimen läpäisykyvyn vertailutesti: samassa paikallisessa kiertoliitännän samanaikaisessa kuormitustestissä vertaa itsekehitetyn [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) ja virallisen `moonbitlang/core/async/http` palvelimen suorituskyvyn.
+dgCq76mBkqSXZbnP6NAJyw Muistitason mikrotestit löytyvät osoitteesta [http/bench](https://github.com/anydb-run/api/tree/main/http/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Käynnistystapa
+i2wQRwNYMzbxeY9vo1ANkg Tämä vertailutesti tukee ainoastaan Native-kohteen suorittamista. Sen voi ajaa suoraan tai käyttää koosteohjelmaa läpäisykykyjen vertailun tuottamiseen:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Testit
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: yhden pysyvän yhteyden jatkuvat `GET /health`-pyynnöt
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: useiden samanaikaisten pysyvien yhteyksien `GET /health`-pyynnöt
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: useiden samanaikaisten pysyvien yhteyksien 128 tavun kuormaa sisältävät `PUT /echo`-kaikupyyntöjä
+@README.md/hi/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w HTTP/1.1 लूपबैक TCP सर्वर थ्रूपुट तुलना बेंचमार्क; एक ही लोकल लूपबैक पर समवर्ती स्ट्रेस टेस्टिंग के तहत स्व-विकसित [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) तथा आधिकारिक `moonbitlang/core/async/http` सर्वर-साइड प्रदर्शन की तुलना।
+dgCq76mBkqSXZbnP6NAJyw मेमोरी-स्तरीय माइक्रो-बेंचमार्क के लिए [http/bench](https://github.com/anydb-run/api/tree/main/http/bench) देखें।
+ApWoN7zEQ8LUiQJViX-Ssg # चलाने का तरीका
+i2wQRwNYMzbxeY9vo1ANkg यह बेंचमार्क केवल Native टारगेट का समर्थन करता है; इसे सीधे चलाया जा सकता है या थ्रूपुट तुलना का आउटपुट प्राप्त करने हेतु सारांश स्क्रिप्ट का उपयोग किया जा सकता है:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # मूल्यांकन परियोजनाएँ
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: एक स्थायी कनेक्शन के माध्यम से लगातार `GET /health` अनुरोध
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: समवर्ती स्थायी कनेक्शन के माध्यम से `GET /health` अनुरोध
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: समवर्ती स्थायी कनेक्शन के माध्यम से 128 बाइट पेलोड वाले `PUT /echo` इको-बैक अनुरोध
+@README.md/nn/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w Samanlikningstest for gjennomstrøyming hos HTTP/1.1 TCP-tenarar over lokalring: under same samtidige belastningstest over lokalring på same maskin, samanliknar vi tenarprestasjonen til den eigenutvikla [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) med den offisielle `moonbitlang/core/async/http`.
+dgCq76mBkqSXZbnP6NAJyw For mikrotestar på minnenivå, sjå [http/bench](https://github.com/anydb-run/api/tree/main/http/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Korleis å køyre
+i2wQRwNYMzbxeY9vo1ANkg Denne teststokken støttar berre Native-mål. Han kan køyrast direkte eller via eit samandragsskript som skriv ut ei gjennomstrøymingssamanlikning:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Testelement
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: éin vedvarande tilkopling sender kontinuerlege `GET /health`-forespurnader
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: fleire samtidige vedvarande tilkoplingar sender `GET /health`-forespurnader
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: fleire samtidige vedvarande tilkoplingar sender `PUT /echo`-tilbakemeldingsforespurnader med ein last på 128 byte
+@README.md/si/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w HTTP/1.1 ලූප්බැක් TCP සර්වර් ත්‍රාෆික් සංසරණ සංසන්දන මූලාධාරයක්, එකම ප්‍රාදේශීය ලූප්බැක් සමකාලීන බර පරීක්ෂණය යටතේ ස්වයං-වර්ධිත [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) සහ නිල `moonbitlang/core/async/http` සර්වර් කාර්යසාධනය සංසන්දනය කරයි.
+dgCq76mBkqSXZbnP6NAJyw මතක මට්ටමේ සියුම් මූලාධාරය [http/bench](https://github.com/anydb-run/api/tree/main/http/bench) වල දක්වා ඇත.
+ApWoN7zEQ8LUiQJViX-Ssg # ක්‍රියාත්මක කිරීමේ ක්‍රමය
+i2wQRwNYMzbxeY9vo1ANkg මෙම මූලාධාරය Native ඉලක්කයට පමණක් සහාය දක්වයි; කෙළින්ම ක්‍රියාත්මක කළ හැක හෝ සාරාංශ ස්ක්‍රිප්ටයක් භාවිතයෙන් ත්‍රාෆික් සංසරණ සංසන්දනය ප්‍රතිදානය කළ හැක:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # ඇගයීමේ ව්‍යාපෘති
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: එක් ස්ථිර සම්බන්ධතාවක් ඔස්සේ `GET /health` ඉල්ලීම් අඛණ්ඩව යැවීම
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: බහු-මාර්ග සමකාලීන ස්ථිර සම්බන්ධතා ඔස්සේ `GET /health` ඉල්ලීම් යැවීම
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: බහු-මාර්ග සමකාලීන ස්ථිර සම්බන්ධතා ඔස්සේ බයිට් 128ක දත්ත භාරාදාර සහිත `PUT /echo` ප්‍රතිධ්වනි ඉල්ලීම් යැවීම
+@README.md/kk/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w HTTP/1.1 локальді TCP серверінің өткізгіштігін салыстыру эталонды сыныбы: бірдей жергілікті локальді параллель жүктеме сынағында өз әзірлеу [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) мен ресми `moonbitlang/core/async/http` серверлерінің өнімділігін салыстырады.
+dgCq76mBkqSXZbnP6NAJyw Жад деңгейіндегі микро-эталонды [http/bench](https://github.com/anydb-run/api/tree/main/http/bench) бөлімінде қараңыз.
+ApWoN7zEQ8LUiQJViX-Ssg # Іске қосу тәсілі
+i2wQRwNYMzbxeY9vo1ANkg Бұл эталон тек Native нысанасын қолдайды; оны тікелей іске қосуға немесе жинақтау скрипті арқылы өткізгіштік салыстыру нәтижесін шығаруға болады:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Бағалау жобалары
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: бір тұрақты байланыс арқылы `GET /health` сұрауларын бірінен соң бірі жіберу
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: бірнеше параллель тұрақты байланыс арқылы `GET /health` сұрауларын жіберу
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: бірнеше параллель тұрақты байланыс арқылы 128 байт көлеміндегі жүктемеге ие `PUT /echo` эхо сұрауларын жіберу
+@README.md/ms/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w Penanda aras perbandingan daya pemprosesan pelayan TCP gelung balik HTTP/1.1, membandingkan prestasi pelayan [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) buatan sendiri dengan `moonbitlang/core/async/http` rasmi di bawah ujian tekanan serentak gelung balik tempatan yang sama.
+dgCq76mBkqSXZbnP6NAJyw Lihat [http/bench](https://github.com/anydb-run/api/tree/main/http/bench) untuk penanda aras mikro peringkat memori.
+ApWoN7zEQ8LUiQJViX-Ssg # Cara menjalankan
+i2wQRwNYMzbxeY9vo1ANkg Penanda aras ini hanya menyokong sasaran Native, boleh dijalankan terus atau melalui skrip ringkasan untuk mengeluarkan perbandingan daya pemprosesan:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Projek penilaian
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: Permintaan berterusan `GET /health` melalui satu sambungan kekal
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: Permintaan `GET /health` melalui pelbagai sambungan kekal secara serentak
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: Permintaan gema `PUT /echo` dengan muatan 128 bait melalui pelbagai sambungan kekal secara serentak
+@README.md/sv/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w HTTP/1.1-loopback TCP-server – genomströmningsjämförelsebenchmark. Under samma lokala loopback-parallellellastningstest jämförs serverprestandan för den egenutvecklade [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) med den officiella `moonbitlang/core/async/http`.
+dgCq76mBkqSXZbnP6NAJyw Se [http/bench](https://github.com/anydb-run/api/tree/main/http/bench) för mikrobenchmarkar på minnesnivå.
+ApWoN7zEQ8LUiQJViX-Ssg # Körning
+i2wQRwNYMzbxeY9vo1ANkg Denna benchmark stöder endast Native-mål och kan köras direkt eller via ett sammanställningsskript för att visa genomströmningsjämförelse:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Benchmarkobjekt
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: En enda persistent anslutning skickar upprepade `GET /health`-förfrågningar
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: Flera parallella persistenta anslutningar skickar `GET /health`-förfrågningar
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: Flera parallella persistenta anslutningar skickar `PUT /echo`-återkopplingsförfrågningar med en nyttolast på 128 byte
+@README.md/el/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w HTTP/1.1 Σύγκριση βάσης αναφοράς απόδοσης διακομιστή TCP loopback, υπό ταυτόχρονη φόρτωση μέσω loopback στον ίδιο υπολογιστή, συγκρίνεται η απόδοση του εσωτερικού [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) με εκείνη του επίσημου `moonbitlang/core/async/http` διακομιστή.
+dgCq76mBkqSXZbnP6NAJyw Για το μικρο-τεστ βάσης αναφοράς επίπεδου μνήμης, δείτε το [http/bench](https://github.com/anydb-run/api/tree/main/http/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Τρόπος εκτέλεσης
+i2wQRwNYMzbxeY9vo1ANkg Αυτή η βάση αναφοράς υποστηρίζει μόνο τον στόχο Native και μπορεί να εκτελεστεί απευθείας ή μέσω συνολικού σεναρίου για παραγωγή σύγκρισης απόδοσης:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Στοιχεία αξιολόγησης
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: συνεχόμενα αιτήματα `GET /health` μέσω μίας μόνιμης σύνδεσης
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: ταυτόχρονα αιτήματα `GET /health` μέσω πολλαπλών μόνιμων συνδέσεων
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: ταυτόχρονα αιτήματα αντανακλάσεως `PUT /echo` μέσω πολλαπλών μόνιμων συνδέσεων με φορτίο 128 byte
+@README.md/am/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w HTTP/1.1 የሎፕባክ TCP ሰርቨር የታንሰስ ማነጻጸሪያ ቤንችማርክ፣ በተመሳሳይ የሎካል ሎፕባክ የተመሳሳይ-ጊዜ ጫና ሙከራ ውስጥ የራስ-ገንባ [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) እና መደበኛውን `moonbitlang/core/async/http` የሰርቨር አፈጻጸም ያነጻጽራል።
+dgCq76mBkqSXZbnP6NAJyw የሜሞሪ ደረጃ ማይክሮ-ቤንችማርክን [http/bench](https://github.com/anydb-run/api/tree/main/http/bench) ይመልከቱ።
+ApWoN7zEQ8LUiQJViX-Ssg # የማስኬድ ዘዴ
+i2wQRwNYMzbxeY9vo1ANkg ይህ ቤንችማርክ Native ግብን ብቻ ይደግፋል፤ በቀጥታ ሊሠራ ወይም በአጠቃላይ ስክሪፕት አማካይነት የታንሰስ ማነጻጸሪያውን ውጤት ሊያሳይ ይችላል፦
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # የግምገማ ፕሮጀክቶች
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`፦ በአንድ ቀጣይ ግንኙነት በተከታታይ `GET /health` መጠየቅ
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`፦ በብዙ የተመሳሳይ-ጊዜ ቀጣይ ግንኙነቶች `GET /health` መጠየቅ
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`፦ በብዙ የተመሳሳይ-ጊዜ ቀጣይ ግንኙነቶች 128 ባይት ጭነት ያለውን `PUT /echo` የመመለሻ ጥያቄ መላክ
+@README.md/ga/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w Bunlíne chomparáide ar tháirgiúlacht fhreastalaí TCP cúlchiorcaid HTTP/1.1, ag cur feidhmíocht taobh fhreastalaí [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) ar fhorbair muid féin i gcomparáid le `moonbitlang/core/async/http` oifigiúil faoi theastas brú comhthráthach cúlchiorcaid an mheáin chéanna.
+dgCq76mBkqSXZbnP6NAJyw Féach [http/bench](https://github.com/anydb-run/api/tree/main/http/bench) le haghaidh mionbhunlíne ar leibhéal na cuimhne.
+ApWoN7zEQ8LUiQJViX-Ssg # Modh rite
+i2wQRwNYMzbxeY9vo1ANkg Ní thacaítear leis an mbunlíne seo ach don sprioc Native; is féidir í a rith go díreach nó an chomparáid táirgiúlachta a thaispeáint trí script chomhtháite:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Tionscadail mheastóireachta
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: iarratais leanúnacha `GET /health` trí cheangal buan aonair
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: iarratais `GET /health` trí cheangail bhuana iomaíocha ilchónaigh
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: iarratais athfhillte `PUT /echo` le barrachas 128 bhiatáin a sheoladh trí cheangail bhuana iomaíocha ilchónaigh
+@README.md/ro/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w Test de referință comparativ al debitului serverului TCP de buclă internă HTTP/1.1, comparând performanța serverului personalizat [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) cu cea a serverului oficial `moonbitlang/core/async/http` în condiții de stres concurent pe bucla internă a aceluiași sistem.
+dgCq76mBkqSXZbnP6NAJyw Testul de referință mic la nivel de memorie este disponibil în [http/bench](https://github.com/anydb-run/api/tree/main/http/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Mod de rulare
+i2wQRwNYMzbxeY9vo1ANkg Acest test de referință suportă doar ținta Native și poate fi rulat direct sau prin intermediul unui script de agregare pentru a genera o comparație a debitului:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Proiecte evaluate
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: solicitări continue `GET /health` printr-o singură conexiune persistentă
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: solicitări `GET /health` prin mai multe conexiuni persistente concurente
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: solicitări de ecou `PUT /echo` cu o sarcină utilă de 128 de octeți, transmise prin mai multe conexiuni persistente concurente
+@README.md/da/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w HTTP/1.1-gennemstrømningsbenchmark for loopback TCP-server. Sammenligner serverpræstation for den selvudviklede [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) med den officielle `moonbitlang/core/async/http`-server under samme lokale loopback-samtidige stress-test.
+dgCq76mBkqSXZbnP6NAJyw Mikrobemærk på hukommelsesniveau: se [http/bench](https://github.com/anydb-run/api/tree/main/http/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Kørsel
+i2wQRwNYMzbxeY9vo1ANkg Denne benchmark understøtter kun Native-målet. Den kan køres direkte eller vises som gennemstrømningssammenligning via samlingsskriptet:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Testmål
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: kontinuerlige `GET /health`-forespørgsler på én permanent forbinding
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: samtidige `GET /health`-forespørgsler på flere permanente forbindelser
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: samtidige `PUT /echo`-echos-forespørgsler med 128-bytes payload på flere permanente forbindelser
+@README.md/bn/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w HTTP/1.1 লুপব্যাক TCP সার্ভার থ্রুপুট তুলনা বেঞ্চমার্ক, একই স্থানীয় লুপব্যাক কনকারেন্ট প্রেশার টেস্টে স্ব-উন্নয়নকৃত [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) এবং অফিসিয়াল `moonbitlang/core/async/http` সার্ভার পারফরম্যান্স তুলনা।
+dgCq76mBkqSXZbnP6NAJyw মেমরি-লেভেল মাইক্রোবেঞ্চমার্ক দেখুন [http/bench](https://github.com/anydb-run/api/tree/main/http/bench)।
+ApWoN7zEQ8LUiQJViX-Ssg # চালানোর পদ্ধতি
+i2wQRwNYMzbxeY9vo1ANkg এই বেঞ্চমার্ক কেবল Native টার্গেট সমর্থন করে, সরাসরি চালাতে পারেন অথবা সামারি স্ক্রিপ্টের মাধ্যমে থ্রুপুট তুলনা আউটপুট করতে পারেন:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # মূল্যায়ন আইটেম
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: একটি স্থায়ী কানেকশনে ধারাবাহিক `GET /health` অনুরোধ
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: একাধিক কনকারেন্ট স্থায়ী কানেকশনে `GET /health` অনুরোধ
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: একাধিক কনকারেন্ট স্থায়ী কানেকশনে 128 বাইট পেলোযুক্ত `PUT /echo` ইকো অনুরোধ প্রেরণ
+@README.md/ne/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w HTTP/1.1 लूपब्याक TCP सर्भर थ्रुपुट तुलनात्मक बेन्चमार्क — एउटै स्थानीय लूपब्याकमा समानान्तर दबाव परीक्षणको सन्दर्भमा स्व-विकसित [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) र आधिकारिक `moonbitlang/core/async/http` सर्भरको प्रदर्शन तुलना गरिन्छ।
+dgCq76mBkqSXZbnP6NAJyw मेमोरी-स्तरीय सूक्ष्म बेन्चमार्कका लागि [http/bench](https://github.com/anydb-run/api/tree/main/http/bench) हेर्नुहोस्।
+ApWoN7zEQ8LUiQJViX-Ssg # चलाउने तरिका
+i2wQRwNYMzbxeY9vo1ANkg यो बेन्चमार्कले Native लक्ष्य मात्र समर्थन गर्छ; यसलाई सिधै चलाउन वा समग्र स्क्रिप्टमार्फत थ्रुपुटको तुलनात्मक नतिजा निकाल्न सकिन्छ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # मूल्याङ्कन परियोजनाहरू
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: एउटै स्थायी कनेक्सनमार्फत लगातार `GET /health` अनुरोधहरू
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: बहु-मार्गी समानान्तर स्थायी कनेक्सनहरूमार्फत `GET /health` अनुरोधहरू
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: बहु-मार्गी समानान्तर स्थायी कनेक्सनमार्फत 128 बाइटको पेलोडसहितका `PUT /echo` इको अनुरोधहरू पठाउने परीक्षण
+@README.md/cs/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w HTTP/1.1 Benchmark srovnávající propustnost TCP serveru na lokálním loopbacku: při souběžném zatěžování na stejném stroji se porovnává výkon vlastního [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) s oficiálním `moonbitlang/core/async/http` serverem.
+dgCq76mBkqSXZbnP6NAJyw Memoriový mikrobenchmark najdete v [http/bench](https://github.com/anydb-run/api/tree/main/http/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Spuštění
+i2wQRwNYMzbxeY9vo1ANkg Tento benchmark podporuje pouze cíl Native; lze jej spustit přímo nebo pomocí souhrnného skriptu zobrazit srovnání propustnosti:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Testované položky
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: nepřetržité požadavky `GET /health` přes jedno trvalé spojení
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: požadavky `GET /health` přes více souběžných trvalých spojení
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: echo požadavky `PUT /echo` s 128bajtovou užitečnou datovou částí přes více souběžných trvalých spojení
+@README.md/ml/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w HTTP/1.1 ലൂപ്പ്ബാക്ക് TCP സർവർ ത്രൂപുട്ട് താരതമ്യ ബെഞ്ച്മാർക്ക്; ഒരേ ലോക്കൽ ലൂപ്പ്ബാക്ക് കോൺകറന്റ് ലോഡ് ടെസ്റ്റിൽ സ്വന്തമായി വികസിപ്പിച്ച [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) സർവറിന്റെയും ഔദ്യോഗിക `moonbitlang/core/async/http` സർവറിന്റെയും പ്രകടനം താരതമ്യം ചെയ്യുന്നു.
+dgCq76mBkqSXZbnP6NAJyw മെമ്മറി-ലെവൽ മൈക്രോബെഞ്ച്മാർക്കുകൾക്ക് [http/bench](https://github.com/anydb-run/api/tree/main/http/bench) നോക്കുക.
+ApWoN7zEQ8LUiQJViX-Ssg # പ്രവർത്തിപ്പിക്കുന്ന രീതി
+i2wQRwNYMzbxeY9vo1ANkg ഈ ബെഞ്ച്മാർക്ക് Native ലക്ഷ്യത്തെ മാത്രമാണ് പിന്തുണയ്ക്കുന്നത്; നേരിട്ട് പ്രവർത്തിപ്പിക്കുകയോ സമാഹാര സ്ക്രിപ്റ്റ് ഉപയോഗിച്ച് ത്രൂപുട്ട് താരതമ്യഫലം പുറത്തെടുക്കുകയോ ചെയ്യാം:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # മൂല്യനിർണയ പദ്ധതികൾ
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: ഒരൊറ്റ പെർസിസ്റ്റന്റ് കണക്ഷനിൽ തുടർച്ചയായി `GET /health` അഭ്യർഥനകൾ അയയ്ക്കുന്നത്
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: ഒരേസമയം പ്രവർത്തിക്കുന്ന പല പെർസിസ്റ്റന്റ് കണക്ഷനുകളിൽ `GET /health` അഭ്യർഥനകൾ അയയ്ക്കുന്നത്
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: ഒരേസമയം പ്രവർത്തിക്കുന്ന പല പെർസിസ്റ്റന്റ് കണക്ഷനുകളിൽ 128 ബൈറ്റ് പേലോഡുള്ള `PUT /echo` എക്കോ അഭ്യർഥനകൾ അയയ്ക്കുന്നത്
+@README.md/ug/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w HTTP/1.1 لوپباك TCP مۇلازىمېتىرىنىڭ ئۆتكۈزۈش ئىقتىدارىنى سېلىشتۇرۇش ئۆلچىمى؛ ئوخشاش يەرلىك لوپباك بىرلا ۋاقىتتا يۇقىرى بېسىم سىنىقى ئاستىدا ئۆزىمىز تەتقىق قىلىپ ياسىغان [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) بىلەن رەسمىي `moonbitlang/core/async/http` مۇلازىمېتىرىنىڭ ئىقتىدارىنى سېلىشتۇرىدۇ.
+dgCq76mBkqSXZbnP6NAJyw ئېسىلە سەۋىيەسىدىكى مىكرو-ئۆلچەم نەتىجىلىرىنى [http/bench](https://github.com/anydb-run/api/tree/main/http/bench) دىن كۆرۈڭ.
+ApWoN7zEQ8LUiQJViX-Ssg # ئىجرا قىلىش ئۇسۇلى
+i2wQRwNYMzbxeY9vo1ANkg بۇ ئۆلچەم پەقەت Native نىشانىنىلا قوللايدۇ؛ بىۋاسىتە ئىجرا قىلىش ياكى يىغىنچاقلاش سىنارىيەسى ئارقىلىق ئۆتكۈزۈش ئىقتىدارى سېلىشتۇرۇش نەتىجىسىنى چىقىرىشقا بولىدۇ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # سىناق تۈرلىرى
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: بىر داۋاملىق ئۇلىنىش ئارقىلىق `GET /health` نى ئۇدا سوراش
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: كۆپ يوللۇق بىرلا ۋاقىتتا داۋاملىق ئۇلىنىش ئارقىلىق `GET /health` نى سوراش
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: كۆپ يوللۇق بىرلا ۋاقىتتا داۋاملىق ئۇلىنىش ئارقىلىق 128 بايت يۈك توشۇغۇچىسى بار `PUT /echo` قايتۇرۇش سورىقىنى ئەۋەتىش
+@README.md/no/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w Benchmark for sammenligning av gjennomstrømning i HTTP/1.1-loopback-TCP-serverer. Under samtidig belastningstest på samme lokale loopback sammenlignes ytelsen til den egenutviklede [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) med den offisielle `moonbitlang/core/async/http`-serveren.
+dgCq76mBkqSXZbnP6NAJyw Mikrobenchmarks på minnenivå finnes i [http/bench](https://github.com/anydb-run/api/tree/main/http/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Kjøremåte
+i2wQRwNYMzbxeY9vo1ANkg Dette benchmarket støtter kun Native-mål, og kan kjøres direkte eller via et samleskript som skriver ut en gjennomstrømningssammenligning:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Testpunkter
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: Enkel persistent tilkobling med kontinuerlige `GET /health`-forespørsler
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: Flere samtidige, persistente tilkoblinger med `GET /health`-forespørsler
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: Flere samtidige, persistente tilkoblinger som sender `PUT /echo`-echo-forespørsler med 128 byte nyttelast
+@README.md/eo/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w Benchmarko por komparo de traktokapablo de HTTP/1.1-loka retira TCP-servilo: sub sama loka retira samtempa ŝarĝtesto, komparu la rendimenton de la memstare evoluigita [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) kun tiu de la oficiala `moonbitlang/core/async/http`-servilo.
+dgCq76mBkqSXZbnP6NAJyw La memora mikrobenchmarko troviĝas ĉe [http/bench](https://github.com/anydb-run/api/tree/main/http/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Maniero ruli
+i2wQRwNYMzbxeY9vo1ANkg Ĉi tiu benchmarko subtenas nur la celon Native; ĝi povas esti rultata rekte aŭ per resuma skripto por eldoni komparon de traktokapablo:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Taksitaj projektoj
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`：unu daŭra konekto sendas sinsekvajn petojn `GET /health`
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`：pluraj samtempaj daŭraj konektoj sendas petojn `GET /health`
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`：pluraj samtempaj daŭraj konektoj sendas `PUT /echo`-reĝisajn petojn kun ŝarĝo de 128 baitoj
+@README.md/gu/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w HTTP/1.1 લૂપબેક TCP સર્વર થ્રુપુટ તુલનાત્મક બેન્ચમાર્ક — સમાન સ્થાનિક લૂપબેક સમકાલીન લોડ ટેસ્ટ હેઠળ સ્વ-વિકસિત [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) અને સત્તાવાર `moonbitlang/core/async/http` સર્વરના પ્રદર્શનની તુલના.
+dgCq76mBkqSXZbnP6NAJyw મેમરી-સ્તર માઇક્રો-બેન્ચમાર્ક માટે [http/bench](https://github.com/anydb-run/api/tree/main/http/bench) જુઓ.
+ApWoN7zEQ8LUiQJViX-Ssg # ચલાવવાની રીત
+i2wQRwNYMzbxeY9vo1ANkg આ બેન્ચમાર્ક માત્ર Native ટાર્ગેટને સપોર્ટ કરે છે; તેને સીધું ચલાવી શકાય છે અથવા સારાંશ સ્ક્રિપ્ટ દ્વારા થ્રુપુટ તુલનાનો આઉટપુટ મેળવી શકાય છે:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # પરિક્ષણ ટેસ્ટ્સ
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: એક જ ટકાઉ કનેક્શન દ્વારા સતત `GET /health` રિક્વેસ્ટ્સ
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: અનેક સમકાલીન ટકાઉ કનેક્શન દ્વારા `GET /health` રિક્વેસ્ટ્સ
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: અનેક સમકાલીન ટકાઉ કનેક્શન દ્વારા 128 બાઇટના પેલોડ સાથે `PUT /echo` ઇકો રિક્વેસ્ટ્સ મોકલવી
+@README.md/kn/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w HTTP/1.1 ಲೂಪ್‌ಬ್ಯಾಕ್ TCP ಸರ್ವರ್ ಥ್ರೂಪುಟ್ ಹೋಲಿಕೆ ಬೆಂಚ್‌ಮಾರ್ಕ್; ಒಂದೇ ಸ್ಥಳೀಯ ಲೂಪ್‌ಬ್ಯಾಕ್ ಸಮಕಾಲಿಕ ಒತ್ತಡ ಪರೀಕ್ಷೆಯಲ್ಲಿ ಸ್ವ-ಅಭಿವೃದ್ಧಿ [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) ಮತ್ತು ಅಧಿಕೃತ `moonbitlang/core/async/http` ಸರ್ವರ್ ಕಾರ್ಯಕ್ಷಮತೆಯನ್ನು ಹೋಲಿಸಲಾಗುತ್ತದೆ.
+dgCq76mBkqSXZbnP6NAJyw ಮೆಮೊರಿ-ಮಟ್ಟದ ಮೈಕ್ರೋ ಬೆಂಚ್‌ಮಾರ್ಕ್‌ಗಳಿಗಾಗಿ [http/bench](https://github.com/anydb-run/api/tree/main/http/bench) ನೋಡಿ.
+ApWoN7zEQ8LUiQJViX-Ssg # ಚಾಲನೆ ವಿಧಾನ
+i2wQRwNYMzbxeY9vo1ANkg ಈ ಬೆಂಚ್‌ಮಾರ್ಕ್ Native ಗುರಿಯನ್ನು ಮಾತ್ರ ಬೆಂಬಲಿಸುತ್ತದೆ; ಇದನ್ನು ನೇರವಾಗಿ ನಡೆಸಬಹುದು ಅಥವಾ ಸಂಕಲನ ಸ್ಕ್ರಿಪ್ಟ್ ಮೂಲಕ ಥ್ರೂಪುಟ್ ಹೋಲಿಕೆಯನ್ನು ಔಟ್‌ಪುಟ್ ಮಾಡಬಹುದು:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # ಮೌಲ್ಯಮಾಪನ ಕಾರ್ಯಗಳು
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`ಃ ಒಂದೇ ನಿರಂತರ ಸಂಪರ್ಕದಿಂದ `GET /health` ಅನ್ನು ನಿರಂತರವಾಗಿ ಕೋರಿಸುವುದು
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`ಃ ಹಲವು ಸಮಕಾಲಿಕ ನಿರಂತರ ಸಂಪರ್ಕಗಳಿಂದ `GET /health` ಅನ್ನು ಕೋರಿಸುವುದು
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`ಃ ಹಲವು ಸಮಕಾಲಿಕ ನಿರಂತರ ಸಂಪರ್ಕಗಳ ಮೂಲಕ 128 ಬೈಟ್ ಪೇಲೋಡ್ ಹೊಂದಿರುವ `PUT /echo` ಎಕೋ ಕೋರಿಕೆಗಳನ್ನು ಕಳುಹಿಸುವುದು
+@README.md/pa/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w HTTP/1.1 ਲੂਪਬੈਕ TCP ਸਰਵਰ ਥਰੋਪੁੱਟ ਤੁਲਨਾਤਮਕ ਬੈਂਚਮਾਰਕ—ਇੱਕੋ ਲੋਕਲ ਲੂਪਬੈਕ ਉੱਤੇ ਸਮਕਾਲੀ ਲੋਡ ਟੈਸਟ ਕਰਕੇ ਸਵੈ-ਵਿਕਸਿਤ [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) ਅਤੇ ਅਧਿਕਾਰਤ `moonbitlang/core/async/http` ਸਰਵਰ ਕਾਰਗੁਜ਼ਾਰੀ ਦੀ ਤੁਲਨਾ ਕੀਤੀ ਜਾਂਦੀ ਹੈ।
+dgCq76mBkqSXZbnP6NAJyw ਮੈਮੋਰੀ-ਲੈਵਲ ਮਾਈਕਰੋ-ਬੈਂਚਮਾਰਕ ਲਈ [http/bench](https://github.com/anydb-run/api/tree/main/http/bench) ਵੇਖੋ।
+ApWoN7zEQ8LUiQJViX-Ssg # ਚਲਾਉਣ ਦਾ ਢੰਗ
+i2wQRwNYMzbxeY9vo1ANkg ਇਹ ਬੈਂਚਮਾਰਕ ਕੇਵਲ Native ਟਾਰਗੇਟ ਨੂੰ ਸਮਰਥਨ ਦਿੰਦਾ ਹੈ; ਇਸਨੂੰ ਸਿੱਧਾ ਚਲਾਇਆ ਜਾ ਸਕਦਾ ਹੈ ਜਾਂ ਸੰਖੇਪ ਸਕ੍ਰਿਪਟ ਰਾਹੀਂ ਥਰੋਪੁੱਟ ਤੁਲਨਾ ਦਾ ਆਉਟਪੁੱਟ ਲਿਆ ਜਾ ਸਕਦਾ ਹੈ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # ਮੁਲਾਂਕਣ ਪ੍ਰੋਜੈਕਟ
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: ਇੱਕੋ ਪਰਸਿਸਟੈਂਟ ਕਨੈਕਸ਼ਨ ਰਾਹੀਂ ਲਗਾਤਾਰ `GET /health` ਰਿਕਵੈਸਟ
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: ਕਈ ਸਮਕਾਲੀ ਪਰਸਿਸਟੈਂਟ ਕਨੈਕਸ਼ਨਾਂ ਰਾਹੀਂ `GET /health` ਰਿਕਵੈਸਟ
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: ਕਈ ਸਮਕਾਲੀ ਪਰਸਿਸਟੈਂਟ ਕਨੈਕਸ਼ਨਾਂ ਰਾਹੀਂ 128 ਬਾਈਟ ਪੇਲੋਡ ਵਾਲੀਆਂ `PUT /echo` ਈਕੋ ਰਿਕਵੈਸਟਾਂ ਭੇਜਣਾ
+@README.md/he/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w מדד השוואת רוחב פס של שרת TCP loopback ב־HTTP/1.1 — תחת עומס מקבילי על חיבור loopback מקומי, משווים את ביצועי השרת של [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) הפנימי מול `moonbitlang/core/async/http` הרשמי.
+dgCq76mBkqSXZbnP6NAJyw למדד זעיר ברמת הזיכרון ראו [http/bench](https://github.com/anydb-run/api/tree/main/http/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # אופן ההפעלה
+i2wQRwNYMzbxeY9vo1ANkg מדד זה תומך ביעד Native בלבד; ניתן להריץ אותו ישירות או להפיק השוואת רוחב פס באמצעות סקריפט סיכום:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # פריטי הבדיקה
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: בקשות רצופות של `GET /health` דרך חיבור מתמשך יחיד
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: בקשות `GET /health` דרך חיבורים מתמשכים מקבילים
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: בקשות הדהוד `PUT /echo` עם מטען של 128 בתים דרך חיבורים מתמשכים מקבילים
+@README.md/te/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w HTTP/1.1 లూప్‌బ్యాక్ TCP సర్వర్ థ్రూపుట్ పోలిక బెంచ్‌మార్క్‌గా, ఒకే స్థానిక లూప్‌బ్యాక్ కన్కరెంట్ ప్రెషర్ టెస్ట్‌లో స్వయంగా అభివృద్ధి చేసిన [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) మరియు అధికారిక `moonbitlang/core/async/http` సర్వర్ పనితీరులను పోలుస్తుంది.
+dgCq76mBkqSXZbnP6NAJyw మెమరీ-లెవల్ మైక్రో-బెంచ్‌మార్క్‌ల కోసం [http/bench](https://github.com/anydb-run/api/tree/main/http/bench) చూడండి.
+ApWoN7zEQ8LUiQJViX-Ssg # నడపడం
+i2wQRwNYMzbxeY9vo1ANkg ఈ బెంచ్‌మార్క్ Native లక్ష్యాన్ని మాత్రమే మద్దతు ఇస్తుంది; దీన్ని నేరుగా నడపవచ్చు లేదా సారాంశ స్క్రిప్ట్ ద్వారా థ్రూపుట్ పోలికను అవుట్‌పుట్ చేయవచ్చు:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # మూల్యాంకన ప్రాజెక్ట్‌లు
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`：ఒకే పెర్సిస్టెంట్ కనెక్షన్‌తో వరుసగా `GET /health` అభ్యర్థనలు
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`：మల్టీప్లెక్స్డ్ కన్కరెంట్ పెర్సిస్టెంట్ కనెక్షన్‌లతో `GET /health` అభ్యర్థనలు
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`：మల్టీప్లెక్స్డ్ కన్కరెంట్ పెర్సిస్టెంట్ కనెక్షన్‌లతో 128 బైట్‌ల పేలోడ్‌తో `PUT /echo` ఎకో అభ్యర్థనలు పంపడం
+@README.md/ckb/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w بنچمارکی بەراوردکردنی توانای گواستنەوەی سێرڤەری TCPی ڕاگەڕاندنەوە بۆ HTTP/1.1، کە لە ژێر تاقیکردنەوەی فشاری هاوکاتی ڕاگەڕاندنەوەی هەمان ئامێردا کارکردنی سێرڤەریی [http/h1](https://github.com/anydb-run/api/tree/main/http/h1)ی پەرەپێدراوی خۆمان لەگەڵ سێرڤەریی `moonbitlang/core/async/http`ی فەرمی بەراورد دەکات.
+dgCq76mBkqSXZbnP6NAJyw بۆ بنچمارکی وردی ئاستی بیرگە، بڕوانە [http/bench](https://github.com/anydb-run/api/tree/main/http/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # شێوازی کارپێکردن
+i2wQRwNYMzbxeY9vo1ANkg ئەم بنچمارکە تەنها ئامانجی Native پشتگیری دەکات، دەتوانرێت ڕاستەوخۆ جێبەجێ بکرێت یان بە ڕێگای ئاسکرێپتی کۆکردنەوەوە ئەنجامی بەراوردی توانای گواستنەوە پیشان بدرێت:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # بابەتەکانی هەڵسەنگاندن
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`：داواکاریی بەردەوامی `GET /health` لەسەر یەک پەیوەندیی هەمیشەیی
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`：داواکاریی `GET /health` لەسەر چەند پەیوەندیی هەمیشەیی هاوکات
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`：داواکاریی ڕەنگدانەوەی `PUT /echo` بە بارێکی 128 بایت لەسەر چەند پەیوەندیی هەمیشەیی هاوکات
+@README.md/bg/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w Бенчмарк за сравнение на пропускателната способност на HTTP/1.1 TCP сървъри с loopback връзка, който сравнява производителността на сървърната част на собствената разработка [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) и официалния `moonbitlang/core/async/http` при едновременни натоварващи тестове през loopback интерфейса на същата локална машина.
+dgCq76mBkqSXZbnP6NAJyw Микробенчмаркът на ниво памет е описан в [http/bench](https://github.com/anydb-run/api/tree/main/http/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # Начин на изпълнение
+i2wQRwNYMzbxeY9vo1ANkg Този бенчмарк поддържа само целта Native и може да се изпълни директно или чрез обобщаващ скрипт, който извежда сравнение на пропускателната способност:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Тествани сценарии
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: последователни заявки `GET /health` по една постоянна връзка
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: заявки `GET /health` по множество едновременни постоянни връзки
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: изпращане на `PUT /echo` заявки за ехо с 128-байтов полезен товар по множество едновременни постоянни връзки
+@README.md/ta/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w HTTP/1.1 லூப்பேக் TCP சர்வர் தரவுப் பரிமாற்ற வேக ஒப்பீட்டு அளவுகோல்; ஒரே உள்ளூர் லூப்பேக் இணைப்பில் ஒரே நேர அழுத்தச் சோதனையில், சொந்தமாக உருவாக்கப்பட்ட [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) மற்றும் அதிகாரப்பூர்வ `moonbitlang/core/async/http` சர்வர் செயல்திறன்கள் ஒப்பிடப்படுகின்றன.
+dgCq76mBkqSXZbnP6NAJyw நினைவக அளவிலான மைக்ரோ அளவுகோல்களை [http/bench](https://github.com/anydb-run/api/tree/main/http/bench) இல் காணலாம்.
+ApWoN7zEQ8LUiQJViX-Ssg # இயக்கும் முறை
+i2wQRwNYMzbxeY9vo1ANkg இந்த அளவுகோல் Native இலக்கை மட்டுமே ஆதரிக்கிறது; நேரடியாக இயக்கலாம் அல்லது சுருக்க ஸ்கிரிப்ட் மூலம் தரவுப் பரிமாற்ற வேக ஒப்பீட்டை வெளியிடலாம்:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # மதிப்பீட்டுத் திட்டங்கள்
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`：ஒரே நீடித்த இணைப்பில் தொடர்ச்சியாக `GET /health` கோரிக்கைகள்
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`：பல வழி ஒரே நேர நீடித்த இணைப்புகள் மூலம் `GET /health` கோரிக்கைகள்
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`：பல வழி ஒரே நேர நீடித்த இணைப்புகள் மூலம் 128 பைட்டு சுமையுடன் `PUT /echo` எக்கோ கோரிக்கைகள் அனுப்புதல்
+@README.md/lo/KUpxakH1QKgmLO6ap1WPKw
+OKGTJEsj-uF6Io9TdrIaSg # http/bench/tcp
+00-g7N-kvzrkhln2miJq6w ການທົດສອບປຽບທຽບປະສິດທິພາບການສົ່ງຂໍ້ມູນຂອງເຊີບເວີ TCP ແບບ loopback ສຳລັບ HTTP/1.1 ໂດຍປຽບທຽບເຊີບເວີທີ່ພັດທະນາເອງ [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) ກັບ `moonbitlang/core/async/http` ຂອງທາງການ ໃນເງື່ອນໄຂການກົດດັນແບບ concurrent ທີ່ເຄື່ອງດຽວກັນ.
+dgCq76mBkqSXZbnP6NAJyw ການທົດສອບປຽບທຽບລະດັບໜ່ວຍຄວາມຈຳ (memory-level micro-benchmark) ໃຫ້ເບິ່ງທີ່ [http/bench](https://github.com/anydb-run/api/tree/main/http/bench).
+ApWoN7zEQ8LUiQJViX-Ssg # ວິທີການດຳເນີນການ
+i2wQRwNYMzbxeY9vo1ANkg ການທົດສອບປຽບທຽບນີ້ສະໜັບສະໜູນແຕ່ Native target ເທົ່ານັ້ນ, ສາມາດດຳເນີນການໂດຍກົງ ຫຼື ໃຊ້ສະຄຣິບສະຫຼຸບເພື່ອສະແດງຜົນປຽບທຽບປະສິດທິພາບການສົ່ງຂໍ້ມູນ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+AV46hP6fXkq1DAlkT4tRVg moon run --release --target native http/bench/tcp
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # ລາຍການການທົດສອບ
+8OHbrZrzPg3OBsSzqxFIIg `tcp_get_c1_300`: ການສົ່ງຄຳຮ້ອງຂໍ `GET /health` ຢ່າງຕໍ່ເນື່ອງຜ່ານ persistent connection ເສັ້ນດຽວ
+1MtcTlLsgnYlej2rUiQHqQ `tcp_get_c16_1600`: ການສົ່ງຄຳຮ້ອງຂໍ `GET /health` ຜ່ານ persistent connections ຫຼາຍເສັ້ນແບບ concurrent
+C6jjAuViBBALvnTGNLFG_g `tcp_put128_c16_1600`: ການສົ່ງຄຳຮ້ອງຂໍ echo `PUT /echo` ໂດຍສົ່ງ payload ຂະໜາດ 128 ໄບຕ໌ຜ່ານ persistent connections ຫຼາຍເສັ້ນແບບ concurrent

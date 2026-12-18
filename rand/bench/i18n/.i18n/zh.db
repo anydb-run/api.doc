@@ -1,0 +1,214 @@
+$pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/af/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/am/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ar/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/as/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/az/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/be/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/bg/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/bn/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ca/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ckb/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/cs/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/cy/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/da/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/de/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/el/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+$apcpEhX4gl3BCNPrXc8gPA
+85Re_UVR7Zq6HraD1A2VLg # rand/bench
+XI8EJb81lFdeLBNg-_nrzA 伪随机数生成器吞吐基准套件，将 [rand](https://github.com/anydb-run/api/tree/main/rand) 与 MoonBit 标准库 `@random.Rand::chacha8` 及 Rust `fastrand` 进行横向对比。
+ApWoN7zEQ8LUiQJViX-Ssg # 运行方式
+mKg2DoYdbJEL2EiE4HT01Q 在 Native 或 Wasm-GC 下运行 release 基准：
+84MNbPqybBXcVFq6tDEmOA ```bash
+f0UpXHNuuDqpm0oOhgBecQ moon run --release --target native rand/bench
+3fClqgHiLoQ5KqrTeZrjdw moon run --release --target wasm-gc rand/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+27pDjFgGbPXWjvJB0amxRA 运行 Rust `fastrand` 对照组与 MoonBit 跨目标综合评测：
+84MNbPqybBXcVFq6tDEmOA ```bash
+L0bRZIdFmrm2eIqY0yisig bun ./rand/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA 预览或生成对比 SVG 图表，以及运行性能剖析：
+84MNbPqybBXcVFq6tDEmOA ```bash
+1rbnC2IczlYoxXSNvDeqSw bun ./rand/bench/script/render.js --preview /tmp/svg_preview
+5et-Qt2KgWld4N8MhDLaWQ ./tool/prof.js rand/bench
+dCYem27iSm5CZrdN8qVehA ./tool/wat.js rand/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # 评测项目
+vZEfmwkdUaqKtGt80RpDuQ `u64_1m`：`uint64` 均匀 64 位无符号整数生成吞吐
+f3kCVkuFjUge1LA0K2R3tg `u32_range_1m` / `u64_range_1m`：无偏有界范围整数生成（`uint32_range` 与 `uint64_range`）
+bwu_1BSsEvCrty_kHrWcRA `f64_1m` / `f32_1m`：单位区间浮点数生成（`double` 与 `float`）
+sm0DGiwY0etvT3WXJDBo7A `fill_64k`：`fill_fixedarray` 批量填充 64 KiB 字节数组
+woNlkxDiBSB-xSo1E_1ntA `shuffle_10k`：`shuffle` 对一万元素整数数组执行原地洗牌
+@README.md/en/apcpEhX4gl3BCNPrXc8gPA
+85Re_UVR7Zq6HraD1A2VLg # rand/bench
+XI8EJb81lFdeLBNg-_nrzA A throughput benchmarking suite for pseudo-random number generators, comparing [rand](https://github.com/anydb-run/api/tree/main/rand) with MoonBit's standard library `@random.Rand::chacha8` and Rust's `fastrand`.
+ApWoN7zEQ8LUiQJViX-Ssg # How to Run
+mKg2DoYdbJEL2EiE4HT01Q Run the release benchmarks under Native or Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+f0UpXHNuuDqpm0oOhgBecQ moon run --release --target native rand/bench
+3fClqgHiLoQ5KqrTeZrjdw moon run --release --target wasm-gc rand/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+27pDjFgGbPXWjvJB0amxRA Run the Rust `fastrand` control group and MoonBit's cross-target comprehensive evaluation:
+84MNbPqybBXcVFq6tDEmOA ```bash
+L0bRZIdFmrm2eIqY0yisig bun ./rand/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Preview or generate comparison SVG charts, and run performance profiling:
+84MNbPqybBXcVFq6tDEmOA ```bash
+1rbnC2IczlYoxXSNvDeqSw bun ./rand/bench/script/render.js --preview /tmp/svg_preview
+5et-Qt2KgWld4N8MhDLaWQ ./tool/prof.js rand/bench
+dCYem27iSm5CZrdN8qVehA ./tool/wat.js rand/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Benchmark Items
+vZEfmwkdUaqKtGt80RpDuQ `u64_1m`: Throughput for generating uniform 64-bit unsigned integers (`uint64`)
+f3kCVkuFjUge1LA0K2R3tg `u32_range_1m` / `u64_range_1m`: Unbiased bounded-range integer generation (`uint32_range` and `uint64_range`)
+bwu_1BSsEvCrty_kHrWcRA `f64_1m` / `f32_1m`: Floating-point number generation within the unit interval (`double` and `float`)
+sm0DGiwY0etvT3WXJDBo7A `fill_64k`: Batch-filling a 64 KiB byte array using `fill_fixedarray`
+woNlkxDiBSB-xSo1E_1ntA `shuffle_10k`: In-place shuffling of a 10,000-element integer array using `shuffle`
+@README.md/eo/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/es/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/et/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/eu/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/fa/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/fi/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/fr/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ga/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/gd/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/gl/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/gu/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/he/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/hi/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/hr/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/hu/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/hy/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/id/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/is/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/it/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ja/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ka/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/kk/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/km/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/kn/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ko/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ku/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ky/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/lo/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/lt/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/lv/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/mk/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ml/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/mn/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/mr/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ms/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/my/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ne/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/nl/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/nn/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/no/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/or/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/pa/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/pl/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/pt/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ro/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ru/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/si/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/sk/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/sl/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/sq/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/sr/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/sv/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/sw/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ta/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/te/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/tg/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/th/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/tl/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/tr/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/tt/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ug/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/uk/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/ur/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/uz/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/vi/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+@README.md/zh-TW/pgoSruvQUuYW6RkLFs1ibw
+khQHMfTVL4VLJdJFnSz-Ug # bench

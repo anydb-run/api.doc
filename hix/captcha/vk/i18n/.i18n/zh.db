@@ -1,0 +1,2158 @@
+$Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ 基于 Redis / Valkey 的无状态点击验证码种子存储后端。
+7gCr5rApXHyADEdLUui1Cg 实现 [captcha](https://github.com/anydb-run/api/tree/main/captcha) 的 `Store` 特征，将已签发挑战的十六进制种子以带 TTL 键写入 Valkey 或 Redis，并在核验时执行原子删除防重放，适用于多实例服务与 Cloudflare Workers 无状态部署。
+Hpkl0vK2KZk0w4ccwdzZFA 验证码中间件与线协议封装见 [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha)，Valkey 客户端见 [vk](https://github.com/anydb-run/api/tree/main/vk)。
+TavC9qa-0VxLnyqVAHBTug # 使用示例
+5ShwIt-qYNgEi1LgxqVB8A 在 `moon.pkg` 中引入：
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw 传入任意实现 `@vk_client.Executor` 的客户端实例构造存储并接入验证码服务：
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // 使用 Valkey 客户端或 Peer 客户端构建存储（默认键前缀为 "cap:"）
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # 接口说明
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`：构造基于 `@vk_client.Executor` 的验证码存储，默认键前缀为 `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`：执行 `SET <prefix><hex_seed> 1 EX <ttl_s>` 写入待核验种子
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`：执行 `DEL <prefix><hex_seed>` 消费种子并返回是否存在，底层传输或协议异常统一转换为 `StoreError`
+@README.md/af/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ 'n Toestandslose stoormotor vir klik-verifikasiekode-seeds gebaseer op Redis / Valkey.
+7gCr5rApXHyADEdLUui1Cg Implementeer die `Store`-eienskap van [captcha](https://github.com/anydb-run/api/tree/main/captcha): skryf die heksadesimale seeds van reeds uitgereikte uitdagings as sleutels met 'n TTL na Valkey of Redis, en voer tydens verifikasie 'n atomiese verwydering uit om herhaling aanvalle te voorkom. Dit is geskik vir dienste met verskeie instansies en toestandslose implementerings op Cloudflare Workers.
+Hpkl0vK2KZk0w4ccwdzZFA Sien [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha) vir die verifikasiekode-middelware en draadprotokol-inkapseling, en [vk](https://github.com/anydb-run/api/tree/main/vk) vir die Valkey-kliënt.
+TavC9qa-0VxLnyqVAHBTug # Gebruiksvoorbeeld
+5ShwIt-qYNgEi1LgxqVB8A Voer dit in `moon.pkg` in:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw Voer enige kliëntinstansie wat `@vk_client.Executor` implementeer in om die stoor te konstrueer en dit aan die verifikasiekodiediens te koppel:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Konstrueer die stoor met die Valkey-kliënt of Peer-kliënt (die standaard sleutelprefiks is "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Interfeitsbeskrywing
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: Konstrueer 'n verifikasiekodestoor gebaseer op `@vk_client.Executor`, met `"cap:"` as die standaard sleutelprefiks.
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: Voer `SET <prefix><hex_seed> 1 EX <ttl_s>` uit om die seed wat geverifieer moet word, te skryf.
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: Voer `DEL <prefix><hex_seed>` uit om die seed te verbruik en gee terug of dit bestaan het; alle onderliggende oordrag- of protokoluitsonderings word eenvormig na `StoreError` omskep.
+@README.md/am/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ በRedis / Valkey ላይ የተመሠረተ ስቴትሌስ የክሊክ ካፕቻ ሲድ ማከማቻ ባክኤንድ።
+7gCr5rApXHyADEdLUui1Cg የ[captcha](https://github.com/anydb-run/api/tree/main/captcha) `Store` ባህሪን ያስፈጽማል፤ የተላኩ ፈተናዎችን ሄክሳዴሲማል ሲዶችን በTTL ቁልፎች ሆነው ወደ Valkey ወይም Redis ይጽፋል፣ በማረጋገጥ ጊዜም ደጋግሞችን ለመከላከል አቶሚክ ማስወገድ ያከናውናል። ለብዙ ኢንስታንስ አገልግሎቶች እና ለCloudflare Workers ስቴትሌስ ዲፕሎይመንቶች ተስማሚ ነው።
+Hpkl0vK2KZk0w4ccwdzZFA የካፕቻ ሚድልዌር እና የላይን ፕሮቶኮል ማሸጊያዎች ለማየት [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha) ይመልከቱ፣ የValkey ክላይንት ለማየት [vk](https://github.com/anydb-run/api/tree/main/vk) ይመልከቱ።
+TavC9qa-0VxLnyqVAHBTug # የመጠቀም ምሳሌ
+5ShwIt-qYNgEi1LgxqVB8A በ`moon.pkg` ውስጥ ያስገቡ፦
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw `@vk_client.Executor`ን የሚያስፈጽም ማንኛውንም የክላይንት ኢንስታንስ በመጥቀም ማከማቻውን ይፈጥሩና ከካፕቻ አገልግሎቱ ጋር ያያዙ፦
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // የValkey ክላይንትን ወይም Peer ክላይንትን በመጠቀም ማከማቻ ይፍጠሩ (የቁልፍ ቅድመ-ቅጥያ በነባሪ "cap:" ነው)
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # የመቻል-መሠረት ማብራሪያ
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`፦ በ`@vk_client.Executor` ላይ የተመሠረተ የካፕቻ ማከማቻ ይፈጥራል፤ የቁልፍ ቅድመ-ቅጥያ በነባሪ `"cap:"` ነው።
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`፦ ለማረጋገጥ የሚጠበቅ ሲድ ለመጻፍ `SET <prefix><hex_seed> 1 EX <ttl_s>` ያስፈጽማል።
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`፦ `DEL <prefix><hex_seed>` በመስፈጸም ሲዱን ይጠቀማል እና የነበረ መሆኑን ይመልሳል፤ በታችኛው ደረጃ ላይ የመተላለፊያ ወይም የፕሮቶኮል ስህተቶች በተመሳሳይ ወደ `StoreError` ይለወጣሉ።
+@README.md/ar/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ خلفية تخزين عديمة الحالة لبذور رموز التحقق من النقرات تعتمد على Redis / Valkey.
+7gCr5rApXHyADEdLUui1Cg تُنفِّذ خاصية `Store` الخاصة بـ [captcha](https://github.com/anydb-run/api/tree/main/captcha)، حيث تكتب البذور الست عشرية للتحديات المصدَّرة في Valkey أو Redis باستخدام مفاتيح ذات TTL، وتُنفِّذ عملية حذف ذرية أثناء التحقق لمنع إعادة التشغيل؛ وهو مناسب للخدمات متعددة المثيلات والنشر عديم الحالة على Cloudflare Workers.
+Hpkl0vK2KZk0w4ccwdzZFA للاطلاع على وسيط رموز التحقق والتغليف البروتوكولي، راجع [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha)؛ وللاطلاع على عميل Valkey، راجع [vk](https://github.com/anydb-run/api/tree/main/vk).
+TavC9qa-0VxLnyqVAHBTug # مثال للاستخدام
+5ShwIt-qYNgEi1LgxqVB8A أضف في `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw مرِّر أي مثيل عميل يُنفِّذ `@vk_client.Executor` لإنشاء وحدة التخزين وربطها بخدمة رموز التحقق:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // أنشئ وحدة التخزين باستخدام عميل Valkey أو عميل Peer (البادئة الافتراضية للمفتاح هي "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # وصف الواجهة
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: تنشئ وحدة تخزين لرموز التحقق تعتمد على `@vk_client.Executor`، مع بادئة مفتاح افتراضية `"cap:"`.
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: تُنفِّذ `SET <prefix><hex_seed> 1 EX <ttl_s>` لكتابة البذور المراد التحقق منها.
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: تُنفِّذ `DEL <prefix><hex_seed>` لاستهلاك البذور وإرجاع ما إذا كانت موجودة أم لا؛ وتُحوَّل جميع أخطاء النقل أو البروتوكول في الطبقة السفلية إلى `StoreError`.
+@README.md/as/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Redis / Valkey-ভিত্তিক স্টেটলেছ ক্লিক কেপচা সিড সংৰক্ষণ বেকএণ্ড।
+7gCr5rApXHyADEdLUui1Cg [captcha](https://github.com/anydb-run/api/tree/main/captcha)-ৰ `Store` বৈশিষ্ট্য বাস্তৱায়ন কৰে; ইতিমধ্যে জাৰি কৰা চেঞ্জচৰ হেক্সাডেচিমেল সিড TTL-যুক্ত কী হিচাপে Valkey বা Redis-ত লিখে, আৰু পৰীক্ষাৰ সময়ত পুনঃপ্ৰয়োগ ৰোধ কৰিবলৈ এটমিকভাৱে মচি পেলায়। ই একাধিক ইনষ্টেন্স সেৱা আৰু Cloudflare Workers-ৰ স্টেটলেছ ডিপ্লয়মেণ্টৰ বাবে উপযোগী।
+Hpkl0vK2KZk0w4ccwdzZFA কেপচা মিডলৱেয়াৰ আৰু লাইন প্ৰট'কল এনকেপচুলেচনৰ বাবে [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha) চাওক; Valkey ক্লায়েণ্টৰ বাবে [vk](https://github.com/anydb-run/api/tree/main/vk) চাওক।
+TavC9qa-0VxLnyqVAHBTug # ব্যৱহাৰৰ উদাহৰণ
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg`-ত অন্তৰ্ভুক্ত কৰক:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw `@vk_client.Executor` বাস্তৱায়ন কৰা যিকোনো ক্লায়েণ্ট ইনষ্টেন্স পাঠাই সংৰক্ষণ গঠন কৰক আৰু কেপচা সেৱাৰ সৈতে সংযোগ কৰক:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Valkey ক্লায়েণ্ট বা Peer ক্লায়েণ্ট ব্যৱহাৰ কৰি সংৰক্ষণ গঠন কৰক (ডিফল্ট কী প্ৰিফিক্স "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # ইণ্টাৰফেচৰ বিৱৰণ
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: `@vk_client.Executor`-ভিত্তিক কেপচা সংৰক্ষণ গঠন কৰে, ডিফল্ট কী প্ৰিফিক্স হৈছে `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: `SET <prefix><hex_seed> 1 EX <ttl_s>` নিষ্পাদন কৰি পৰীক্ষাৰ বাবে অপেক্ষা কৰা সিড লিখে
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: `DEL <prefix><hex_seed>` নিষ্পাদন কৰি সিড ব্যৱহাৰ কৰি পেলায় আৰু ই আছিল নে নহয় সেয়া ঘূৰাই দিয়ে; অন্তৰ্নিহিত ট্ৰান্সমিছন বা প্ৰট'কলৰ যিকোনো ত্ৰুটি একেৰাহে `StoreError`-লৈ ৰূপান্তৰ কৰে
+@README.md/az/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Redis / Valkey əsaslı vəziyyətsiz klik CAPTCHA toxumu saxlama backendi.
+7gCr5rApXHyADEdLUui1Cg [captcha](https://github.com/anydb-run/api/tree/main/captcha) modulunun `Store` xüsusiyyətini həyata keçirir; artıq verilmiş çağırışların altılıq toxumlarını TTL-lü açar şəklində Valkey və ya Redis-ə yazır və yoxlama zamanı təkrar göndərmənin qarşısını almaq üçün atomik silmə əməliyyatı icra edir. Çox instanslı xidmətlər və Cloudflare Workers-da vəziyyətsiz yerləşdirmələr üçün uyğundur.
+Hpkl0vK2KZk0w4ccwdzZFA CAPTCHA middleware-i və xətt protokolu sarmalaması üçün [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha), Valkey istemçisi üçün isə [vk](https://github.com/anydb-run/api/tree/main/vk) bölməsinə baxın.
+TavC9qa-0VxLnyqVAHBTug # İstifadə nümunəsi
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg` faylına daxil edin:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw `@vk_client.Executor` interfeysini həyata keçirən istənilən istemçi instansını ötürərək saxlama obyektini yaradın və CAPTCHA xidmətinə qoşun:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Valkey istemçisi və ya Peer istemçisi vasitəsilə saxlama yaradın (varsayılan açar prefiksi "cap:"-dir)
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Arayüz izahı
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: `@vk_client.Executor` əsaslı CAPTCHA saxlama obyektini yaradır; varsayılan açar prefiksi `"cap:"`-dır.
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: yoxlanacaq toxumu `SET <prefix><hex_seed> 1 EX <ttl_s>` əməliyyatı ilə yazır.
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: `DEL <prefix><hex_seed>` əməliyyatı ilə toxumu istehlak edir və onun mövcud olub-olmadığını qaytarır; alt qatdakı ötürmə və ya protokol xətaları birləşdirilərək `StoreError`-a çevrilir.
+@README.md/be/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Бястанны бэкэнд для захоўвання насення клікавых капч на аснове Redis / Valkey.
+7gCr5rApXHyADEdLUui1Cg Рэалізуе характарыстыку `Store` з [captcha](https://github.com/anydb-run/api/tree/main/captcha): запісвае шаснаццацірыначнае насенне ўжо выдадзенага выкліку ў Valkey або Redis з ключом з TTL, а пры праверцы атамарна выдаляе яго для абароны ад паўторнага выкарыстання. Падыходзіць для шматэкземплярных сэрвісаў і бястанных разгортванняў у Cloudflare Workers.
+Hpkl0vK2KZk0w4ccwdzZFA Сярэдні модуль капчы і абгортка пратакола знаходзяцца ў [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha), а кліент Valkey — у [vk](https://github.com/anydb-run/api/tree/main/vk).
+TavC9qa-0VxLnyqVAHBTug # Прыклад выкарыстання
+5ShwIt-qYNgEi1LgxqVB8A Падключыце ў `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw Перадайце любы экземпляр кліента, які рэалізуе `@vk_client.Executor`, для стварэння сховішча і падключэння да сэрвісу капчы:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Стварыце сховішча з кліентам Valkey або Peer (пярэдняя частка ключа па змаўчанні — "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Апісанне інтэрфейсаў
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: стварае сховішча капчы на аснове `@vk_client.Executor`; пярэдняя частка ключа па змаўчанні — `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: выконвае `SET <prefix><hex_seed> 1 EX <ttl_s>`, запісваючы насенне для праверкі
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: выконвае `DEL <prefix><hex_seed>`, спажываючы насенне і вяртаючы звесткі пра яго наяўнасць; усе памылкі перадачы або пратакола на нізкім узроўні аднастайна пераўтвараюцца ў `StoreError`
+@README.md/bg/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Безсъстоятелно хранилище за семена на капча за кликвания, базирано на Redis / Valkey.
+7gCr5rApXHyADEdLUui1Cg Реализира характеристиката `Store` на [captcha](https://github.com/anydb-run/api/tree/main/captcha), като записва шестнадесетичните семена на вече издадени предизвикателства в Valkey или Redis с ключове с TTL и при проверка извършва атомарно изтриване за предотвратяване на повторна употреба; подходящо за услуги с множество инстанци и безсъостоянно внедряване с Cloudflare Workers.
+Hpkl0vK2KZk0w4ccwdzZFA За междинния софтуер за капча и опаковането на линейния протокол вижте [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha), а за клиента на Valkey — [vk](https://github.com/anydb-run/api/tree/main/vk).
+TavC9qa-0VxLnyqVAHBTug # Пример за употреба
+5ShwIt-qYNgEi1LgxqVB8A Внесете в `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw Предайте произволен клиентски екземпляр, реализиращ `@vk_client.Executor`, за да създадете хранилището и да го свържете със службата за капча:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Създайте хранилище с клиент на Valkey или Peer (по подразбиране префиксът на ключа е "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Описание на интерфейса
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: Създава хранилище за капча, базирано на `@vk_client.Executor`, с дефалтен префикс на ключа `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: Изпълнява `SET <prefix><hex_seed> 1 EX <ttl_s>`, за да запише семето за проверка
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: Изпълнява `DEL <prefix><hex_seed>`, за да изчерпи семето и връща дали то е съществувало; грешки при преноса или протокола на ниско ниво се преобразуват в `StoreError`
+@README.md/bn/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Redis / Valkey-ভিত্তিক স্টেটলেস ক্লিক ক্যাপচা সিড সংরক্ষণ ব্যাকএন্ড।
+7gCr5rApXHyADEdLUui1Cg [captcha](https://github.com/anydb-run/api/tree/main/captcha)-এর `Store` ট্রেট বাস্তবায়ন করে, ইতিমধ্যে জারি করা চ্যালেঞ্জের হেক্সাডেসিমেল সিড TTL-সহ কী হিসেবে Valkey বা Redis-এ লেখে এবং যাচাইকরণের সময় রিপ্লে প্রতিরোধে অ্যাটমিক ডিলিশন করে; এটি মাল্টি-ইনস্ট্যান্স সার্ভিস ও Cloudflare Workers-এর স্টেটলেস ডিপ্লয়মেন্টের জন্য উপযুক্ত।
+Hpkl0vK2KZk0w4ccwdzZFA ক্যাপচা মিডলওয়্যার ও লাইন প্রোটোকল প্যাকেজিংয়ের জন্য [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha) এবং Valkey ক্লায়েন্টের জন্য [vk](https://github.com/anydb-run/api/tree/main/vk) দেখুন।
+TavC9qa-0VxLnyqVAHBTug # ব্যবহারের উদাহরণ
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg`-এ এটি ইনক্লুড করুন:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw `@vk_client.Executor` বাস্তবায়নকারী যেকোনো ক্লায়েন্ট ইনস্ট্যান্স পাঠিয়ে স্টোর তৈরি করুন এবং ক্যাপচা সার্ভিসের সঙ্গে সংযুক্ত করুন:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Valkey ক্লায়েন্ট বা Peer ক্লায়েন্ট ব্যবহার করে স্টোর তৈরি করুন (ডিফল্ট কী প্রিফিক্স "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # ইন্টারফেস বিবরণ
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: `@vk_client.Executor`-ভিত্তিক ক্যাপচা স্টোর তৈরি করে; ডিফল্ট কী প্রিফিক্স হলো `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: `SET <prefix><hex_seed> 1 EX <ttl_s>` নির্বাহ করে যাচাইয়ের অপেক্ষায় থাকা সিড লেখে
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: `DEL <prefix><hex_seed>` নির্বাহ করে সিডটি ব্যবহার করে এবং সেটি বিদ্যমান ছিল কি না তা ফেরত দেয়; অধঃস্তরের ট্রান্সমিশন বা প্রোটোকল-সংক্রান্ত যেকোনো ত্রুটি একীভূতভাবে `StoreError`-এ রূপান্তরিত হয়
+@README.md/ca/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Backend d'emmagatzematge sense estat de llavors de captxa de clic basat en Redis / Valkey.
+7gCr5rApXHyADEdLUui1Cg Implementa el tret `Store` de [captcha](https://github.com/anydb-run/api/tree/main/captcha), escriu les llavors hexadecimals dels reptes ja emesos en claus amb TTL a Valkey o Redis i, en la verificació, executa una eliminació atòmica per evitar la reproducció. Adecuat per a serveis de múltiples instàncies i desplegaments sense estat a Cloudflare Workers.
+Hpkl0vK2KZk0w4ccwdzZFA Per al middleware de captxa i l'empaquetatge del protocol de línia, vegeu [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha); per al client de Valkey, vegeu [vk](https://github.com/anydb-run/api/tree/main/vk).
+TavC9qa-0VxLnyqVAHBTug # Exemple d'ús
+5ShwIt-qYNgEi1LgxqVB8A Incloeu-lo a `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw Passeu qualsevol instància de client que implementi `@vk_client.Executor` per construir l'emmagatzematge i connectar-lo al servei de captxes:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Construiu l'emmagatzematge amb el client de Valkey o el client Peer (el prefix de clau predeterminat és "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Descripció de la interfície
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: construeix un emmagatzematge de captxes basat en `@vk_client.Executor`; el prefix de clau predeterminat és `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: executa `SET <prefix><hex_seed> 1 EX <ttl_s>` per escriure la llavor pendent de verificació
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: executa `DEL <prefix><hex_seed>` per consumir la llavor i retornar si existia; qualsevol error de transmissió o de protocol a nivell inferior es converteix uniformement en `StoreError`
+@README.md/ckb/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ پشتەوەی هەڵگرتنی تۆماری ڕەگی کۆدی پشتڕاستکردنەوەی کلیک، بێ‌دۆخ و پشتبەستوو بە Redis / Valkey.
+7gCr5rApXHyADEdLUui1Cg تایبەتمەندی `Store`ـی [captcha](https://github.com/anydb-run/api/tree/main/captcha) جێبەجێ دەکات؛ ڕەگی شەست‌نظامیی چالەنجی دابەشکراو بە کلیلی خاوەن TTL لە Valkey یان Redis دەنووسێت و لە کاتی پشتڕاستکردنەوەدا سڕینەوەی ئەتۆمیک بۆ ڕێگرتن لە دووبارەناردنەوە ئەنجام دەدات. بۆ خزمەتگوزارییە فرە-نموونەییەکان و جێگیرکردنی بێ‌دۆخی Cloudflare Workers گونجاوە.
+Hpkl0vK2KZk0w4ccwdzZFA بۆ مایدڵوێری کۆدی پشتڕاستکردنەوە و پێچانەوەی پرۆتۆکۆلی هێڵی، بڕوانە [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha)؛ بۆ کڕێنتی Valkey، بڕوانە [vk](https://github.com/anydb-run/api/tree/main/vk).
+TavC9qa-0VxLnyqVAHBTug # نموونەی بەکارهێنان
+5ShwIt-qYNgEi1LgxqVB8A لە `moon.pkg`ـدا هێنە ناو پڕۆژەکە:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw نموونەیەکی کڕێنت کە `@vk_client.Executor` جێبەجێ دەکات بگوازەوە بۆ دروستکردنی هەڵگرتن و پەیوەستکردن بە خزمەتگوزاریی کۆدی پشتڕاستکردنەوە:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // هەڵگرتن بە کڕێنتی Valkey یان Peer دروست بکە (پێشگرەکی بنەڕەتی کلیلەکان "cap:"ـە)
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # ڕوونکردنەوەی ڕووکارەکان
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: هەڵگرتنی کۆدی پشتڕاستکردنەوەی پشتبەستوو بە `@vk_client.Executor` دروست دەکات؛ پێشگرەکی بنەڕەتی کلیلەکان `"cap:"ـە`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: فەرمانی `SET <prefix><hex_seed> 1 EX <ttl_s>` جێبەجێ دەکات بۆ نووسینی ڕەگی چاوەڕێکراوی پشتڕاستکردنەوە
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: فەرمانی `DEL <prefix><hex_seed>` جێبەجێ دەکات بۆ بەکارهێنانی ڕەگەکە و دەگەڕێنێتەوە کە هەبووە یان نا؛ هەموو هەڵەکانی گواستنەوەی ژێرخان یان پرۆتۆکۆل بە یەکجۆری دەگۆڕدرێن بۆ `StoreError`
+@README.md/cs/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Bezstavový backend pro ukládání semínek klikacích captcha založený na Redisu / Valkey.
+7gCr5rApXHyADEdLUui1Cg Implementuje rozhraní `Store` z [captcha](https://github.com/anydb-run/api/tree/main/captcha), ukládá hexadecimální semínka již vydaných výzev do Valkey nebo Redisu jako klíče s TTL a při ověřování provádí atomické odstranění pro ochranu proti opakování. Vhodné pro služby s více instancemi i bezstavové nasazení v Cloudflare Workers.
+Hpkl0vK2KZk0w4ccwdzZFA Middleware pro captcha a obal pro linkový protokol najdete v [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha), klienta Valkey pak v [vk](https://github.com/anydb-run/api/tree/main/vk).
+TavC9qa-0VxLnyqVAHBTug # Příklad použití
+5ShwIt-qYNgEi1LgxqVB8A V `moon.pkg` přidejte:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw Pro vytvoření úložiště a připojení ke službě captcha předávejte instanci klienta implementujícího `@vk_client.Executor`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Vytvořte úložiště pomocí klienta Valkey nebo Peer (výchozí prefix klíče je "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Popis rozhraní
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: Vytvoří úložiště captcha založené na `@vk_client.Executor`. Výchozí prefix klíče je `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: Provede příkaz `SET <prefix><hex_seed> 1 EX <ttl_s>` a zapíše semínko čekající na ověření
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: Provede příkaz `DEL <prefix><hex_seed>`, spotřebuje semínko a vrátí, zda existovalo. Veškeré chyby přenosu nebo protokolu na nižší úrovni se převádějí na `StoreError`
+@README.md/cy/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Unwedd storio hadau cadarnhad clicio heb dymor, seiliedig ar Redis / Valkey.
+7gCr5rApXHyADEdLUui1Cg Weithreda nodwedd `Store` [captcha](https://github.com/anydb-run/api/tree/main/captcha), gan ysgrifennu hadau hexadegol heriau a allywyrwyd i Valkey neu Redis â allweddi TTL, a chynnal dileu atomig wrth wirio i atal ailchwarae; yn addas ar gyfer gwasanaethau aml-enghraifft a chyflwyniadau heb dymor Cloudflare Workers.
+Hpkl0vK2KZk0w4ccwdzZFA Gweler [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha) ar gyfer meddalwedd canolradd y cadarnhad clicio a'i ymgorfforiad protocol llinell, a [vk](https://github.com/anydb-run/api/tree/main/vk) ar gyfer cleient Valkey.
+TavC9qa-0VxLnyqVAHBTug # Enghraifft o ddefnydd
+5ShwIt-qYNgEi1LgxqVB8A Yn `moon.pkg`, mewnbynnwch:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw Cyflwynwch enghraifft cleient sy'n gweithredu `@vk_client.Executor` i adeiladu'r storio a'i gysylltu â'r gwasanaeth cadarnhad clicio:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Adeiladu storio â chleient Valkey neu gleient Peer (y rhagflaen allweddi rhagosol yw "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Disgrifiad o'r rhyngwyneb
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: Adeiladu storio cadarnhad clicio sy'n seiliedig ar `@vk_client.Executor`, gyda'r rhagflaen allweddi rhagosol `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: Gweithredu `SET <prefix><hex_seed> 1 EX <ttl_s>` i ysgrifennu'r had a dylid ei wirio
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: Gweithredu `DEL <prefix><hex_seed>` i ddefnyddio'r had a dychwelyd a oedd yn bodoli; trosglwyddir unrhyw broblemau trosglwyddo neu protocol yn `StoreError`
+@README.md/da/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ En tilstandsfraværende backend til lagring af frø til klik-bekræftelseskoder baseret på Redis / Valkey.
+7gCr5rApXHyADEdLUui1Cg Implementerer `Store`-egenskaben i [captcha](https://github.com/anydb-run/api/tree/main/captcha), skriver de hexadecimale frø for udstedte udfordringer ind i Valkey eller Redis som TTL-nøgler og udfører atomar sletning ved verifikation for at forhindre replay. Egnet til multinstans-tjenester og tilstandsfraværende implementering med Cloudflare Workers.
+Hpkl0vK2KZk0w4ccwdzZFA Se [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha) for middleware til bekræftelseskoder og linjeprotokolindpakning samt [vk](https://github.com/anydb-run/api/tree/main/vk) for Valkey-klienten.
+TavC9qa-0VxLnyqVAHBTug # Brugseksempel
+5ShwIt-qYNgEi1LgxqVB8A Indfør i `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw Overfør en klientinstans, der implementerer `@vk_client.Executor`, for at konstruere lageret og tilslutte det til bekræftelseskodetjenesten:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Konstruer lageret med Valkey-klienten eller Peer-klienten (standardnøglepræfikset er "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Grænsefladebeskrivelse
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: Konstruer et bekræftelseskodelager baseret på `@vk_client.Executor`, standardnøglepræfikset er `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: Udfør `SET <prefix><hex_seed> 1 EX <ttl_s>` for at skrive det frø, der skal verificeres
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: Udfør `DEL <prefix><hex_seed>` for at forbruge frøet og returnere, om det fandtes. Eventuelle fejl i den underliggende overførsel eller protokol konverteres konsekvent til `StoreError`
+@README.md/de/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Zustandsloses Backend zur Speicherung von Click-Captcha-Samen auf Basis von Redis / Valkey.
+7gCr5rApXHyADEdLUui1Cg Implementiert das `Store`-Trait von [captcha](https://github.com/anydb-run/api/tree/main/captcha), speichert die hexadezimale Samenkennung bereits ausgestellter Herausforderungen als TTL-Schlüssel in Valkey oder Redis und führt bei der Verifizierung eine atomare Löschung zur Verhinderung von Replay-Angriffen durch. Geeignet für Multi-Instance-Dienste und zustandslose Bereitstellungen mit Cloudflare Workers.
+Hpkl0vK2KZk0w4ccwdzZFA Siehe [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha) für das Captcha-Middleware- und Wire-Protocol-Wrapper sowie [vk](https://github.com/anydb-run/api/tree/main/vk) für den Valkey-Client.
+TavC9qa-0VxLnyqVAHBTug # Anwendungsbeispiel
+5ShwIt-qYNgEi1LgxqVB8A In `moon.pkg` einbinden:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw Eine beliebige Client-Instanz, die `@vk_client.Executor` implementiert, übergeben, um den Speicher zu konstruieren und an den Captcha-Dienst anzubinden:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Speicher mit Valkey-Client oder Peer-Client aufbauen (Standard-Schlüsselpräfix: "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Schnittstellenbeschreibung
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: Konstruiert einen Captcha-Speicher auf Basis von `@vk_client.Executor`, Standard-Schlüsselpräfix: `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: Führt `SET <prefix><hex_seed> 1 EX <ttl_s>` aus, um die zu verifizierende Samenkennung zu schreiben
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: Führt `DEL <prefix><hex_seed>` aus, um die Samenkennung zu verbrauchen und zurückzugeben, ob sie existierte; alle zugrunde liegenden Übertragungs- oder Protokollfehler werden einheitlich in `StoreError` umgewandelt
+@README.md/el/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Αποκεντρωμένο backend αποθήκευσης σπόρων για CAPTCHA κλικ που βασίζεται στα Redis / Valkey.
+7gCr5rApXHyADEdLUui1Cg Υλοποιεί το χαρακτηριστικό `Store` του [captcha](https://github.com/anydb-run/api/tree/main/captcha), γράφοντας τον δεκαεξαδικό σπόρο μιας ήδη εκδοθείσας πρόκλησης σε Valkey ή Redis με TTL, και εκτελεί ατομική διαγραφή κατά την επαλήθευση για την αποτροπή επαναχρήσης· κατάλληλο για υπηρεσίες πολλαπλών στιγμιοτύπων και αποκεντρωμένες αναπτύξεις στο Cloudflare Workers.
+Hpkl0vK2KZk0w4ccwdzZFA Για το middleware CAPTCHA και τη συσκευασία πρωτοκόλλου γραμμής, ανατρέξτε στο [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha)· για τον πελάτη Valkey, ανατρέξτε στο [vk](https://github.com/anydb-run/api/tree/main/vk).
+TavC9qa-0VxLnyqVAHBTug # Παράδειγμα χρήσης
+5ShwIt-qYNgEi1LgxqVB8A Εισαγάγετε στο `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw Δημιουργήστε την αποθήκευση και συνδέστε τη με την υπηρεσία CAPTCHA, περνώντας οποιοδήποτε στιγμιοτύπο πελάτη που υλοποιεί το `@vk_client.Executor`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Δημιουργήστε την αποθήκευση με τον πελάτη Valkey ή τον πελάτη Peer (προεπιλεγμένο πρόθεμα κλειδιού: "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Περιγραφή διεπαφής
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: Δημιουργεί αποθήκευση CAPTCHA βασισμένη στο `@vk_client.Executor`, με προεπιλεγμένο πρόθεμα κλειδιού `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: Εκτελεί το `SET <prefix><hex_seed> 1 EX <ttl_s>` για να γράψει τον σπόρο που εκκρεμεί επαλήθευση
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: Εκτελεί το `DEL <prefix><hex_seed>` για να καταναλώσει τον σπόρο και επιστρέφει αν υπήρχε· σφάλματα υποκείμενης μεταφοράς ή πρωτοκόλλου μετατρέπονται ομοιόμορφα σε `StoreError`
+@README.md/en/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Stateless click CAPTCHA seed storage backend based on Redis / Valkey.
+7gCr5rApXHyADEdLUui1Cg Implements the `Store` trait of [captcha](https://github.com/anydb-run/api/tree/main/captcha), writing issued challenge hex seeds as TTL keys to Valkey or Redis, and performing atomic deletion during verification to prevent replay. Suitable for multi-instance services and stateless deployments on Cloudflare Workers.
+Hpkl0vK2KZk0w4ccwdzZFA For the CAPTCHA middleware and wire protocol, see [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha); for the Valkey client, see [vk](https://github.com/anydb-run/api/tree/main/vk).
+TavC9qa-0VxLnyqVAHBTug # Usage Example
+5ShwIt-qYNgEi1LgxqVB8A Import in `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw Pass any client instance implementing `@vk_client.Executor` to construct the storage and integrate with the CAPTCHA service:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Construct storage using the Valkey client or Peer client (default key prefix is "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Interface Reference
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: Constructs a CAPTCHA storage backed by `@vk_client.Executor`, with a default key prefix of `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: Executes `SET <prefix><hex_seed> 1 EX <ttl_s>` to write a seed awaiting verification.
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: Executes `DEL <prefix><hex_seed>` to consume the seed and return whether it existed; any underlying transport or protocol exceptions are uniformly converted into `StoreError`.
+@README.md/eo/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Senstata semena-stoka backend por klak-kontrolkodoj bazita sur Redis / Valkey.
+7gCr5rApXHyADEdLUui1Cg Realigas la trajton `Store` de [captcha](https://github.com/anydb-run/api/tree/main/captcha), skribante la dekkiesiman semenon de jam eldonitaj defioj en Valkey aŭ Redis kiel ŝlosilon kun TTL, kaj dum kontrolado efektivigas atoman forigon por malhelpi ripetan sendadon; ĝi taŭgas por servoj kun pluraj ekzempleroj kaj senstataj deplojoj per Cloudflare Workers.
+Hpkl0vK2KZk0w4ccwdzZFA La kontrolkodan mezan programon kaj la liniprotokolan enkapsigon vidu en [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha), kaj la Valkey-klienton vidu en [vk](https://github.com/anydb-run/api/tree/main/vk).
+TavC9qa-0VxLnyqVAHBTug # Ekzemplo de uzo
+5ShwIt-qYNgEi1LgxqVB8A Enkonduku en `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw Transdonu ajnan klientan ekzempleron realigantan `@vk_client.Executor` por konstrui la stokadon kaj konekti ĝin al la kontrolkoda servo:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Konstruu stokadon per Valkey-kliento aŭ Peer-kliento (la defaŭlta ŝlosila prefikso estas "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Interfaca priskribo
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: konstruas kontrolkodan stokadon bazitan sur `@vk_client.Executor`, kun la defaŭlta ŝlosila prefikso `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: plenumas `SET <prefix><hex_seed> 1 EX <ttl_s>` por skribi semenon atendantan kontrolon
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: plenumas `DEL <prefix><hex_seed>` por konsumi la semenon kaj returni ĉu ĝi ekzistis; ĉiuj subaj transsendaj aŭ protokolaj eraroj estas unuecigitaj al `StoreError`
+@README.md/es/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Backend sin estado para el almacenamiento de semillas de CAPTCHA de clic basado en Redis / Valkey.
+7gCr5rApXHyADEdLUui1Cg Implementa el rasgo `Store` de [captcha](https://github.com/anydb-run/api/tree/main/captcha), escribiendo las semillas en hexadecimal de los desafíos emitidos en Valkey o Redis como claves con TTL y ejecutando una eliminación atómica en la verificación para prevenir reproducciones; apto para servicios multiproceso y despliegues sin estado en Cloudflare Workers.
+Hpkl0vK2KZk0w4ccwdzZFA Para el middleware de CAPTCHA y el encapsulado del protocolo en línea, consulte [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha); para el cliente de Valkey, consulte [vk](https://github.com/anydb-run/api/tree/main/vk).
+TavC9qa-0VxLnyqVAHBTug # Ejemplo de uso
+5ShwIt-qYNgEi1LgxqVB8A Importar en `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw Pase una instancia de cliente que implemente `@vk_client.Executor` para construir el almacenamiento e integrarlo con el servicio de CAPTCHA:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Construya el almacenamiento con el cliente Valkey o el cliente Peer (prefijo de clave predeterminado: "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Descripción de la interfaz
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: Construye un almacenamiento de CAPTCHA basado en `@vk_client.Executor`, con prefijo de clave predeterminado `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: Ejecuta `SET <prefix><hex_seed> 1 EX <ttl_s>` para escribir la semilla pendiente de verificación
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: Ejecuta `DEL <prefix><hex_seed>` para consumir la semilla y devolver si existía; las excepciones de transporte o protocolo subyacentes se convierten uniformemente en `StoreError`
+@README.md/et/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Redis / Valkey põhinev staatusetu klõpsatuse kontrollkoodi seemnete salvestustagala.
+7gCr5rApXHyADEdLUui1Cg Rakendab [captcha](https://github.com/anydb-run/api/tree/main/captcha) `Store` omadust: kirjutab väljastatud väljakutsete kuuekümnendsüsteemis seemned TTL-klahviga Valkey või Redisse ning kontrollimisel teeb atomilise kustutamise, et vältida taasesitamist. Sobib mitme instantsiga teenustele ja Cloudflare Workersi staatusetutele juurutustele.
+Hpkl0vK2KZk0w4ccwdzZFA Kontrollkoodi vahetarkvara ja jooneprotokollipakendamine: vt [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha); Valkey klient: vt [vk](https://github.com/anydb-run/api/tree/main/vk).
+TavC9qa-0VxLnyqVAHBTug # Kasutusnäide
+5ShwIt-qYNgEi1LgxqVB8A Importi failis `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw Edasta mis tahes `@vk_client.Executor`-i rakendava kliendiinstantsi, et konfigureerida salvestus ja ühendada kontrollkooditeenusega:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Ehitada salvestus Valkey kliendi või Peer kliendiga (vaikimisi klahvi eesliide on "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Liidese kirjeldus
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: loob `@vk_client.Executor`-il põhineva kontrollkoodisalvestuse; vaikimisi klahvi eesliide on `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: täidab käsu `SET <prefix><hex_seed> 1 EX <ttl_s>`, et salvestada kontrollimist ootav seeme
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: täidab käsu `DEL <prefix><hex_seed>`, tarbib seemne ja tagastab, kas see eksisteeris; aluskihi ülekande- või protokollevirused teisendatakse ühtselt `StoreError`-iks
+@README.md/eu/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Redis / Valkey-n oinarritutako estaturik gabeko klik-egiaztapenaren hazbehe-biltegiratze-bueltakoa.
+7gCr5rApXHyADEdLUui1Cg [captcha](https://github.com/anydb-run/api/tree/main/captcha)ren `Store` ezaugarria gauzatzen du; jaulkitako erronken hazbehe hexadecimalak TTL duen giltza gisa idazten ditu Valkey-n edo Redis-en, eta egiaztapenean ezabatze atomikoa egiten du berrabiarazpenak saihesteko. Hainbat instantziako zerbitzuetarako eta Cloudflare Workers-en estaturik gabeko hedapenetarako egokia da.
+Hpkl0vK2KZk0w4ccwdzZFA Egiaztapenaren bitartekariaren eta lineako protokoloaren enkapsulazioa [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha) atalean ikus daiteke; Valkey bezeroa, berriz, [vk](https://github.com/anydb-run/api/tree/main/vk) atalean.
+TavC9qa-0VxLnyqVAHBTug # Erabilera-adibidea
+5ShwIt-qYNgEi1LgxqVB8A Sartu `moon.pkg` fitxategian:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw Pasatu `@vk_client.Executor` inplementatzen duen edozein bezero-instantzia biltegia sortzeko eta egiaztapen-zerbitzura konektatzeko:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Eraiki biltegia Valkey bezeroarekin edo Peer bezeroarekin (giltza-azaurrea, berez, "cap:" da)
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Interfazearen deskribapena
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: `@vk_client.Executor`-n oinarritutako egiaztapen-biltegia sortzen du; giltza-azaurrea, berez, `"cap:"` da
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: `SET <prefix><hex_seed> 1 EX <ttl_s>` egiten du egiaztatzeko zain dagoen hazbehea idazteko
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: `DEL <prefix><hex_seed>` egiten du hazbehea kontsumitzeko eta existitzen ote den itzultzeko; beheko geruzako transmisio- edo protokolo-akats guztiak `StoreError` bihurtzen dira
+@README.md/fa/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ پشتیبان ذخیره‌سازی بذر کپچای کلیکِ بدون حالت، مبتنی بر Redis / Valkey.
+7gCr5rApXHyADEdLUui1Cg ویژگی `Store` در [captcha](https://github.com/anydb-run/api/tree/main/captcha) را پیاده‌سازی می‌کند؛ بذر شصت‌وشش‌مبنای چالش‌های صادرشده را با کلیدی دارای TTL در Valkey یا Redis می‌نویسد و هنگام تأیید، حذف اتمیک را برای جلوگیری از بازپخش اجرا می‌کند. این راهکار برای سرویس‌های چندنمونه‌ای و استقرار بدون حالت در Cloudflare Workers مناسب است.
+Hpkl0vK2KZk0w4ccwdzZFA برای میانه‌افزار کپچا و بسته‌بندی پروتکل خطی، به [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha) و برای کلاینت Valkey، به [vk](https://github.com/anydb-run/api/tree/main/vk) مراجعه کنید.
+TavC9qa-0VxLnyqVAHBTug # نمونه استفاده
+5ShwIt-qYNgEi1LgxqVB8A در `moon.pkg` وارد کنید:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw هر نمونه کلاینتی که `@vk_client.Executor` را پیاده‌سازی می‌کند را برای ساخت ذخیره‌سازی و اتصال به سرویس کپچا پاس دهید:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // ساخت ذخیره‌سازی با کلاینت Valkey یا کلاینت Peer (پیش‌فرض پیشوند کلید «cap:» است)
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # توضیحات رابط
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: یک ذخیره‌سازی کپچا مبتنی بر `@vk_client.Executor` می‌سازد؛ پیشوند پیش‌فرض کلید `"cap:"` است.
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: دستور `SET <prefix><hex_seed> 1 EX <ttl_s>` را اجرا کرده و بذرِ در انتظار تأیید را می‌نویسد.
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: دستور `DEL <prefix><hex_seed>` را اجرا می‌کند، بذر را مصرف کرده و وجود آن را برمی‌گرداند؛ تمامی خطاهای انتقال یا پروتکل در لایهٔ پایه به‌طور یکنواخت به `StoreError` تبدیل می‌شوند.
+@README.md/fi/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Redis / Valkey -perustainen tilaton CAPTCHA-siementen tallennusbackendi.
+7gCr5rApXHyADEdLUui1Cg Realisoi [captcha](https://github.com/anydb-run/api/tree/main/captcha) -projektin `Store`-traitin kirjoittamalla jo myönnettyjen haasteiden heksadesimaalisen siemen Valkeyyn tai Redis-tietokantaan TTL-avaimella sekä suorittamalla tarkistuksen yhteydessä atomisen poiston uusintatoimitusten estämiseksi. Soveltuu moniinstanssisiin palveluihin ja tilattomiin Cloudflare Workers -käyttöönottoihin.
+Hpkl0vK2KZk0w4ccwdzZFA CAPTCHA-välitysohjelmiston ja linjaprotokollan kapseloinnin löytyy osoitteesta [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha), ja Valkey-asiakaspuolen osoitteesta [vk](https://github.com/anydb-run/api/tree/main/vk).
+TavC9qa-0VxLnyqVAHBTug # Käyttöesimerkki
+5ShwIt-qYNgEi1LgxqVB8A Otetaan käyttöön tiedostossa `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw Siirrä mikä tahansa `@vk_client.Executor`-rajapinnan toteuttava asiakasinstanssi, jotta tallennus voidaan luoda ja liittää CAPTCHA-palveluun:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Luo tallennus Valkey-asiakkaalla tai Peer-asiakkaalla (oletusavainprefiksi on "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Rajapinnan kuvaus
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: Luo `@vk_client.Executor`-pohjainen CAPTCHA-tallennus; oletusavainprefiksi on `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: Suorittaa komennon `SET <prefix><hex_seed> 1 EX <ttl_s>` kirjoittaakseen tarkistettavan siemenen
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: Suorittaa komennon `DEL <prefix><hex_seed>`, kuluttaa siemenen ja palauttaa, onko se olemassa. Alustason siirto- tai protokollavirheet muunnetaan aina `StoreError`-virheiksi
+@README.md/fr/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Backend de stockage sans état des graines de CAPTCHA par clic basé sur Redis / Valkey.
+7gCr5rApXHyADEdLUui1Cg Implémente la caractéristique `Store` de [captcha](https://github.com/anydb-run/api/tree/main/captcha) : écrit les graines hexadécimales des défis émis dans Valkey ou Redis sous forme de clés avec TTL, et effectue une suppression atomique lors de la vérification pour prévenir le rejeu ; adapté aux services multi-instances et aux déploiements sans état sur Cloudflare Workers.
+Hpkl0vK2KZk0w4ccwdzZFA Le middleware CAPTCHA et l'encapsulation du protocole filaire sont disponibles dans [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha) ; le client Valkey se trouve dans [vk](https://github.com/anydb-run/api/tree/main/vk).
+TavC9qa-0VxLnyqVAHBTug # Exemple d'utilisation
+5ShwIt-qYNgEi1LgxqVB8A Importez dans `moon.pkg` :
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw Passez une instance de client implémentant `@vk_client.Executor` pour construire le stockage et l'intégrer au service CAPTCHA :
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Construire le stockage avec un client Valkey ou un client Peer (préfixe de clé par défaut : "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Description de l'interface
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)` : construit un stockage CAPTCHA basé sur `@vk_client.Executor`, avec un préfixe de clé par défaut de `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)` : exécute `SET <prefix><hex_seed> 1 EX <ttl_s>` pour écrire la graine à vérifier
+JCGllKKleMmo-cziORAzMw `Store::del(seed)` : exécute `DEL <prefix><hex_seed>` pour consommer la graine et renvoyer sa présence ; toute anomalie de transport ou de protocole sous-jacente est uniformément convertie en `StoreError`
+@README.md/ga/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Cúlra stórála gan staid do shíolta deimhnithe cliceáil bunaithe ar Redis / Valkey.
+7gCr5rApXHyADEdLUui1Cg Cuir i bhfeidhm saintréith `Store` [captcha](https://github.com/anydb-run/api/tree/main/captcha), agus scríobh síolta heicseadeciméadacha na ndúshlán eisithe mar eochair le TTL isteach in Valkey nó Redis; le linn fíoraithe, déan scriosadh adamhach chun athsheoladh a chosc. Oiriúnach do sheirbhísí ilinsití agus d’fhorghníomhuithe gan staid le Cloudflare Workers.
+Hpkl0vK2KZk0w4ccwdzZFA Féach [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha) le haghaidh meánbhaineadóir an deimhnithe agus an phacáistiú prótacail líne, agus féach [vk](https://github.com/anydb-run/api/tree/main/vk) le haghaidh cliant Valkey.
+TavC9qa-0VxLnyqVAHBTug # Sampla úsáide
+5ShwIt-qYNgEi1LgxqVB8A Iompórtáil isteach i `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw Cuir isteach aon chás cliant a chomhlíonann `@vk_client.Executor` chun an stóras a thógáil agus é a nascadh leis an tseirbhís deimhnithe:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Tóg an stóras le cliant Valkey nó le cliant Peer (is é "cap:" an réimse eochair réamhshocraithe)
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Cur síos ar an gcomhéadan
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: Tóg stóras deimhnithe bunaithe ar `@vk_client.Executor`; is é `"cap:"` an réimse eochair réamhshocraithe
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: Rith `SET <prefix><hex_seed> 1 EX <ttl_s>` chun an síol atá le fíorú a scríobh
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: Rith `DEL <prefix><hex_seed>` chun an síol a íditiú agus a chur in iúl an raibh sé ann; déantar aon earráid iompair nó prótacail ag an leibhéal íochtarach a thiontú go `StoreError`
+@README.md/gd/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Cùl-stòr sìl cead-cligeadh gun staid stèidhichte air Redis / Valkey.
+7gCr5rApXHyADEdLUui1Cg Cuir am feart `Store` aig [captcha](https://github.com/anydb-run/api/tree/main/captcha) an gnìomh, sgrìobh sìol hacsadheamach nan dùbhlan a chaidh an toirt seachad gu Valkey no Redis mar iuchraichean le TTL, agus dèan sguabadh atamach nuair a thathar a’ dearbhadh gus ath-chluich a chasg; freagarrach airson seirbheisean ioma-eisimpleir agus cleachdadh gun staid Cloudflare Workers.
+Hpkl0vK2KZk0w4ccwdzZFA Faic [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha) airson meadhan-bhog nan ceadan-cligeadh agus còmhdach a’ phròtacail loidhne, agus faic [vk](https://github.com/anydb-run/api/tree/main/vk) airson teachdaire Valkey.
+TavC9qa-0VxLnyqVAHBTug # Eisimpleir cleachdaidh
+5ShwIt-qYNgEi1LgxqVB8A Cuir a-steach ann an `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw Cuir seachad eisimpleir teachdaire sam bith a chuireas `@vk_client.Executor` an gnìomh gus an stòr a thogail agus a cheangal ri seirbheis nan ceadan-cligeadh:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Tog an stòr le teachdaire Valkey no teachdaire Peer (’s e "cap:" an ro-ràdh iuchair àbhaisteach)
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Mìneachadh nan eadar-aghaidhean
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: Tog stòr ceadan-cligeadh stèidhichte air `@vk_client.Executor`, ’s e `"cap:"` an ro-ràdh iuchair àbhaisteach
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: Cuir `SET <prefix><hex_seed> 1 EX <ttl_s>` an gnìomh gus an sìol a tha ri dhearbhadh a sgrìobhadh
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: Cuir `DEL <prefix><hex_seed>` an gnìomh gus an sìol a chaitheamh agus till a bheil e ann no nach eil; thèid mì-rian sam bith ann an còmhdhail no pròtacal bhon bhun-ìre a thionndadh gu `StoreError`
+@README.md/gl/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Backend sen estado para almacenar sementes de captchas de clic baseado en Redis / Valkey.
+7gCr5rApXHyADEdLUui1Cg Implementa a característica `Store` de [captcha](https://github.com/anydb-run/api/tree/main/captcha), escribindo as sementes hexadecimais dos desafíos xa emitidos en Valkey ou Redis como claves con TTL e realizando unha eliminación atómica na verificación para evitar reproducións; axeitado para servizos con múltiples instancias e implementacións sen estado en Cloudflare Workers.
+Hpkl0vK2KZk0w4ccwdzZFA Para o middleware de captchas e a encapsulación do protocolo de liña, consulte [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha); para o cliente de Valkey, consulte [vk](https://github.com/anydb-run/api/tree/main/vk).
+TavC9qa-0VxLnyqVAHBTug # Exemplo de uso
+5ShwIt-qYNgEi1LgxqVB8A Engada o seguinte en `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw Pase unha instancia de calquera cliente que implemente `@vk_client.Executor` para construír o almacenamento e conectalo ao servizo de captchas:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Constrúa o almacenamento co cliente de Valkey ou co cliente Peer (o prefixo de clave predeterminado é "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Descrición da interface
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: constrúe un almacenamento de captchas baseado en `@vk_client.Executor`, cun prefixo de clave predeterminado de `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: executa `SET <prefix><hex_seed> 1 EX <ttl_s>` para escribir a semente pendente de verificación
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: executa `DEL <prefix><hex_seed>` para consumir a semente e devolver se existía; calquera erro de transmisión ou de protocolo subxacente convértese uniformemente en `StoreError`
+@README.md/gu/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Redis / Valkey પર આધારિત સ્ટેટલેસ ક્લિક કેપ્ચા સીડ સ્ટોરેજ બેકએન્ડ.
+7gCr5rApXHyADEdLUui1Cg [captcha](https://github.com/anydb-run/api/tree/main/captcha) ની `Store` વિશેષતા અમલ કરે છે; ચેલેન્જના હેક્સાડેસિમલ સીડને TTL ધારી કીમાં Valkey અથવા Redis માં લખે છે અને ચકાસણી દરમિયાન રિપ્લે પ્રતિરોધ માટે એટોમિક ડિલીટ કરે છે, મલ્ટી-ઇન્સ્ટન્સ સેવાઓ અને Cloudflare Workers ના સ્ટેટલેસ ડિપ્લોયમેન્ટ માટે યોગ્ય.
+Hpkl0vK2KZk0w4ccwdzZFA કેપ્ચા મિડલવેર અને લાઇન પ્રોટોકોલ પેકેજિંગ માટે [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha) જુઓ, Valkey ક્લાઇન્ટ માટે [vk](https://github.com/anydb-run/api/tree/main/vk) જુઓ.
+TavC9qa-0VxLnyqVAHBTug # ઉપયોગનું ઉદાહરણ
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg` માં આમદ કરો:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw `@vk_client.Executor` અમલ કરતા કોઈપણ ક્લાઇન્ટ ઇન્સ્ટન્સ પાસ કરીને સ્ટોરેજ બનાવો અને કેપ્ચા સેવા સાથે જોડો:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Valkey ક્લાઇન્ટ અથવા Peer ક્લાઇન્ટ વડે સ્ટોરેજ બનાવો (ડિફૉલ્ટ કી પ્રીફિક્સ "cap:" છે)
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # ઇન્ટરફેસ વિવરણ
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: `@vk_client.Executor` પર આધારિત કેપ્ચા સ્ટોરેજ બનાવે છે, ડિફૉલ્ટ કી પ્રીફિક્સ `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: `SET <prefix><hex_seed> 1 EX <ttl_s>` ચલાવીને ચકાસણી માટેનું સીડ લખે છે
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: `DEL <prefix><hex_seed>` ચલાવીને સીડ વાપરે છે અને તે હાજર છે કે નહીં તે પાછું આપે છે, નીચલી સ્તરના ટ્રાન્સમિશન અથવા પ્રોટોકોલ ત્રુટિઓ એકરૂપ રીતે `StoreError` માં રૂપાંતરિત થાય છે
+@README.md/he/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ אחסון אחורי חסר מצב לזרעי קודי אימות קליק, המבוסס על Redis / Valkey.
+7gCr5rApXHyADEdLUui1Cg מממש את המאפיין `Store` של [captcha](https://github.com/anydb-run/api/tree/main/captcha), כותב את הזרע ההקסדצימלי של האתגר שהונפק כמפתח עם TTL ב-Valkey או ב-Redis, ובזמן האימות מבצע מחיקה אטומית למניעת שימוש חוזר; מתאים לשירותים רב-מוסדיים ולפריסה חסרת מצב של Cloudflare Workers.
+Hpkl0vK2KZk0w4ccwdzZFA למידלוור קודי האימות ולעטיפת פרוטוקול השורה ראו [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha), וללקוח Valkey ראו [vk](https://github.com/anydb-run/api/tree/main/vk).
+TavC9qa-0VxLnyqVAHBTug # דוגמת שימוש
+5ShwIt-qYNgEi1LgxqVB8A הוספה ל-`moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw העבר מופע לקוח כלשהו המממש את `@vk_client.Executor` כדי לבנות את האחסון ולחבר אותו לשירות קודי האימות:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // בניית האחסון באמצעות לקוח Valkey או לקוח Peer (קידומת מפתח ברירת מחדל: "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # תיאור הממשק
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: בונה אחסון קודי אימות המבוסס על `@vk_client.Executor`; קידומת מפתח ברירת מחדל היא `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: מבצע `SET <prefix><hex_seed> 1 EX <ttl_s>` כדי לכתוב זרע הממתין לאימות
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: מבצע `DEL <prefix><hex_seed>` כדי לצרוך את הזרע ולהחזיר האם הוא קיים; תקלות העברה או פרוטוקול בשכבה התחתונה מומרות באופן אחיד ל-`StoreError`
+@README.md/hi/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Redis / Valkey पर आधारित स्टेटलेस क्लिक कैप्चा सीड स्टोरेज बैकएंड।
+7gCr5rApXHyADEdLUui1Cg [captcha](https://github.com/anydb-run/api/tree/main/captcha) का `Store` फ़ीचर लागू करता है, जो जारी किए गए चैलेंज के हेक्साडेसिमल सीड को TTL-युक्त की के रूप में Valkey या Redis में लिखता है, और सत्यापन के समय रिप्ले से बचाने हेतु एटॉमिक डिलीशन करता है। यह मल्टी-इंस्टेंस सेवाओं और Cloudflare Workers के स्टेटलेस डिप्लॉयमेंट के लिए उपयुक्त है।
+Hpkl0vK2KZk0w4ccwdzZFA कैप्चा मिडलवेयर और लाइन प्रोटोकॉल एनकैप्सुलेशन के लिए [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha) देखें, Valkey क्लाइंट के लिए [vk](https://github.com/anydb-run/api/tree/main/vk) देखें।
+TavC9qa-0VxLnyqVAHBTug # उपयोग का उदाहरण
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg` में इम्पोर्ट करें:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw `@vk_client.Executor` को लागू करने वाले किसी भी क्लाइंट इंस्टेंस को पास करके स्टोरेज बनाएँ और इसे कैप्चा सेवा से जोड़ें:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Valkey क्लाइंट या Peer क्लाइंट का उपयोग करके स्टोरेज बनाएँ (डिफ़ॉल्ट की प्रीफ़िक्स "cap:" है)
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # इंटरफ़ेस विवरण
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: `@vk_client.Executor` पर आधारित कैप्चा स्टोरेज बनाता है, डिफ़ॉल्ट की प्रीफ़िक्स `"cap:"` है
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: `SET <prefix><hex_seed> 1 EX <ttl_s>` निष्पादित करके सत्यापन हेतु प्रतीक्षित सीड को लिखता है
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: `DEL <prefix><hex_seed>` निष्पादित करके सीड को उपभोग करता है और लौटाता है कि वह मौजूद था या नहीं; अंतर्निहित ट्रांसमिशन या प्रोटोकॉल त्रुटियों को समान रूप से `StoreError` में परिवर्तित किया जाता है
+@README.md/hr/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Stateless poslužitelj za pohranu sjemenki klik-CAPTCHA na temelju Redis / Valkey.
+7gCr5rApXHyADEdLUui1Cg Implementira značajku `Store` iz [captcha](https://github.com/anydb-run/api/tree/main/captcha), piše heksadecimalne sjemenke izdanih izazova u Valkey ili Redis uz ključeve s TTL, a pri provjeri izvodi atomsko brisanje radi sprječavanja ponovne reprodukcije; prikladno je za usluge s više instanci i stateless implementacije u Cloudflare Workers.
+Hpkl0vK2KZk0w4ccwdzZFA Za middleware za CAPTCHA i omotavanje linijskog protokola pogledajte [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha), a za Valkey klijent [vk](https://github.com/anydb-run/api/tree/main/vk).
+TavC9qa-0VxLnyqVAHBTug # Primjer uporabe
+5ShwIt-qYNgEi1LgxqVB8A Uvedite u `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw Proslijedite instancu klijenta koja implementira `@vk_client.Executor` kako biste izgradili spremište i povezali ga s CAPTCHA servisom:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Izgradite spremište pomoću Valkey klijenta ili Peer klijenta (zadani prefiks ključa je "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Opis sučelja
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: Izgrađuje CAPTCHA spremište na temelju `@vk_client.Executor`, zadani prefiks ključa je `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: Izvršava `SET <prefix><hex_seed> 1 EX <ttl_s>` radi upisivanja sjemenke koja treba provjeriti
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: Izvršava `DEL <prefix><hex_seed>` radi potrošnje sjemenke i vraća postoji li; pogreške prijenosa ili protokola na nižoj razini jedinstveno se pretvaraju u `StoreError`
+@README.md/hu/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Redis / Valkey alapú, állapotmentes kattintásos CAPTCHA-magok tárolására szolgáló háttérrendszer.
+7gCr5rApXHyADEdLUui1Cg Megvalósítja a [captcha](https://github.com/anydb-run/api/tree/main/captcha) `Store` jellemzőit: a már kiadott kihívások hexadecimális magjait TTL-vel ellátott kulcsként írja a Valkey-be vagy Redis-be, ellenőrzéskor pedig atomi törléssel megakadályozza az újrafeldolgozást. Többpéldányos szolgáltatásokhoz és Cloudflare Workers alapú állapotmentes üzembe helyezésekhez egyaránt alkalmas.
+Hpkl0vK2KZk0w4ccwdzZFA A CAPTCHA-közvetítőprogram és a vonalbeli protokoll csomagolását lásd: [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha), a Valkey-kliensről lásd: [vk](https://github.com/anydb-run/api/tree/main/vk).
+TavC9qa-0VxLnyqVAHBTug # Használati példa
+5ShwIt-qYNgEi1LgxqVB8A Importálás a `moon.pkg` fájlban:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw Adjon át egy tetszőleges, `@vk_client.Executor` interfészt megvalósító klienspéldányt a tároló létrehozásához, majd kapcsolja be a CAPTCHA-szolgáltatásba:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Tároló létrehozása Valkey-klienssel vagy Peer-klienssel (alapértelmezett kulcs-előtag: "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Interfészmeghatározás
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: CAPTCHA-tárolót hoz létre `@vk_client.Executor` alapján, alapértelmezett kulcs-előtag: `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: `SET <prefix><hex_seed> 1 EX <ttl_s>` paranccsal elmenti az ellenőrzésre váró magot
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: `DEL <prefix><hex_seed>` paranccsal elfogyasztja a magot, és visszaadja, hogy létezett-e; az alrétegben fellépő hálózati vagy protokollhibákat egységesen `StoreError`-ra alakítja
+@README.md/hy/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Redis / Valkey-ի վրա հիմնված անվիճակ սեղմումային հաստատման կոդերի սերմերի պահոց։
+7gCr5rApXHyADEdLUui1Cg Իրականացնում է [captcha](https://github.com/anydb-run/api/tree/main/captcha)-ի `Store` հատկանիշը՝ թողարկված մարտահրավերների տասնվեցական սերմերը TTL-ով բանալիների տեսքով գրելով Valkey կամ Redis, իսկ ստուգման ժամանակ կատարում է ատոմային ջնջում՝ կրկնակի կիրառումը կանխելու համար․ հարմար է բազմաինստանսային ծառայությունների և Cloudflare Workers-ի անվիճակ տեղակայումների համար։
+Hpkl0vK2KZk0w4ccwdzZFA Հաստատման կոդի միջնորդ ծրագիրը և գծային արձանագրության փաթեթավորումը տե՛ս [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha), իսկ Valkey հաճախորդը՝ [vk](https://github.com/anydb-run/api/tree/main/vk)։
+TavC9qa-0VxLnyqVAHBTug # Օգտագործման օրինակ
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg`-ում ներմուծեք՝
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw Փոխանցեք `@vk_client.Executor`-ը իրականացնող ցանկացած հաճախորդի օրինակ՝ պահոց կառուցելու և հաստատման կոդի ծառայությանը միացնելու համար։
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Կառուցեք պահոցը՝ օգտագործելով Valkey հաճախորդը կամ Peer հաճախորդը (բանալիների լռելյայն նախածանցը՝ "cap:")։
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Միջերեսի նկարագրություն
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: կառուցում է `@vk_client.Executor`-ի վրա հիմնված հաստատման կոդի պահոց, բանալիների լռելյայն նախածանցը՝ `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: կատարում է `SET <prefix><hex_seed> 1 EX <ttl_s>`՝ ստուգման ենթակա սերմը գրելու համար
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: կատարում է `DEL <prefix><hex_seed>`՝ սպառելով սերմը և վերադարձնելով՝ արդյոք այն առկա է․ ստորին փոխանցման կամ արձանագրության բոլոր խափանումները միասնականորեն վերածվում են `StoreError`-ի
+@README.md/id/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Backend penyimpanan benih CAPTCHA klik stateless berbasis Redis / Valkey.
+7gCr5rApXHyADEdLUui1Cg Mengimplementasikan trait `Store` dari [captcha](https://github.com/anydb-run/api/tree/main/captcha), menulis benih heksadesimal dari tantangan yang telah diterbitkan ke Valkey atau Redis sebagai kunci dengan TTL, serta melakukan penghapusan atomik saat verifikasi untuk mencegah replay. Cocok untuk layanan multi-instan dan deployment stateless di Cloudflare Workers.
+Hpkl0vK2KZk0w4ccwdzZFA Lihat [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha) untuk middleware CAPTCHA dan pengemasan protokol wire, serta [vk](https://github.com/anydb-run/api/tree/main/vk) untuk klien Valkey.
+TavC9qa-0VxLnyqVAHBTug # Contoh penggunaan
+5ShwIt-qYNgEi1LgxqVB8A Impor di `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw Teruskan instans klien apa pun yang mengimplementasikan `@vk_client.Executor` untuk membuat penyimpanan dan menghubungkannya ke layanan CAPTCHA:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Buat penyimpanan menggunakan klien Valkey atau klien Peer (awalan kunci default "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Deskripsi antarmuka
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: Membuat penyimpanan CAPTCHA berbasis `@vk_client.Executor`, dengan awalan kunci default `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: Menjalankan `SET <prefix><hex_seed> 1 EX <ttl_s>` untuk menulis benih yang akan diverifikasi
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: Menjalankan `DEL <prefix><hex_seed>` untuk mengonsumsi benih dan mengembalikan status keberadaannya. Kesalahan transmisi atau protokol di lapisan bawah dikonversi secara seragam menjadi `StoreError`
+@README.md/is/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Ástandalaust bakenda geymslu fyrir fræji smellvottorða, byggt á Redis / Valkey.
+7gCr5rApXHyADEdLUui1Cg Innleiðir `Store`-eiginleikann í [captcha](https://github.com/anydb-run/api/tree/main/captcha), skrifar sextíundarfræji útgefinna áskorana sem lykla með TTL í Valkey eða Redis, og framkvæmir atómgilda eyðingu við staðfestingu til að koma í veg fyrir endurupptöku. Hentar þjónustum með mörg dæmi og ástandalausrar útplana á Cloudflare Workers.
+Hpkl0vK2KZk0w4ccwdzZFA Sjá [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha) fyrir vottorðarmiðlægi og línuprótolímslúringar, og [vk](https://github.com/anydb-run/api/tree/main/vk) fyrir Valkey-þjón.
+TavC9qa-0VxLnyqVAHBTug # Dæmi um notkun
+5ShwIt-qYNgEi1LgxqVB8A Innleiðið í `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw Sendið inn hvaða viðmótsdæmi sem er af `@vk_client.Executor` til að búa til geymslu og tengja hana við vottorðsþjón:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Búðu til geymslu með Valkey-þjóni eða Peer-þjóni (sjálfgefinn lyklaforskeyti er "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Skýring á viðmóti
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: Býr til vottorðsgeymslu sem byggist á `@vk_client.Executor`; sjálfgefinn lyklaforskeyti er `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: Framkvæmir `SET <prefix><hex_seed> 1 EX <ttl_s>` til að skrifa fræi sem bíður staðfestingar
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: Framkvæmir `DEL <prefix><hex_seed>` til að eyða fræinu og skila því hvort það var til; villur í undirliggjandi miðlun eða prótoli eru öll umbreyttar í `StoreError`
+@README.md/it/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Backend per l'archiviazione stateless di seed per CAPTCHA di clic, basato su Redis / Valkey.
+7gCr5rApXHyADEdLUui1Cg Implementa la caratteristica `Store` di [captcha](https://github.com/anydb-run/api/tree/main/captcha), scrivendo in Valkey o Redis i seed esadecimali delle challenge già emesse come chiavi con TTL e, durante la verifica, eseguendo una cancellazione atomica per prevenire il replay. Adatto a servizi multi-istanza e a distribuzioni stateless su Cloudflare Workers.
+Hpkl0vK2KZk0w4ccwdzZFA Per il middleware dei CAPTCHA e l'incapsulamento del protocollo lineare, consultare [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha); per il client Valkey, consultare [vk](https://github.com/anydb-run/api/tree/main/vk).
+TavC9qa-0VxLnyqVAHBTug # Esempio di utilizzo
+5ShwIt-qYNgEi1LgxqVB8A Importare in `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw Passare un'istanza di client che implementi `@vk_client.Executor` per costruire lo storage e integrarlo nel servizio CAPTCHA:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Costruire lo storage utilizzando un client Valkey o Peer (prefisso predefinito delle chiavi: "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Descrizione delle interfacce
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: costruisce uno storage per CAPTCHA basato su `@vk_client.Executor`, prefisso predefinito delle chiavi: `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: esegue `SET <prefix><hex_seed> 1 EX <ttl_s>` per scrivere il seed in attesa di verifica
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: esegue `DEL <prefix><hex_seed>` per consumare il seed e restituisce un indicatore di presenza; eventuali errori di trasporto o di protocollo a livello inferiore vengono convertiti uniformemente in `StoreError`
+@README.md/ja/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Redis / Valkey を基盤とするステートレスなクリック認証コードのシード格納バックエンド。
+7gCr5rApXHyADEdLUui1Cg [captcha](https://github.com/anydb-run/api/tree/main/captcha) の `Store` トレイトを実装し、発行済みチャレンジの16進数シードを TTL 付きキーとして Valkey または Redis に書き込み、検証時にリプレイ防止のためアトミック削除を実行します。マルチインスタンスサービスや Cloudflare Workers でのステートレスデプロイに適用できます。
+Hpkl0vK2KZk0w4ccwdzZFA 認証コードミドルウェアと Wire Protocol のカプセル化については [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha) を、Valkey クライアントについては [vk](https://github.com/anydb-run/api/tree/main/vk) を参照してください。
+TavC9qa-0VxLnyqVAHBTug # 使用例
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg` で以下をインポートします：
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw `@vk_client.Executor` を実装した任意のクライアントインスタンスを渡してストレージを構築し、認証コードサービスに接続します：
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Valkey クライアントまたは Peer クライアントを使用してストレージを構築します（デフォルトのキープレフィックスは "cap:"）
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # インターフェース説明
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`：`@vk_client.Executor` を基盤とする認証コードストレージを構築します。デフォルトのキープレフィックスは `"cap:"` です。
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`：`SET <prefix><hex_seed> 1 EX <ttl_s>` を実行して検証待ちのシードを書き込みます。
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`：`DEL <prefix><hex_seed>` を実行してシードを消費し、存在したかどうかを返します。基盤の転送またはプロトコルの例外はすべて `StoreError` に変換されます。
+@README.md/ka/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Redis / Valkey-ზე დაფუძნებული მდგომარეობის გარეშე კლიკ-კაპჩას სემელების შესანახი ბექენდი.
+7gCr5rApXHyADEdLUui1Cg ახორციელებს [captcha](https://github.com/anydb-run/api/tree/main/captcha)-ის `Store` მახასიათებელს: უკვე გაცემული გამოწვევის ჰექსადეციმალურ სემელს TTL-იან გასაღებად წერს Valkey-ში ან Redis-ში, ხოლო შემოწმებისას ატომურად აშორებს რეპლეის წინააღმდეგ დაცვისთვის; შესაფერისია მრავალინსტანციური სერვისებისა და Cloudflare Workers-ის მდგომარეობის გარეშე დეპლოისთვის.
+Hpkl0vK2KZk0w4ccwdzZFA კაპჩას მდინარეული პროგრამული უზრუნველყოფისა და სიგნალური პროტოკოლის დაფარვის შესახებ ნახეთ [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha)-ში, Valkey-ის კლიენტის შესახებ კი — [vk](https://github.com/anydb-run/api/tree/main/vk)-ში.
+TavC9qa-0VxLnyqVAHBTug # გამოყენების მაგალითი
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg`-ში შემოტანეთ:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw გადააცემეთ ნებისმიერი `@vk_client.Executor`-ის ახორციელებელი კლიენტის ინსტანსი, საცავის შესაქმნელად და კაპჩას სერვისთან შესაერთებლად:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // საცავის ააგება Valkey-ის ან Peer-ის კლიენტის გამოყენებით (ნაგულისხმო გასაღების წინაპრიფიქსია "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # ინტერფეისის აღწერა
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: ქმნის `@vk_client.Executor`-ზე დაფუძნებულ კაპჩას საცავს; ნაგულისხმო გასაღების წინაპრიფიქსია `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: ასრულებს `SET <prefix><hex_seed> 1 EX <ttl_s>`-ს და წერს შემოწმებისას მოსალოდნელ სემელს
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: ასრულებს `DEL <prefix><hex_seed>`-ს, მოიხმარებს სემელს და აბრუნებს, არსებობდა თუ არა; ქვედადონიის გადაცემის ან პროტოკოლის ყველა გამონაკლისი ერთიანად გარდაიქმნება `StoreError`-ად
+@README.md/kk/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Redis / Valkey негізіндегі күйсіз басып-түртек анықтау белгісі тұқымын сақтау бэкэнді.
+7gCr5rApXHyADEdLUui1Cg [captcha](https://github.com/anydb-run/api/tree/main/captcha) жобасының `Store` сипаттамасын іске асырады: шығарылған сынақтардың он алтылық тұқымдарын TTL-і бар кілт ретінде Valkey немесе Redis-ке жазады, ал тексеру кезінде қайта пайдалануды болдырмау үшін атомарлы жою операциясын орындайды. Бірнеше инстансты қызметтер мен Cloudflare Workers-тағы күйсіз орналастыруларға жарамды.
+Hpkl0vK2KZk0w4ccwdzZFA Басып-түртек анықтау арасындағы бағдарламасы мен жолдық протокол қаптауы [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha) жобасында, ал Valkey клиенті [vk](https://github.com/anydb-run/api/tree/main/vk) жобасында берілген.
+TavC9qa-0VxLnyqVAHBTug # Қолдану мысалы
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg` файлына енгізіңіз:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw `@vk_client.Executor` интерфейсін іске асыратын кез келген клиент инстансын өткізіп, сақтау құрылымын жасап, оны басып-түртек анықтау қызметіне қосыңыз:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Valkey клиенті немесе Peer клиенті арқылы сақтау құрылымын жасау (кілттердің алғықоспасы әдепкі бойынша "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Интерфейстер сипаттамасы
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: `@vk_client.Executor` негізіндегі басып-түртек анықтау сақтау құрылымын жасайды; кілттердің алғықоспасы әдепкі бойынша `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: тексерілетін тұқымды `SET <prefix><hex_seed> 1 EX <ttl_s>` арқылы жазады
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: `DEL <prefix><hex_seed>` арқылы тұқымды тұтынып, оның бар-жоғын қайтарады; төменгі деңгейдегі деректер беру немесе протокол қателері бірыңғай түрде `StoreError`-ге айналады
+@README.md/km/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ ផ្នែកខាងក្រោយសម្រាប់ផ្ទុកគ្រាប់ពូជកូដបញ្ជាក់ការចុចដែលគ្មានស្ថានភាព ដោយផ្អែកលើ Redis / Valkey។
+7gCr5rApXHyADEdLUui1Cg អនុវត្តលក្ខណៈ `Store` របស់ [captcha](https://github.com/anydb-run/api/tree/main/captcha) ដោយសរសេរគ្រាប់ពូជទម្រង់ហេក្សាដែលបានចេញប្រើជាគន្លឹះមាន TTL ទៅក្នុង Valkey ឬ Redis ហើយអនុវត្តការលុបបែបអាតូមិកពេលផ្ទៀងផ្ទាត់ ដើម្បីទប់ស្កាត់ការលេងឡើងវិញ។ ស័ក្តិសមសម្រាប់សេវាដែលមានអ៊ីនស្តង់ច្រើន និងការដាក់ឱ្យប្រើប្រាស់គ្មានស្ថានភាពលើ Cloudflare Workers។
+Hpkl0vK2KZk0w4ccwdzZFA មើល [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha) សម្រាប់មីដលវែរកូដបញ្ជាក់ និងការបង្កប់ពិធីការខ្សែ ហើយមើល [vk](https://github.com/anydb-run/api/tree/main/vk) សម្រាប់ក្លាយ៉ង Valkey។
+TavC9qa-0VxLnyqVAHBTug # ឧទាហរណ៍ប្រើប្រាស់
+5ShwIt-qYNgEi1LgxqVB8A នាំចូលក្នុង `moon.pkg`៖
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw បញ្ជូនអ៊ីនស្តង់ក្លាយ៉ងណាមួយដែលអនុវត្ត `@vk_client.Executor` ដើម្បីបង្កើតផ្ទុក និងភ្ជាប់ទៅសេវាកូដបញ្ជាក់៖
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // បង្កើតផ្ទុកដោយប្រើក្លាយ៉ង Valkey ឬ Peer (ប្រូហ្វិកគន្លឹះស្តង់ដារគឺ "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # ការពិពណ៌នាអន្តរកម្ម
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`៖ បង្កើតផ្ទុកកូដបញ្ជាក់ដែលផ្អែកលើ `@vk_client.Executor` ដោយមានប្រូហ្វិកគន្លឹះស្តង់ដារ `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`៖ អនុវត្ត `SET <prefix><hex_seed> 1 EX <ttl_s>` ដើម្បីសរសេរគ្រាប់ពូជដែលរង់ចាំផ្ទៀងផ្ទាត់
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`៖ អនុវត្ត `DEL <prefix><hex_seed>` ដើម្បីប្រើគ្រាប់ពូជ ហើយត្រឡប់តម្លៃថាវាមានឬអត់។ កំហុសការផ្ទេរឬកំហុសពិធីការនៅកម្រិតទាបទាំងអស់ត្រូវបានបម្លែងទៅជា `StoreError` ដូចគ្នា
+@README.md/kn/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Redis / Valkey ಆಧಾರಿತ ಸ್ಟೇಟ್‌ಲೆಸ್ ಕ್ಲಿಕ್ ಕ್ಯಾಪ್ಚಾ ಸೀಡ್ ಸಂಗ್ರಹಣಾ ಬ್ಯಾಕೆಂಡ್.
+7gCr5rApXHyADEdLUui1Cg [captcha](https://github.com/anydb-run/api/tree/main/captcha) ನ `Store` ಲಕ್ಷಣವನ್ನು ಅನುಷ್ಠಾನಗೊಳಿಸಿ, ಈಗಾಗಲೇ ಜಾರಿಗೊಳಿಸಲಾದ ಚಾಲೆಂಜ್‌ಗಳ ಹೆಕ್ಸಾಡೆಸಿಮಲ್ ಸೀಡ್‌ಗಳನ್ನು TTL ಕೀಯೊಂದಿಗೆ Valkey ಅಥವಾ Redis ಗೆ ಬರೆಯುತ್ತದೆ; ಪರಿಶೀಲನೆಯ ಸಮಯದಲ್ಲಿ ರೀಪ್ಲೇ ತಡೆಗಟ್ಟಲು ಪರಮಾಣುಕ ಡಿಲೀಟ್ ಕಾರ್ಯಾಚರಣೆಯನ್ನು ನಿರ್ವಹಿಸುತ್ತದೆ. ಬಹು-ಇನ್‌ಸ್ಟಾನ್ಸ್ ಸೇವೆಗಳು ಮತ್ತು Cloudflare Workers ಸ್ಟೇಟ್‌ಲೆಸ್ ಡಿಪ್ಲಾಯ್‌ಮೆಂಟ್‌ಗಳಿಗೆ ಸೂಕ್ತ.
+Hpkl0vK2KZk0w4ccwdzZFA ಕ್ಯಾಪ್ಚಾ ಮಿಡ್‌ವೇರ್ ಮತ್ತು ಲೈನ್ ಪ್ರೋಟೋಕಾಲ್ ಪ್ಯಾಕೇಜಿಂಗ್‌ಗಾಗಿ [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha) ನೋಡಿ; Valkey ಕ್ಲೈಂಟ್‌ಗಾಗಿ [vk](https://github.com/anydb-run/api/tree/main/vk) ನೋಡಿ.
+TavC9qa-0VxLnyqVAHBTug # ಬಳಕೆ ಉದಾಹರಣೆ
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg` ನಲ್ಲಿ ಆಮದು ಮಾಡಿಕೊಳ್ಳಿ:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw `@vk_client.Executor` ಅನ್ನು ಅನುಷ್ಠಾನಗೊಳಿಸುವ ಯಾವುದೇ ಕ್ಲೈಂಟ್ ಇನ್‌ಸ್ಟಾನ್ಸ್ ಅನ್ನು ಪಾಸ್ ಮಾಡಿ ಸ್ಟೋರೇಜ್ ಅನ್ನು ನಿರ್ಮಿಸಿ ಮತ್ತು ಕ್ಯಾಪ್ಚಾ ಸೇವೆಗೆ ಸಂಯೋಜಿಸಿ:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Valkey ಕ್ಲೈಂಟ್ ಅಥವಾ Peer ಕ್ಲೈಂಟ್ ಬಳಸಿ ಸ್ಟೋರೇಜ್ ಅನ್ನು ನಿರ್ಮಿಸಿ (ಡೀಫಾಲ್ಟ್ ಕೀ ಪ್ರೀಫಿಕ್ಸ್ "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # ಇಂಟರ್‌ಫೇಸ್ ವಿವರಣೆ
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: `@vk_client.Executor` ಆಧಾರಿತ ಕ್ಯಾಪ್ಚಾ ಸ್ಟೋರೇಜ್ ಅನ್ನು ನಿರ್ಮಿಸುತ್ತದೆ; ಡೀಫಾಲ್ಟ್ ಕೀ ಪ್ರೀಫಿಕ್ಸ್ `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: `SET <prefix><hex_seed> 1 EX <ttl_s>` ಅನ್ನು ನಿರ್ವಹಿಸಿ ಪರಿಶೀಲನೆಗೆ ಇರಿಸಲಾದ ಸೀಡ್ ಅನ್ನು ಬರೆಯುತ್ತದೆ
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: `DEL <prefix><hex_seed>` ಅನ್ನು ನಿರ್ವಹಿಸಿ ಸೀಡ್ ಅನ್ನು ಬಳಸಿ ಮುಗಿಸಿ, ಅದು ಅಸ್ತಿತ್ವದಲ್ಲಿತ್ತೇ ಎಂಬುದನ್ನು ಹಿಂತಿರುಗಿಸುತ್ತದೆ; ಅಡಿಪಾಯದ ಸಂಪ್ರೇಕ್ಷಣೆ ಅಥವಾ ಪ್ರೋಟೋಕಾಲ್ ದೋಷಗಳನ್ನು ಏಕೀಕೃತವಾಗಿ `StoreError` ಗೆ ಪರಿವರ್ತಿಸುತ್ತದೆ
+@README.md/ko/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Redis / Valkey 기반의 무상태 클릭 CAPTCHA 시드 저장 백엔드입니다.
+7gCr5rApXHyADEdLUui1Cg [captcha](https://github.com/anydb-run/api/tree/main/captcha)의 `Store` 트레잇을 구현하여, 발급된 챌린지의 16진수 시드를 TTL이 있는 키로 Valkey 또는 Redis에 적고, 검증 시 원자적 삭제를 수행하여 리플레이를 방지합니다. 다중 인스턴스 서비스 및 Cloudflare Workers의 무상태 배포에 적합합니다.
+Hpkl0vK2KZk0w4ccwdzZFA CAPTCHA 미들웨어 및 와이어 프로토콜 포장은 [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha)에서, Valkey 클라이언트는 [vk](https://github.com/anydb-run/api/tree/main/vk)에서 확인할 수 있습니다.
+TavC9qa-0VxLnyqVAHBTug # 사용 예시
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg`에서 다음과 같이 도입합니다:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw `@vk_client.Executor`를 구현하는 임의의 클라이언트 인스턴스를 전달하여 저장소를 구성하고 CAPTCHA 서비스에 연결합니다:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Valkey 클라이언트 또는 Peer 클라이언트를 사용하여 저장소를 구성합니다 (기본 키 접두사는 "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # 인터페이스 설명
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: `@vk_client.Executor` 기반 CAPTCHA 저장소를 생성하며, 기본 키 접두사는 `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: `SET <prefix><hex_seed> 1 EX <ttl_s>`를 실행하여 검증 대기 시드를 기록합니다
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: `DEL <prefix><hex_seed>`를 실행하여 시드를 소모하고 존재 여부를 반환하며, 하위 전송 또는 프로토콜 예외는 모두 `StoreError`로 변환됩니다
+@README.md/ku/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Backendê hilanîna tohumên koda dînamîk a guhdarîkirinê ya bê-dewlemendî li ser Redis / Valkey.
+7gCr5rApXHyADEdLUui1Cg Taybetmendiya `Store` ya [captcha](https://github.com/anydb-run/api/tree/main/captcha) pêk tîne; tohumên heksadesî yên challenge-ên hatine weşandin bi mifteya bi TTL ve li Valkey an Redis dinivîse, û di dema piştrastkirinê de ji bo pêşîgirtina li re-plays bi awayekî atomî jê dikeve; guncaw e ji bo xizmetên pir-instance û belavkirina bê-dewlemendî ya Cloudflare Workers.
+Hpkl0vK2KZk0w4ccwdzZFA Ji bo navgînê koda dînamîk û pakêtkirina protokola xêzî, binêre [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha); ji bo mûşteriyê Valkey, binêre [vk](https://github.com/anydb-run/api/tree/main/vk).
+TavC9qa-0VxLnyqVAHBTug # Mînaka bikaranînê
+5ShwIt-qYNgEi1LgxqVB8A Di `moon.pkg` de bide navxistin:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw Instanceyek ji mûşteriyekê ku `@vk_client.Executor` pêk tîne derbas bike da ku depoyê ava bike û bi xizmeta koda dînamîk ve bihêle:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Bi mûşteriyê Valkey an mûşteriyê Peer depoyê ava bike (pêşgira mifteya bingehîn "cap:" e)
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Şiroveya navberê
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: depoyeke koda dînamîk ya li ser `@vk_client.Executor` ava dike, pêşgira mifteya bingehîn `"cap:"` e
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: `SET <prefix><hex_seed> 1 EX <ttl_s>` pêk tîne û tohuma ku divê were piştrastkirin dinivîse
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: `DEL <prefix><hex_seed>` pêk tîne, tohumê bi kar tîne û vegerîne ka hebû an na; hemû xeletiyên veguhastinê an protokolan yên bingehîn bi yek awayî tên veguherandin bo `StoreError`
+@README.md/ky/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Redis / Valkey негизинде иштеген, абалсыз басуу аркылуу текшерүү (CAPTCHA) үлгүсүн сактоочу бэкенд.
+7gCr5rApXHyADEdLUui1Cg [captcha](https://github.com/anydb-run/api/tree/main/captcha) долбоорунун `Store` мүнөздөмөсүн ишке ашырып, берилген чакырыктын он алтын базалуу үлгүсүн TTL жөнгө алынган ачкыч менен Valkey же Redisке жазат; текшерүү учурунда кайталап колдонууну алдын алуу үчүн атомдук өчүрүүнү аткарат. Бир нече инстанстык кызматтарга жана Cloudflare Workers платформасындагы абалсыз жайгаштырууга ылайыктуу.
+Hpkl0vK2KZk0w4ccwdzZFA CAPTCHA ортоңку модулу жана сызыктуу протоколдун капсуляциясы үчүн [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha) бөлүмүн, ал эми Valkey кардары үчүн [vk](https://github.com/anydb-run/api/tree/main/vk) бөлүмүн караңыз.
+TavC9qa-0VxLnyqVAHBTug # Колдонуу мисалы
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg` файлына киргизиңиз:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw `@vk_client.Executor` мүнөздөмөсүн ишке ашырган каалаган кардар инстансын өткөрүп, сактагычты түзүп, CAPTCHA кызматына туташтырыңыз:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Valkey кардарын же Peer кардарын колдонуп сактагычты түзүү (белгиленген ачкычтын префикси — "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Интерфейс түшүндүрмөсү
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: `@vk_client.Executor` негизинде CAPTCHA сактагычын түзөт; белгиленген ачкычтын префикси — `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: `SET <prefix><hex_seed> 1 EX <ttl_s>` буйругун аткарып, текшерилүүчү үлгүнү жазат
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: `DEL <prefix><hex_seed>` буйругун аткарып, үлгүнү колдонуудан чыгарат жана анын бар-жогун кайтарат; төмөнкү деңгээлдеги берүү же протокол каталары бирдей `StoreError` катасына айландырылат
+@README.md/lo/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ ໜ່ວຍເກັບຂໍ້ມູນເມລັດກວດສອບຄລິກແບບບໍ່ຮັກສາສະຖານະ ທີ່ອີງໃສ່ Redis / Valkey.
+7gCr5rApXHyADEdLUui1Cg ປະຕິບັດທິດສະຫຼະ `Store` ຂອງ [captcha](https://github.com/anydb-run/api/tree/main/captcha), ຂຽນເມລັດ hex ທີ່ໄດ້ອອກໃຫ້ແລ້ວ ໄປຍັງ Valkey ຫຼື Redis ດ້ວຍກຸງຈີທີ່ມີ TTL, ແລະ ຕັ້ງຄວາມສັບລຶບແບບອະຕອມທິກໃນເວລາກວດສອບເພື່ອປ້ອງກັນການຫຼິ້ນຊ້ຳ, ເໝາະສົມສຳລັບບໍລິການຫຼາຍອິນສະແຕນສ໌ ແລະ ການຕິດຕັ້ງແບບບໍ່ຮັກສາສະຖານະດ້ວຍ Cloudflare Workers.
+Hpkl0vK2KZk0w4ccwdzZFA ເບິ່ງ middleware ຂອງກວດສອບ ແລະ ການຫໍ່ຫຸ້ມໂປຣໂຕຄໍລສະເບີສ ທີ່ [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha), ເບິ່ງໄຄລັງ Valkey ທີ່ [vk](https://github.com/anydb-run/api/tree/main/vk).
+TavC9qa-0VxLnyqVAHBTug # ຕົວຢ່າງການໃຊ້ງານ
+5ShwIt-qYNgEi1LgxqVB8A ເຊື່ອມຕໍ່ໃນ `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw ໃຊ້ໄຄລັງໃດໆທີ່ປະຕິບັດ `@vk_client.Executor` ເພື່ອສ້າງໜ່ວຍເກັບຂໍ້ມູນ ແລະ ເຊື່ອມຕໍ່ກັບບໍລິການກວດສອບ:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // ສ້າງໜ່ວຍເກັບຂໍ້ມູນດ້ວຍໄຄລັງ Valkey ຫຼື ໄຄລັງ Peer (ຄຳນຳໜ້າກຸງຈີດ້ວຍເມືອງແມ່ນ "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # ອະທິບາຍເອີ້ນພິມ
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: ສ້າງໜ່ວຍເກັບຂໍ້ມູນກວດສອບທີ່ອີງໃສ່ `@vk_client.Executor`, ຄຳນຳໜ້າກຸງຈີດ້ວຍເມືອງແມ່ນ `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: ຕັ້ງຄວາມສັບ `SET <prefix><hex_seed> 1 EX <ttl_s>` ເພື່ອຂຽນເມລັດທີ່ລໍຖ້າກວດສອບ
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: ຕັ້ງຄວາມສັບ `DEL <prefix><hex_seed>` ເພື່ອໃຊ້ເມລັດ ແລະ ຄືນຄ່າວ່າມີຢູ່ຫຼືບໍ່; ຂໍ້ຜິດພາດທາງການສົ່ງຂໍ້ມູນ ຫຼື ຂໍ້ຜິດພາດໂປຣໂຕຄໍລຖາງລຸ່ມ ຈະຖືກປ່ຽນເປັນ `StoreError` ຄົບຖ້ວນ
+@README.md/lt/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Būsenos neturintis paspaudimų CAPTCHA sėklų saugojimo backendas, paremtas Redis / Valkey.
+7gCr5rApXHyADEdLUui1Cg Įgyvendina [captcha](https://github.com/anydb-run/api/tree/main/captcha) `Store` savybę: išduotų iššūkių šešioliktaines sėklas su TTL raktais įrašo į Valkey arba Redis, o patikrinimo metu atominai jas ištrina, kad apsaugotų nuo pakartoto naudojimo. Tinka kelių instancijų paslaugoms ir būsenos neturinčiam diegimui su Cloudflare Workers.
+Hpkl0vK2KZk0w4ccwdzZFA CAPTCHA tarpinės programinės įrangos ir linijinio protokolo įpakavimą žr. [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha), o Valkey klientą – [vk](https://github.com/anydb-run/api/tree/main/vk).
+TavC9qa-0VxLnyqVAHBTug # Naudojimo pavyzdys
+5ShwIt-qYNgEi1LgxqVB8A Įtraukite į `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw Pateikite bet kurio `@vk_client.Executor` realizacijos kliento instanciją, kad sukurtumėte saugojimą ir prijungtumėte jį prie CAPTCHA paslaugos:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Sukurkite saugojimą naudojant Valkey klientą arba Peer klientą (numatytasis raktų priešdėlis – "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Sąsajos aprašymas
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: sukuria CAPTCHA saugojimą, pagrįstą `@vk_client.Executor`, o numatytasis raktų priešdėlis yra `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: atlieka `SET <prefix><hex_seed> 1 EX <ttl_s>`, kad įrašytų tikrinimui skirtą sėklą
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: atlieka `DEL <prefix><hex_seed>`, sunaudodamas sėklą ir grąžindamas informaciją, ar ji egzistavo; visos žemesnio lygio perdavimo ar protokolo klaidos konvertuojamos į `StoreError`
+@README.md/lv/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Stāvokli neuzglabājošs klikšķu pārbaudes kodu sēklu glabāšanas aizmugurējais risinājums, kas balstīts uz Redis / Valkey.
+7gCr5rApXHyADEdLUui1Cg Realizē [captcha](https://github.com/anydb-run/api/tree/main/captcha) `Store` saskarni, ierakstot jau izsniegtu izaicinājumu heksadecimālo sēklu Valkey vai Redis atklāslīgo atslēgā ar TTL un pārbaudes laikā atomāri to izdzēšot, lai novērstu atkārtotu atskaņošanu; piemērots pakalpojumiem ar vairākiem instancēm un stāvokli neuzglabājošai izvietošanai ar Cloudflare Workers.
+Hpkl0vK2KZk0w4ccwdzZFA Pārbaudes kodu starpprogrammatūras un līnijas protokola ietīšanas risinājums skat. [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha), bet Valkey klients — [vk](https://github.com/anydb-run/api/tree/main/vk).
+TavC9qa-0VxLnyqVAHBTug # Lietošanas piemērs
+5ShwIt-qYNgEi1LgxqVB8A Importējiet failā `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw Ievadiet jebkuru klientu, kas īsteno `@vk_client.Executor`, lai izveidotu glabātuvi un pievienotu to pārbaudes kodu pakalpojumam:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Izveidojiet glabātuvi, izmantojot Valkey klientu vai Peer klientu (pamatnes prefikss ir "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Saskarnes apraksts
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: izveido pārbaudes kodu glabātuvi, kas balstīta uz `@vk_client.Executor`; pamatnes prefikss ir `"cap:"`.
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: izpilda `SET <prefix><hex_seed> 1 EX <ttl_s>`, lai ierakstītu pārbaudei paredzēto sēklu.
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: izpilda `DEL <prefix><hex_seed>`, lai patērētu sēklu un atgrieztu informāciju par tās esamību; visas zemāka līmeņa pārraides vai protokola kļūdas tiek vienoti pārveidotas par `StoreError`.
+@README.md/mk/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Заден бездржавно складиште за семки на капча со кликнување, заснован на Redis / Valkey.
+7gCr5rApXHyADEdLUui1Cg Го имплементира карактеристиката `Store` на [captcha](https://github.com/anydb-run/api/tree/main/captcha), запишувајќи ги хексадецималните семки на веќе издадените предизвици во Valkey или Redis како клучеви со TTL, а при верификација извршува атомско бришење за спречување повторна употреба. Погоден е за услуги со повеќе инстанци и бездржавни деплојманти на Cloudflare Workers.
+Hpkl0vK2KZk0w4ccwdzZFA За мидлверот за капча и обвивката на линискиот протокол, видете [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha), а за Valkey-клиентот видете [vk](https://github.com/anydb-run/api/tree/main/vk).
+TavC9qa-0VxLnyqVAHBTug # Пример за употреба
+5ShwIt-qYNgEi1LgxqVB8A Вклучете го во `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw Проминете инстанца на клиент што ја имплементира `@vk_client.Executor` за да го конструирате складиштето и да го поврзете со услугата за капча:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Конструирајте складиште со Valkey-клиент или Peer-клиент (стандарден префикс на клучот е "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Опис на интерфејсот
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: Конструира складиште за капча засновано на `@vk_client.Executor`, со стандарден префикс на клучот `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: Извршува `SET <prefix><hex_seed> 1 EX <ttl_s>` за да го запише семето што чека верификација
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: Извршува `DEL <prefix><hex_seed>` за да го потроши семето и враќа дали постоело; сите грешки при пренос или протокол на долно ниво се претвораат единствено во `StoreError`
+@README.md/ml/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Redis / Valkey അടിസ്ഥാനമാക്കിയുള്ള സ്റ്റേറ്റ്‌ലെസ് ക്ലിക്ക് ക്യാപ്ച വിതരണബീജ സംഭരണ ബാക്കൻഡ്.
+7gCr5rApXHyADEdLUui1Cg [captcha](https://github.com/anydb-run/api/tree/main/captcha)-യിലെ `Store` ട്രെയ്റ്റ് നടപ്പിലാക്കി, ഇതിനകം പുറത്തുവിട്ട ചലഞ്ചുകളുടെ ഹെക്സാഡെസിമൽ വിതരണബീജങ്ങൾ TTL-യുള്ള കീകളായി Valkey-ലോ Redis-ലോ എഴുതുന്നു; പരിശോധനയ്ക്കിടെ റീപ്ലേയ്‌ക്കെതിരെ ആറ്റോമിക ഡിലീഷൻ നടപ്പിലാക്കുന്നു. മൾട്ടി-ഇൻസ്റ്റൻസ് സേവനങ്ങൾക്കും Cloudflare Workers-ലെ സ്റ്റേറ്റ്‌ലെസ് ഡിപ്ലോയ്‌മെന്റുകൾക്കും അനുയോജ്യമാണ്.
+Hpkl0vK2KZk0w4ccwdzZFA ക്യാപ്ച മിഡിൽവെയറും വയർ പ്രോട്ടോക്കോൾ പൊതിവും [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha)-യിൽ; Valkey ക്ലയന്റ് [vk](https://github.com/anydb-run/api/tree/main/vk)-യിൽ.
+TavC9qa-0VxLnyqVAHBTug # ഉപയോഗദൃഷ്ടാന്തം
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg`-ൽ ഇംപോർട്ട് ചെയ്യുക:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw `@vk_client.Executor` നടപ്പിലാക്കുന്ന ഏതെങ്കിലും ക്ലയന്റ് ഇൻസ്റ്റൻസ് നൽകി സ്റ്റോർ നിർമിച്ച് ക്യാപ്ച സേവനവുമായി ബന്ധിപ്പിക്കുക:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Valkey ക്ലയന്റോ Peer ക്ലയന്റോ ഉപയോഗിച്ച് സ്റ്റോർ നിർമിക്കുക (ഡീഫോൾട്ട് കീ പ്രീഫിക്സ് "cap:" ആണ്)
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # ഇന്റർഫേസ് വിശദീകരണം
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: `@vk_client.Executor` അടിസ്ഥാനമാക്കിയുള്ള ക്യാപ്ച സ്റ്റോർ നിർമിക്കുന്നു; ഡീഫോൾട്ട് കീ പ്രീഫിക്സ് `"cap:"` ആണ്.
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: പരിശോധനയ്ക്കായി നിലനിർത്തേണ്ട വിതരണബീജം എഴുതാൻ `SET <prefix><hex_seed> 1 EX <ttl_s>` നടപ്പിലാക്കുന്നു.
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: `DEL <prefix><hex_seed>` നടപ്പിലാക്കി വിതരണബീജം ഉപയോഗിച്ചുകളയുകയും അത് നിലവിലുണ്ടായിരുന്നോ എന്ന് തിരികെ നൽകുകയും ചെയ്യുന്നു; അടിസ്ഥാന ട്രാൻസ്മിഷൻ അല്ലെങ്കിൽ പ്രോട്ടോക്കോൾ പിശകുകളെല്ലാം ഏകീകൃതമായി `StoreError` ആയി പരിവർത്തനം ചെയ്യുന്നു.
+@README.md/mn/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Redis / Valkey дээр суурилсан төлөвгүй товшилтын баталгааны кодны үр хадгалах бэкенд.
+7gCr5rApXHyADEdLUui1Cg [captcha](https://github.com/anydb-run/api/tree/main/captcha)-ийн `Store` шинж чанарыг хэрэгжүүлж, гаргасан сорилтын арван зургаан тоон үрийг TTL-тэй түлхүүр болгон Valkey эсвэл Redis-д бичнэ, баталгаажуулах үед атомар устгал гүйцэтгэж дахин тоглуулахаас сэргийлнэ. Олон инстанцтай үйлчилгээ болон Cloudflare Workers-ийн төлөвгүй байршуулалтад тохиромжтой.
+Hpkl0vK2KZk0w4ccwdzZFA Баталгааны кодын дундын программ хангамж болон шугаман протоколын багцлалтыг [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha)-аас, Valkey клиентийг [vk](https://github.com/anydb-run/api/tree/main/vk)-аас үзнэ үү.
+TavC9qa-0VxLnyqVAHBTug # Хэрэглээний жишээ
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg`-д оруулна уу:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw `@vk_client.Executor`-ийг хэрэгжүүлсэн дурын клиентийн инстанцыг дамжуулж хадгалалтыг байгуулж, баталгааны кодын үйлчилгээтэй холбоно уу:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Valkey клиент эсвэл Peer клиент ашиглан хадгалалт байгуулна (стандарт түлхүүрийн урд нэр нь "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Интерфейсийн тайлбар
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: `@vk_client.Executor` дээр суурилсан баталгааны кодын хадгалалтыг байгуулна, стандарт түлхүүрийн урд нэр нь `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: `SET <prefix><hex_seed> 1 EX <ttl_s>`-ийг гүйцэтгэж баталгаажуулахыг хүлээж буй үрийг бичнэ
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: `DEL <prefix><hex_seed>`-ийг гүйцэтгэж үрийг ашиглан дуусгавар болгож, оршин байсан эсэхийг буцаана. Доод түвшний дамжуулалт эсвэл протоколын алдааг нэгэн адил `StoreError` болгон хувиргана
+@README.md/mr/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Redis / Valkey वर आधारित स्टेटलेस क्लिक कॅप्चा सीड स्टोरेज बॅकएंड.
+7gCr5rApXHyADEdLUui1Cg [captcha](https://github.com/anydb-run/api/tree/main/captcha) चे `Store` फीचर अंमलबजावणी करते. जारी केलेल्या चॅलेंजचे हेक्सडेसिमल सीड TTL असलेल्या कीसह Valkey किंवा Redis मध्ये लिहिते आणि पडताळणीदरम्यान रिप्ले रोखण्यासाठी अणुस्तरावर डिलीशन करते. हे अनेक इन्स्टन्स असलेल्या सेवा आणि Cloudflare Workers मधील स्टेटलेस डिप्लॉयमेंटसाठी उपयुक्त आहे.
+Hpkl0vK2KZk0w4ccwdzZFA कॅप्चा मिडलवेअर आणि लाइन प्रोटोकॉल फासिंगसाठी [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha) पहा. Valkey क्लायंटसाठी [vk](https://github.com/anydb-run/api/tree/main/vk) पहा.
+TavC9qa-0VxLnyqVAHBTug # वापराचे उदाहरण
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg` मध्ये आयात करा:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw `@vk_client.Executor` अंमलबजावणी करणारे कोणतेही क्लायंट इन्स्टन्स पास करून स्टोरेज तयार करा आणि कॅप्चा सेवेशी जोडा:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Valkey क्लायंट किंवा Peer क्लायंट वापरून स्टोरेज तयार करा (डीफॉल्ट की प्रीफिक्स "cap:" आहे)
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # इंटरफेसचा оळख
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: `@vk_client.Executor` वर आधारित कॅप्चा स्टोरेज तयार करते. डीफॉल्ट की प्रीफिक्स `"cap:"` आहे.
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: पडताळणीसाठीच्या सीड लिहिण्यासाठी `SET <prefix><hex_seed> 1 EX <ttl_s>` चालवते.
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: `DEL <prefix><hex_seed>` चालवून सीड उपयुक्त करून टाकते आणि ते अस्तित्वात होते की नाही ते परत देते. तळांतर्गत ट्रान्समिशन किंवा प्रोटोकॉलमधील त्रुटी एकसमान `StoreError` मध्ये रूपांतरित केल्या जातात.
+@README.md/ms/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Storan backend benih CAPTCHA klik tanpa keadaan berasaskan Redis / Valkey.
+7gCr5rApXHyADEdLUui1Cg Melaksanakan ciri `Store` bagi [captcha](https://github.com/anydb-run/api/tree/main/captcha): menulis benih heksadesimal cabaran yang telah dikeluarkan ke Valkey atau Redis sebagai kunci berserta TTL, dan melaksanakan pemadaman atomik semasa pengesahan untuk menghalang main semula; sesuai untuk perkhidmatan berbilang instans dan penggunaan tanpa keadaan Cloudflare Workers.
+Hpkl0vK2KZk0w4ccwdzZFA Untuk perisian tengah CAPTCHA dan pembungkusan protokol wayar, rujuk [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha); untuk klien Valkey, rujuk [vk](https://github.com/anydb-run/api/tree/main/vk).
+TavC9qa-0VxLnyqVAHBTug # Contoh penggunaan
+5ShwIt-qYNgEi1LgxqVB8A Import dalam `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw Hantar mana-mana instans klien yang melaksanakan `@vk_client.Executor` untuk membina storan dan menyambungkannya kepada perkhidmatan CAPTCHA:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Bina storan menggunakan klien Valkey atau klien Peer (awalan kunci lalai ialah "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Penerangan antara muka
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: Membina storan CAPTCHA berasaskan `@vk_client.Executor`, dengan awalan kunci lalai `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: Melaksanakan `SET <prefix><hex_seed> 1 EX <ttl_s>` untuk menulis benih yang menunggu pengesahan
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: Melaksanakan `DEL <prefix><hex_seed>` untuk menggunakan benih dan mengembalikan sama ada ia wujud; sebarang anomali penghantaran atau protokol pada lapisan bawah akan ditukar secara seragam kepada `StoreError`
+@README.md/my/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Redis / Valkey အပေါ် အခြေခံထားသော stateless click verification code seed သိမ်းဆည်းရေး backend။
+7gCr5rApXHyADEdLUui1Cg [captcha](https://github.com/anydb-run/api/tree/main/captcha) ၏ `Store` trait ကို အကောင်အထည်ဖော်ပြီး၊ ထုတ်ပေးပြီးသော challenge များ၏ hexadecimal seed များကို TTL ပါသော key ဖြင့် Valkey သို့မဟုတ် Redis တွင် ရေးသွင်းသည်။ စစ်ဆေးမှုအချိန်တွင် replay ကာကွယ်ရန် atomic delete လုပ်ဆောင်ပြီး၊ instance အများအပြားရှိသော service များနှင့် Cloudflare Workers ၏ stateless deployment များအတွက် သင့်လျော်သည်။
+Hpkl0vK2KZk0w4ccwdzZFA Verification code middleware နှင့် line protocol wrapper ကို [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha) တွင်၊ Valkey client ကို [vk](https://github.com/anydb-run/api/tree/main/vk) တွင် ကြည့်ပါ။
+TavC9qa-0VxLnyqVAHBTug # အသုံးပြုပုံနမူနာ
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg` တွင် import လုပ်ပါ:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw `@vk_client.Executor` ကို အကောင်အထည်ဖော်ထားသော client instance မည်သည့်တစ်ခုကိုမဆို ထည့်သွင်း၍ storage ကို တည်ဆောက်ပြီး verification code service နှင့် ချိတ်ဆက်ပါ:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Valkey client သို့မဟုတ် Peer client ဖြင့် storage ကို တည်ဆောက်ပါ (မူလ key prefix သည် "cap:" ဖြစ်သည်)
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Interface ရှင်းလင်းချက်
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: `@vk_client.Executor` အပေါ် အခြေခံသော verification code storage ကို တည်ဆောက်ပေးပြီး၊ မူလ key prefix သည် `"cap:"` ဖြစ်သည်
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: `SET <prefix><hex_seed> 1 EX <ttl_s>` ကို လုပ်ဆောင်၍ စစ်ဆေးမည့် seed ကို ရေးသွင်းသည်
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: `DEL <prefix><hex_seed>` ကို လုပ်ဆောင်၍ seed ကို consume လုပ်ပြီး ရှိ/မရှိကို ပြန်လည်ပေးသည်။ အောက်ခံ data transmission သို့မဟုတ် protocol error များကို `StoreError` အဖြစ် တစ်သမတ်တည်း ပြောင်းလဲသည်
+@README.md/ne/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Redis / Valkey मा आधारित स्टेटलेस क्लिक क्याप्चा सीड स्टोरेज ब्याकएन्ड।
+7gCr5rApXHyADEdLUui1Cg [captcha](https://github.com/anydb-run/api/tree/main/captcha) को `Store` ट्रेट कार्यान्वयन गर्दछ, जारी गरिएका च्यालेन्जहरूका हेक्साडेसिमल सीडहरूलाई TTL सहितको कुञ्जीका रूपमा Valkey वा Redis मा लेख्छ, र सत्यापनका क्रममा रिप्ले रोक्न एटोमिक डिलिट गर्छ; यो मल्टि-इन्स्टेन्स सेवा र Cloudflare Workers का स्टेटलेस डिप्लोइमेन्टका लागि उपयुक्त छ।
+Hpkl0vK2KZk0w4ccwdzZFA क्याप्चा मिडलवेयर र लाइन प्रोटोकल एन्क्यापसुलेसनका लागि [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha) हेर्नुहोस्, Valkey क्लाइन्टका लागि [vk](https://github.com/anydb-run/api/tree/main/vk) हेर्नुहोस्।
+TavC9qa-0VxLnyqVAHBTug # प्रयोग उदाहरण
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg` मा समावेश गर्नुहोस्:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw `@vk_client.Executor` कार्यान्वयन गर्ने कुनै पनि क्लाइन्ट इन्स्टेन्स पास गरेर स्टोरेज निर्माण गर्नुहोस् र क्याप्चा सेवामा जोड्नुहोस्:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Valkey क्लाइन्ट वा Peer क्लाइन्ट प्रयोग गरेर स्टोरेज निर्माण गर्नुहोस् (डिफ़ाൾट कुञ्जी प्रिफिक्स "cap:" छ)
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # इन्टरफेस विवरण
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: `@vk_client.Executor` मा आधारित क्याप्चा स्टोरेज निर्माण गर्छ, डिफ़ाൾट कुञ्जी प्रिफिक्स `"cap:"` छ
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: `SET <prefix><hex_seed> 1 EX <ttl_s>` कार्यान्वयन गरेर सत्यापनका लागि बाँकी सीड लेख्छ
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: `DEL <prefix><hex_seed>` कार्यान्वयन गरेर सीड उपभोग गर्छ र त्यो अवस्थित थियो कि होइन भनी फिर्ता गर्छ; तल्लो तहका ट्रान्समिसन वा प्रोटोकल एररहरूलाई एकीकृत रूपमा `StoreError` मा रूपान्तरण गर्छ
+@README.md/nl/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Stateless opslagbackend voor click-captcha-seeds, gebaseerd op Redis / Valkey.
+7gCr5rApXHyADEdLUui1Cg Implementeert het `Store`-kenmerk van [captcha](https://github.com/anydb-run/api/tree/main/captcha), schrijft de hexadecimale seeds van uitgegeven uitdagingen met TTL-sleutels naar Valkey of Redis en voert bij verificatie een atomele verwijdering uit om herhalingen te voorkomen. Geschikt voor services met meerdere instanties en stateless implementaties met Cloudflare Workers.
+Hpkl0vK2KZk0w4ccwdzZFA Zie [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha) voor de captcha-middleware en de line-protocol-encapsulatie, en [vk](https://github.com/anydb-run/api/tree/main/vk) voor de Valkey-client.
+TavC9qa-0VxLnyqVAHBTug # Gebruiksvoorbeeld
+5ShwIt-qYNgEi1LgxqVB8A Importeer in `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw Geef een client-instantie die `@vk_client.Executor` implementeert mee om de opslag te construeren en aan te sluiten op de captcha-service:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Construeer de opslag met een Valkey-client of Peer-client (standaard sleutelprefix: "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Interfacebeschrijving
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: construeert een captcha-opslag gebaseerd op `@vk_client.Executor`, met als standaard sleutelprefix `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: voert `SET <prefix><hex_seed> 1 EX <ttl_s>` uit om de te verifiëren seed te schrijven
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: voert `DEL <prefix><hex_seed>` uit om de seed te verbruiken en retourneert of deze bestond; alle onderliggende transmissie- of protocolfouten worden omgezet in `StoreError`
+@README.md/nn/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Ein tilstandslaus backend for lagring av frø til klikkverifikasjon basert på Redis / Valkey.
+7gCr5rApXHyADEdLUui1Cg Implementerer `Store`-egenskapen i [captcha](https://github.com/anydb-run/api/tree/main/captcha), skriv det heksadesimale frøet for utferda utfordringar inn i Valkey eller Redis med nøklar med TTL, og utfører atomær sletting ved verifisering for å hindre gjenspeling. Løysinga eignar seg for tenester med fleire instansar og tilstandslaus utrulling med Cloudflare Workers.
+Hpkl0vK2KZk0w4ccwdzZFA Sjå [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha) for kapsling av verifikasjonsmidlaren og linjeprotokollen, og [vk](https://github.com/anydb-run/api/tree/main/vk) for Valkey-klienten.
+TavC9qa-0VxLnyqVAHBTug # Brukareksempel
+5ShwIt-qYNgEi1LgxqVB8A Importer i `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw Overfør ein klientinstans som implementerer `@vk_client.Executor` for å konstruere lagringa og kople han til verifikasjonstenesta:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Konstruer lagringa med Valkey-klienten eller Peer-klienten (standardprefikset for nøklar er "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Grensesnittspesifikasjon
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: Konstruerer ein verifikasjonslagring basert på `@vk_client.Executor`, med `"cap:"` som standardprefiks for nøklar.
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: Utfører `SET <prefix><hex_seed> 1 EX <ttl_s>` for å skrive inn frøet som skal verifiserast.
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: Utfører `DEL <prefix><hex_seed>` for å forbruke frøet og returnerer om det finst. Eventuelle feil i underliggjande overføring eller protokoll blir konsekvent konverterte til `StoreError`.
+@README.md/no/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ En tilstandsfrå lagringsbackend for klikkverifikasjonskoder basert på Redis / Valkey.
+7gCr5rApXHyADEdLUui1Cg Implementerer `Store`-egenskapen til [captcha](https://github.com/anydb-run/api/tree/main/captcha) ved å skrive utstedte utfordringsfrø i hexadecimalt format til Valkey eller Redis med en nøkkel med TTL. Ved verifisering utføres en atomær sletting for å forhindre gjentakelsesangrep. Egnet for tjenester med flere instanser og tilstandsfrå distribusjoner med Cloudflare Workers.
+Hpkl0vK2KZk0w4ccwdzZFA Se [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha) for verifikasjonskodemellagware og inkapsling av linjeprotokollen, samt [vk](https://github.com/anydb-run/api/tree/main/vk) for Valkey-klienten.
+TavC9qa-0VxLnyqVAHBTug # Brukseksempel
+5ShwIt-qYNgEi1LgxqVB8A Inkluder i `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw Overfør en klientinstans som implementerer `@vk_client.Executor` for å opprette lagringen og koble den til verifikasjonstjenesten:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Opprett lagringen med Valkey-klienten eller Peer-klienten (standard nøkkelprefiks er "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Grensesnittbeskrivelse
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: Oppretter en verifikasjonskodelagring basert på `@vk_client.Executor`. Standard nøkkelprefiks er `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: Utfører `SET <prefix><hex_seed> 1 EX <ttl_s>` for å skrive frøet som skal verifiseres
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: Utfører `DEL <prefix><hex_seed>` for å forbruke frøet og returnerer om det fantes. Eventuelle feil i underliggende overføring eller protokoll konverteres konsekvent til `StoreError`
+@README.md/or/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Redis / Valkey ଉପରେ ଆଧାରିତ ସ୍ଟେଟ୍‌ଲେସ୍ କ୍ଲିକ୍ କ୍ୟାପ୍ଚା ସିଡ୍ ସଂରକ୍ଷଣ ବ୍ୟାକଏଣ୍ଡ।
+7gCr5rApXHyADEdLUui1Cg [captcha](https://github.com/anydb-run/api/tree/main/captcha) ର `Store` ବୈଶିଷ୍ଟ୍ୟକୁ କାର୍ଯ୍ୟାନ୍ୱିତ କରେ; ଜାରି ହୋଇଥିବା ଚ୍ୟାଲେଞ୍ଜର ହେକ୍ସାଡେସିମାଲ୍ ସିଡ୍‌କୁ TTL ସହିତ କୀ ଭାବେ Valkey କିମ୍ବା Redis ରେ ଲେଖେ, ଏବଂ ଯାଞ୍ଚ ସମୟରେ ରିପ୍ଲେ ରୋକିବା ପାଇଁ ଆଟମିକ୍ ଡିଲିଟ୍ କରେ; ଏହା ବହୁ ଇନ୍‌ଷ୍ଟାନ୍ସ ସେବା ଓ Cloudflare Workers ର ସ୍ଟେଟ୍‌ଲେସ୍ ଡିପ୍ଲୟମେଣ୍ଟ ପାଇଁ ଉପଯୁକ୍ତ।
+Hpkl0vK2KZk0w4ccwdzZFA କ୍ୟାପ୍ଚା ମିଡଲୱେୟାର ଓ ଲାଇନ୍ ପ୍ରୋଟୋକଲ୍ ପ୍ୟାକେଜିଂ ପାଇଁ [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha) ଦେଖନ୍ତୁ, Valkey କ୍ଲାଏଣ୍ଟ ପାଇଁ [vk](https://github.com/anydb-run/api/tree/main/vk) ଦେଖନ୍ତୁ।
+TavC9qa-0VxLnyqVAHBTug # ବ୍ୟବହାର ଉଦାହରଣ
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg` ରେ ଆମଦାନି କରନ୍ତୁ:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw `@vk_client.Executor` କାର୍ଯ୍ୟାନ୍ୱୟନ କରୁଥିବା ଯେକୌଣସି କ୍ଲାଏଣ୍ଟ ଇନ୍‌ଷ୍ଟାନ୍ସ ପାସ୍ କରି ସଂରକ୍ଷଣ ଗଠନ କରନ୍ତୁ ଏବଂ କ୍ୟାପ୍ଚା ସେବାରେ ସଂଯୋଗ କରନ୍ତୁ:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Valkey କ୍ଲାଏଣ୍ଟ କିମ୍ବା Peer କ୍ଲାଏଣ୍ଟ ବ୍ୟବହାର କରି ସଂରକ୍ଷଣ ଗଠନ କରନ୍ତୁ (ଡିଫଲ୍ଟ କୀ ପ୍ରିଫିକ୍ସ "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # ଇଣ୍ଟରଫେସ୍ ବିବରଣୀ
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: `@vk_client.Executor` ଉପରେ ଆଧାରିତ କ୍ୟାପ୍ଚା ସଂରକ୍ଷଣ ଗଠନ କରେ, ଡିଫଲ୍ଟ କୀ ପ୍ରିଫିକ୍ସ `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: `SET <prefix><hex_seed> 1 EX <ttl_s>` କାର୍ଯ୍ୟାନ୍ୱୟନ କରି ଯାଞ୍ଚ ପାଇଁ ପ୍ରତୀକ୍ଷା କରୁଥିବା ସିଡ୍ ଲେଖେ
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: `DEL <prefix><hex_seed>` କାର୍ଯ୍ୟାନ୍ୱୟନ କରି ସିଡ୍ ବ୍ୟବହାର କରିସାରେ ଏବଂ ତାହା ଥିଲା କି ନାହିଁ ତାହା ଫେରାଏ; ଅଧସ୍ତରୀୟ ଟ୍ରାନ୍ସମିସନ୍ କିମ୍ବା ପ୍ରୋଟୋକଲ୍ ତ୍ରୁଟିଗୁଡ଼ିକୁ ଏକକ ଭାବେ `StoreError` ରେ ରୂପାନ୍ତର କରେ
+@README.md/pa/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Redis / Valkey 'ਤੇ ਆਧਾਰਿਤ ਸਟੇਟਲੈੱਸ ਕਲਿੱਕ ਕੈਪਚਾ ਸੀਡ ਸਟੋਰੇਜ ਬੈਕਐਂਡ।
+7gCr5rApXHyADEdLUui1Cg [captcha](https://github.com/anydb-run/api/tree/main/captcha) ਦੀ `Store` ਵਿਸ਼ੇਸ਼ਤਾ ਲਾਗੂ ਕਰਦਾ ਹੈ; ਜਾਰੀ ਕੀਤੇ ਚੈਲੈਂਜਾਂ ਦੇ ਹੈਕਸਾਡੈਸਿਮਲ ਸੀਡਾਂ ਨੂੰ TTL ਵਾਲੀਆਂ ਕੀਜ਼ ਵਜੋਂ Valkey ਜਾਂ Redis ਵਿੱਚ ਲਿਖਦਾ ਹੈ ਅਤੇ ਜਾਂਚ ਦੌਰਾਨ ਰੀਪਲੇਅ ਰੋਕਣ ਲਈ ਐਟਾਮਿਕ ਡਿਲੀਟ ਕਰਦਾ ਹੈ। ਕਈ ਇੰਸਟੈਂਸ ਵਾਲੀਆਂ ਸੇਵਾਵਾਂ ਅਤੇ Cloudflare Workers ਦੀ ਸਟੇਟਲੈੱਸ ਡਿਪਲਾਇਮੈਂਟ ਲਈ ਢੁਕਵਾਂ ਹੈ।
+Hpkl0vK2KZk0w4ccwdzZFA ਕੈਪਚਾ ਮਿਡਲਵੇਅਰ ਅਤੇ ਲਾਈਨ ਪ੍ਰੋਟੋਕੋਲ ਐਨਕੈਪਸੁਲੇਸ਼ਨ ਲਈ [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha) ਅਤੇ Valkey ਕਲਾਇੰਟ ਲਈ [vk](https://github.com/anydb-run/api/tree/main/vk) ਵੇਖੋ।
+TavC9qa-0VxLnyqVAHBTug # ਵਰਤੋਂ ਦੀ ਉਦਾਹਰਨ
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg` ਵਿੱਚ ਇੰਪੋਰਟ ਕਰੋ:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw `@vk_client.Executor` ਲਾਗੂ ਕਰਨ ਵਾਲੇ ਕਿਸੇ ਵੀ ਕਲਾਇੰਟ ਇੰਸਟੈਂਸ ਨੂੰ ਪਾਸ ਕਰਕੇ ਸਟੋਰੇਜ ਬਣਾਓ ਅਤੇ ਕੈਪਚਾ ਸੇਵਾ ਨਾਲ ਜੋੜੋ:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Valkey ਕਲਾਇੰਟ ਜਾਂ Peer ਕਲਾਇੰਟ ਨਾਲ ਸਟੋਰੇਜ ਬਣਾਓ (ਡਿਫਾਲਟ ਕੀ ਪ੍ਰੀਫਿਕਸ "cap:" ਹੈ)
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # ਇੰਟਰਫੇਸ ਵੇਰਵਾ
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`：`@vk_client.Executor` 'ਤੇ ਆਧਾਰਿਤ ਕੈਪਚਾ ਸਟੋਰੇਜ ਬਣਾਉਂਦਾ ਹੈ, ਡਿਫਾਲਟ ਕੀ ਪ੍ਰੀਫਿਕਸ `"cap:"` ਹੈ
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`：ਜਾਂਚਯੋਗ ਸੀਡ ਲਿਖਣ ਲਈ `SET <prefix><hex_seed> 1 EX <ttl_s>` ਨਿਫ਼ਰ ਕਰਦਾ ਹੈ
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`：`DEL <prefix><hex_seed>` ਨਿਫ਼ਰ ਕਰਕੇ ਸੀਡ ਖਪਤ ਕਰਦਾ ਹੈ ਅਤੇ ਮੌਜੂਦਗੀ ਵਾਪਸ ਕਰਦਾ ਹੈ; ਅਧੋਲੇ ਪੱਧਰ ਦੀ ਟ੍ਰਾਂਸਮਿਸ਼ਨ ਜਾਂ ਪ੍ਰੋਟੋਕੋਲ ਗੜਬੜ ਇਕਸਾਰ `StoreError` ਵਿੱਚ ਬਦਲੀ ਜਾਂਦੀ ਹੈ
+@README.md/pl/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Bezstanowe backendowe przechowywanie nasion captcha kliknięć oparte na Redis / Valkey.
+7gCr5rApXHyADEdLUui1Cg Implementuje cechę `Store` z [captcha](https://github.com/anydb-run/api/tree/main/captcha), zapisując szesnastkowe nasiona wydanych wyzwań jako klucze z TTL w Valkey lub Redis, a podczas weryfikacji wykonuje atomowe usuwanie w celu zapobiegania odtwarzaniu; nadaje się do usług wieloinstancyjnych oraz bezstanowych wdrożeń w Cloudflare Workers.
+Hpkl0vK2KZk0w4ccwdzZFA Middleware captcha oraz opakowanie protokołu liniowego znajdują się w [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha), a klient Valkey w [vk](https://github.com/anydb-run/api/tree/main/vk).
+TavC9qa-0VxLnyqVAHBTug # Przykład użycia
+5ShwIt-qYNgEi1LgxqVB8A Importuj w `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw Przekaż dowolną instancję klienta implementującą `@vk_client.Executor`, aby utworzyć magazyn i podłączyć go do usługi captcha:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Utwórz magazyn przy użyciu klienta Valkey lub klienta Peer (domyślny prefiks klucza to "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Opis interfejsu
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: Tworzy magazyn captcha oparty na `@vk_client.Executor`, z domyślnym prefiksem klucza `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: Wykonuje `SET <prefix><hex_seed> 1 EX <ttl_s>`, aby zapisać nasiono do weryfikacji
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: Wykonuje `DEL <prefix><hex_seed>`, aby zużyć nasiono i zwrócić informację o jego istnieniu; wszelkie błędy transmisji lub protokołu na niższym poziomie są konwertowane na `StoreError`
+@README.md/pt/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Backend para armazenamento de sementes de CAPTCHA de clique sem estado, baseado em Redis / Valkey.
+7gCr5rApXHyADEdLUui1Cg Implementa a característica `Store` do [captcha](https://github.com/anydb-run/api/tree/main/captcha), gravando sementes hexadecimais de desafios já emitidos em chaves com TTL no Valkey ou Redis. Durante a verificação, executa exclusão atômica para prevenir replay, sendo adequado para serviços com múltiplas instâncias e implantações sem estado no Cloudflare Workers.
+Hpkl0vK2KZk0w4ccwdzZFA Para o middleware de CAPTCHA e a encapsulação do protocolo de linha, consulte [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha). Para o cliente Valkey, consulte [vk](https://github.com/anydb-run/api/tree/main/vk).
+TavC9qa-0VxLnyqVAHBTug # Exemplo de uso
+5ShwIt-qYNgEi1LgxqVB8A Importe em `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw Passe uma instância de cliente que implemente `@vk_client.Executor` para construir o armazenamento e integrá-lo ao serviço de CAPTCHA:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Construa o armazenamento usando o cliente Valkey ou o cliente Peer (o prefixo padrão da chave é "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Descrição da interface
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: Constrói um armazenamento de CAPTCHA baseado em `@vk_client.Executor`, com o prefixo padrão da chave `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: Executa `SET <prefix><hex_seed> 1 EX <ttl_s>` para gravar a semente a ser verificada
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: Executa `DEL <prefix><hex_seed>` para consumir a semente e retornar se ela existia. Exceções de transmissão ou de protocolo subjacentes são uniformemente convertidas em `StoreError`
+@README.md/ro/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Backend de stocare fără stare pentru semințele codurilor de verificare prin clic, bazat pe Redis / Valkey.
+7gCr5rApXHyADEdLUui1Cg Implementează trăsătura `Store` din [captcha](https://github.com/anydb-run/api/tree/main/captcha), scriind semințele hexazecimale ale provocărilor emise ca chei cu TTL în Valkey sau Redis și executând o ștergere atomică la verificare pentru a preveni retransmiterea; este potrivit pentru servicii multiinstanță și implementări fără stare pe Cloudflare Workers.
+Hpkl0vK2KZk0w4ccwdzZFA Consultați [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha) pentru middleware-ul codurilor de verificare și încapsularea protocoalelor, iar pentru clientul Valkey, consultați [vk](https://github.com/anydb-run/api/tree/main/vk).
+TavC9qa-0VxLnyqVAHBTug # Exemplu de utilizare
+5ShwIt-qYNgEi1LgxqVB8A Importați în `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw Pasați o instanță de client care implementează `@vk_client.Executor` pentru a construi stocarea și a o conecta la serviciul de coduri de verificare:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Construiește stocarea folosind clientul Valkey sau clientul Peer (prefixul implicit al cheii este "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Descrierea interfeței
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: Construiește o stocare pentru coduri de verificare bazată pe `@vk_client.Executor`, cu prefixul implicit al cheii `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: Execută `SET <prefix><hex_seed> 1 EX <ttl_s>` pentru a scrie semința ce urmează a fi verificată
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: Execută `DEL <prefix><hex_seed>` pentru a consuma semința și returnează dacă aceasta exista; orice excepție de transmisie sau de protocol de la nivel inferior este convertită uniform în `StoreError`
+@README.md/ru/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Бессостоятельный бэкенд хранения семян для кликабельной капчи на основе Redis / Valkey.
+7gCr5rApXHyADEdLUui1Cg Реализует трейт `Store` из [captcha](https://github.com/anydb-run/api/tree/main/captcha), записывая шестнадцатеричные семена выданных вызовов в Valkey или Redis с ключами, имеющими TTL, и выполняя атомарное удаление при проверке для предотвращения повторного использования. Подходит для многоэкземплярных сервисов и бессостояственных развертываний Cloudflare Workers.
+Hpkl0vK2KZk0w4ccwdzZFA Посредник капчи и обёртка линейного протокола — см. [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha), клиент Valkey — см. [vk](https://github.com/anydb-run/api/tree/main/vk).
+TavC9qa-0VxLnyqVAHBTug # Пример использования
+5ShwIt-qYNgEi1LgxqVB8A Подключите в `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw Передайте экземпляр любого клиента, реализующего `@vk_client.Executor`, чтобы создать хранилище и подключить сервис капчи:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Создайте хранилище с помощью клиента Valkey или клиента Peer (префикс ключа по умолчанию — "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Описание интерфейса
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: создаёт хранилище капчи на основе `@vk_client.Executor`, префикс ключа по умолчанию — `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: выполняет `SET <prefix><hex_seed> 1 EX <ttl_s>` для записи семени, ожидающего проверки
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: выполняет `DEL <prefix><hex_seed>`, удаляет семя и возвращает, существовало ли оно; все ошибки передачи или протокола на нижнем уровне преобразуются в `StoreError`
+@README.md/si/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Redis / Valkey මත පදනම් වූ තත්ත්ව-රහිත ක්ලික් සත්‍යාපන කේත බීජ ගබඩා පසුපස සේවා.
+7gCr5rApXHyADEdLUui1Cg [captcha](https://github.com/anydb-run/api/tree/main/captcha) හි `Store` ලක්ෂණය ක්‍රියාත්මක කර, නිකුත් කර ඇති අභියෝගවල හයදහස්-මූලික බීජ TTL සහිත යතුරු ලෙස Valkey හෝ Redis වෙත ලියන අතර, සත්‍යාපනයේදී ප්‍රති-නැවත නැගිඳවීම වළක්වීම සඳහා පරමාණුක ඉවත් කිරීම සිදු කරයි; බහු උදාහරණ සේවා සහ Cloudflare Workers තත්ත්ව-රහිත ස්ථාපනයට සුදුසුය.
+Hpkl0vK2KZk0w4ccwdzZFA සත්‍යාපන කේත මැදිස්ථාන සහ රේඛීය ප්‍රොටෝකෝල සංවෘතිකරණය සඳහා [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha) බලන්න; Valkey පාරිභෝගිකයා සඳහා [vk](https://github.com/anydb-run/api/tree/main/vk) බලන්න.
+TavC9qa-0VxLnyqVAHBTug # භාවිත උදාහරණ
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg` තුළ ඇතුළත් කරන්න:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw `@vk_client.Executor` ක්‍රියාත්මක කරන ඕනෑම පාරිභෝගික උදාහරණයක් ලබා දී ගබඩාව ගොඩනඟා සත්‍යාපන කේත සේවාවට සම්බන්ධ කරන්න:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Valkey පාරිභෝගිකයා හෝ Peer පාරිභෝගිකයා භාවිතයෙන් ගබඩාව ගොඩනඟන්න (සාමාන්‍ය යතුරු පෙරපද "cap:" වේ)
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # අතුරුමුහුණත් විස්තර
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: `@vk_client.Executor` මත පදනම් වූ සත්‍යාපන කේත ගබඩාවක් ගොඩනඟයි; සාමාන්‍ය යතුරු පෙරපද `"cap:"` වේ.
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: සත්‍යාපනයට යොමු කළ බීජය ලිවීමට `SET <prefix><hex_seed> 1 EX <ttl_s>` ක්‍රියාත්මක කරයි.
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: බීජය පරිභෝජනය කිරීමට `DEL <prefix><hex_seed>` ක්‍රියාත්මක කර එය පැවති බව ආපසු දෙයි; යටිතල සම්ප්‍රේෂණ හෝ ප්‍රොටෝකෝල දෝෂ සියල්ල `StoreError` බවට පරිවර්තනය කෙරේ.
+@README.md/sk/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Bezstavové úložisko semien klikacích overovacích kódov založené na Redis / Valkey.
+7gCr5rApXHyADEdLUui1Cg Implementuje rozhranie `Store` z [captcha](https://github.com/anydb-run/api/tree/main/captcha), zapisuje hexadecimálne semienka už vydaných výziev do Valkey alebo Redis ako kľúče s TTL a pri overovaní vykoná atomické odstránenie proti opätovnému použitiu. Vhodné pre služby s viacerými inštanciami aj bezstavové nasadenie v Cloudflare Workers.
+Hpkl0vK2KZk0w4ccwdzZFA Middleware pre overovacie kódy a obalenie líniového protokolu nájdete v [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha), klienta Valkey v [vk](https://github.com/anydb-run/api/tree/main/vk).
+TavC9qa-0VxLnyqVAHBTug # Príklad použitia
+5ShwIt-qYNgEi1LgxqVB8A Importujte ho v súbore `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw Odovzdajte ľubovoľnú inštanciu klienta implementujúcu `@vk_client.Executor` na vytvorenie úložiska a pripojenie k službe overovacích kódov:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Vytvorte úložisko pomocou klienta Valkey alebo Peer (predvolený prefix kľúčov je "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Popis rozhrania
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: Vytvorí úložisko overovacích kódov založené na `@vk_client.Executor`, predvolený prefix kľúčov je `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: Vykoná `SET <prefix><hex_seed> 1 EX <ttl_s>` a zapíše semienko čakajúce na overenie
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: Vykoná `DEL <prefix><hex_seed>`, spotrebuje semienko a vráti, či existovalo. Všetky chyby prenosu alebo protokolu na nižšej úrovni sa jednotne prevádzajú na `StoreError`
+@README.md/sl/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Backend za shranjevanje semen klikov CAPTCHA brez stanja, ki temelji na Redisu / Valkeyju.
+7gCr5rApXHyADEdLUui1Cg Implementira značilnost `Store` iz [captcha](https://github.com/anydb-run/api/tree/main/captcha); šestnajstištevčno seme že izdanih izzivov zapiše v Valkey ali Redis kot ključ z TTL-jem in med preverjanjem atomsko izbriše seme, da prepreči ponovno predvajanje. Primerno za storitve z več instancami in brezstanjske razporejitve v Cloudflare Workers.
+Hpkl0vK2KZk0w4ccwdzZFA Vmesnik za CAPTCHA in ovoj za linijski protokol sta opisana v [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha), odjemalec Valkey pa v [vk](https://github.com/anydb-run/api/tree/main/vk).
+TavC9qa-0VxLnyqVAHBTug # Primer uporabe
+5ShwIt-qYNgEi1LgxqVB8A V `moon.pkg` uvozite:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw Za ustvarjanje shrambe in povezavo s storitvijo CAPTCHA predajte poljubno instanco odjemalca, ki implementira `@vk_client.Executor`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Ustvarite shrambo z odjemalcem Valkey ali Peer (privzeta predpona ključa je "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Opis vmesnika
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: ustvari shrambo za CAPTCHA, ki temelji na `@vk_client.Executor`; privzeta predpona ključa je `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: izvede `SET <prefix><hex_seed> 1 EX <ttl_s>` in shrani seme za preverjanje
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: izvede `DEL <prefix><hex_seed>`, porabi seme in vrne, ali je bilo ključ prisoten; vse napake pri prenosu ali protokolu se pretvorijo v `StoreError`
+@README.md/sq/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Backend pa-state për ruajtjen e farave të CAPTCHA-së së klikimeve, i bazuar në Redis / Valkey.
+7gCr5rApXHyADEdLUui1Cg Implementon veçorinë `Store` të [captcha](https://github.com/anydb-run/api/tree/main/captcha), duke shkruar farën heksadecimalë të sfidave të lëshuara në Valkey ose Redis me një çelës me TTL; gjatë verifikimit kryen fshirje atomike për të parandaluar përsëritjen. Është i përshtatshëm për shërbime me shumë instanca dhe depërtim pa-state në Cloudflare Workers.
+Hpkl0vK2KZk0w4ccwdzZFA Për middleware-n e CAPTCHA-së dhe paketimin e protokollit të linjës, shihni [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha); për klientin Valkey, shihni [vk](https://github.com/anydb-run/api/tree/main/vk).
+TavC9qa-0VxLnyqVAHBTug # Shembull përdorimi
+5ShwIt-qYNgEi1LgxqVB8A Importoni në `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw Përcjellni një instancë klienti që implementon `@vk_client.Executor` për të krijuar ruajtjen dhe për ta integruar me shërbimin e CAPTCHA-së:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Krijoni ruajtjen duke përdorur klientin Valkey ose klientin Peer (parapëlqimi i çelësit është "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Përshkrimi i ndërfaqes
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: Krijon një ruajtje CAPTCHA-je të bazuar në `@vk_client.Executor`; parapëlqimi i çelësit është `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: Ekzekuton `SET <prefix><hex_seed> 1 EX <ttl_s>` për të shkruar farën që duhet verifikuar
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: Ekzekuton `DEL <prefix><hex_seed>` për të konsumuar farën dhe kthen nëse ekzistonte; çdo gabim në transmetimin ose protokollin e shtresës së poshtme shndërrohet në mënyrë të unifikuar në `StoreError`
+@README.md/sr/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Stateless backend za skladištenje seedova klik-CAPTCHA potvrda, zasnovan na Redisu / Valkeyju.
+7gCr5rApXHyADEdLUui1Cg Implementira `Store` karakteristiku iz [captcha](https://github.com/anydb-run/api/tree/main/captcha); upisuje heksadecimalne seedove već izdatih izazova u Valkey ili Redis kao ključeve sa TTL, a prilikom verifikacije izvršava atomsko brisanje radi sprečavanja ponovnog igranja; pogodno za usluge sa više instanci i stateless raspodele na Cloudflare Workersu.
+Hpkl0vK2KZk0w4ccwdzZFA Za middleware za CAPTCHA i enkapsulaciju linijskog protokola pogledajte [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha); za Valkey klijenta pogledajte [vk](https://github.com/anydb-run/api/tree/main/vk).
+TavC9qa-0VxLnyqVAHBTug # Primer upotrebe
+5ShwIt-qYNgEi1LgxqVB8A Uvesti u `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw Proslediti bilo koju instancu klijenta koja implementira `@vk_client.Executor` radi konstrukcije skladišta i povezivanja sa uslugom CAPTCHA:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Konstruisati skladište pomoću Valkey klijenta ili Peer klijenta (podrazumevani prefiks ključa je "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Opis interfejsa
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: Konstruiše CAPTCHA skladište zasnovano na `@vk_client.Executor`, podrazumevani prefiks ključa je `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: Izvršava `SET <prefix><hex_seed> 1 EX <ttl_s>` radi upisivanja seeda na verifikaciju
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: Izvršava `DEL <prefix><hex_seed>` radi potrošnje seeda i vraća da li je postojao; greške u prenosu ili protokolu na nižem nivou se uniformno konvertuju u `StoreError`
+@README.md/sv/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Tillståndslös backend för lagring av startvärden för klickreCAPTCHA baserad på Redis / Valkey.
+7gCr5rApXHyADEdLUui1Cg Implementerar `Store`-egenskapen i [captcha](https://github.com/anydb-run/api/tree/main/captcha), skriver hex-kodade startvärden för utfärdade utmaningar till Valkey eller Redis med TTL-nycklar, utför atomär radering vid verifiering för att förhindra återuppspelning och är lämplig för tjänster med flera instanser samt tillståndslösa driftsättningar med Cloudflare Workers.
+Hpkl0vK2KZk0w4ccwdzZFA Se [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha) för reCAPTCHA-middleware och linjeprotokollinkapsling samt [vk](https://github.com/anydb-run/api/tree/main/vk) för Valkey-klienten.
+TavC9qa-0VxLnyqVAHBTug # Användningsexempel
+5ShwIt-qYNgEi1LgxqVB8A Importera i `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw Skapa lagringen genom att skicka in en klient som implementerar `@vk_client.Executor` och anslut den till reCAPTCHA-tjänsten:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Skapa lagringen med Valkey-klienten eller Peer-klienten (standardprefix för nycklar är "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Gränssnittsbeskrivning
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: Skapar en reCAPTCHA-lagring baserad på `@vk_client.Executor`, med `"cap:"` som standardprefix för nycklar
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: Utför `SET <prefix><hex_seed> 1 EX <ttl_s>` för att skriva ett startvärde som ska verifieras
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: Utför `DEL <prefix><hex_seed>` för att förbruka startvärdet och returnera om det fanns. Eventuella fel i underliggande överföring eller protokoll omvandlas enhetligt till `StoreError`
+@README.md/sw/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Sehemu ya nyuma ya kuhifadhi mbegu za uthibitisho wa kubonyeza isiyo na hali, inayotegemea Redis / Valkey.
+7gCr5rApXHyADEdLUui1Cg Inatekeleza sifa ya `Store` ya [captcha](https://github.com/anydb-run/api/tree/main/captcha), huku ikihifadhi mbegu za hexadecimal za changamoto zilizotolewa kwenye Valkey au Redis kama ufunguo wenye TTL, na wakati wa uthibitisho ikafuta ufunguo kwa utendaji wa atomiki ili kuzuia kurushwa upya; inafaa kwa huduma zenye mifano mingi na uwekaji wa Cloudflare Workers usio na hali.
+Hpkl0vK2KZk0w4ccwdzZFA Kwa middleware ya uthibitisho na ufungashaji wa protokoli ya mistari, tazama [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha); kwa mteja wa Valkey, tazama [vk](https://github.com/anydb-run/api/tree/main/vk).
+TavC9qa-0VxLnyqVAHBTug # Mfano wa matumizi
+5ShwIt-qYNgEi1LgxqVB8A Ingiza katika `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw Weka mfano wowote wa mteja anayetekeleza `@vk_client.Executor` ili kujenga hifadhi na kuunganisha na huduma ya uthibitisho:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Jenga hifadhi kwa kutumia mteja wa Valkey au mteja wa Peer (kiinushi cha chaguo-msingi cha ufunguo ni "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Maelezo ya kiolesura
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: Jenga hifadhi ya uthibitisho inayotegemea `@vk_client.Executor`; kiinushi cha chaguo-msingi cha ufunguo ni `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: Tekeleza `SET <prefix><hex_seed> 1 EX <ttl_s>` ili kuhifadhi mbegu inayotarajia kuthibitishwa
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: Tekeleza `DEL <prefix><hex_seed>` ili kutumia mbegu na kurudisha ikiwa ilikuwepo; hitilafu zozote za usafirishaji wa kiwango cha chini au protokoli hubadilishwa kuwa `StoreError`
+@README.md/ta/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Redis / Valkey அடிப்படையிலான நிலையற்ற கிளிக் சரிபார்ப்பு விதைச் சேமிப்பு பின்னணி.
+7gCr5rApXHyADEdLUui1Cg [captcha](https://github.com/anydb-run/api/tree/main/captcha)-இன் `Store` பண்பைச் செயல்படுத்துகிறது; ஏற்கனவே வழங்கப்பட்ட சவால்களின் பதினாறு அடிப்படை விதைகளை TTL முத்திரையுடன் Valkey அல்லது Redis-இல் எழுதுகிறது, மேலும் சரிபார்ப்பின்போது மறுபயன்பாட்டைத் தடுக்க அணுநீக்கத்தைச் செயல்படுத்துகிறது. பல-இன்ஸ்டன்ஸ் சேவைகள் மற்றும் Cloudflare Workers நிலையற்ற விநியோகங்களுக்கு ஏற்றது.
+Hpkl0vK2KZk0w4ccwdzZFA சரிபார்ப்பு மிடில்வேர் மற்றும் லைன் புரோட்டோகால் பொதிப்புகளை [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha)-இலும், Valkey கிளையண்ட்டை [vk](https://github.com/anydb-run/api/tree/main/vk)-இலும் காண்க.
+TavC9qa-0VxLnyqVAHBTug # பயன்பாட்டு எடுத்துக்காட்டு
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg`-இல் இவ்வாறு இணைக்கவும்:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw `@vk_client.Executor`-ஐச் செயல்படுத்தும் எந்தவொரு கிளையண்ட் உதாரணத்தையும் வழங்கி சேமிப்பகத்தை உருவாக்கி, சரிபார்ப்பு சேவையுடன் இணைக்கவும்:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Valkey கிளையண்ட் அல்லது Peer கிளையண்டைப் பயன்படுத்தி சேமிப்பகத்தை உருவாக்கவும் (இயல்புநிலைக் குறிப்பெயர் "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # இடைமுக விளக்கம்
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: `@vk_client.Executor` அடிப்படையிலான சரிபார்ப்பு சேமிப்பகத்தை உருவாக்குகிறது; இயல்புநிலைக் குறிப்பெயர் `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: சரிபார்க்க வேண்டிய விதையை `SET <prefix><hex_seed> 1 EX <ttl_s>` மூலம் எழுதுகிறது
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: `DEL <prefix><hex_seed>` மூலம் விதையை நுகர்ந்து, அது இருந்ததா என்பதைத் திருப்பி அளிக்கிறது; அடிப்படைப் பரிமாற்ற அல்லது புரோட்டோகால் பிழைகள் அனைத்தும் `StoreError`-ஆக மாற்றப்படுகின்றன
+@README.md/te/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Redis / Valkey ఆధారిత స్టేట్‌లెస్ క్లిక్ క్యాప్చా సీడ్ స్టోరేజ్ బ్యాకెండ్.
+7gCr5rApXHyADEdLUui1Cg [captcha](https://github.com/anydb-run/api/tree/main/captcha) యొక్క `Store` లక్షణాన్ని అమలు చేసి, జారీ చేసిన ఛాలెంజ్‌ల హెక్సాడెసిమల్ సీడ్‌లను TTLతో కూడిన కీలుగా Valkey లేదా Redisలో రాస్తుంది; ధ్రువీకరణ సమయంలో రీప్లేను నివారించడానికి అటామిక్ డిలీషన్‌ను నిర్వహిస్తుంది. మల్టి-ఇన్‌స్టాన్స్ సర్వీసులు మరియు Cloudflare Workers స్టేట్‌లెస్ డిప్లాయ్‌మెంట్‌లకు అనుకూలం.
+Hpkl0vK2KZk0w4ccwdzZFA క్యాప్చా మిడిల్‌వేర్ మరియు లైన్ ప్రోటోకాల్ ప్యాకేజింగ్ కోసం [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha) చూడండి; Valkey క్లయింట్ కోసం [vk](https://github.com/anydb-run/api/tree/main/vk) చూడండి.
+TavC9qa-0VxLnyqVAHBTug # ఉపయోగ ఉదాహరణ
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg`లో ఇంపోర్ట్ చేయండి:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw `@vk_client.Executor`ను అమలు చేసే ఏదైనా క్లయింట్ ఇన్‌స్టాన్స్‌ను పాస్ చేసి స్టోరేజ్‌ను నిర్మించి, దాన్ని క్యాప్చా సర్వీస్‌కు అనుసంధానించండి:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Valkey క్లయింట్ లేదా Peer క్లయింట్‌తో స్టోరేజ్‌ను నిర్మించండి (డిఫాల్ట్ కీ ప్రీఫిక్స్ "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # ఇంటర్‌ఫేస్ వివరణ
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: `@vk_client.Executor` ఆధారిత క్యాప్చా స్టోరేజ్‌ను నిర్మిస్తుంది; డిఫాల్ట్ కీ ప్రీఫిక్స్ `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: ధ్రువీకరణకు సిద్ధంగా ఉన్న సీడ్‌ను రాసేందుకు `SET <prefix><hex_seed> 1 EX <ttl_s>`ను నిర్వహిస్తుంది.
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: సీడ్‌ను వినియోగించేందుకు `DEL <prefix><hex_seed>`ను నిర్వహించి, అది ఉందా లేదా అనేది తిరిగి ఇస్తుంది; అడుగుస్థాయి ట్రాన్స్‌మిషన్ లేదా ప్రోటోకాల్ దోషాలన్నీ ఏకరీతిగా `StoreError`గా మార్చబడతాయి.
+@README.md/tg/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Бекэнди беҳолати нигоҳдории тоҳирҳои тасдиқкунии кликӣ дар асоси Redis / Valkey.
+7gCr5rApXHyADEdLUui1Cg Хусусияти `Store`-и [captcha](https://github.com/anydb-run/api/tree/main/captcha)-ро амалӣ мекунад: тоҳирҳои шонздаҳии чаллангҳои аллакай додашударо бо калидаи дорои TTL ба Valkey ё Redis менависад ва ҳангоми санҷиш несткунии атомиро иҷро карда, такроран истифодаро пешгирӣ мекунад. Барои хидматҳои чандин-инстансӣ ва ҷойгиркунии беҳолати Cloudflare Workers мувофиқ аст.
+Hpkl0vK2KZk0w4ccwdzZFA Барои миёнаравии тасдиқкунандаҳо ва муҳоссаи протоколи хаттӣ ба [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha), барои муштарии Valkey ба [vk](https://github.com/anydb-run/api/tree/main/vk) нигаред.
+TavC9qa-0VxLnyqVAHBTug # Мисоли истифода
+5ShwIt-qYNgEi1LgxqVB8A Дар `moon.pkg` ворид кунед:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw Ягон намунаи муштариро, ки `@vk_client.Executor`-ро амалӣ мекунад, интиқол диҳед, то захисаро созед ва ба хидмати тасдиқкунандаҳо пайваст кунед:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Сохтани захира бо муштарии Valkey ё Peer (префикси фардии калид — "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Шарҳи интерфейсҳо
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: захираи тасдиқкунандаҳоро дар асоси `@vk_client.Executor` месозад; префикси фардии калид — `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: амалиёти `SET <prefix><hex_seed> 1 EX <ttl_s>`-ро иҷро карда, тоҳирро барои санҷиш менависад
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: амалиёти `DEL <prefix><hex_seed>`-ро иҷро карда, тоҳирро истеъмол мекунад ва мавҷуд будан ё набудани онро бармегардонад; ҳар гуна хатои интиқол ё протокол дар қабати поёнӣ ба `StoreError` табдил дода мешавад
+@README.md/th/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ เบื้องหลังการจัดเก็บเมล็ดพันธุ์ CAPTCHA แบบคลิก ไร้สถานะ โดยอิงจาก Redis / Valkey
+7gCr5rApXHyADEdLUui1Cg รองรับ trait `Store` ของ [captcha](https://github.com/anydb-run/api/tree/main/captcha) โดยเขียนเมล็ดพันธุ์แบบ hex ของ challenge ที่ออกแล้วลง Valkey หรือ Redis ในรูปแบบคีย์พร้อม TTL และดำเนินการลบทันที (atomic delete) เพื่อป้องกัน replay ระหว่างการตรวจสอบ เหมาะสำหรับบริการแบบหลายอินสแตนซ์และการปรับใช้แบบไร้สถานะบน Cloudflare Workers
+Hpkl0vK2KZk0w4ccwdzZFA ดูมิดเดิลแวร์ CAPTCHA และการห่อหุ้มโปรโตคอลแบบสาย (wire protocol) ที่ [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha) และไคลเอนต์ Valkey ที่ [vk](https://github.com/anydb-run/api/tree/main/vk)
+TavC9qa-0VxLnyqVAHBTug # ตัวอย่างการใช้งาน
+5ShwIt-qYNgEi1LgxqVB8A นำเข้าใน `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw ส่งอินสแตนซ์ไคลเอนต์ใดๆ ที่ implement `@vk_client.Executor` เพื่อสร้างตัวจัดเก็บและเชื่อมต่อกับบริการ CAPTCHA:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // สร้างตัวจัดเก็บโดยใช้ไคลเอนต์ Valkey หรือไคลเอนต์ Peer (คีย์พรีฟิกซ์เริ่มต้นคือ "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # คำอธิบายอินเทอร์เฟซ
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: สร้างตัวจัดเก็บ CAPTCHA ที่อิงจาก `@vk_client.Executor` โดยคีย์พรีฟิกซ์เริ่มต้นคือ `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: ดำเนินการ `SET <prefix><hex_seed> 1 EX <ttl_s>` เพื่อเขียนเมล็ดพันธุ์ที่รอการตรวจสอบ
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: ดำเนินการ `DEL <prefix><hex_seed>` เพื่อใช้เมล็ดพันธุ์และคืนค่าว่ามีอยู่หรือไม่ ข้อผิดพลาดจากการส่งข้อมูลหรือโปรโตคอลที่ระดับล่างจะถูกแปลงเป็น `StoreError` อย่างรวม
+@README.md/tl/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Stateless na storage backend para sa seed ng click captcha na nakabase sa Redis / Valkey.
+7gCr5rApXHyADEdLUui1Cg Ipinapatupad nito ang `Store` trait ng [captcha](https://github.com/anydb-run/api/tree/main/captcha), kung saan isinusulat ang hexadecimal seed ng mga na-isyung challenge sa Valkey o Redis gamit ang key na may TTL, at nagsasagawa ng atomic deletion habang nagbe-verify para maiwasan ang replay. Angkop ito para sa mga multi-instance service at stateless na deployment sa Cloudflare Workers.
+Hpkl0vK2KZk0w4ccwdzZFA Tingnan ang [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha) para sa captcha middleware at line protocol encapsulation, at ang [vk](https://github.com/anydb-run/api/tree/main/vk) para sa Valkey client.
+TavC9qa-0VxLnyqVAHBTug # Halimbawa ng Paggamit
+5ShwIt-qYNgEi1LgxqVB8A I-import sa `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw Magpasa ng anumang client instance na nagpapatupad ng `@vk_client.Executor` para buuin ang storage at ikonekta sa captcha service:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Buuin ang storage gamit ang Valkey client o Peer client (ang default key prefix ay "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Paliwanag ng Interface
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: Bumubuo ng captcha storage na nakabase sa `@vk_client.Executor`, na may default key prefix na `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: Isinasagawa ang `SET <prefix><hex_seed> 1 EX <ttl_s>` para isulat ang seed na kailangang i-verify
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: Isinasagawa ang `DEL <prefix><hex_seed>` para gamitin ang seed at ibalik kung umiiral ito; anumang error sa underlying transport o protocol ay pare-parehong pinapalit sa `StoreError`
+@README.md/tr/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Redis / Valkey tabanlı, durumdan bağımsız tıklama doğrulama kodu tohumu depolama arka ucu.
+7gCr5rApXHyADEdLUui1Cg [captcha](https://github.com/anydb-run/api/tree/main/captcha) projesinin `Store` trait'ini uygular; verilmiş challenge'ların onaltılık tohumlarını TTL'li anahtarlar olarak Valkey veya Redis'e yazar ve doğrulama sırasında tekrar oynatmayı önlemek için atomik silme gerçekleştirir. Çoklu örnekli hizmetler ve Cloudflare Workers durumdan bağımsız dağıtımları için uygundur.
+Hpkl0vK2KZk0w4ccwdzZFA Doğrulama kodu ara yazılımı ve hat protokolü sarmalayıcısı için [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha) dizinine, Valkey istemcisi için [vk](https://github.com/anydb-run/api/tree/main/vk) dizinine bakın.
+TavC9qa-0VxLnyqVAHBTug # Kullanım örneği
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg` dosyasında dahil edin:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw `@vk_client.Executor` arayüzünü uygulayan herhangi bir istemci örneğini aktararak depolama nesnesini oluşturun ve doğrulama kodu hizmetine bağlayın:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Valkey istemcisi veya Peer istemcisi kullanarak depolama oluşturun (varsayılan anahtar öneki "cap:"'tir)
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Arayüz açıklaması
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: `@vk_client.Executor` tabanlı doğrulama kodu depolaması oluşturur, varsayılan anahtar öneki `"cap:"`'tır
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: Doğrulanacak tohumu `SET <prefix><hex_seed> 1 EX <ttl_s>` ile yazar
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: `DEL <prefix><hex_seed>` ile tohumu tüketir ve mevcut olup olmadığını döndürür; alt katman iletim veya protokol hataları `StoreError`'a dönüştürülür
+@README.md/tt/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Redis / Valkey нигезендәге хәлсез басу капчаһы башлангыч кыйммәтләрен саклау бэкенды.
+7gCr5rApXHyADEdLUui1Cg [captcha](https://github.com/anydb-run/api/tree/main/captcha) проектының `Store` үзенчәлеген гамәлгә ашыра: чыгарылган чалышларның уналтылык башлангыч кыйммәтләрен TTLле ачкычлар рәвешендә Valkey яки Redisка языла, ә тикшерү вакытында кабат кулланылудан саклау өчен атомар бетерү үтәрелә; берничә инстанслы сервисларга һәм Cloudflare Workers хәлсез урнаштыруларына туры килә.
+Hpkl0vK2KZk0w4ccwdzZFA Капча урта программасы һәм сызыкча протокол төрләндерүе турында [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha) проектында, ә Valkey клиенты турында [vk](https://github.com/anydb-run/api/tree/main/vk) проектында карагыз.
+TavC9qa-0VxLnyqVAHBTug # Куллану мисалы
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg` файлына кертегез:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw `@vk_client.Executor` гамәлгә ашкыручы теләсә нинди клиент инстансын тапшырып, саклагыч төзегез һәм капча сервисына тоташтырыгыз:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Valkey яки Peer клиентлары ярдәмендә саклагыч төзегез (стандарт ачкыч префиксы — "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Интерфейс аңлатмасы
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: `@vk_client.Executor` нигезендә капча саклагычы төзи; стандарт ачкыч префиксы — `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: `SET <prefix><hex_seed> 1 EX <ttl_s>` белән тикшерелергә тиешле башлангыч кыйммәтне яза
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: `DEL <prefix><hex_seed>` белән башлангыч кыйммәтне кулланып бетерә һәм аның булу-булмавын кайтара; аскы катламдагы тапшыру яки протокол хаталары бердәй рәвештә `StoreError`га әверелә
+@README.md/ug/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Redis / Valkey غا ئاساسلانغان ھالەت ساقلىمايدىغان چېكىش تەستىق كودى ئۇرۇقچىسىنى ساقلاش ئارقا سۇپىسى.
+7gCr5rApXHyADEdLUui1Cg [captcha](https://github.com/anydb-run/api/tree/main/captcha) نىڭ `Store` ئالاھىدىلىكىنى ئەمەلگە ئاشۇرىدۇ، چۈشۈرۈلگەن سىناقنىڭ ئون ئالتە خىل رەقەملىك ئۇرۇقچىسىنى TTL ئاچقۇچى بىلەن Valkey ياكى Redis كە يازىدۇ، تەكشۈرۈش ۋاقتىدا قايتا ئىشلىتىشنىڭ ئالدىنى ئېلىش ئۈچۈن ئاتوملۇق ئۆچۈرۈشنى ئىجرا قىلىدۇ؛ كۆپ نۇسخىلىق مۇلازىمەت ۋە Cloudflare Workers نىڭ ھالەت ساقلىمايدىغان ئورۇنلاشتۇرۇلۇشىغا ماس كېلىدۇ.
+Hpkl0vK2KZk0w4ccwdzZFA تەستىق كودى ئوتتۇرا ۋاسىتىسى ۋە لىنىيە پروتوكولىنىڭ قاپلىنىشىنى [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha) دىن، Valkey خېرىدارىنى [vk](https://github.com/anydb-run/api/tree/main/vk) دىن كۆرۈڭ.
+TavC9qa-0VxLnyqVAHBTug # ئىشلىتىش مىسالى
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg` ئىچىگە كىرگۈزۈڭ:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw `@vk_client.Executor` نى ئەمەلگە ئاشۇرىدىغان خالىغان خېرىدار نۇسخىسىنى يوللاپ ساقلاش سىستېمىسىنى قۇرۇپ تەستىق كودى مۇلازىمىتىگە قوشۇڭ:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Valkey خېرىدارى ياكى Peer خېرىدارى ئارقىلىق ساقلاش سىستېمىسى قۇرۇڭ (كۆڭۈلدىكى ئاچقۇچ ئالدىقى قوشۇمچە "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # ئارايۈز چۈشەندۈرۈشى
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: `@vk_client.Executor` غا ئاساسلانغان تەستىق كودى ساقلاش سىستېمىسىنى قۇرىدۇ، كۆڭۈلدىكى ئاچقۇچ ئالدىقى قوشۇمچە `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: `SET <prefix><hex_seed> 1 EX <ttl_s>` نى ئىجرا قىلىپ تەكشۈرۈلىدىغان ئۇرۇقچىنى يازىدۇ
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: `DEL <prefix><hex_seed>` نى ئىجرا قىلىپ ئۇرۇقچىنى ئىستېمال قىلىدۇ ۋە ئۇنىڭ مەۋجۇت يوقلۇقىنى قايتۇرىدۇ؛ ئاستى قاتلامدىكى يەتكۈزۈش ياكى پروتوكول خاتالىقلىرى بىر تۇتاش `StoreError` غا ئايلاندۇرۇلىدۇ
+@README.md/uk/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Безстановий бекенд зберігання сідів клік-капчі на базі Redis / Valkey.
+7gCr5rApXHyADEdLUui1Cg Реалізує рису `Store` з [captcha](https://github.com/anydb-run/api/tree/main/captcha), записує шістнадцяткові сіди виданих челенджів у Valkey або Redis як ключі з TTL і під час перевірки виконує атомарне видалення для запобігання повторному відтворенню; підходить для багатоекземплярних сервісів і безстанового розгортання Cloudflare Workers.
+Hpkl0vK2KZk0w4ccwdzZFA Проміжне ПЗ для captcha та обгортка дротового протоколу — у [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha), клієнт Valkey — у [vk](https://github.com/anydb-run/api/tree/main/vk).
+TavC9qa-0VxLnyqVAHBTug # Приклад використання
+5ShwIt-qYNgEi1LgxqVB8A Імпортуйте у `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw Передайте будь-який екземпляр клієнта, що реалізує `@vk_client.Executor`, щоб побудувати сховище й під'єднати його до сервісу captcha:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Побудувати сховище з використанням клієнта Valkey або клієнта Peer (типовий префікс ключа — "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Опис інтерфейсу
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: створює сховище captcha на основі `@vk_client.Executor`, типовий префікс ключа — `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: виконує `SET <prefix><hex_seed> 1 EX <ttl_s>`, записуючи сід, що очікує перевірки
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: виконує `DEL <prefix><hex_seed>`, споживає сід і повертає, чи він існував; винятки базового транспорту або протоколу уніфіковано перетворюються на `StoreError`
+@README.md/ur/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Redis / Valkey پر مبنی بے حالت کلک کیپچا سید اسٹوریج بیک اینڈ۔
+7gCr5rApXHyADEdLUui1Cg [captcha](https://github.com/anydb-run/api/tree/main/captcha) کی `Store` خصوصیت کو نافذ کرتا ہے، جو جاری شدہ چیلنجوں کے ہیکساڈیسیمل سیدز کو TTL والی کلیدوں کے ذریعے Valkey یا Redis میں لکھتا ہے، اور تصدیق کے وقت ری پلے سے بچاؤ کے لیے ایٹامک ڈیلیشن انجام دیتا ہے؛ یہ کثیر انسٹنس سروسز اور Cloudflare Workers کی بے حالت ڈیپلائمنٹ کے لیے موزوں ہے۔
+Hpkl0vK2KZk0w4ccwdzZFA کیپچا مڈل ویئر اور لائن پروٹوکول انکیپسولیشن کے لیے [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha) دیکھیں، Valkey کلائنٹ کے لیے [vk](https://github.com/anydb-run/api/tree/main/vk) دیکھیں۔
+TavC9qa-0VxLnyqVAHBTug # استعمال کا نمونہ
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg` میں درآمد کریں:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw `@vk_client.Executor` کو نافذ کرنے والا کوئی بھی کلائنٹ انسٹانس دے کر اسٹوریج بنائیں اور اسے کیپچا سروس سے جوڑیں:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Valkey کلائنٹ یا Peer کلائنٹ سے اسٹوریج بنائیں (ڈیفالٹ کلید پریفکس "cap:" ہے)
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # انٹرفیس کی وضاحت
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: `@vk_client.Executor` پر مبنی کیپچا اسٹوریج بناتا ہے، ڈیفالٹ کلید پریفکس `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: `SET <prefix><hex_seed> 1 EX <ttl_s>` چلا کر تصدیق کے منتظر سید کو لکھتا ہے
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: `DEL <prefix><hex_seed>` چلا کر سید کو ختم کرتا ہے اور اس کی موجودگی واپس کرتا ہے، نچلے سطح کے ٹرانسمیشن یا پروٹوکول ایکسپٹیشنز کو یکساں طور پر `StoreError` میں تبدیل کیا جاتا ہے
+@README.md/uz/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Redis / Valkey asosidagi holatsiz bosish tasdiqlash kodi urug‘larini saqlash backendi.
+7gCr5rApXHyADEdLUui1Cg [captcha](https://github.com/anydb-run/api/tree/main/captcha) ning `Store` xususiyatini amalga oshiradi: chiqarilgan sinovlarning o‘n oltilik urug‘larini TTL’li kalit sifatida Valkey yoki Redis’ga yozadi, tekshiruv paytida esa qayta o‘ynatishning oldini olish uchun ularni atomik ravishda o‘chiradi. Ko‘p instansli xizmatlar va Cloudflare Workers’dagi holatsiz joylashtirishlar uchun mos.
+Hpkl0vK2KZk0w4ccwdzZFA Tasdiqlash kosi vositachisi va chiziqli protokolni qadoqlash [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha) da, Valkey mijoz esa [vk](https://github.com/anydb-run/api/tree/main/vk) da ko‘rsatilgan.
+TavC9qa-0VxLnyqVAHBTug # Ishlatish misoli
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg` ichiga kiritish:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw `@vk_client.Executor` ni amalga oshiruvchi istalgan mijoz instansini uzatib, saqlashni tuzish va uni tasdiqlash kosi xizmatiga ulash:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Valkey mijozidan yoki Peer mijozidan foydalanib saqlashni tuzish (kalitning standart prefiksi "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Interfeys tavsifi
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: `@vk_client.Executor` asosida tasdiqlash kosi saqlashini tuzadi, kalitning standart prefiksi — `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: tekshirilishi kerak bo‘lgan urug‘ni `SET <prefix><hex_seed> 1 EX <ttl_s>` orqali yozadi
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: `DEL <prefix><hex_seed>` orqali urug‘ni iste’mol qiladi va uning mavjudligini qaytaradi; quyi darajadagi uzatish yoki protokol xatolari bir tekis `StoreError` ga aylantiriladi
+@README.md/vi/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ Backend lưu trữ hạt giống captcha nhấp chuột không trạng thái dựa trên Redis / Valkey.
+7gCr5rApXHyADEdLUui1Cg Triển khai đặc trưng `Store` của [captcha](https://github.com/anydb-run/api/tree/main/captcha), ghi hạt giống dạng thập lục phân của các thử thách đã phát hành vào Valkey hoặc Redis với khóa có TTL, đồng thời thực hiện xóa nguyên tử khi xác minh để chống phát lại, phù hợp với dịch vụ đa thực thể và triển khai không trạng thái trên Cloudflare Workers.
+Hpkl0vK2KZk0w4ccwdzZFA Xem [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha) để biết về middleware captcha và đóng gói giao thức tuyến, xem [vk](https://github.com/anydb-run/api/tree/main/vk) để biết về client Valkey.
+TavC9qa-0VxLnyqVAHBTug # Ví dụ sử dụng
+5ShwIt-qYNgEi1LgxqVB8A Nhập vào trong `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw Truyền một thực thể client bất kỳ triển khai `@vk_client.Executor` để xây dựng bộ lưu trữ và kết nối với dịch vụ captcha:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // Xây dựng bộ lưu trữ bằng client Valkey hoặc client Peer (tiền tố khóa mặc định là "cap:")
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Mô tả giao diện
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`: Xây dựng bộ lưu trữ captcha dựa trên `@vk_client.Executor`, tiền tố khóa mặc định là `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`: Thực hiện `SET <prefix><hex_seed> 1 EX <ttl_s>` để ghi hạt giống chờ xác minh
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`: Thực hiện `DEL <prefix><hex_seed>` để tiêu thụ hạt giống và trả về kết quả có tồn tại hay không, mọi ngoại lệ truyền tải hoặc giao thức ở tầng dưới đều được chuyển đổi thành `StoreError`
+@README.md/zh-TW/Ky2aJX6zdyEPzGG-BvDnHQ
+H3cvVRE8WzVjMV6aXbLfgA # hix/captcha/vk
+RWYtBG6FKSs49nFfKFRGZQ 基於 Redis / Valkey 的無狀態點擊驗證碼種子儲存後端。
+7gCr5rApXHyADEdLUui1Cg 實現 [captcha](https://github.com/anydb-run/api/tree/main/captcha) 的 `Store` 特徵，將已簽發挑戰的十六進位種子以帶 TTL 的鍵寫入 Valkey 或 Redis，並在核驗時執行原子刪除以防止重放，適用於多實例服務與 Cloudflare Workers 無狀態部署。
+Hpkl0vK2KZk0w4ccwdzZFA 驗證碼中間件與線協議封裝請見 [hix/captcha](https://github.com/anydb-run/api/tree/main/hix/captcha)，Valkey 客戶端請見 [vk](https://github.com/anydb-run/api/tree/main/vk)。
+TavC9qa-0VxLnyqVAHBTug # 使用範例
+5ShwIt-qYNgEi1LgxqVB8A 在 `moon.pkg` 中引入：
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+CPsotcWDJxLpzXi5d94kPQ "anydb/api/captcha" @cap_core,
+OmlZR4Q-YrsC7nOTSXcRNQ "anydb/api/hix/captcha",
+j6D7HGA9m2kCEpwCcHqwlA "anydb/api/hix/captcha/vk" @captcha_vk,
+j9puHgaNvpb1sY_XsgqlVw ```
+joDJpjnKq-qBrzWAxuBBPw 傳入任意實現 `@vk_client.Executor` 的客戶端實例，建立儲存並接入驗證碼服務：
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+MScTOBsuQGuCM15-2XksAQ // 使用 Valkey 客戶端或 Peer 客戶端建立儲存（預設鍵前綴為 "cap:"）
+z7TNklqBrGE5QcxXOP-ASA let store = @captcha_vk.VkCaptchaStore(vk_exec, prefix="cap:")
+Q52Rdu7BEklimMbh52c5DA let salt = Bytes::make(@cap_core.SALT_LEN, b'\x42')
+SoK0sBYQI6kzDvvP2bRA_Q let cap = try! @cap_core.Captcha(store, salt)
+ptplYREypxFLACwBiLSzqw let layer = @captcha.CaptchaLayer(cap)
+QmCxl1x0Ga1OvOc7xw1UVQ ignore(layer)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # 介面說明
+5QhYg7h7Dlu7Y3cSIEJV4g `VkCaptchaStore(exec, prefix?)`：建立基於 `@vk_client.Executor` 的驗證碼儲存，預設鍵前綴為 `"cap:"`
+KaUlT5C7Dp97nVYEpeW32w `Store::put(seed, ttl_s~)`：執行 `SET <prefix><hex_seed> 1 EX <ttl_s>`，寫入待核驗的種子
+JCGllKKleMmo-cziORAzMw `Store::del(seed)`：執行 `DEL <prefix><hex_seed>`，消費種子並回傳是否存在；底層傳輸或協議異常一律轉換為 `StoreError`

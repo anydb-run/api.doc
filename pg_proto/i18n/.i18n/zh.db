@@ -1,0 +1,246 @@
+$xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/af/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/am/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/ar/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/as/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/az/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/be/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/bg/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/bn/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/ca/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/ckb/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/cs/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/cy/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/da/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/de/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/el/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+$BmFWhCazyoPqcDWmM30Ofg
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+rjqEeqyxbD7rcydSox9Cqg 纯 MoonBit 实现的 PostgreSQL Wire v3 无 I/O 协议编解码器与状态机，独立于传输层与异步运行时，同时支持 Native 与 Wasm-GC 目标。
+3VzSqUcso5Bn-UCeG2abRg 覆盖 Startup、SSLRequest、SCRAM-SHA-256 / MD5 / 明文认证、Simple Query 与 Extended Query 单缓冲报文构造、基于 `@buf.ReadBuf` 的流式帧解码、类型编解码以及事务控制语句守卫。
+TavC9qa-0VxLnyqVAHBTug # 使用示例
+5ShwIt-qYNgEi1LgxqVB8A 在 `moon.pkg` 中引入：
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+y9QkX43pvp718c8p_bl4ZA "anydb/api/pg_proto",
+j9puHgaNvpb1sY_XsgqlVw ```
+ZAaf6hDLzyXfL2lg0vmIXw 构造预编译执行组合报文，并解码流式响应帧：
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+GSIO0QZ8V_iqrTnyzrb_5A // 缓存未命中时在单次往返内合并 Parse、Bind、Describe、Execute 与 Sync
+ZG74mqGIqQrl7rrnVfGbjQ let wire = @pg_proto.encode_prepare_and_execute(
+iFoy7nw21C7d3t9wKs8Yhg "stmt_1",
+qJSVEs9xRahlUniQwrwvBg "SELECT id, name FROM users WHERE id = $1",
+kFSvjhNSxnCLudI9sCfqiw [@pg_proto.ToParam::to_param(42L)],
+KBk9uPnLFPmRVGRpZO4F0Q // 将读入字节喂入增量解码器并按帧处理
+CraFkdIzgf8y0l3BSSr2Ng let dec = @pg_proto.Decoder()
+3pGllUo-bl6ppMAi7ay93g let frames = dec.feed(server_bytes)
+elBnoO4GriErAXpJMbaEfg let _ = (wire, frames)
+j9puHgaNvpb1sY_XsgqlVw ```
+iA2u94FowoLDU98fYoW3cw # 设计与性能
+vn6drmKxPP80dYAyhG3I5g 共享滑动读缓冲：复用 `@buf.ReadBuf` 在线性时间内拆解跨网络包的 `tag + length + payload` 报文帧，避免结果集流式到达时的重复字节搬移
+oWbGFq2PFszIQnD8bhoQdA 单缓冲原位构造：前端编码器共享 `@buf.ByteBuf` 并在编码结束后通过 `@buf.ByteBuf::patch_uint32_be` 原位回填报文长度，无需分片拼接
+W2UTP8GVYXHYU0xyvhecZw 单往返预编译合并：`encode_prepare_and_execute` 与 `write_prepare_and_execute_into` 将 `Parse`、`Bind`、`Describe`、`Execute` 与 `Sync` 写入同一缓冲，可前置 `write_close_stmt_into` 清理淘汰语句
+vll2OVkCXxSKoBtUNKVKyA 控制指令守卫：`is_tx_control_sql` 跳过字符串字面量与注释中的关键字，并识别 `BEGIN ATOMIC ... END` 函数体，拦截在共享管道或连接池中直接发送裸 `BEGIN`、`COMMIT`、`ROLLBACK`
+W5RoG9RiPq57Km0_NDO9cQ # 接口说明
+f6rl7YsaGDEv8zlWaB4BFw # 报文编解码与流式帧解析
+YqA0gLFJrQ_lROe4cAWZsg `Frame` 与 `Decoder`：`Decoder()`、`push(chunk)`、`next_frame()`、`next_frame_with(f)`、`peek_tag()`、`pending_length()`、`feed(chunk)`
+GSiKzjLHA-JnoILavvTAHQ `encode_frame(tag, payload)`、`startup(database, user, extra?)`、`SSL_REQUEST_BYTES`、`cancel_request(pid, secret)`、`terminate_frame`
+WleSZBSDXlxi2Z0DJvSVPw `write_simple_query_into(buf, sql)`、`write_extended_unnamed_into(buf, sql, params)`、`write_prepare_and_execute_into(buf, name, sql, params)`、`write_execute_prepared_into(buf, name, params, result_formats?)`、`write_close_stmt_into(buf, name)`、`write_sync_into(buf)`、`encode_prepare_and_execute(name, sql, params)`
+g-UDCU8G26sNTRHEhg8gkg `MAX_PARAMS` 与 `check_param_count(params)`：参数个数按无符号 `UInt16` 编码，超限时抛出 `ProtoError("too many parameters")`
+3jQR3UYySMYilE87E4yzGA `copy_data(chunk)`、`write_copy_data_into(buf, chunk)`、`copy_done()`、`copy_fail(msg)`、`parse_copy_response(payload)`
+AAs0D3ky2yIqbfPHPP-8uA 后端帧解析：`parse_auth`、`parse_row_description`、`Column::with_format`、`parse_data_row(payload, columns, type_map?)`、`parse_command_complete`、`affected_rows_from_tag`、`parse_error`、`parse_notification`、`parse_parameter_status`、`parse_backend_key`、`parse_ready_for_query`
+kmntuGo0GPhYRCLbkfZKSA # 认证、数据类型与错误
+82xWqkJIVqBWPl1_DqEAkQ `parse_auth(payload)`、`password_message(password)`、`md5_password_message(password, user, salt)`、`ScramClient`（`start(password, nonce?)`、`reply(server_first, cache?)`、`verify(server_final)`）
+7i045AmOELbNmiJbdnNUyA `Value`、`Param`、`ToParam`、`FromSql`、`supports_binary_result(type_oid)`、`decode_value(bytes, oid, format?, type_map?)`：支持整型、浮点（含二进制 `OID_FLOAT4` / `OID_FLOAT8`）、布尔、文本、字节串、`OID_UUID` 二进制解码、JSONB、一维数组与按列 OID 协商二进制结果格式；`Text` 标量参数以 OID 0 发送，由服务端按上下文推断类型
+FHYWHzUE6BWhRY_DCfasgw `is_tx_control_sql(sql)`：检测裸 SQL 事务控制语句，保护事务状态一致性
+ACpaHxoFg1iWCt_LtSOIIw `ProtoError`、`DecodeError`、`ServerError`：协议错误、类型解码错误与服务端错误结构体，其中 `ProtoError` 与 `DecodeError` 提供 `message()` 方法
+BsgQluCayfI-keh2FBfaJQ 依赖 [buf](https://github.com/anydb-run/api/tree/main/buf) 与 [scram](https://github.com/anydb-run/api/tree/main/scram)，源码与单元测试见 [pg_proto](https://github.com/anydb-run/api/tree/main/pg_proto)。
+@README.md/en/BmFWhCazyoPqcDWmM30Ofg
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+rjqEeqyxbD7rcydSox9Cqg A pure MoonBit implementation of a PostgreSQL Wire v3 protocol codec and state machine, I/O-free, independent of the transport layer and async runtimes, supporting both Native and Wasm-GC targets.
+3VzSqUcso5Bn-UCeG2abRg Covers Startup, SSLRequest, SCRAM-SHA-256 / MD5 / cleartext authentication, single-buffer message construction for Simple and Extended Query, streaming frame decoding based on `@buf.ReadBuf`, type encoding/decoding, and transaction control statement guards.
+TavC9qa-0VxLnyqVAHBTug # Usage example
+5ShwIt-qYNgEi1LgxqVB8A Import in `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+y9QkX43pvp718c8p_bl4ZA "anydb/api/pg_proto",
+j9puHgaNvpb1sY_XsgqlVw ```
+ZAaf6hDLzyXfL2lg0vmIXw Construct prepared-execution composite messages and decode streaming response frames:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+GSIO0QZ8V_iqrTnyzrb_5A // On cache miss, merge Parse, Bind, Describe, Execute, and Sync in a single round trip
+ZG74mqGIqQrl7rrnVfGbjQ let wire = @pg_proto.encode_prepare_and_execute(
+iFoy7nw21C7d3t9wKs8Yhg "stmt_1",
+qJSVEs9xRahlUniQwrwvBg "SELECT id, name FROM users WHERE id = $1",
+kFSvjhNSxnCLudI9sCfqiw [@pg_proto.ToParam::to_param(42L)],
+KBk9uPnLFPmRVGRpZO4F0Q // Feed read bytes into the incremental decoder and process frame by frame
+CraFkdIzgf8y0l3BSSr2Ng let dec = @pg_proto.Decoder()
+3pGllUo-bl6ppMAi7ay93g let frames = dec.feed(server_bytes)
+elBnoO4GriErAXpJMbaEfg let _ = (wire, frames)
+j9puHgaNvpb1sY_XsgqlVw ```
+iA2u94FowoLDU98fYoW3cw # Design and performance
+vn6drmKxPP80dYAyhG3I5g Shared sliding read buffer: reuses `@buf.ReadBuf` to break down `tag + length + payload` message frames spanning network packets in linear time, avoiding redundant byte copies when result sets arrive in a stream
+oWbGFq2PFszIQnD8bhoQdA Single-buffer in-place construction: the client-side encoder shares an `@buf.ByteBuf` and patches the message length in place via `@buf.ByteBuf::patch_uint32_be` after encoding, eliminating the need for chunk splicing
+W2UTP8GVYXHYU0xyvhecZw Single-round-trip prepared merge: `encode_prepare_and_execute` and `write_prepare_and_execute_into` write `Parse`, `Bind`, `Describe`, `Execute`, and `Sync` into one buffer, with an optional `write_close_stmt_into` prefix to evict stale statements
+vll2OVkCXxSKoBtUNKVKyA Control-statement guard: `is_tx_control_sql` skips keywords inside string literals and comments, recognizes `BEGIN ATOMIC ... END` function bodies, and intercepts bare `BEGIN`, `COMMIT`, or `ROLLBACK` sent directly over shared pipelines or connection pools
+W5RoG9RiPq57Km0_NDO9cQ # Interface
+f6rl7YsaGDEv8zlWaB4BFw # Message encoding/decoding and streaming frame parsing
+YqA0gLFJrQ_lROe4cAWZsg `Frame` and `Decoder`: `Decoder()`, `push(chunk)`, `next_frame()`, `next_frame_with(f)`, `peek_tag()`, `pending_length()`, `feed(chunk)`
+GSiKzjLHA-JnoILavvTAHQ `encode_frame(tag, payload)`, `startup(database, user, extra?)`, `SSL_REQUEST_BYTES`, `cancel_request(pid, secret)`, `terminate_frame`
+WleSZBSDXlxi2Z0DJvSVPw `write_simple_query_into(buf, sql)`, `write_extended_unnamed_into(buf, sql, params)`, `write_prepare_and_execute_into(buf, name, sql, params)`, `write_execute_prepared_into(buf, name, params, result_formats?)`, `write_close_stmt_into(buf, name)`, `write_sync_into(buf)`, `encode_prepare_and_execute(name, sql, params)`
+g-UDCU8G26sNTRHEhg8gkg `MAX_PARAMS` and `check_param_count(params)`: the parameter count is encoded as an unsigned `UInt16`; exceeding the limit raises `ProtoError("too many parameters")`
+3jQR3UYySMYilE87E4yzGA `copy_data(chunk)`, `write_copy_data_into(buf, chunk)`, `copy_done()`, `copy_fail(msg)`, `parse_copy_response(payload)`
+AAs0D3ky2yIqbfPHPP-8uA Backend frame parsing: `parse_auth`, `parse_row_description`, `Column::with_format`, `parse_data_row(payload, columns, type_map?)`, `parse_command_complete`, `affected_rows_from_tag`, `parse_error`, `parse_notification`, `parse_parameter_status`, `parse_backend_key`, `parse_ready_for_query`
+kmntuGo0GPhYRCLbkfZKSA # Authentication, Data Types, and Errors
+82xWqkJIVqBWPl1_DqEAkQ `parse_auth(payload)`, `password_message(password)`, `md5_password_message(password, user, salt)`, `ScramClient` (`start(password, nonce?)`, `reply(server_first, cache?)`, `verify(server_final)`)
+7i045AmOELbNmiJbdnNUyA `Value`, `Param`, `ToParam`, `FromSql`, `supports_binary_result(type_oid)`, `decode_value(bytes, oid, format?, type_map?)`: Supports integers, floating-point (including binary `OID_FLOAT4` / `OID_FLOAT8`), booleans, text, byte strings, binary decoding of `OID_UUID`, JSONB, one-dimensional arrays, and binary result formats negotiated per column OID; scalar `Text` parameters are sent with OID 0, and the server infers the type from context
+FHYWHzUE6BWhRY_DCfasgw `is_tx_control_sql(sql)`: detect bare SQL transaction control statements to protect transaction-state consistency
+ACpaHxoFg1iWCt_LtSOIIw `ProtoError`, `DecodeError`, `ServerError`: protocol error, type decode error, and server error structs; `ProtoError` and `DecodeError` provide a `message()` method
+BsgQluCayfI-keh2FBfaJQ Depends on [buf](https://github.com/anydb-run/api/tree/main/buf) and [scram](https://github.com/anydb-run/api/tree/main/scram); source code and unit tests are available at [pg_proto](https://github.com/anydb-run/api/tree/main/pg_proto).
+@README.md/eo/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/es/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/et/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/eu/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/fa/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/fi/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/fr/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/ga/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/gd/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/gl/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/gu/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/he/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/hi/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/hr/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/hu/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/hy/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/id/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/is/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/it/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/ja/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/ka/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/kk/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/km/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/kn/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/ko/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/ku/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/ky/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/lo/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/lt/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/lv/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/mk/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/ml/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/mn/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/mr/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/ms/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/my/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/ne/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/nl/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/nn/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/no/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/or/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/pa/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/pl/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/pt/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/ro/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/ru/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/si/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/sk/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/sl/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/sq/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/sr/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/sv/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/sw/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/ta/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/te/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/tg/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/th/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/tl/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/tr/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/tt/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/ug/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/uk/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/ur/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/uz/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/vi/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto
+@README.md/zh-TW/xobGXETs8-SRYlJ8PjgNMQ
+isqF-4KiCT4gXLYXDWbkFA # pg_proto

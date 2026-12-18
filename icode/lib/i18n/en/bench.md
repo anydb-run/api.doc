@@ -1,0 +1,35 @@
+Based on the four datasets from [rust_serialization_benchmark](https://github.com/djkoloski/rust_serialization_benchmark) (`log`, `mesh`, `minecraft_savedata`, `mk48`), we benchmark `icode` against the official `moonbitlang/protobuf` and the standard library `@json` on both Native (Apple M2 Max) and Wasm-GC (moonrun release):
+
+- Relative to `moonbitlang/protobuf`: dual-target serialization geometric mean throughput increased 16.5x, deserialization increased 10.8x, raw size reduced by 57.5%
+- Relative to `core/json`: dual-target serialization geometric mean throughput increased 23.6x, deserialization increased 28.8x, raw size reduced by 87.6%
+
+![MoonBit serialization and deserialization throughput comparison (Native and Wasm-GC)](https://x-0.kdns.fr/pNnV0mAMFUZeQmj02Wd-w1zlT28udogQNcgghbhxstU)
+
+![MoonBit Encoded Size Comparison (icode, moonbitlang/protobuf, JSON)](https://x-0.kdns.fr/Oil5uJunJTp8szeAyK96tAqZzGiJ97zsd8gaSXTBRww)
+
+### Native (Apple M2 Max · aarch64 · SIMD)
+
+- Relative to `moonbitlang/protobuf`, geometric mean throughput improvement: serialization 31.0x, deserialization 8.9x
+- Relative to `core/json`, geometric mean throughput improvement: serialization 33.1x, deserialization 26.7x
+
+- `log` (10,000 structured log entries): serialization throughput `icode` 2.34k ops/s / `protobuf` 56.3 ops/s / `json` 106 ops/s; deserialization throughput `icode` 1.84k ops/s / `protobuf` 187 ops/s / `json` 81.9 ops/s
+- `mesh` (25,000 3D triangles): serialization throughput `icode` 749 ops/s / `protobuf` 38.8 ops/s / `json` 17.4 ops/s; deserialization throughput `icode` 823 ops/s / `protobuf` 80.1 ops/s / `json` 20.0 ops/s
+- `minecraft_savedata` (500 nested player profiles): serialization throughput `icode` 2.96k ops/s / `protobuf` 64.8 ops/s / `json` 97.2 ops/s; deserialization throughput `icode` 1.95k ops/s / `protobuf` 189 ops/s / `json` 79.5 ops/s
+- `mk48` (1,000 entity updates): serialization throughput `icode` 657 ops/s / `protobuf` 26.2 ops/s / `json` 15.8 ops/s; deserialization throughput `icode` 311 ops/s / `protobuf` 51.7 ops/s / `json` 13.9 ops/s
+
+### Wasm-GC (moonrun · release)
+
+- Relative to `moonbitlang/protobuf`, geometric mean throughput improvement: serialization 8.8x, deserialization 13.0x
+- Relative to `core/json`, geometric mean throughput improvement: serialization 16.8x, deserialization 31.1x
+
+- `log` (10,000 structured log entries): serialization throughput `icode` 673 ops/s / `protobuf` 63.9 ops/s / `json` 80.5 ops/s; deserialization throughput `icode` 962 ops/s / `protobuf` 109 ops/s / `json` 64.5 ops/s
+- `mesh` (25,000 3D triangles): serialization throughput `icode` 346 ops/s / `protobuf` 54.3 ops/s / `json` 11.9 ops/s; deserialization throughput `icode` 551 ops/s / `protobuf` 39.9 ops/s / `json` 12.0 ops/s
+- `minecraft_savedata` (500 nested player profiles): serialization throughput `icode` 900 ops/s / `protobuf` 81.2 ops/s / `json` 81.0 ops/s; deserialization throughput `icode` 2.00k ops/s / `protobuf` 101 ops/s / `json` 57.5 ops/s
+- `mk48` (1,000 entity updates): serialization throughput `icode` 253 ops/s / `protobuf` 31.2 ops/s / `json` 8.7 ops/s; deserialization throughput `icode` 309 ops/s / `protobuf` 25.8 ops/s / `json` 7.9 ops/s
+
+### Encoding Size and Deterministic Checksums
+
+- `log` (10k structured log entries): `icode` 351.4 KiB (359805 B, fnv64 `4656c3b0436bcfb2`), `protobuf` 864.9 KiB (59.4% smaller), `json` 1.76 MiB (80.5% smaller)
+- `mesh` (25k 3D triangles): `icode` 1.00 MiB (1050106 B, fnv64 `cdc60e698f493558`), `protobuf` 1.67 MiB (40.0% smaller), `json` 7.47 MiB (86.6% smaller)
+- `minecraft_savedata` (500 nested player profiles): `icode` 168.1 KiB (172086 B, fnv64 `ccb4ad8c8fd59e6a`), `protobuf` 599.2 KiB (72.0% smaller), `json` 1.64 MiB (90.0% smaller)
+- `mk48` (1k entity updates): `icode` 856.1 KiB (876601 B, fnv64 `379d8bf345a2631c`), `protobuf` 1.75 MiB (52.2% smaller), `json` 9.21 MiB (90.9% smaller)

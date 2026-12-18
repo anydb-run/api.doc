@@ -1,0 +1,2739 @@
+$EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ MoonBit 序列化基准测试套件，在同一批数据集下对比 `icode`、`moonbitlang/protobuf` 与标准库 `@json` 的性能与体积。
+QPe4-zKwCA1vUIS8il5i3g # 测试数据集
+3KiXREbeh8RoWgptrYJvqQ `log`：1 万条结构化访问日志
+5u5yxljW_YJOUAKbLPBMdw `mesh`：2.5 万个 3D 三角形顶点网格
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`：500 个深层嵌套玩家存档
+es5cD75lKE6TSYKy43i-yA `mk48`：1 千条实时实体与地形更新帧
+vcSVfZswLso9Jl7vPMQVaA # 运行评测
+SVM-wgH36ynCuHZAugaspQ 分别在 Native 与 Wasm-GC 下运行 release 基准：
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA 运行全部编解码往返校验与 `@bench` 冒烟测试：
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # 性能剖析与图表生成
+neioJOs0IVSNENSVRGbZpA 采集 Native Time Profiler 热点样本（macOS `xctrace`）：
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA 导出 Wasm-GC 文本中间码（WAT）分析内联与边界检查：
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ 本地预览或上传三库对比 SVG 图表并更新评测文档：
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/af/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ MoonBit-serialiseringsprestasietoetsuite wat onder dieselfde datastelle die prestasie en grootte van `icode`, `moonbitlang/protobuf` en die standaardbiblioteek `@json` vergelyk.
+QPe4-zKwCA1vUIS8il5i3g # Toetsdatastelle
+3KiXREbeh8RoWgptrYJvqQ `log`: 10 000 gestruktureerde toegangsligte
+5u5yxljW_YJOUAKbLPBMdw `mesh`: 25 000 3D-driehoekshoekpuntroosters
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500 diep geneste spelerberginge
+es5cD75lKE6TSYKy43i-yA `mk48`: 1 000 realtyd-entiteits- en terreinopdateringsrame
+vcSVfZswLso9Jl7vPMQVaA # Prestasie-evaluasies uitvoer
+SVM-wgH36ynCuHZAugaspQ Voer die release-prestasietoetse onderskeidelik onder Native en Wasm-GC uit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Voer alle kodeer-/dekodeer-terugkoppeltoetse en `@bench`-rooktoetse uit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Prestasie-analise en grafiekgenerering
+neioJOs0IVSNENSVRGbZpA Versamel Native Time Profiler-hotspotmonsters (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Voer Wasm-GC-teksttussenkode (WAT) uit om inlyning en grensbeveiligingstoetse te ontleed:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Voorskou plaaslik of laai die SVG-grafiek wat die drie biblioteke vergelyk, en werk die evaluasiedokumentasie by:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/am/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ የMoonBit ሴሪያላይዜሽን መደበኛ ሙከራ ስብስብ፤ በተመሳሳይ የውሂብ ስብስብ ስር የ`icode`፣ `moonbitlang/protobuf` እና የመደበኛ ላይብረሪ `@json` አፈጻጸም እና መጠን ይነጻጽራል።
+QPe4-zKwCA1vUIS8il5i3g # የሙከራ የውሂብ ስብስብ
+3KiXREbeh8RoWgptrYJvqQ `log`፦ 10,000 የተደራጀ የመዳሰቢያ ሎግ
+5u5yxljW_YJOUAKbLPBMdw `mesh`፦ 25,000 የ3D ሦስት ማዕዘን ጫፍ ኔትወርክ
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`፦ 500 በጥልቀት የተወራረዱ የተጫዋች ማስቀመጫ ፋይሎች
+es5cD75lKE6TSYKy43i-yA `mk48`፦ 1,000 የቀጥታ ጊዜ ኢንቲቲ እና የመሬት ለውጥ ፍሬሞች
+vcSVfZswLso9Jl7vPMQVaA # ግምገማውን መሥራት
+SVM-wgH36ynCuHZAugaspQ በNative እና Wasm-GC ስር የrelease መደበኛ ሙከራን በተናጠል አስኬዱ፦
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA ሁሉንም የኮድ/ዲኮድ ዙር ማረጋገጫዎችን እና `@bench` ስሜን ቴስቶችን አስኬዱ፦
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # የአፈጻጸም ትንተና እና ግራፎችን ማመንጨት
+neioJOs0IVSNENSVRGbZpA የNative Time Profiler የሙቀት ነጥብ ናሙናዎችን አሰባስቡ（macOS `xctrace`）፦
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Wasm-GC የጽሑፍ መካከለኛ ኮድ（WAT）ን አውጥታ የውስጥ ማስገቢያ እና የወሰን ምርመራዎችን ትንተና አድርጉ፦
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ የሦስቱ ላይብረሪዎችን ማነጻጸር SVG ግራፎችን በአካባቢው ይመልከቱ ወይም አውጥታችሁ፣ ከዚያም የግምገማ ሰነዱን ያዘምኑ፦
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/ar/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ مجموعة اختبارات معيارية لتسلسل MoonBit، تقارن بين أداء وحجم `icode` و`moonbitlang/protobuf` والمكتبة القياسية `@json` على نفس مجموعة البيانات.
+QPe4-zKwCA1vUIS8il5i3g # مجموعة بيانات الاختبار
+3KiXREbeh8RoWgptrYJvqQ `log`: 10 آلاف سجل وصول مهيكّل
+5u5yxljW_YJOUAKbLPBMdw `mesh`: شبكة من 25 ألف رأس مثلث ثلاثي الأبعاد
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500 ملف حفظ لاعب متداخل بعمق
+es5cD75lKE6TSYKy43i-yA `mk48`: ألف إطار تحديث فوري للكائنات والتضاريس
+vcSVfZswLso9Jl7vPMQVaA # تشغيل التقييم
+SVM-wgH36ynCuHZAugaspQ تشغيل اختبارات release المعيارية على Native وWasm-GC على التوالي:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA تشغيل جميع اختبارات التحقق من الترميز وفك الترميز واختبارات الدخان الخاصة بـ `@bench`:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # تحليل الأداء وإنشاء الرسوم البيانية
+neioJOs0IVSNENSVRGbZpA جمع عينات النقاط الساخنة من Native Time Profiler (باستخدام `xctrace` على macOS):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA تصدير الكود الوسيط النصي لـ Wasm-GC (WAT) لتحليل الاستدعاءات المضمنة وفحوصات الحدود:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ معاينة الرسوم البيانية بصيغة SVG التي تقارن بين المكتبات الثلاث محليًا أو رفعها وتحديث وثيقة التقييم:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/as/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ MoonBit সেৰিয়েলাইজেচন বেঞ্চমাৰ্ক টেষ্ট সুটে একেই ডেটাছেটৰ সমষ্টিত `icode`, `moonbitlang/protobuf` আৰু মানক লাইব্ৰেৰী `@json`-ৰ কাৰ্যক্ষমতা আৰু আকাৰৰ তুলনা কৰে।
+QPe4-zKwCA1vUIS8il5i3g # টেষ্ট ডেটাছেট
+3KiXREbeh8RoWgptrYJvqQ `log`: ১০,০০০ টা গঠিত অ্যাক্সেছ লগ
+5u5yxljW_YJOUAKbLPBMdw `mesh`: ২৫,০০০ টা 3D ত্ৰিভুজীয় শীৰ্ষবিন্দু মেছ
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: ৫০০ টা গভীৰভাৱে নেষ্ট কৰা খেলুৱৈৰ ছেভ ফাইল
+es5cD75lKE6TSYKy43i-yA `mk48`: ১,০০০ টা ৰিয়েল-টাইম এণ্টিটি আৰু ভূ-আকৃতি আপডেট ফ্ৰেম
+vcSVfZswLso9Jl7vPMQVaA # বেঞ্চমাৰ্ক চলাবলৈ
+SVM-wgH36ynCuHZAugaspQ Native আৰু Wasm-GC-ত পৃথক পৃথকভাৱে release বেঞ্চমাৰ্ক চলাওক:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA সকলো এনকোড-ডিকোড ৰাউণ্ড-ট্ৰিপ প্ৰমাণীকৰণ আৰু `@bench` স্মোক টেষ্ট চলাওক:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # কাৰ্যক্ষমতা প্ৰফাইলিং আৰু চাৰ্ট উৎপাদন
+neioJOs0IVSNENSVRGbZpA Native Time Profiler-ৰ হটছপট নমুনা সংগ্ৰহ কৰক (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Wasm-GC টেক্সট ইণ্টাৰমিডিয়েট কোড (WAT) এক্সপ'ৰ্ট কৰি ইনলাইনিং আৰু বাউণ্ডাৰি চেক বিশ্লেষণ কৰক:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ স্থানীয়ভাৱে পূৰ্বদৰ্শন কৰক অথবা তিনিটা লাইব্ৰেৰীৰ তুলনা SVG চাৰ্ট আপল'ড কৰি মূল্যায়ন নথি আপডেট কৰক:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/az/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ MoonBit seriyalaşdırma benchmark test dəsti, eyni verilənlər dəsti altında `icode`, `moonbitlang/protobuf` və standart kitabxana `@json`-un performansını və həcmini müqayisə edir.
+QPe4-zKwCA1vUIS8il5i3g # Test verilənlər dəsti
+3KiXREbeh8RoWgptrYJvqQ `log`：10 min strukturlu giriş loqu
+5u5yxljW_YJOUAKbLPBMdw `mesh`：25 min 3D üçbucaq təpə nöqtəsi toru
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`：500 dərin qəkilmiş oyunçu yaddaş faylı
+es5cD75lKE6TSYKy43i-yA `mk48`：1 min real vaxt obyekt və relyef yeniləmə çərçivəsi
+vcSVfZswLso9Jl7vPMQVaA # Qiymətləndirmənin icrası
+SVM-wgH36ynCuHZAugaspQ release benchmark-ını ayrı-ayrılıqda Native və Wasm-GC mühitlərində icra edin：
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Bütün kodlaşdırma–kodun açılması qarşılıqlı yoxlamalarını və `@bench` siqaret testlərini icra edin：
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Performans təhlili və diaqramların yaradılması
+neioJOs0IVSNENSVRGbZpA Native Time Profiler-ın aktiv nöqtə nümunələrini toplayın (macOS `xctrace`)：
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Wasm-GC mətnli aralıq kodunu (WAT) ixrac edib daxiletmə və sərhəd yoxlamalarını təhlil edin：
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Üç kitabxananı müqayisə edən SVG diaqramını yerli olaraq nəzərdən keçirin və ya yükləyin, qiymətləndirmə sənədini yeniləyin：
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/be/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ Набор эталонных тэстаў серыялізацыі MoonBit, які параўноўвае прадукцыйнасць і аб'ём `icode`, `moonbitlang/protobuf` і стандартнай бібліятэкі `@json` на адным і тым жа наборе даных.
+QPe4-zKwCA1vUIS8il5i3g # Тэставыя дадзеныя
+3KiXREbeh8RoWgptrYJvqQ `log`: 10 тысяч структураваных запісаў журнала доступу
+5u5yxljW_YJOUAKbLPBMdw `mesh`: сетка з 25 тысячамі вяршыняў 3D-трохвугольнікаў
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500 глыбока ўкладзеных файлаў захавання гульцоў
+es5cD75lKE6TSYKy43i-yA `mk48`: 1 тысяча кадраў абнаўлення сутнасцей і рэльефу ў рэальным часе
+vcSVfZswLso9Jl7vPMQVaA # Правядзенне ацэнкі
+SVM-wgH36ynCuHZAugaspQ Запусціце эталонныя тэсты ў рэжыме release асобна ў Native і ў Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Выканайце ўсе праверкі ўзаемнага кадавання і дэкадавання, а таксама дым-тэсты `@bench`:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Аналіз прадукцыйнасці і генерацыя дыяграм
+neioJOs0IVSNENSVRGbZpA Збярыце выбаркі гарачых пунктаў Native Time Profiler (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Экспартуйце тэкставы прамежкавы код Wasm-GC (WAT) для аналізу ўнутраных выклікаў і праверак межаў:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Паглядзіце лакальна або загрузіце SVG-дыяграму параўнання трох бібліятэк і абнавіце дакументацыю ацэнкі:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/bg/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ Комплект за сравнителни тестове на сериализацията в MoonBit, който сравнява производителността и размера на `icode`, `moonbitlang/protobuf` и стандартната библиотека `@json` върху един и същ набор от данни.
+QPe4-zKwCA1vUIS8il5i3g # Тестови набор от данни
+3KiXREbeh8RoWgptrYJvqQ `log`: 10 хиляди структурирани записвания от дневника на достъпа
+5u5yxljW_YJOUAKbLPBMdw `mesh`: 25 хиляди върха на 3D триъгълникова мрежа
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500 дълбоко вложени запазени състояния на играчи
+es5cD75lKE6TSYKy43i-yA `mk48`: 1 хиляда кадъра с актуализации на сущности и терен в реално време
+vcSVfZswLso9Jl7vPMQVaA # Стартиране на оценяването
+SVM-wgH36ynCuHZAugaspQ Стартирайте release теста за производителност съответно в Native и Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Стартирайте всички проверки на цикъла кодиране/декодиране и дим-тестовете на `@bench`:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Анализ на производителността и генериране на диаграми
+neioJOs0IVSNENSVRGbZpA Съберете горещи извадки от Native Time Profiler (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Експортирайте текстовия междинен код (WAT) на Wasm-GC за анализ на инлайн и проверките на границите:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Прегледайте локално или качете SVG диаграмата за сравнение на трите библиотеки и актуализирайте документацията на оценяването:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/bn/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ MoonBit সিরিয়ালাইজেশন বেনচমার্ক স্যুট — একই ডেটা সেটের আওতায় `icode`, `moonbitlang/protobuf` ও স্ট্যান্ডার্ড লাইব্রেরি `@json`-এর পারফরম্যান্স ও সাইজের তুলনা।
+QPe4-zKwCA1vUIS8il5i3g # টেস্ট ডেটা সেট
+3KiXREbeh8RoWgptrYJvqQ `log`: ১০,০০০টি স্ট্রাকচার্ড অ্যাকসেস লগ
+5u5yxljW_YJOUAKbLPBMdw `mesh`: ২৫,০০০টি 3D ট্রাইঅ্যাঙ্গুলার ভার্টিস মেশ
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: ৫০০টি গভীরভাবে নেস্টেড প্লেয়ার সেভ ডেটা
+es5cD75lKE6TSYKy43i-yA `mk48`: ১,০০০টি রিয়েল-টাইম এন্টিটি ও টেরেইন আপডেট ফ্রেম
+vcSVfZswLso9Jl7vPMQVaA # মূল্যায়ন চালাও
+SVM-wgH36ynCuHZAugaspQ Native ও Wasm-GC-এ আলাদাভাবে release বেনচমার্ক চালান:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA সম্পূর্ণ সিরিয়ালাইজ/ডিসিরিয়ালাইজ রাউন্ড-ট্রিপ যাচাই ও `@bench` স্মোক টেস্ট চালান:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # পারফরম্যান্স প্রোফাইলিং ও চার্ট জেনারেশন
+neioJOs0IVSNENSVRGbZpA Native Time Profiler-এর হটস্পট স্যাম্পল সংগ্রহ করুন (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Wasm-GC টেক্সট ইন্টারমিডিয়েট কোড (WAT) এক্সপোর্ট করে ইনলাইনিং ও বাউন্ডারি চেক বিশ্লেষণ করুন:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ স্থানীয়ভাবে প্রিভিউ নিন অথবা তিন লাইব্রেরির তুলনামূলক SVG চার্ট আপলোড করে মূল্যায়ন নথি হালনাগাদ করুন:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/ca/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ Kit de proves de referència de serialització de MoonBit, que compara el rendiment i la mida d’`icode`, `moonbitlang/protobuf` i la biblioteca estàndard `@json` amb el mateix conjunt de dades.
+QPe4-zKwCA1vUIS8il5i3g # Conjunt de dades de prova
+3KiXREbeh8RoWgptrYJvqQ `log`: 10.000 registres d’accés estructurats
+5u5yxljW_YJOUAKbLPBMdw `mesh`: una graella de 25.000 vèrtexs de triangles 3D
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500 desaments de jugadors amb anidament profund
+es5cD75lKE6TSYKy43i-yA `mk48`: 1.000 fotogrames d’actualització en temps real d’entitats i terreny
+vcSVfZswLso9Jl7vPMQVaA # Execució de l’avaluació
+SVM-wgH36ynCuHZAugaspQ Executar les proves de referència en mode release tant a Native com a Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Executar totes les comprovacions de codificació i descodificació de mà a mà i les proves bàsiques de `@bench`:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Anàlisi de rendiment i generació de gràfics
+neioJOs0IVSNENSVRGbZpA Recopilar mostres dels punts crítics del perfilador de temps de Native (`xctrace` a macOS):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Exportar el codi intermediari en text (WAT) de Wasm-GC per analitzar les incorporacions i les comprovacions de límits:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Vista prèvia local o càrrega dels gràfics SVG de comparació de les tres biblioteques i actualització de la documentació de l'avaluació:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/ckb/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ کۆمەڵەی تاقیکردنەوەی بنەڕەتیی سێریالکردنی MoonBit، کە لەسەر هەمان کۆمەڵەدراوەکان کارایی و قەبارەی `icode`، `moonbitlang/protobuf` و کتێبخانەی ستانداردی `@json` بەراورد دەکات.
+QPe4-zKwCA1vUIS8il5i3g # کۆمەڵەدراوەکانی تاقیکردنەوە
+3KiXREbeh8RoWgptrYJvqQ `log`：١٠ هەزار تۆماری پێداچوونەوەی پێکهاتەدار
+5u5yxljW_YJOUAKbLPBMdw `mesh`：٢٥ هەزار گۆشەی سێگۆشەیی 3D
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`：٥٠٠ داتای هەڵگرتنی یاریکەر بە پێکهاتەی قووڵی نەستەبەنەست
+es5cD75lKE6TSYKy43i-yA `mk48`：١ هەزار فریمی نوێکردنەوەی ڕاستەوخۆی بوونەوەر و زەوی
+vcSVfZswLso9Jl7vPMQVaA # جێبەجێکردنی هەڵسەنگاندن
+SVM-wgH36ynCuHZAugaspQ بە جیا لە ژێر Native و Wasm-GC تاقیکردنەوەی بنەڕەتیی release جێبەجێ بکە:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA هەموو پشکنینەکانی گەڕاندنەوەی کۆدکردن/کۆدکردنەوە و تاقیکردنەوەی smokeی `@bench` جێبەجێ بکە:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # شیکاریی کارایی و دروستکردنی هێڵکاری
+neioJOs0IVSNENSVRGbZpA نموونە گەرمەکانی Native Time Profiler کۆبکەرەوە (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA کۆدی ناوەندیی دەقی Wasm-GC (WAT) دەربهێنە بۆ شیکردنەوەی inline و پشکنینی سنوور:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ لە ناوخۆ پێشبینین بکە یان هێڵکاریی SVGی بەراوردی سێ کتێبخانە باربکە و بەڵگەنامەی هەڵسەنگاندن نوێ بکەرەوە:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/cs/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ Sada benchmarků serializace MoonBit porovnává výkon a velikost `icode`, `moonbitlang/protobuf` a standardní knihovny `@json` na stejné sadě dat.
+QPe4-zKwCA1vUIS8il5i3g # Testovací datová sada
+3KiXREbeh8RoWgptrYJvqQ `log`: 10 000 strukturovaných záznamů přístupového protokolu
+5u5yxljW_YJOUAKbLPBMdw `mesh`: 25 000 trojúhelníkových vrcholů 3D sítě
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500 hluboce vnořených hráčských uložených her
+es5cD75lKE6TSYKy43i-yA `mk48`: 1 000 snímků aktualizací entit a terénu v reálném čase
+vcSVfZswLso9Jl7vPMQVaA # Spuštění hodnocení
+SVM-wgH36ynCuHZAugaspQ Spusťte release benchmarky v prostředí Native i Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Spusťte všechny zpětné kontroly kódování a dekódování i dýmové testy `@bench`:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Profiling výkonu a generování grafů
+neioJOs0IVSNENSVRGbZpA Sbírejte vzorky horkých bodů z Native Time Profileru (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Exportujte textový mezikód Wasm-GC (WAT) pro analýzu inlinace a kontrol hranic:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Místně zobrazte nebo nahrajte SVG graf porovnávající tři knihovny a aktualizujte dokumentaci hodnocení:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/cy/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ Set brofion cyfeirnodol ar gyfer cyfresioli MoonBit, sy'n cymharu perfformiad a maint `icode`, `moonbitlang/protobuf` a'r llyfrgell safonol `@json` ar yr un setiau data.
+QPe4-zKwCA1vUIS8il5i3g # Setiau data profi
+3KiXREbeh8RoWgptrYJvqQ `log`: 10 mil o gofnodion mynediad strwythuredig
+5u5yxljW_YJOUAKbLPBMdw `mesh`: 25 mil o gridiau fertigau triongl 3D
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500 o ffeiliau cadw chwaraewyr wedi'u neilltuo'n dwyn
+es5cD75lKE6TSYKy43i-yA `mk48`: 1 mil o fframiau diweddaru eneidiau a thirwedd mewn amser real
+vcSVfZswLso9Jl7vPMQVaA # Gweithredu'r asesiad
+SVM-wgH36ynCuHZAugaspQ Gweithredu'r profion cyfeirnodol rhyddhau dan Native a Wasm-GC ar wahân:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Gweithredu holl wiriadau codi a dadgodi mynd a dod, ynghyd â phrofion mwg `@bench`:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Dadansoddi perfformiad a chynhyrchu siartiau
+neioJOs0IVSNENSVRGbZpA Casglu samplau pwynt poeth gan y Native Time Profiler (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Allforio'r canol-god testunol Wasm-GC (WAT) i ddadansoddi ymgyfuno a gwiriadau ffin:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Rhagolwg lleol neu uwchlwytho siart SVG sy'n cymharu'r tair llyfrgell, ac adnewyddu'r ddogfen asesiad:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/da/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ MoonBit-serialiseringsbenchmark-suit, der sammenligner `icode`, `moonbitlang/protobuf` og standardbiblioteket `@json` med hensyn til ydeevne og størrelse på samme datasæt.
+QPe4-zKwCA1vUIS8il5i3g # Testdatasæt
+3KiXREbeh8RoWgptrYJvqQ `log`: 10.000 strukturerede adgangslogoptegnelser
+5u5yxljW_YJOUAKbLPBMdw `mesh`: 25.000 3D-triangelhjørnepunkter i et netværk
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500 dybt indlejrede spillersparedata
+es5cD75lKE6TSYKy43i-yA `mk48`: 1.000 realtidsrammer med opdateringer af entiteter og terræn
+vcSVfZswLso9Jl7vPMQVaA # Kørsel af evalueringen
+SVM-wgH36ynCuHZAugaspQ Kør release-benchmarks separat under Native og Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Kør alle round-trip-kodnings-/afkodningstjek og `@bench`-røgtest:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Ydeevneprofiling og generering af diagrammer
+neioJOs0IVSNENSVRGbZpA Indsaml hotspotsamples fra Native Time Profiler (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Eksportér Wasm-GC-tekstmellemkode (WAT) for at analysere inline-udvidelse og grænsekontrol:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Se SVG-diagrammet med sammenligning af de tre biblioteker lokalt eller upload det, og opdater evalueringsdokumentationen:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/de/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ MoonBit-Serialisierung-Benchmarksuite, die unter identischen Datensätzen die Leistung und den Speicherbedarf von `icode`, `moonbitlang/protobuf` und der Standardbibliothek `@json` vergleicht.
+QPe4-zKwCA1vUIS8il5i3g # Testdatensätze
+3KiXREbeh8RoWgptrYJvqQ `log`: 10.000 strukturierte Zugriffsprotokolle
+5u5yxljW_YJOUAKbLPBMdw `mesh`: 25.000 3D-Dreiecks-Vertex-Netze
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500 tief verschachtelte Spieler-Speicherstände
+es5cD75lKE6TSYKy43i-yA `mk48`: 1.000 Echtzeit-Frames mit Entitäts- und Geländedaten
+vcSVfZswLso9Jl7vPMQVaA # Benchmark-Ausführung
+SVM-wgH36ynCuHZAugaspQ Führen Sie den Release-Benchmark jeweils unter Native und Wasm-GC aus:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Führen Sie alle Roundtrip-Validierungen für Kodierung/Dekodierung sowie die `@bench`-Smoke-Tests aus:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Leistungsanalyse und Diagrammerstellung
+neioJOs0IVSNENSVRGbZpA Erfassen Sie Hotspot-Samples mit dem Native Time Profiler (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Exportieren Sie den Wasm-GC-Text-Zwischencode (WAT), um Inlining und Grenzwertprüfungen zu analysieren:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Betrachten Sie die SVG-Vergleichsdiagramme der drei Bibliotheken lokal oder laden Sie sie hoch und aktualisieren Sie die Benchmark-Dokumentation:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/el/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ Suite δοκιμών βάσης για τη σειριοποίηση του MoonBit, που συγκρίνει τις επιδόσεις και το μέγεθος των `icode`, `moonbitlang/protobuf` και της βιβλιοθήκης προτύπου `@json` στο ίδιο σύνολο δεδομένων.
+QPe4-zKwCA1vUIS8il5i3g # Σύνολο δεδομένων δοκιμών
+3KiXREbeh8RoWgptrYJvqQ `log`: 10.000 δομημένα αρχεία καταγραφής πρόσβασης
+5u5yxljW_YJOUAKbLPBMdw `mesh`: πλέγμα 25.000 κορυφών τριγώνων 3D
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500 βαθιά εμπεδωμένα αρχεία αποθήκευσης παικτών
+es5cD75lKE6TSYKy43i-yA `mk48`: 1.000 καρέ ενημερώσεων οντοτήτων και εδάφους σε πραγματικό χρόνο
+vcSVfZswLso9Jl7vPMQVaA # Εκτέλεση αξιολόγησης
+SVM-wgH36ynCuHZAugaspQ Εκτελέστε τη δοκιμή βάσης σε λειτουργία release τόσο σε Native όσο και σε Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Εκτελέστε όλους τους ελέγχους κύκλου αναπαραγωγής κωδικοποίησης-αποκωδικοποίησης και τις δοκιμές καπνού του `@bench`:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Ανάλυση επιδόσεων και δημιουργία διαγραμμάτων
+neioJOs0IVSNENSVRGbZpA Συλλέξτε δείγματα κρίσιμων σημείων από το Native Time Profiler (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Εξαγάγετε το κειμενικό ενδιάμεσο κώδικα (WAT) του Wasm-GC για ανάλυση ενσωματώσεων και ελέγχων ορίων:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Προεπισκόπηση τοπικά ή μεταφόρτωση του διαγράμματος SVG σύγκρισης των τριών βιβλιοθηκών και ενημέρωση του εγγράφου αξιολόγησης:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/en/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ MoonBit serialization benchmark suite comparing the performance and size of `icode`, `moonbitlang/protobuf`, and the standard library `@json` on the same datasets.
+QPe4-zKwCA1vUIS8il5i3g # Test Datasets
+3KiXREbeh8RoWgptrYJvqQ `log`: 10,000 structured access log entries
+5u5yxljW_YJOUAKbLPBMdw `mesh`: 25,000 3D triangle vertex meshes
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500 deeply nested player save files
+es5cD75lKE6TSYKy43i-yA `mk48`: 1,000 real-time entity and terrain update frames
+vcSVfZswLso9Jl7vPMQVaA # Running the Evaluation
+SVM-wgH36ynCuHZAugaspQ Run release benchmarks under Native and Wasm-GC respectively:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Run all round-trip encode/decode validations and `@bench` smoke tests:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Performance Profiling and Chart Generation
+neioJOs0IVSNENSVRGbZpA Collect hot-spot samples from the Native Time Profiler (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Export Wasm-GC text intermediate code (WAT) to analyze inlining and bounds checks:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Preview locally or upload the SVG chart comparing all three libraries, then update the evaluation docs:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/eo/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ Seriaĵa benchmark-testaro por MoonBit, kiu sub la sama datumaro komparas la rendimenton kaj volumenon de `icode`, `moonbitlang/protobuf` kaj la norma biblioteko `@json`.
+QPe4-zKwCA1vUIS8il5i3g # Testa datumaro
+3KiXREbeh8RoWgptrYJvqQ `log`: 10 000 strukturitaj aliro-ĵurnaloj
+5u5yxljW_YJOUAKbLPBMdw `mesh`: 25 000 verticoj de 3D-triangula reto
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500 profunde nestitaj ludanto-arkivoj
+es5cD75lKE6TSYKy43i-yA `mk48`: 1 000 realtempaj entoj kaj tereno-ĝisdatigaj kadroj
+vcSVfZswLso9Jl7vPMQVaA # Plenumo de la taksado
+SVM-wgH36ynCuHZAugaspQ Plenumu la liberigan benchmarkon aparte sub Native kaj Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Plenumu ĉiujn kodo-dokodo retirkontrolojn kaj la `@bench`-fum-teston:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Rendimentanalizo kaj grafikaĵgenerado
+neioJOs0IVSNENSVRGbZpA Kolektu varmepunktajn specimenojn per la Native Time Profiler (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Eksportu la tekstan interkodon de Wasm-GC (WAT) por analizi enliniigojn kaj limkontrolojn:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Antaŭrigardu loke aŭ alŝutu la SVG-grafikaĵon komparantan la tri bibliotekojn, kaj ĝisdatigu la taksadan dokumenton:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/es/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ Suite de pruebas de referencia de serialización de MoonBit que compara el rendimiento y el tamaño de `icode`, `moonbitlang/protobuf` y la biblioteca estándar `@json` sobre el mismo conjunto de datos.
+QPe4-zKwCA1vUIS8il5i3g # Conjuntos de datos de prueba
+3KiXREbeh8RoWgptrYJvqQ `log`: 10.000 registros de acceso estructurados
+5u5yxljW_YJOUAKbLPBMdw `mesh`: 25.000 mallas de vértices de triángulos 3D
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500 archivos de partida de jugador con anidamiento profundo
+es5cD75lKE6TSYKy43i-yA `mk48`: 1.000 cuadros de actualización de entidades y terreno en tiempo real
+vcSVfZswLso9Jl7vPMQVaA # Ejecución de las pruebas
+SVM-wgH36ynCuHZAugaspQ Ejecutar las pruebas de referencia en modo release tanto en Native como en Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Ejecutar todas las validaciones de ida y vuelta de codificación/descodificación y las pruebas de humo `@bench`:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Análisis de rendimiento y generación de gráficos
+neioJOs0IVSNENSVRGbZpA Recopilar muestras de puntos calientes del Time Profiler de Native (`xctrace` de macOS):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Exportar el código intermedio en texto de Wasm-GC (WAT) para analizar el inlining y las comprobaciones de límites:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Previsualizar localmente o subir los gráficos SVG de comparación de las tres bibliotecas y actualizar la documentación de las pruebas:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/et/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ MoonBiti serialiseerimise võrdlustestide komplekt, mis võrdleb sama andmestikuga `icode`, `moonbitlang/protobuf` ja standardraamatukogu `@json` jõudlust ning suurust.
+QPe4-zKwCA1vUIS8il5i3g # Testandmestik
+3KiXREbeh8RoWgptrYJvqQ `log`: 10 000 struktureeritud juurdepääsulogisündmust
+5u5yxljW_YJOUAKbLPBMdw `mesh`: 25 000 3D kolmnurga tipust koosnev võrk
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500 sügavalt põimitud mängija salvestust
+es5cD75lKE6TSYKy43i-yA `mk48`: 1000 reaalajas üksuste ja maastiku uuendusraami
+vcSVfZswLso9Jl7vPMQVaA # Jõudlusmõõtmiste käivitamine
+SVM-wgH36ynCuHZAugaspQ Käivitage release-võrdlusmõõtmid eraldi Native ja Wasm-GC keskkonnas:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Käivitage kõik kodeerimis- ja dekodeerimisringi kontrollid ning `@bench` suitsutestid:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Jõudluse analüüs ja diagrammide genereerimine
+neioJOs0IVSNENSVRGbZpA Koguge Native Time Profileri kuumtsoonide proove (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Ekspordige Wasm-GC tekstivahemärgistus (WAT) sisestamise ja piirangute kontrolli analüüsimiseks:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Vaadake kohapeal või laadige üles kolme raamatukogu võrdlev SVG-diagramm ning uuendage testidokumentatsiooni:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/eu/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ MoonBit-en serializazio-erreferentzia-probak, datu-multzo berarekin `icode`, `moonbitlang/protobuf` eta liburutegi estandarrerako `@json`-en errendimendua eta tamaina alderatzen ditu.
+QPe4-zKwCA1vUIS8il5i3g # Proba-datu-multzoak
+3KiXREbeh8RoWgptrYJvqQ `log`：10.000 egitura-dun sarbide-log
+5u5yxljW_YJOUAKbLPBMdw `mesh`：25.000 3D triangeluren erpin-sarea
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`：500 sakon nestatutako jokalariaren biltegiratze-fitxategi
+es5cD75lKE6TSYKy43i-yA `mk48`：1.000 denbora errealeko entitate- eta lurralde-eguneratze-marka
+vcSVfZswLso9Jl7vPMQVaA # Ebaluazioa exekutatzea
+SVM-wgH36ynCuHZAugaspQ Exekutatu argitalpenaren erreferentzia-probak Native eta Wasm-GC inguruneetan, bakoitzean：
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Exekutatu kodetu-deskodetuko joan-etorriko egiaztapen guztiak eta `@bench`-en ke-probak：
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Errendimenduaren analisia eta grafikoak sortzea
+neioJOs0IVSNENSVRGbZpA Bildu Native Time Profiler-eko lagin beroak (macOS-eko `xctrace`)：
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Esportatu Wasm-GC-ko testu-bitarteko kodea (WAT) inline- eta muga-egiaztapenak aztertzeko：
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Aurrebistatu tokian edo igo hiru liburutegien alderaketa-SVG grafikoak, eta eguneratu ebaluazioaren dokumentazioa：
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/fa/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ مجموعهٔ آزمون‌های معیاری سریال‌سازی MoonBit، که عملکرد و حجم `icode`، `moonbitlang/protobuf` و کتابخانهٔ استاندارد `@json` را بر روی یک مجموعهٔ دادهٔ یکسان مقایسه می‌کند.
+QPe4-zKwCA1vUIS8il5i3g # مجموعه‌داده‌های آزمون
+3KiXREbeh8RoWgptrYJvqQ `log`: ۱۰ هزار رکورد لاگ ساخت‌یافتهٔ دسترسی
+5u5yxljW_YJOUAKbLPBMdw `mesh`: شبکهٔ ۲۵ هزار رأس مثلث سه‌بعدی
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: ۵۰۰ فایل ذخیرهٔ بازیکن با تو‌در‌تویی عمیق
+es5cD75lKE6TSYKy43i-yA `mk48`: ۱ هزار فریم به‌روزرسانی بلادرنگ موجودیت‌ها و زمین
+vcSVfZswLso9Jl7vPMQVaA # اجرای ارزیابی
+SVM-wgH36ynCuHZAugaspQ اجرای آزمون‌های معیاری release، جداگانه در Native و Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA اجرای تمام اعتبارسنجی‌های رفت‌وبرگشتی رمزگذاری و رمزگشایی و آزمون‌های دودزنی `@bench`:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # تحلیل عملکرد و تولید نمودارها
+neioJOs0IVSNENSVRGbZpA جمع‌آوری نمونه‌های داغ از Native Time Profiler (در macOS با `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA صادرات کد میان‌متنی Wasm-GC به‌شکل WAT برای تحلیل درون‌خطی‌سازی و بررسی‌های مرزی:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ پیش‌نمایش محلی یا آپلود نمودار مقایسه‌ای SVG سه کتابخانه و به‌روزرسانی مستندات ارزیابی:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/fi/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ MoonBit serialisoinnin vertailutestisarja, jossa samalla tietojoukolla verrataan `icode`:n, `moonbitlang/protobuf`:n ja standardikirjaston `@json`:n suorituskykyä ja kokoa.
+QPe4-zKwCA1vUIS8il5i3g # Testitietojoukko
+3KiXREbeh8RoWgptrYJvqQ `log`: 10 000 strukturoitua käyttöloogia
+5u5yxljW_YJOUAKbLPBMdw `mesh`: 25 000 kolmiulotteista kolmion kärkipisteverkkoa
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500 syvästi lomittunutta pelaajan tallennustiedostoa
+es5cD75lKE6TSYKy43i-yA `mk48`: 1 000 reaaliaikaista olennon ja maaston päivityskehystä
+vcSVfZswLso9Jl7vPMQVaA # Testiajot
+SVM-wgH36ynCuHZAugaspQ Suorita release-vertailutestit erikseen Native- ja Wasm-GC-ympäristöissä:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Suorita kaikki koodaus–dekoodaus–pyörretarkistukset sekä `@bench`-savutestit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Suorituskykyanalyysi ja kaavioiden luonti
+neioJOs0IVSNENSVRGbZpA Kerää Native Time Profilerin kuumakohtien näytteitä (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Vie Wasm-GC:n tekstimuotoinen välikoodi (WAT) sisäistysten ja rajatarkistusten analysointia varten:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Paikallinen esikatselu tai kolmen kirjaston vertailu-SVG-kaavion lataus sekä testidokumentoinnin päivitys:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/fr/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ Suite de tests de référence de sérialisation MoonBit, comparant les performances et l'encombrement de `icode`, `moonbitlang/protobuf` et de la bibliothèque standard `@json` sur un même lot de jeux de données.
+QPe4-zKwCA1vUIS8il5i3g # Jeux de données de test
+3KiXREbeh8RoWgptrYJvqQ `log` : 10 000 entrées de journal d'accès structurées
+5u5yxljW_YJOUAKbLPBMdw `mesh` : 25 000 maillages de sommets triangulaires 3D
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata` : 500 sauvegardes de joueur profondément imbriquées
+es5cD75lKE6TSYKy43i-yA `mk48` : 1 000 frames de mise à jour temps réel d'entités et de terrain
+vcSVfZswLso9Jl7vPMQVaA # Exécution de l'évaluation
+SVM-wgH36ynCuHZAugaspQ Exécuter les tests de référence en mode release sous Native et sous Wasm-GC respectivement :
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Exécuter toutes les vérifications aller-retour de codage/décodage ainsi que les tests de fumée `@bench` :
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Analyse de performance et génération de graphiques
+neioJOs0IVSNENSVRGbZpA Collecter des échantillons de points chauds du Time Profiler natif (macOS `xctrace`) :
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Exporter le code intermédiaire textuel Wasm-GC (WAT) pour analyser l'inlinage et les vérifications de limites :
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Aperçu local ou téléversement des graphiques SVG comparant les trois bibliothèques, puis mise à jour du document d'évaluation :
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/ga/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ Suite tacaíochta sraithrithe MoonBit a dhéanann comparáid idir `icode`, `moonbitlang/protobuf` agus an leabharlann chaighdeánach `@json` maidir le feidhmíocht agus méid ar an sraith sonra céanna.
+QPe4-zKwCA1vUIS8il5i3g # Sraitheanna sonra tástála
+3KiXREbeh8RoWgptrYJvqQ `log`: 10,000 urluar log rochtana struchtúrtha
+5u5yxljW_YJOUAKbLPBMdw `mesh`: greill trionsóil 3D le 25,000 bhoinn
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500 comhad sábháilte cluicheora leabaithe go domhain
+es5cD75lKE6TSYKy43i-yA `mk48`: 1,000 frámh nuashonraithe eanalltaí agus tírdhreach i bhfíoram
+vcSVfZswLso9Jl7vPMQVaA # Rith na tacaíochtaí
+SVM-wgH36ynCuHZAugaspQ Rith tacaíochtaí release faoi Native agus Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Rith gach seiceáil fithise dhá-threo (códáil/díchódáil) agus tástáil tite `@bench`:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Proifíliú feidhmíochta agus giniúna grafanna
+neioJOs0IVSNENSVRGbZpA Bailigh samplaí spotaí tite ó Native Time Profiler (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Iolaraigh cód eatarthréimhsí teacsa Wasm-GC (WAT) chun ionstróic agus seiceáil teorainneacha a anailísiú:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Réamhamharc go áitiúil nó uasluchtaigh grafanna SVG comparáide trí leabharlainne agus nuasholáir an doiciméad tacaíochta:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/gd/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ Kit deuchainn-beanch sèirealaichte MoonBit, a' dèanamh coimeas eadar `icode`, `moonbitlang/protobuf` is a' leabharlann àbhaisteach `@json` airson coileanadh is meud air an aon chruach dàta.
+QPe4-zKwCA1vUIS8il5i3g # Cruachan dàta deuchainn
+3KiXREbeh8RoWgptrYJvqQ `log`: 10 mìle aonadan logaisteachd ruigsinneachd structaraichte
+5u5yxljW_YJOUAKbLPBMdw `mesh`: 25 mìle grìogag chabhach 3D de mhullachan triantain
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500 sàbhalaidhean cluicheadair le snàgadh domhainn
+es5cD75lKE6TSYKy43i-yA `mk48`: 1 mìle frèam ùrachaidh fìor-ùine eintiteasan is tìrr-shuidhe
+vcSVfZswLso9Jl7vPMQVaA # Rith an tomhas
+SVM-wgH36ynCuHZAugaspQ Ruitheadh beanchmarkaidh release fo Native is Wasm-GC fa leth:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Ruitheadh dearbhadh cearcall-latha gach còdadh is dì-chòdadh, còmhla ri deuchainnean smùide `@bench`:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Mion-sgrùdadh coileanaidh is gineadh chlàran-grafa
+neioJOs0IVSNENSVRGbZpA Cruinnich sampallan teth bho Native Time Profiler (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Reic co-dhiubh eadar-mheadhanach teacsa Wasm-GC (WAT) airson mion-sgrùdadh air inlining is sgrùdadh crìochnaich:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Mìnich an clàr-grafa SVG a tha a' coimeas na trì leabharlannan gu h-ionadail no luchdaich suas e, agus ùraich an sgrìobhainn tomhas:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/gl/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ Conxunto de probas de referencia de serialización de MoonBit, que compara o rendemento e o tamaño de `icode`, `moonbitlang/protobuf` e a biblioteca estándar `@json` sobre o mesmo conxunto de datos.
+QPe4-zKwCA1vUIS8il5i3g # Conxunto de datos de proba
+3KiXREbeh8RoWgptrYJvqQ `log`: 10 000 rexistros estruturados de acceso
+5u5yxljW_YJOUAKbLPBMdw `mesh`: 25 000 mallas de vértices de triángulos 3D
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500 gardados de xogador con anidamento profundo
+es5cD75lKE6TSYKy43i-yA `mk48`: 1 000 fotogramas de actualización en tempo real de entidades e terreo
+vcSVfZswLso9Jl7vPMQVaA # Execución da avaliación
+SVM-wgH36ynCuHZAugaspQ Executar as probas de referencia en modo release tanto en Native como en Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Executar todas as comprobacións de ida e volta de codificación/descodificación e as probas de humo de `@bench`:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Análise de rendemento e xeración de gráficos
+neioJOs0IVSNENSVRGbZpA Recoller mostras dos puntos críticos do Native Time Profiler (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Exportar o código intermedio textual de Wasm-GC (WAT) para analizar as chamadas inline e as comprobacións de límites:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Previsualizar localmente ou subir o gráfico SVG comparativo das tres bibliotecas e actualizar a documentación da avaliación:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/gu/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ MoonBit સિરિયલાઇઝેશન બેન્ચમાર્ક ટેસ્ટ સૂટ, જે સમાન ડેટાસેટ સમૂહ હેઠળ `icode`, `moonbitlang/protobuf` અને સ્ટાન્ડર્ડ લાઇબ્રેરી `@json` ના પ્રદર્શન અને કદની તુલના કરે છે.
+QPe4-zKwCA1vUIS8il5i3g # ટેસ્ટ ડેટાસેટ
+3KiXREbeh8RoWgptrYJvqQ `log`：10,000 સંરચિત એક્સેસ લૉગ
+5u5yxljW_YJOUAKbLPBMdw `mesh`：25,000 3D ત્રિકોણ શિખર ગ્રિડ
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`：500 ઊંડાણપૂર્વક નેસ્ટેડ ખેલાડી સેવ ડેટા
+es5cD75lKE6TSYKy43i-yA `mk48`：1,000 રિયલ-ટાઇમ એન્ટિટી અને ટેરેન અપડેટ ફ્રેમ
+vcSVfZswLso9Jl7vPMQVaA # મૂલ્યાંકન ચલાવવું
+SVM-wgH36ynCuHZAugaspQ Native અને Wasm-GC હેઠળ અલગ-અલગ release બેન્ચમાર્ક ચલાવો：
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA બધી એન્કોડિંગ-ડિકોડિંગ રાઉન્ડ-ટ્રિપ ચકાસણીઓ અને `@bench` સ્મોક ટેસ્ટ ચલાવો：
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # પ્રદર્શન વિશ્લેષણ અને ચાર્ટ જનરેશન
+neioJOs0IVSNENSVRGbZpA Native Time Profiler હોટસ્પોટ નમૂના એકત્રિત કરો (macOS `xctrace`)：
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Wasm-GC ટેક્સ્ટ ઇન્ટરમીડિયેટ કોડ (WAT) એક્સપોર્ટ કરી ઇનલાઇનિંગ અને બાઉન્ડ્રી ચેકનું વિશ્લેષણ કરો：
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ સ્થાનિક પ્રીવ્યૂ અથવા ત્રણેય લાઇબ્રેરી તુલનાत्मક SVG ચાર્ટ અપલોડ કરો અને મૂલ્યાંકન દસ્તાવેજ અપડેટ કરો：
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/he/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ ערכת בדיקות בסיס לסריאליזציה ב-MoonBit, המשווה ביצועים וגודל של `icode`, `moonbitlang/protobuf` וספריית היסוד `@json` באותם סטי נתונים.
+QPe4-zKwCA1vUIS8il5i3g # סטי נתונים לבדיקה
+3KiXREbeh8RoWgptrYJvqQ `log`: 10,000 רישומי גישה מבניים
+5u5yxljW_YJOUAKbLPBMdw `mesh`: רשת 25,000 קודקודי משולש תלת־ממדי
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500 קבצי שמירה של שחקנים עם מקמתי תת־רמות עמוקות
+es5cD75lKE6TSYKy43i-yA `mk48`: 1,000 פריימים של עדכון אובייקטים ושינוי טופוגרפיה בזמן אמת
+vcSVfZswLso9Jl7vPMQVaA # הרצת בדיקות
+SVM-wgH36ynCuHZAugaspQ הרצת בדיקות בסיס בגרסת release תחת Native ו־Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA הרצת כל בדיקות האימות המעגלי (round-trip) של קידוד ופיענוח ובדיקות עשן `@bench`:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # ניתוח ביצועים ויצירת גרפים
+neioJOs0IVSNENSVRGbZpA איסוף דגימות נקודות חום מ־Time Profiler ל־Native (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA ייצוא קוד אמצעי טקסטואלי (WAT) של Wasm-GC לניתוח חיבוי (inlining) ובדיקות גבולות:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ תצוגה מקדימה מקומית או העלאת גרפי SVG להשוואה בין שלוש הספריות ועידון מסמך הערכת הביצועים:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/hi/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ MoonBit सीरियलाइज़ेशन बेन्चमार्क टेस्ट सूट, जिसमें एक ही डेटासेट बैच के तहत `icode`, `moonbitlang/protobuf` और स्टैंडर्ड लाइब्रेरी `@json` का प्रदर्शन और परिमाण तुलनात्मक रूप से मापा जाता है।
+QPe4-zKwCA1vUIS8il5i3g # टेस्ट डेटासेट
+3KiXREbeh8RoWgptrYJvqQ `log`：10,000 संरचित एक्सेस लॉग
+5u5yxljW_YJOUAKbLPBMdw `mesh`：25,000 3D त्रिभुज शीर्ष ग्रिड
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`：500 गहरे-सतह नेस्टेड खिलाड़ी सेव फ़ाइल
+es5cD75lKE6TSYKy43i-yA `mk48`：1,000 रीयल-टाइम इंटिटी और ट्रेन अपडेट फ्रेम
+vcSVfZswLso9Jl7vPMQVaA # बेंचमार्क चलाएँ
+SVM-wgH36ynCuHZAugaspQ Native और Wasm-GC दोनों में release बेन्चमार्क क्रमशः चलाएँ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA सभी एन्कोड/डिकोड राउंड-ट्राप सत्यापन तथा `@bench` स्मोक टेस्ट चलाएँ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # प्रदर्शन प्रोफ़ाइलिंग और चार्ट निर्माण
+neioJOs0IVSNENSVRGbZpA Native Time Profiler के हॉटस्पॉट सैंपल एकत्र करें (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Wasm-GC टेक्स्ट इंटरमीडिएट कोड (WAT) निर्यात करके इनलाइनिंग और बाउंडरी चेक का विश्लेषण करें:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ तीन लाइब्रेरी तुलना SVG चार्ट का स्थानीय पूर्वावलोकन करें या अपलोड करें तथा मूल्यांकन दस्तावेज़ अपडेट करें:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/hr/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ MoonBitov komplet za usporedne testove serializacije, koji na istom skupu podataka uspoređuje performanse i veličinu `icode`, `moonbitlang/protobuf` te standardne biblioteke `@json`.
+QPe4-zKwCA1vUIS8il5i3g # Skup podataka za testiranje
+3KiXREbeh8RoWgptrYJvqQ `log`: 10 tisuća strukturiranih zapisa dnevnika pristupa
+5u5yxljW_YJOUAKbLPBMdw `mesh`: mreža od 25 tisuća vrhova 3D trokuta
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500 duboko ugniježđenih pohranjenih stanja igrača
+es5cD75lKE6TSYKy43i-yA `mk48`: 1 tisuća okvira ažuriranja entiteta i terena u stvarnom vremenu
+vcSVfZswLso9Jl7vPMQVaA # Izvođenje procjene
+SVM-wgH36ynCuHZAugaspQ Pokrenite release benchmarke odvojeno u okruženjima Native i Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Pokrenite sve provjere ciklusa kodiranja/dekodiranja te dim-testove `@bench`:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Analiza performansi i izrada grafikona
+neioJOs0IVSNENSVRGbZpA Prikupite uzorke najopterećenijih dijelova Native Time Profilerom (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Izvezite tekstualni međukod Wasm-GC (WAT) radi analize inline inženja i provjera granica:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Lokalno pregledajte ili postavite SVG grafikone za usporedbu triju biblioteka te ažurirajte dokumentaciju s rezultatima procjene:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/hu/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ A MoonBit sorozatosítási benchmarkcsomagja ugyanazon adathalmazok mellett hasonlítja össze az `icode`, a `moonbitlang/protobuf` és a standard könyvtár `@json` teljesítményét és méretét.
+QPe4-zKwCA1vUIS8il5i3g # Tesztadathalmazok
+3KiXREbeh8RoWgptrYJvqQ `log`: 10 000 strukturált hozzáférési naplóbejegyzés
+5u5yxljW_YJOUAKbLPBMdw `mesh`: 25 000 csúcspontos, háromszögekből álló 3D-s háló
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500 mélyen ágyazott játékosmentés
+es5cD75lKE6TSYKy43i-yA `mk48`: 1000 valós idejű entitás- és terepfrikképkocka
+vcSVfZswLso9Jl7vPMQVaA # Értékelés futtatása
+SVM-wgH36ynCuHZAugaspQ Futtassa a release verziójú benchmarkot külön-külön Native és Wasm-GC környezetben:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Futtassa az összes kódolási–dekódolási körútellenőrzést és az `@bench` füsttesztet:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Teljesítményelemzés és diagramgenerálás
+neioJOs0IVSNENSVRGbZpA Gyűjtse be a Native Time Profiler forró pontjainak mintáit (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Exportálja a Wasm-GC szöveges közteskódját (WAT) az inline hívások és határellenőrzések elemzéséhez:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Tekintse meg helyben vagy töltse fel a három könyvtár összehasonlító SVG-diagramját, majd frissítse az értékelési dokumentációt:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/hy/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ Մուոնբիթ-ի սերիալացման հենանիշային թեստերի հավաքածուն՝ նույն տվյալների հավաքածուների վրա համեմատելով `icode`-ի, `moonbitlang/protobuf`-ի և ստանդարտ գրադարանի `@json`-ի կատարողականությունն ու ծավալը։
+QPe4-zKwCA1vUIS8il5i3g # Թեստային տվյալների հավաքածուներ
+3KiXREbeh8RoWgptrYJvqQ `log`՝ 10 հազար կառուցակարգված մուտքի լոգեր
+5u5yxljW_YJOUAKbLPBMdw `mesh`՝ 25 հազար եռանկյունի գագաթների 3D ցանց
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`՝ 500 խորը ներդրված խաղացողի պահված խաղի տվյալներ
+es5cD75lKE6TSYKy43i-yA `mk48`՝ 1 հազար իրական ժամանակի էնտիտիների և տեղանքի թարմացման կադրեր
+vcSVfZswLso9Jl7vPMQVaA # Գնահատման իրականացում
+SVM-wgH36ynCuHZAugaspQ Թողարկման հենանիշային թեստերը գործարկել Native-ի և Wasm-GC-ի շրջանակներում առանձին՝
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Գործարկել կոդավորման-վերծանման բոլոր հակադարձ ստուգումներն ու `@bench`-ի ծխային թեստերը՝
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Կատարողականության վերլուծություն և գծապատկերների ստեղծում
+neioJOs0IVSNENSVRGbZpA Հավաքել Native Time Profiler-ի ամենաշատը ժամանակ ծախսող նմուշները (macOS-ի `xctrace`-ով)՝
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Արտահանել Wasm-GC-ի տեքստային միջանկյալ կոդը (WAT)՝ ներդրումներն ու սահմանային ստուգումները վերլուծելու համար՝
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Տեղային կերպով դիտարկել կամ վերբեռնել երեք գրադարանների համեմատական SVG գծապատկերը և թարմացնել գնահատման փաստաթուղթը՝
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/id/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ Suite benchmark serialisasi MoonBit, membandingkan performa dan ukuran `icode`, `moonbitlang/protobuf`, serta pustaka standar `@json` pada kumpulan data yang sama.
+QPe4-zKwCA1vUIS8il5i3g # Kumpulan Data Uji
+3KiXREbeh8RoWgptrYJvqQ `log`: 10.000 log akses terstruktur
+5u5yxljW_YJOUAKbLPBMdw `mesh`: 25.000 grid titik vertex segitiga 3D
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500 savegame pemain bersarang dalam
+es5cD75lKE6TSYKy43i-yA `mk48`: 1.000 frame pembaruan entitas dan terrain real-time
+vcSVfZswLso9Jl7vPMQVaA # Menjalankan Evaluasi
+SVM-wgH36ynCuHZAugaspQ Jalankan benchmark rilis secara terpisah di Native dan Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Jalankan seluruh validasi round-trip kodek dan uji asap `@bench`:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Profiling Kinerja dan Pembuatan Grafik
+neioJOs0IVSNENSVRGbZpA Kumpulkan sampel titik panas Time Profiler Native (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Ekspor kode menengah teks Wasm-GC (WAT) untuk menganalisis inlining dan pemeriksaan batas:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Pratinjau lokal atau unggah grafik SVG perbandingan tiga pustaka lalu perbarui dokumen evaluasi:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/is/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ MoonBit-samanburðarmælingapakki fyrir seríulögun, sem bætir saman `icode`, `moonbitlang/protobuf` og staðlaða forritunarsafnið `@json` hvað varðar afkastagetu og stærð á sömu gagnasöfnunum.
+QPe4-zKwCA1vUIS8il5i3g # Gagnasöfn fyrir prófanir
+3KiXREbeh8RoWgptrYJvqQ `log`: 10.000 skipulögðar aðgangsskrár
+5u5yxljW_YJOUAKbLPBMdw `mesh`: 25.000 hornpunktar í 3D þríhyrningsneti
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500 djúpt fléttaðar leikmannavistunarskrár
+es5cD75lKE6TSYKy43i-yA `mk48`: 1.000 rauntímarammar með uppfærslum á verum og landslagi
+vcSVfZswLso9Jl7vPMQVaA # Keyrsla matsins
+SVM-wgH36ynCuHZAugaspQ Keyrslu release-samanburðarmælingarnar á Native og Wasm-GC hvorri fyrir sig:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Keyrslu allri fram- og tilbækóðunarprófunir ásamt `@bench`-brunaprófunum:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Afkastagreining og grafgerð
+neioJOs0IVSNENSVRGbZpA Safnaðu vinsælustu sýnum frá Native Time Profiler (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Fluttu út textamiðkóða Wasm-GC (WAT) til að greina innfelldan kóða og jaðarathuganir:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Forskoðaðu eða sendu inn samanburðargraf á SVG-formi þriggja forritunarsafna og uppfærðu matsskjal:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/it/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ Suite di benchmark per la serializzazione di MoonBit, che confronta le prestazioni e le dimensioni di `icode`, `moonbitlang/protobuf` e della libreria standard `@json` sullo stesso set di dati.
+QPe4-zKwCA1vUIS8il5i3g # Set di dati per i test
+3KiXREbeh8RoWgptrYJvqQ `log`: 10.000 log di accesso strutturati
+5u5yxljW_YJOUAKbLPBMdw `mesh`: 25.000 griglie di vertici di triangoli 3D
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500 salvataggi di giocatori con annidamento profondo
+es5cD75lKE6TSYKy43i-yA `mk48`: 1.000 frame di aggiornamento in tempo reale di entità e terreno
+vcSVfZswLso9Jl7vPMQVaA # Esecuzione della valutazione
+SVM-wgH36ynCuHZAugaspQ Eseguire i benchmark in modalità release sia su Native che su Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Eseguire tutte le verifiche di andata e ritorno di codifica/decodifica e i test smoke di `@bench`:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Analisi delle prestazioni e generazione di grafici
+neioJOs0IVSNENSVRGbZpA Acquisire campioni hot spot dal Native Time Profiler (su macOS con `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Esportare il codice intermedio testuale di Wasm-GC (WAT) per analizzare l'inlining e i controlli di confine:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Anteprima locale o caricamento del grafico SVG di confronto tra le tre librerie e aggiornamento della documentazione di valutazione:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/ja/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ MoonBit シリアライズベンチマークスイート。同一のデータセット内で `icode`、`moonbitlang/protobuf` および標準ライブラリ `@json` のパフォーマンスとサイズを比較します。
+QPe4-zKwCA1vUIS8il5i3g # テストデータセット
+3KiXREbeh8RoWgptrYJvqQ `log`：1万件の構造化アクセスログ
+5u5yxljW_YJOUAKbLPBMdw `mesh`：2.5万個の3D三角形頂点メッシュ
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`：500個の深層ネストされたプレイヤーセーブデータ
+es5cD75lKE6TSYKy43i-yA `mk48`：1千件のリアルタイムエンティティおよび地形更新フレーム
+vcSVfZswLso9Jl7vPMQVaA # 評価の実行
+SVM-wgH36ynCuHZAugaspQ Native と Wasm-GC でそれぞれ release ベンチマークを実行します：
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA すべてのエンコード・デコード往復検証と `@bench` スモークテストを実行します：
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # パフォーマンスプロファイリングとチャート生成
+neioJOs0IVSNENSVRGbZpA Native Time Profiler のホットスポットサンプルを収集します（macOS `xctrace`）：
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Wasm-GC のテキスト中間コード（WAT）をエクスポートし、インライン化と境界チェックを分析します：
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ 3ライブラリ比較 SVG チャートをローカルでプレビューするかアップロードし、評価ドキュメントを更新します：
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/ka/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ MoonBit სერიალიზაციის ბენჩმარკის ნაკრები, რომელიც ერთი და იმავე მონაცემთა ნაკრებზე ადარებს `icode`-ის, `moonbitlang/protobuf`-ისა და სტანდარტული ბიბლიოთეკის `@json` წარმადობასა და ზომას.
+QPe4-zKwCA1vUIS8il5i3g # სატესტო მონაცემთა ნაკრები
+3KiXREbeh8RoWgptrYJvqQ `log`: 10 000 სტრუქტურირებული წვდომის ლოგი
+5u5yxljW_YJOUAKbLPBMdw `mesh`: 25 000 3D სამკუთხედის წვეროების მრეცხმესი
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500 ღრმად ჩაშენებული მოთამაშის შენახული მდგომარეობა
+es5cD75lKE6TSYKy43i-yA `mk48`: 1 000 რეალურ დროში ენტიტეტებისა და რელიეფის განახლების კადრი
+vcSVfZswLso9Jl7vPMQVaA # შეფასების ჩატარება
+SVM-wgH36ynCuHZAugaspQ გამოუშვით release ბენჩმარკი Native-სა და Wasm-GC-ში:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA გამოუშვით კოდირებისა და დეკოდირების ყველა უკუკავშირის შემოწმება და `@bench` სმოკ-ტესტი:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # წარმადობის ანალიზი და გრაფიკების გენერირება
+neioJOs0IVSNENSVRGbZpA შეგროვეთ Native Time Profiler-ის hotspot-ის ნიმუშები (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA ექსპორტირეთ Wasm-GC-ის ტექსტური შუამავალი კოდი (WAT) ინლაინინგისა და საზღვრების შემოწმების ანალიზისთვის:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ ლოკალურად გადახედეთ ან ატვირთეთ სამი ბიბლიოთეკის შედარებითი SVG გრაფიკი და განაახლეთ შეფასების დოკუმენტაცია:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/kk/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ MoonBit сериализация эталондық тест жиынтығы, деректердің бір топтамасында `icode`, `moonbitlang/protobuf` және стандартты кітапханадағы `@json` өнімділігі мен көлемін салыстырады.
+QPe4-zKwCA1vUIS8il5i3g # Тест деректері
+3KiXREbeh8RoWgptrYJvqQ `log`: 10 мың құрылымдалған кіру журналы
+5u5yxljW_YJOUAKbLPBMdw `mesh`: 25 мың 3D үшбұрыштың төбелерінен тұратын тор
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: терең ішкі қабатталған 500 ойыншы сақталған деректері
+es5cD75lKE6TSYKy43i-yA `mk48`: 1 мың нақты уақыттағы нысаналар мен жер бедері жаңарту кадрлары
+vcSVfZswLso9Jl7vPMQVaA # Бағалауды жүргізу
+SVM-wgH36ynCuHZAugaspQ Native және Wasm-GC орталарында release эталондық тесттерін бөлек-бөлек жүргізу:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Барлық кодтау-декодтау қайтарымды тексерулерін және `@bench` дымқыл сынақтарын жүргізу:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Өнімділікті талдау және диаграммалар жасау
+neioJOs0IVSNENSVRGbZpA Native Time Profiler арқылы ысты нүктелер үлгісін жинау (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Wasm-GC мәтіндік аралық кодын (WAT) экспорттап, ішке енгізу мен шекара тексерулерін талдау:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Үш кітапхананы салыстыратын SVG диаграммасын жергілікті түрде алдын ала қарау немесе жүктеп, бағалау құжатын жаңарту:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/km/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ ឈុតតេស្តប្រៀបធៀបប្រសិទ្ធភាពសេរីយ៉ាល់ MoonBit ដែលប្រៀបធៀបប្រសិទ្ធភាព និងទំហំរបស់ `icode`、`moonbitlang/protobuf` និងសៀវភៅស្តង់ដារ `@json` ក្រោមសំណុំទិន្នន័យដូចគ្នា។
+QPe4-zKwCA1vUIS8il5i3g # សំណុំទិន្នន័យសម្រាប់តេស្ត
+3KiXREbeh8RoWgptrYJvqQ `log`៖ កំណត់ហេតុចូលប្រើប្រាស់បែបរចនាសម្ព័ន្ធ ១ម៉ឺន
+5u5yxljW_YJOUAKbLPBMdw `mesh`៖ បណ្ដាញកំពូលត្រីកោណ 3D ចំនួន ២.៥ម៉ឺន
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`៖ ឯកសាររក្សាទុកអ្នកលេងដែលបង្កប់ជាន់ស្រប ៥០០
+es5cD75lKE6TSYKy43i-yA `mk48`៖ ស៊ុមអាប់ដេតអង្គធាតុ និងភូមិសាស្ត្រតាមពេលវេលាជាក់ស្តែង ១ពាន់
+vcSVfZswLso9Jl7vPMQVaA # ដំណើរការវាយតម្លៃ
+SVM-wgH36ynCuHZAugaspQ ដំណើរការតេស្តប្រៀបធៀបកម្រិត release ដោយឡែកនៅលើ Native និង Wasm-GC៖
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA ដំណើរការការផ្ទៀងផ្ទាត់កូដ-ឌីកូដវិញទាំងអស់ និងតេស្ត smoke `@bench`៖
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # ការវិភាគប្រសិទ្ធភាព និងការបង្កើតគំនូរតាង
+neioJOs0IVSNENSVRGbZpA ប្រមូលសំណាកចំណុចក្តៅពី Native Time Profiler (macOS `xctrace`)៖
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA នាំចេញកូដកណ្ដាលជាអក្សរ Wasm-GC (WAT) ដើម្បីវិភាគការបញ្ចូលផ្ទាល់ និងការត្រួតពិនិត្យព្រំដែន៖
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ មើលជាមុននៅក្នុងម៉ាស៊ីន ឬអាប់ឡូតគំនូរតាង SVG ប្រៀបធៀបសៀវភៅទាំងបី ហើយធ្វើបច្ចុប្បន្នភាពឯកសារវាយតម្លៃ៖
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/kn/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ MoonBit ಸರಣೀಕರಣ ಮಾನದಂಡ ಪರೀಕ್ಷಾ ಸಂಪುಟವು, ಒಂದೇ ಡೇಟಾಸೆಟ್ ಸಮೂಹದಲ್ಲಿ `icode`, `moonbitlang/protobuf` ಮತ್ತು ಪ್ರಮಾಣಿತ ಲೈಬ್ರರಿ `@json` ಗಳ ಕಾರ್ಯಕ್ಷಮತೆ ಮತ್ತು ಗಾತ್ರವನ್ನು ಹೋಲಿಕೆ ಮಾಡುತ್ತದೆ.
+QPe4-zKwCA1vUIS8il5i3g # ಪರೀಕ್ಷಾ ಡೇಟಾಸೆಟ್‌ಗಳು
+3KiXREbeh8RoWgptrYJvqQ `log`: 10 ಸಾವಿರ ರಚಿತ ಪ್ರವೇಶ ಲಾಗ್‌ಗಳು
+5u5yxljW_YJOUAKbLPBMdw `mesh`: 25 ಸಾವಿರ 3D ತ್ರಿಕೋನ ಶಿಖರ ಜಾಲಗಳು
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500 ಆಳವಾಗಿ ನೆಸ್ಟ್ ಆಗಿರುವ ಆಟಗಾರರ ಸೇವ್ ಡೇಟಾಗಳು
+es5cD75lKE6TSYKy43i-yA `mk48`: 1000 ನೈಜ-ಸಮಯದ ಎಂಟಿಟಿ ಮತ್ತು ಭೂಪ್ರದೇಶ ನವೀಕರಣ ಫ್ರೇಮ್‌ಗಳು
+vcSVfZswLso9Jl7vPMQVaA # ಮೌಲ್ಯಮಾಪನ ನಿರ್ವಹಣೆ
+SVM-wgH36ynCuHZAugaspQ Native ಮತ್ತು Wasm-GC ಅಡಿಯಲ್ಲಿ ಪ್ರತ್ಯೇಕವಾಗಿ release ಮಾನದಂಡ ಪರೀಕ್ಷೆಗಳನ್ನು ನಿರ್ವಹಿಸಿ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA ಎಲ್ಲ ಎನ್‌ಕೋಡ್-ಡಿಕೋಡ್ ರೌಂಡ್-ಟ್ರಿಪ್ ಪರಿಶೀಲನೆಗಳು ಮತ್ತು `@bench` ಸ್ಮೋಕ್ ಪರೀಕ್ಷೆಗಳನ್ನು ನಿರ್ವಹಿಸಿ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # ಕಾರ್ಯಕ್ಷಮತೆ ವಿಶ್ಲೇಷಣೆ ಮತ್ತು ಚಾರ್ಟ್ ರಚನೆ
+neioJOs0IVSNENSVRGbZpA Native Time Profiler ಹಾಟ್‌ಸ್ಪಾಟ್ ಮಾದರಿಗಳನ್ನು ಸಂಗ್ರಹಿಸಿ (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Wasm-GC ಟೆಕ್ಸ್ಟ್ ಮಧ್ಯಂತರ ಕೋಡ್‌ನ್ನು (WAT) ರಫ್ತು ಮಾಡಿ ಇನ್‌ಲೈನಿಂಗ್ ಮತ್ತು ಬೌಂಡ್ಸ್ ಪರಿಶೀಲನೆಗಳನ್ನು ವಿಶ್ಲೇಷಿಸಿ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ ಸ್ಥಳೀಯವಾಗಿ ಪೂರ್ವಾವಲೋಕನ ಮಾಡಿ ಅಥವಾ ಮೂರು ಲೈಬ್ರರಿಗಳ ಹೋಲಿಕೆ SVG ಚಾರ್ಟ್ ಅನ್ನು ಅಪ್‌ಲೋಡ್ ಮಾಡಿ ಮತ್ತು ಮೌಲ್ಯಮಾಪನ ದಾಖಲೆಯನ್ನು ನವೀಕರಿಸಿ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/ko/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ MoonBit 직렬화 벤치마크 테스트 키트. 동일한 데이터셋에서 `icode`, `moonbitlang/protobuf` 및 표준 라이브러리 `@json`의 성능과 크기를 비교합니다.
+QPe4-zKwCA1vUIS8il5i3g # 테스트 데이터셋
+3KiXREbeh8RoWgptrYJvqQ `log`: 1만 개의 구조화된 액세스 로그
+5u5yxljW_YJOUAKbLPBMdw `mesh`: 2만 5천 개의 3D 삼각형 정점 메쉬
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500개의 심층 중첩 플레이어 세이브 데이터
+es5cD75lKE6TSYKy43i-yA `mk48`: 1천 개의 실시간 엔티티 및 지형 업데이트 프레임
+vcSVfZswLso9Jl7vPMQVaA # 평가 실행
+SVM-wgH36ynCuHZAugaspQ 각각 Native 및 Wasm-GC 환경에서 release 벤치마크를 실행합니다:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA 모든 인코딩/디코딩 왕복 검증 및 `@bench` 스모크 테스트를 실행합니다:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # 성능 프로파일링 및 차트 생성
+neioJOs0IVSNENSVRGbZpA Native Time Profiler 핫스팟 샘플을 수집합니다(macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Wasm-GC 텍스트 중간 코드(WAT)를 내보내 인라이닝 및 경계 검사를 분석합니다:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ 로컬에서 미리 보거나 3개 라이브러리 비교 SVG 차트를 업로드하고 평가 문서를 업데이트합니다:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/ku/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ Kîtê testên benchmarkê yên serialîzasyona MoonBit; di bin heman komploya daneyan de performans û mezinahiya `icode`、`moonbitlang/protobuf` û pirtûkxaneya standard `@json` berawird dike.
+QPe4-zKwCA1vUIS8il5i3g # Komploya daneyên testê
+3KiXREbeh8RoWgptrYJvqQ `log`：10 hezar tomarkiriyên aksesê yên avahîdar
+5u5yxljW_YJOUAKbLPBMdw `mesh`：25 hezar torên sêgoşeyên 3D yên xalên serê
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`：500 depokiriyên lîstikvanan ên kûr-avahîdar
+es5cD75lKE6TSYKy43i-yA `mk48`：1 hezar çarçoveyên nûvekirina rastdem a entîteyan û erdê
+vcSVfZswLso9Jl7vPMQVaA # Rêxistina nirxandinê
+SVM-wgH36ynCuHZAugaspQ Di Native û Wasm-GC de bi rêzê benchmarka releaseê bimeşînin:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Hemû kontrolên vegerandina kodkirin û vekodandinê û testên smoke yên `@bench` bimeşînin:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Analîza performansê û çêkirina grafîkan
+neioJOs0IVSNENSVRGbZpA Nimûneyên germ ên Native Time Profiler berhev bikin (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Koda navîn a nivîskî ya Wasm-GC (WAT) derxin da ku inlinekirin û kontrolên sînoran analîz bikin:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Di cih de pêşdîtinê bikin an grafîka SVG ya berawirdkirina her sê pirtûkxaneyan bar bikin û belgeya nirxandinê nû bikin:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/ky/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ MoonBit сериалдоо боюнча салыштырмалуу тест топтомунда, бирдей маалыматтар топтомунун негизинде `icode`, `moonbitlang/protobuf` жана стандарттык китепканадагы `@json` ыкмаларынын өндүрүмдүүлүгү менен көлөмү салыштырылат.
+QPe4-zKwCA1vUIS8il5i3g # Тесттик маалыматтар топтомдору
+3KiXREbeh8RoWgptrYJvqQ `log`: 10 миң түзүмдүү кирүү журналы
+5u5yxljW_YJOUAKbLPBMdw `mesh`: 25 миң 3D үч бурчтуктун чокуларын камтыган тор
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: терең ич ичине киргизилген 500 оюнчунун сакталган оюн маалыматы
+es5cD75lKE6TSYKy43i-yA `mk48`: 1 миң реалдуу убакыттагы объект жана жер бетин жаңыртуу кадрлары
+vcSVfZswLso9Jl7vPMQVaA # Баалоону иштетүү
+SVM-wgH36ynCuHZAugaspQ Native жана Wasm-GC чөйрөлөрүнүн ар биринде release режиминдеги салыштырмалуу тесттерди иштетүү:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Бардык коддоо-чечүү айланымынын текшерүүлөрүн жана `@bench` дымдоо тесттерин иштетүү:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Өндүрүмдүүлүктү талдоо жана диаграммаларды түзүү
+neioJOs0IVSNENSVRGbZpA Native Time Profiler аркылуу активдүү үлгүлөрдү чогултуу (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Wasm-GC тексттик орто кодуна (WAT) экспорттоп, ичине киргизүү жана чек аралык текшерүүлөрдү талдоо:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Үч китепкананы салыштырган SVG диаграммасын жергиликтүү алдын ала көрүү же жүктөө жана баалоо документин жаңыртуу:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/lo/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ ຊຸດທົດສອບປະສິດທິພາບການເຊີຍຽລໄຊຂອງ MoonBit, ປຽບທຽບປະສິດທິພາບ ແລະ ຂະໜາດຂອງ `icode`, `moonbitlang/protobuf` ແລະ ຫ້ອງປະກອບມາດຕະຖານ `@json` ໃນຊຸດຂໍ້ມູນດຽວກັນ.
+QPe4-zKwCA1vUIS8il5i3g # ຊຸດຂໍ້ມູນທົດສອບ
+3KiXREbeh8RoWgptrYJvqQ `log`: ລາຍການບັນທຶກການເຂົ້າເຖິງແບບມີໂຄງສ້າງ 10,000 ລາຍການ
+5u5yxljW_YJOUAKbLPBMdw `mesh`: ເກຣດຈຸດຍອດສາມຫຼ່ຽມ 3D ຈຳນວນ 25,000 ຈຸດ
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: ໄຟລ໌ບັນທຶກຂໍ້ມູນຜູ້ຫຼິ້ນທີ່ມີໂຄງສ້າງເຊິ່ງກັນແລະກັນເລິກ 500 ໄຟລ໌
+es5cD75lKE6TSYKy43i-yA `mk48`: ເຟຣມອັບເດດອັນຕະວະ ແລະ ພູມສັນຖານແບບສົດ 1,000 ເຟຣມ
+vcSVfZswLso9Jl7vPMQVaA # ການດຳເນີນການປະເມີນ
+SVM-wgH36ynCuHZAugaspQ ດຳເນີນການທົດສອບປະສິດທິພາບແບບ release ແຍກກັນໃນໂໝດ Native ແລະ Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA ທົດສອບ round-trip ການເຊີຍຽລໄຊ-ແຖບເຊີຍຽລໄຊ ທັງໝົດ ແລະ ການທົດສອບ smoke `@bench`:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # ການວິເຄາະປະສິດທິພາບ ແລະ ການສ້າງແຜນພາບ
+neioJOs0IVSNENSVRGbZpA ເກັບຕົວຢ່າງຈຸດຮ້ອນຈາກ Native Time Profiler (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA ສົ່ງອອກໂຄດກາງແບບຂໍ້ຄວາມ (WAT) ຂອງ Wasm-GC ເພື່ອວິເຄາະການ inline ແລະ ການກວດກາຂອບເຂດ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ ເບິ່ງຕົວຢ່າງໃນທ້ອງຖິ່ນ ຫຼື ອັບໂຫຼດແຜນພາບ SVG ທີ່ປຽບທຽບ 3 ຫ້ອງປະກອບ ແລະ ອັບເດດເອກະສານການປະເມີນ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/lt/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ MoonBit serializavimo našumo testavimo rinkinys, kuriame naudojant tą patį duomenų rinkinį lyginama `icode`, `moonbitlang/protobuf` ir standartinės bibliotekos `@json` našumas bei dydis.
+QPe4-zKwCA1vUIS8il5i3g # Testavimo duomenų rinkiniai
+3KiXREbeh8RoWgptrYJvqQ `log`: 10 tūkst. struktūruotų prieigos žurnalo įrašų
+5u5yxljW_YJOUAKbLPBMdw `mesh`: 25 tūkst. 3D trikampių viršūnių tinklelio
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500 giliai įdėtų žaidėjų išsaugojimų
+es5cD75lKE6TSYKy43i-yA `mk48`: 1 tūkst. realaus laiko esybių ir vietovės atnaujinimų kadrų
+vcSVfZswLso9Jl7vPMQVaA # Vertinimo vykdymas
+SVM-wgH36ynCuHZAugaspQ Paleiskite „release" našumo testus atskirai „Native" ir „Wasm-GC" aplinkose:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Paleiskite visus kodavimo ir dekodavimo dvigubo patikrinimo bei `@bench` dūmo testus:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Našumo analizė ir diagramų generavimas
+neioJOs0IVSNENSVRGbZpA Surinkite „Native Time Profiler" aktyvių vietų mėginius (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Eksportuokite „Wasm-GC" tekstinį tarpinį kodą (WAT), kad išanalizuotumėte įterptinius ir ribų patikrinimus:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Vietoje peržiūrėkite arba įkelkite trijų bibliotekų palyginimo SVG diagramą ir atnaujinkite vertinimo dokumentaciją:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/lv/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ MoonBit serializācijas veiktspējas testu komplekts, kas vienā un tajā pašā datu kopumā salīdzina `icode`, `moonbitlang/protobuf` un standarta bibliotēkas `@json` veiktspēju un izmēru.
+QPe4-zKwCA1vUIS8il5i3g # Testa datu kopa
+3KiXREbeh8RoWgptrYJvqQ `log`: 10 000 strukturētu piekļuves žurnāla ierakstu
+5u5yxljW_YJOUAKbLPBMdw `mesh`: 25 000 3D trijstūru virsotņu režģa
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500 dziļi ielikti spēlētāju saglabātie dati
+es5cD75lKE6TSYKy43i-yA `mk48`: 1000 reāllaika entītu un reljefa atjauninājumu kadri
+vcSVfZswLso9Jl7vPMQVaA # Novērtējuma izpilde
+SVM-wgH36ynCuHZAugaspQ Atsevišķi Native un Wasm-GC vidē izpildiet izlaidības veiktspējas testus:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Izpildiet visus kodēšanas un atkodēšanas apļveida pārbaudes un `@bench` dūmu testus:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Veiktspējas analīze un diagrammu ģenerēšana
+neioJOs0IVSNENSVRGbZpA Savāciet Native Time Profiler karsto punktu paraugus (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Eksportējiet Wasm-GC teksta starpkodu (WAT), lai analizētu iekšējo iekļaušanu un robežpārbaudes:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Skatīt vietēji vai augšupielādēt trīs bibliotēku salīdzinājuma SVG diagrammu un atjaunināt novērtējuma dokumentāciju:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/mk/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ Пакет за реперни тестирања на серијализацијата во MoonBit, кој ги споредува перформансите и обемот на `icode`, `moonbitlang/protobuf` и стандардната библиотека `@json` врз ист набор податоци.
+QPe4-zKwCA1vUIS8il5i3g # Набор податоци за тестирање
+3KiXREbeh8RoWgptrYJvqQ `log`: 10 илјади структурирани дневници за пристап
+5u5yxljW_YJOUAKbLPBMdw `mesh`: мрежа од 25 илјади темиња на 3D триаголници
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500 длабоко вгнездени зачувања на играчи
+es5cD75lKE6TSYKy43i-yA `mk48`: 1 илјада фрејмови за ажурирања на ентитети и терен во реално време
+vcSVfZswLso9Jl7vPMQVaA # Извршување на оценувањето
+SVM-wgH36ynCuHZAugaspQ Извршете ги реперните тестирања во режим release и во Native и во Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Извршете ги сите проверки на двонасочното кодирање/декодирање и дим-тестовите на `@bench`:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Профилирање на перформансите и генерирање графикони
+neioJOs0IVSNENSVRGbZpA Соберете примероци од жешките точки со Native Time Profiler (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Извезете го текстуалниот посреден код (WAT) за Wasm-GC за да ги анализирате инлајнирањето и проверките на границите:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Прегледајте локално или прикачете ги SVG-графиконите за споредба на трите библиотеки и ажурирајте ја документацијата за оценувањето:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/ml/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ ഒരേ ഡാറ്റാസെറ്റ് കൂട്ടത്തിൽ `icode`, `moonbitlang/protobuf`, സ്റ്റാൻഡേർഡ് ലൈബ്രറിയായ `@json` എന്നിവയുടെ പ്രകടനവും വലുപ്പവും താരതമ്യം ചെയ്യുന്ന MoonBit സീരിയലൈസേഷൻ ബെഞ്ച്മാർക്കിംഗ് ടെസ്റ്റ് സ്യൂട്ട്.
+QPe4-zKwCA1vUIS8il5i3g # ടെസ്റ്റ് ഡാറ്റാസെറ്റുകൾ
+3KiXREbeh8RoWgptrYJvqQ `log`: 10,000 ഘടനാപരമായ ആക്സസ് ലോഗുകൾ
+5u5yxljW_YJOUAKbLPBMdw `mesh`: 25,000 3D ത്രികോണ ശിഖ്റ ഗ്രിഡുകൾ
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500 ആഴത്തിൽ നെസ്റ്റ് ചെയ്ത കളിക്കാരൻ സേവ് ഡാറ്റകൾ
+es5cD75lKE6TSYKy43i-yA `mk48`: 1,000 റിയൽ-ടൈം എന്റിറ്റി-ഭൂപ്രദേശ അപ്ഡേറ്റ് ഫ്രെയിമുകൾ
+vcSVfZswLso9Jl7vPMQVaA # മൂല്യനിർണയം നടത്തുക
+SVM-wgH36ynCuHZAugaspQ Native-ലും Wasm-GC-ലും വെവ്വേറെ release ബെഞ്ച്മാർക്കുകൾ റൺ ചെയ്യുക:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA എല്ലാ എൻകോഡ്-ഡീകോഡ് റൗണ്ട്-ട്രിപ്പ് പരിശോധനകളും `@bench` സ്മോക് ടെസ്റ്റുകളും റൺ ചെയ്യുക:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # പ്രകടന വിശകലനവും ചാർട്ട് സൃഷ്ടിയും
+neioJOs0IVSNENSVRGbZpA Native Time Profiler-ന്റെ ഹോട്ട്‌സ്പോട്ട് സാമ്പിളുകൾ ശേഖരിക്കുക (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Wasm-GC ടെക്സ്റ്റ് ഇന്റർമീഡിയറ്റ് കോഡ് (WAT) എക്സ്പോർട്ട് ചെയ്ത് ഇൻലൈനിങ്ങും ബൗണ്ടറി ചെക്കുകളും വിശകലനം ചെയ്യുക:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ മൂന്ന് ലൈബ്രറി താരതമ്യ SVG ചാർട്ടുകൾ പ്രാദേശികമായി പ്രിവ്യൂ ചെയ്യുകയോ അപ്ലോഡ് ചെയ്യുകയോ ചെയ്ത് മൂല്യനിർണയ ഡോക്യുമെന്റ് അപ്ഡേറ്റ് ചെയ്യുക:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/mn/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ MoonBit-ийн сериалчлалын үндсэн тестийн багц нь ижил өгөгдлийн багц дээр `icode`, `moonbitlang/protobuf` болон стандарт сангийн `@json`-ийн гүйцэтгэл, хэмжээг харьцуулна.
+QPe4-zKwCA1vUIS8il5i3g # Тестийн өгөгдлийн багц
+3KiXREbeh8RoWgptrYJvqQ `log`：10 мянган бүтэцтэй хандалтын лог
+5u5yxljW_YJOUAKbLPBMdw `mesh`：25 мянган 3D гурвалжны оройн тор
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`：500 ширхэг гүн шаталсан тоглогчийн хадгалалт
+es5cD75lKE6TSYKy43i-yA `mk48`：1 мянган бодит цагийн объект болон газрын зураг шинэчлэлтийн кадр
+vcSVfZswLso9Jl7vPMQVaA # Үнэлгээний ажиллагаа
+SVM-wgH36ynCuHZAugaspQ Native болон Wasm-GC орчинд тус тус release үндсэн тестийг ажиллуулах：
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Бүх кодчлол-декодчлалын харилцан шалгалт болон `@bench`-ийн утаа тестийг ажиллуулах：
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Гүйцэтгэлийн шинжилгээ болон график үүсгэх
+neioJOs0IVSNENSVRGbZpA Native Time Profiler-ийн идэвхтэй түүврийг цуглуулах（macOS `xctrace`）：
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Wasm-GC-ийн текст хэлбэрийн дундын кодыг（WAT）гарган авч, инлайн болон хилийн шалгалтыг шинжилэх：
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Орон нутагт үзэх эсвэл гурван сангийн харьцуулалтын SVG графикийг ачаалан, үнэлгээний баримт бичгийг шинэчлэх：
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/mr/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ MoonBit अनुक्रमणीकरण प्रमाण परीक्षण संच – समान डेटासेट्सच्या आधारे `icode`, `moonbitlang/protobuf` आणि मानक लायब्ररी `@json` यांच्या कार्यक्षमता व आकार यांची तुलना करतो.
+QPe4-zKwCA1vUIS8il5i3g # परीक्षण डेटासेट्स
+3KiXREbeh8RoWgptrYJvqQ `log`: १०,००० संरचित प्रवेश लॉग्स
+5u5yxljW_YJOUAKbLPBMdw `mesh`: २५,००० ३डी त्रिकोणी शिरोबिंदू मेश
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: ५०० खोलनेस्तळलेल्या खेलाडू सेव्ह फाइल
+es5cD75lKE6TSYKy43i-yA `mk48`: १,००० थेट-काल entity आनी भूदृश्य अपडेट फ्रेम्स
+vcSVfZswLso9Jl7vPMQVaA # मूल्यमापन चालवण
+SVM-wgH36ynCuHZAugaspQ Native आनी Wasm-GC हे दोन्ही खाली रिलीज प्रमाणपरीक्षण चालवा:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA सर्व एन्कोडिंग-डिकोडिंग राउंड-ट्रिप पडताळा आनी `@bench` स्मॉक टेस्ट चालवा:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # कार्यप्रोफाइलिंग आनी चार्ट तयारी
+neioJOs0IVSNENSVRGbZpA Native Time Profiler हॉटस्पॉट नमुने गोळा करा (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Wasm-GC मध्यावकाश मटेक्स कोड (WAT) निर्यात करून इनलाईनिंग आनी बंधू तपासणी विश्लेषण करा:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ स्थानिकदृश्यात किंवा तीन-लायब्ररी तुलना SVG चार्ट्स अपलोड करून मूल्यमापन दस्तऐवज अद्यतन करा:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/ms/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ Suite benchmark pengawakan siri MoonBit, membandingkan prestasi dan saiz `icode`, `moonbitlang/protobuf` dengan pustaka standard `@json` di bawah set data yang sama.
+QPe4-zKwCA1vUIS8il5i3g # Set data ujian
+3KiXREbeh8RoWgptrYJvqQ `log`: 10,000 log akses tersusun
+5u5yxljW_YJOUAKbLPBMdw `mesh`: 25,000 grid verteks segi tiga 3D
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500 data simpanan pemain bersarang dalam
+es5cD75lKE6TSYKy43i-yA `mk48`: 1,000 bingkai kemas kini entiti dan rupa bumi masa nyata
+vcSVfZswLso9Jl7vPMQVaA # Jalankan penilaian
+SVM-wgH36ynCuHZAugaspQ Jalankan benchmark pelepasan di bawah Native dan Wasm-GC secara berasingan:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Jalankan semua pengesahan bolak-balik enkode/decode dan ujian asap `@bench`:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Profil prestasi dan penjanaan carta
+neioJOs0IVSNENSVRGbZpA Kumpul contoh hotspot Penprofil Masa Native (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Eksport kod antara teks Wasm-GC (WAT) untuk menganalisis inlining dan semakan sempadan:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Pratonton tempatan atau muat naik carta SVG perbandingan tiga pustaka dan kemas kini dokumen penilaian:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/my/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ MoonBit ဆီရီးယားလိုက်မှု အခြေခံစွမ်းဆောင်ရည်စမ်းသပ်ရေးအစု၊ ဒေတာအစုတစ်ခုတည်းအောက်တွင် `icode`၊ `moonbitlang/protobuf` နှင့် စံကျမ်းသိုလှောင်း `@json` တို့၏ စွမ်းဆောင်ရည်နှင့် အရွယ်အစားကို နှိုင်းယှဉ်သည်။
+QPe4-zKwCA1vUIS8il5i3g # စမ်းသပ်ရေးဒေတာအစု
+3KiXREbeh8RoWgptrYJvqQ `log`：ဖွဲ့စည်းပုံပါ ဝင်ရောက်မှုလော့ဂ် ၁၀,၀၀၀ ခု
+5u5yxljW_YJOUAKbLPBMdw `mesh`：3D တြိဂံထောင့်မှတ် ၂၅,၀၀၀ ပါ မှန်းကွက်
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`：နက်ရှိုင်းစွာ အလွှာခွဲထားသော ကစားသမားသိမ်းဆည်းဖိုင် ၅၀၀
+es5cD75lKE6TSYKy43i-yA `mk48`：အချိန်နှင့်တစ်ပြေးညီ အရာဝတ္ထုနှင့် မြေမျက်နှာသွင်ပြင် အပ်ဒိတ်ဖရိမ် ၁,၀၀၀
+vcSVfZswLso9Jl7vPMQVaA # စမ်းသပ်တန်ဖိုးရယူမှု
+SVM-wgH36ynCuHZAugaspQ Native နှင့် Wasm-GC တို့တွင် release အခြေခံစွမ်းဆောင်ရည်ကို သီးသန့်လုပ်ဆောင်သည်：
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA ကုဒ်ပြန်ဖွင့်-ပိတ်အားလုံး၏ အတည်ပြုမှုနှင့် `@bench` မြန်နှုန်းစစ်ဆေးမှုကို လုပ်ဆောင်သည်：
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # စွမ်းဆောင်ရည်ခွဲခြမ်းစိတ်ဖြာမှုနှင့် ဂရပ်ဖ်ဖန်တီးမှု
+neioJOs0IVSNENSVRGbZpA Native Time Profiler ၏ အပူပိုင်းနမူနာများကို စုဆောင်းသည်（macOS `xctrace`）：
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Wasm-GC စာသားအလယ်အလတ်ကုဒ်（WAT）ကို တင်ပြ၍ အတွင်းပိုင်းပေါင်းစပ်မှုနှင့် နယ်နိမိတ်စစ်ဆေးမှုများကို ခွဲခြမ်းစိတ်ဖြာသည်：
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ ကျမ်းသိုလှောင်းသုံးခုနှိုင်းယှဉ် SVG ဂရပ်ဖ်ကို ဒေသတွင်းကြည့်ရှုခြင်း သို့မဟုတ် တင်သွင်း၍ စမ်းသပ်တန်ဖိုးရယူမှုစာတမ်းကို အပ်ဒိတ်လုပ်သည်：
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/ne/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ MoonBit सिरियलाइजेसन बेन्चमार्क सुइट, एउटै डेटासेट भन्डलमा `icode`, `moonbitlang/protobuf` र मानक लाइब्रेरी `@json` को प्रदर्शन र आकारको तुलना गर्छ।
+QPe4-zKwCA1vUIS8il5i3g # परीक्षण डेटासेट
+3KiXREbeh8RoWgptrYJvqQ `log`: १०,००० वटा संरचित एक्सेस लग
+5u5yxljW_YJOUAKbLPBMdw `mesh`: २५,००० वटा 3D त्रिभुज वर्टेक्स ग्रिड
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: ५०० वटा गहिरो नेस्टेड खेलाडी सेभ डेटा
+es5cD75lKE6TSYKy43i-yA `mk48`: १,००० वटा रियल-टाइम इन्स्ट्यान्स र टरेन अपडेट फ्रेम
+vcSVfZswLso9Jl7vPMQVaA # मूल्याङ्कन सञ्चालन
+SVM-wgH36ynCuHZAugaspQ Native र Wasm-GC मा छुट्टाछुट्टै release बेन्चमार्क सञ्चालन गर्नुहोस्:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA सबै एन्कोड-डिकोड राउन्ड-ट्रिप सत्यापन र `@bench` स्मोक टेस्ट सञ्चालन गर्नुहोस्:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # प्रदर्शन प्रोफाइलिङ र चार्ट निर्माण
+neioJOs0IVSNENSVRGbZpA Native Time Profiler का हटस्पट स्याम्पल सङ्कलन गर्नुहोस् (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Wasm-GC को टेक्स्ट मध्यवर्ती कोड (WAT) एक्सपोर्ट गरेर इनलाइनिङ र बाउन्ड्री चेक विश्लेषण गर्नुहोस्:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ स्थानीय रूपमा पूर्वावलोकन गर्नुहोस् वा तीनवटै लाइब्रेरीको तुलनात्मक SVG चार्ट अपलोड गरी मूल्याङ्कन दस्तावेज अपडेट गर्नुहोस्:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/nl/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ De MoonBit-serialisatiebenchmarksuite, die op eenzelfde dataset de prestaties en de grootte van `icode`, `moonbitlang/protobuf` en de standaardbibliotheek `@json` met elkaar vergelijkt.
+QPe4-zKwCA1vUIS8il5i3g # Testdatasets
+3KiXREbeh8RoWgptrYJvqQ `log`: 10.000 gestructureerde toegangslogs
+5u5yxljW_YJOUAKbLPBMdw `mesh`: 25.000 3D-driehoeksvertexmasks
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500 diep geneste spelerarchieven
+es5cD75lKE6TSYKy43i-yA `mk48`: 1.000 realtime-entiteits- en terreinupdateframes
+vcSVfZswLso9Jl7vPMQVaA # Evaluatie uitvoeren
+SVM-wgH36ynCuHZAugaspQ Voer de release-benchmarks respectievelijk in de Native- en de Wasm-GC-omgeving uit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Voer alle round-trip coderings- en decoderingsvalidaties en de `@bench`-smoketest uit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Prestatie-analyse en grafiekgeneratie
+neioJOs0IVSNENSVRGbZpA Verzamel hotspotmonsters uit de Native Time Profiler (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Exporteer de Wasm-GC-textuele tussencode (WAT) om inlining en grenscontroles te analyseren:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Bekijk de SVG-vergelijkingsgrafieken van de drie bibliotheken lokaal of upload ze, en werk het evaluatiedocument bij:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/nn/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ MoonBit-serialiseringsbenchmark-pakke som samanliknar ytelse og storleik for `icode`, `moonbitlang/protobuf` og standardbiblioteket `@json` på same datasett.
+QPe4-zKwCA1vUIS8il5i3g # Testdatasett
+3KiXREbeh8RoWgptrYJvqQ `log`: 10 000 strukturerte tilgangsloggar
+5u5yxljW_YJOUAKbLPBMdw `mesh`: 25 000 3D-triangelnettverk med hjørnepunkt
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500 djupt fletta spelarlagringsfiler
+es5cD75lKE6TSYKy43i-yA `mk48`: 1 000 sanntidsrammer med oppdateringar av entitetar og terreng
+vcSVfZswLso9Jl7vPMQVaA # Utføring av evalueringa
+SVM-wgH36ynCuHZAugaspQ Kjør release-benchmarken i Native og Wasm-GC kvar for seg:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Kjør alle rundreisesjekkane for kodering og dekoding samt røyktestane for `@bench`:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Ytelsesanalyse og generering av diagram
+neioJOs0IVSNENSVRGbZpA Samle inn varmepunktprøver frå Native Time Profiler (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Eksporter WAT-mellomkoden for Wasm-GC for å analysere inline-kall og grensesjekk:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Vis SVG-diagrammet med samanlikning av dei tre biblioteka lokalt, eller last det opp og oppdater evalueringdokumentasjonen:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/no/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ MoonBit-serieringsbenchmarkpakke som sammenligner ytelse og størrelse for `icode`, `moonbitlang/protobuf` og standardbiblioteket `@json` på samme datasett.
+QPe4-zKwCA1vUIS8il5i3g # Testdatasett
+3KiXREbeh8RoWgptrYJvqQ `log`: 10 000 strukturerte tilgangslogger
+5u5yxljW_YJOUAKbLPBMdw `mesh`: 25 000 3D-trekanter i et verteksnnett
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500 dypt nøstede spillerebevaringsfiler
+es5cD75lKE6TSYKy43i-yA `mk48`: 1 000 sanntidsrammer med oppdateringer av entiteter og terreng
+vcSVfZswLso9Jl7vPMQVaA # Kjøring av evaluering
+SVM-wgH36ynCuHZAugaspQ Kjør release-benchmarken i henholdsvis Native og Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Kjør alle rundkjøringstester for kodning/avkoding samt `@bench`-røyktestene:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Ytelsesprofilering og diagramgenerering
+neioJOs0IVSNENSVRGbZpA Samle inn hot-spot-prøver fra Native Time Profiler (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Eksporter Wasm-GC-tekstmellomkode (WAT) for å analysere inlining og grensesjekker:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Vis SVG-diagrammet med sammenligning av de tre bibliotekene lokalt, eller last det opp og oppdater evalueringsdokumentasjonen:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/or/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ MoonBit ସରିଆଲାଇଜେସନ୍ ବେଞ୍ଚମାର୍କ ସୁଟ୍, ସମାନ ଡାଟାସେଟ୍ ସମୂହରେ `icode`, `moonbitlang/protobuf` ଓ ମାନକ ଲାଇବ୍ରେରୀ `@json` ର ପ୍ରଦର୍ଶନ ଓ ଆକାର ତୁଳନା କରେ।
+QPe4-zKwCA1vUIS8il5i3g # ପରୀକ୍ଷଣ ଡାଟାସେଟ୍
+3KiXREbeh8RoWgptrYJvqQ `log`：10 ହଜାରଟି ଗଠିତ ଆକ୍ସେସ୍ ଲଗ୍
+5u5yxljW_YJOUAKbLPBMdw `mesh`：25 ହଜାରଟି 3D ତ୍ରିକୋଣ ଶୀର୍ଷବିନ୍ଦୁ ମେସ୍
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`：500ଟି ଗଭୀର ଭାବେ ନେଷ୍ଟଡ୍ ପ୍ଲେୟାର ସେଭ୍ ଡାଟା
+es5cD75lKE6TSYKy43i-yA `mk48`：1 ହଜାରଟି ରିଅଲ୍-ଟାଇମ୍ ଏଣ୍ଟିଟି ଓ ଟେରେନ୍ ଅପଡେଟ୍ ଫ୍ରେମ୍
+vcSVfZswLso9Jl7vPMQVaA # ମୂଲ୍ୟାୟନ ଚାଲାଇବା
+SVM-wgH36ynCuHZAugaspQ Native ଓ Wasm-GC ଉପରେ ଅଲଗା ଅଲଗା release ବେଞ୍ଚମାର୍କ ଚାଲାଇ：
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA ସମସ୍ତ ଏନ୍‌କୋଡିଂ-ଡିକୋଡିଂ ରାଉଣ୍ଡ-ଟ୍ରିପ୍ ଯାଞ୍ଚ ଓ `@bench` ସ୍ମୋକ୍ ଟେଷ୍ଟ ଚାଲାଇ：
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # ପ୍ରଦର୍ଶନ ପ୍ରୋଫାଇଲିଂ ଓ ଚାର୍ଟ ସୃଷ୍ଟି
+neioJOs0IVSNENSVRGbZpA Native Time Profiler ହଟ୍‌ସ୍ପଟ୍ ସ୍ୟାମ୍ପଲ୍ ସଂଗ୍ରହ（macOS `xctrace`）：
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Wasm-GC ଟେକ୍ସଟ୍ ଇଣ୍ଟରମିଡିଏଟ୍ କୋଡ୍（WAT）ଏକ୍ସପୋର୍ଟ କରି ଇନଲାଇନିଂ ଓ ବାଉଣ୍ଡ୍ସ ଚେକ୍ ବିଶ୍ଳେଷଣ：
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ ସ୍ଥାନୀୟ ଭାବେ ପ୍ରିଭ୍ୟୁ କରନ୍ତୁ କିମ୍ବା ତିନୋଟି ଲାଇବ୍ରେରୀ ତୁଳନା SVG ଚାର୍ଟ ଅପଲୋଡ୍ କରି ମୂଲ୍ୟାୟନ ଡକ୍ୟୁମେଣ୍ଟ ଅପଡେଟ୍ କରନ୍ତୁ：
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/pa/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ MoonBit ਸੀਰੀਅਲਾਈਜ਼ੇਸ਼ਨ ਬੈਂਚਮਾਰਕਿੰਗ ਸੂਟ, ਜੋ ਉਸੇ ਡੇਟਾਸੈੱਟ ਬੈਚ ਅਧੀਨ `icode`, `moonbitlang/protobuf` ਅਤੇ ਸਟੈਂਡਰਡ ਲਾਇਬ੍ਰੇਰੀ `@json` ਦਾ ਪ੍ਰਦਰਸ਼ਨ ਅਤੇ ਆਕਾਰ ਤੁਲਨਾ ਕਰਦਾ ਹੈ।
+QPe4-zKwCA1vUIS8il5i3g # ਟੈਸਟ ਡੇਟਾਸੈੱਟ
+3KiXREbeh8RoWgptrYJvqQ `log`：10 ਹਜ਼ਾਰ ਸਟ੍ਰਕਚਰਡ ਐਕਸੈਸ ਲੌਗ
+5u5yxljW_YJOUAKbLPBMdw `mesh`：25 ਹਜ਼ਾਰ 3D ਤ੍ਰਿਕੋਣ ਵਰਟੈਕਸ ਮੈਸ਼
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`：500 ਡੂੰਘੇ ਨੈਸਟਿਡ ਪਲੇਅਰ ਸੇਵ ਡਾਟਾ
+es5cD75lKE6TSYKy43i-yA `mk48`：1 ਹਜ਼ਾਰ ਰੀਅਲ-ਟਾਈਮ ਇੰਟਿਟੀ ਅਤੇ ਟੇਰੇਨ ਅੱਪਡੇਟ ਫਰੇਮ
+vcSVfZswLso9Jl7vPMQVaA # ਮੁਲਾਂਕਣ ਚਲਾਉਣਾ
+SVM-wgH36ynCuHZAugaspQ Native ਅਤੇ Wasm-GC ਦੋਵਾਂ ਹੇਠ release ਬੈਂਚਮਾਰਕ ਵੱਖ-ਵੱਖ ਚਲਾਓ：
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA ਸਾਰੀਆਂ ਐਨਕੋਡ-ਡੀਕੋਡ ਰਾਊਂਡ-ਟ੍ਰਿਪ ਵੈਰੀਫਿਕੇਸ਼ਨ ਅਤੇ `@bench` ਸਮੋਕ ਟੈਸਟ ਚਲਾਓ：
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # ਪ੍ਰਦਰਸ਼ਨ ਪ੍ਰੋਫਾਈਲਿੰਗ ਅਤੇ ਚਾਰਟ ਜਨਰੇਸ਼ਨ
+neioJOs0IVSNENSVRGbZpA Native Time Profiler ਦੇ ਹਾਟਸਪਾਟ ਸੈਂਪਲ ਇਕੱਠੇ ਕਰੋ（macOS `xctrace`）：
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Wasm-GC ਟੈਕਸਟ ਇੰਟਰਮੀਡੀਏਟ ਕੋਡ（WAT）ਨਿਰਯਾਤ ਕਰਕੇ ਇਨਲਾਈਨਿੰਗ ਅਤੇ ਬਾਊਂਡਰੀ ਚੈੱਕ ਦਾ ਵਿਸ਼ਲੇਸ਼ਣ ਕਰੋ：
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ ਤਿੰਨ ਲਾਇਬ੍ਰੇਰੀਆਂ ਦੀ ਤੁਲਨਾ ਵਾਲੇ SVG ਚਾਰਟ ਨੂੰ ਲੋਕਲ ਪ੍ਰੀਵਿਊ ਜਾਂ ਅੱਪਲੋਡ ਕਰੋ ਅਤੇ ਮੁਲਾਂਕਣ ਦਸਤਾਵੇਜ਼ ਅਪਡੇਟ ਕਰੋ：
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/pl/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ Zestaw testów porównawczych serializacji MoonBit, porównujący wydajność i rozmiar `icode`, `moonbitlang/protobuf` oraz standardowej biblioteki `@json` na tym samym zbiorze danych.
+QPe4-zKwCA1vUIS8il5i3g # Zbiór danych testowych
+3KiXREbeh8RoWgptrYJvqQ `log`: 10 000 ustrukturyzowanych logów dostępu
+5u5yxljW_YJOUAKbLPBMdw `mesh`: 25 000 wierzchołków siatki trójkątów 3D
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500 głęboko zagnieżdżonych zapisów stanów graczy
+es5cD75lKE6TSYKy43i-yA `mk48`: 1 000 klatek aktualizacji encji i terenu w czasie rzeczywistym
+vcSVfZswLso9Jl7vPMQVaA # Uruchomienie testów
+SVM-wgH36ynCuHZAugaspQ Uruchom testy porównawcze w trybie release zarówno w środowisku Native, jak i Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Uruchom wszystkie testy walidacyjne cyklu kodowania i dekodowania oraz testy dymne `@bench`:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Analiza wydajności i generowanie wykresów
+neioJOs0IVSNENSVRGbZpA Zbierz próbki gorących punktów za pomocą Native Time Profiler (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Eksportuj tekstowy kod pośredni Wasm-GC (WAT) w celu analizy inlinowania i sprawdzania granic:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Podglądaj lokalnie lub prześlij wykresy SVG porównujące trzy biblioteki, a następnie zaktualizuj dokumentację testów:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/pt/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ Suite de benchmarks de serialização do MoonBit, comparando desempenho e tamanho de `icode`, `moonbitlang/protobuf` e da biblioteca padrão `@json` sob o mesmo conjunto de dados.
+QPe4-zKwCA1vUIS8il5i3g # Conjuntos de dados de teste
+3KiXREbeh8RoWgptrYJvqQ `log`: 10 mil registros de logs de acesso estruturados
+5u5yxljW_YJOUAKbLPBMdw `mesh`: 25 mil vértices de malha de triângulos 3D
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500 saves de jogador com aninhamento profundo
+es5cD75lKE6TSYKy43i-yA `mk48`: 1 mil frames de atualização em tempo real de entidades e terreno
+vcSVfZswLso9Jl7vPMQVaA # Execução da avaliação
+SVM-wgH36ynCuHZAugaspQ Executar benchmarks em modo release sob Native e Wasm-GC, respectivamente:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Executar todas as verificações de ida e volta de codificação/decodificação e testes de fumaça do `@bench`:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Perfis de desempenho e geração de gráficos
+neioJOs0IVSNENSVRGbZpA Coletar amostras de hotspots do Time Profiler nativo (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Exportar o código intermediário textual Wasm-GC (WAT) para análise de inline e verificação de limites:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Pré-visualizar localmente ou enviar o gráfico SVG comparativo das três bibliotecas e atualizar o documento de avaliação:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/ro/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ Set de teste de referință pentru serializarea MoonBit, care compară performanța și dimensiunea `icode`, `moonbitlang/protobuf` și a bibliotecii standard `@json` pe același set de date.
+QPe4-zKwCA1vUIS8il5i3g # Set de date pentru testare
+3KiXREbeh8RoWgptrYJvqQ `log`: 10.000 de înregistrări de acces structurate
+5u5yxljW_YJOUAKbLPBMdw `mesh`: 25.000 de rețele de vârfuri de triunghiuri 3D
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500 de salvări de jucător cu imbricare profundă
+es5cD75lKE6TSYKy43i-yA `mk48`: 1.000 de cadre de actualizare în timp real ale entităților și terenului
+vcSVfZswLso9Jl7vPMQVaA # Executarea evaluării
+SVM-wgH36ynCuHZAugaspQ Executați testele de referință în modul release atât pe Native, cât și pe Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Executați toate verificările de codare-decodare bidirecționale și testele de fum `@bench`:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Analiza performanței și generarea de grafice
+neioJOs0IVSNENSVRGbZpA Colectați eșantioanele de vârf de la Native Time Profiler (pe macOS, `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Exportați codul intermediar text WAT pentru Wasm-GC pentru a analiza înlinierea și verificările de frontieră:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Previzualizați local sau încărcați graficele SVG comparând cele trei biblioteci și actualizați documentația evaluării:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/ru/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ Набор эталонных тестов сериализации MoonBit: сравнение производительности и размера кода `icode`, `moonbitlang/protobuf` и стандартной библиотеки `@json` на одном наборе данных.
+QPe4-zKwCA1vUIS8il5i3g # Набор данных для тестирования
+3KiXREbeh8RoWgptrYJvqQ `log`: 10 000 структурированных записей журнала доступа
+5u5yxljW_YJOUAKbLPBMdw `mesh`: 25 000 трёхмерных треугольных вершинных сеток
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500 глубоко вложенных сохранений игроков
+es5cD75lKE6TSYKy43i-yA `mk48`: 1 000 кадров обновлений сущностей и рельефа в реальном времени
+vcSVfZswLso9Jl7vPMQVaA # Запуск эталонных тестов
+SVM-wgH36ynCuHZAugaspQ Запуск release-эталонных тестов отдельно для Native и Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Запуск всех проверок кругового кодирования/декодирования и смоук-тестов `@bench`:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Профилирование производительности и генерация графиков
+neioJOs0IVSNENSVRGbZpA Сборка образцов горячих точек Native Time Profiler (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Экспорт промежуточного текста Wasm-GC (WAT) для анализа инлайнинга и проверок границ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Локальный предпросмотр или загрузка сравнительных SVG-диаграмм трёх библиотек и обновление документации обзора:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/si/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ මූන්බිට් ශ්‍රේණිගත කිරීමේ පදනම් පරීක්ෂණ කට්ටලය, එකම දත්ත කට්ටල සමූහයක් යටතේ `icode`, `moonbitlang/protobuf` සහ ප්‍රමිත ලයිබ්‍රරිය `@json` යන ඒවායේ කාර්යසාධනය සහ ප්‍රමාණය සංසන්දනය කරයි.
+QPe4-zKwCA1vUIS8il5i3g # පරීක්ෂණ දත්ත කට්ටල
+3KiXREbeh8RoWgptrYJvqQ `log`: ව්‍යුහගත ප්‍රවේශ ලොග් 10,000ක්
+5u5yxljW_YJOUAKbLPBMdw `mesh`: 3D ත්‍රිකෝණ ශීර්ෂ ජාල 25,000ක්
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: ගැඹුරින් සම්බන්ධිත ක්‍රීඩක ගබඩා 500ක්
+es5cD75lKE6TSYKy43i-yA `mk48`: සජීවී ඒකක සහ භූමි යාවත්කාලීන ෆ්‍රේම් 1,000ක්
+vcSVfZswLso9Jl7vPMQVaA # ඇගයීම ධාවනය කිරීම
+SVM-wgH36ynCuHZAugaspQ Native සහ Wasm-GC යන දෙකෙහිම release පදනම් පරීක්ෂණ ධාවනය කරන්න:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA සියලුම කේතනය-විකේතනය ආපසු-පරීක්ෂණ සහ `@bench` ස්මෝක් පරීක්ෂණ ධාවනය කරන්න:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # කාර්යසාධන විශ්ලේෂණය සහ ප්‍රස්තාර නිර්මාණය
+neioJOs0IVSNENSVRGbZpA Native Time Profiler උණුසුම් නියැදි රැස් කරන්න (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Wasm-GC පෙළ මධ්‍යම කේතය (WAT) අපනයනය කර, අන්තර්ගත කිරීම් සහ සීමා පරීක්ෂණ විශ්ලේෂණය කරන්න:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ ලයිබ්‍රරි තුන සංසන්දනය කරන SVG ප්‍රස්තාරය දේශීයව පූර්වාභිලිමය කරන්න හෝ ඉවහල් කර, ඇගයීම් ලේඛනය යාවත්කාලීන කරන්න:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/sk/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ Testovacia súprava pre benchmarking serializácie MoonBit, ktorá na rovnakom súbore dát porovnáva výkon a veľkosť `icode`, `moonbitlang/protobuf` a štandardnej knižnice `@json`.
+QPe4-zKwCA1vUIS8il5i3g # Testovacie dáta
+3KiXREbeh8RoWgptrYJvqQ `log`: 10 000 štruktúrovaných prístupových záznamov
+5u5yxljW_YJOUAKbLPBMdw `mesh`: 25 000 trojuholníkových 3D vrcholových mriežok
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500 hlboko vnorených záloh hráčov
+es5cD75lKE6TSYKy43i-yA `mk48`: 1 000 snímok aktualizácií entít a terénu v reálnom čase
+vcSVfZswLso9Jl7vPMQVaA # Spustenie hodnotenia
+SVM-wgH36ynCuHZAugaspQ Spustite release benchmarky oddelene v prostrediach Native aj Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Spustite všetky reverzné overenia kódovania a dekódovania a dymové testy `@bench`:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Analýza výkonu a generovanie grafov
+neioJOs0IVSNENSVRGbZpA Zhromaždite vzorky najviac zaťažených miest s Native Time Profilerom (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Exportujte textový intermediárny kód Wasm-GC (WAT) na analýzu vnorenia a overovania hraníc:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Miestne zobrazte alebo nahrajte SVG graf porovnávajúci tri knižnice a aktualizujte dokumentáciu hodnotenia:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/sl/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ MoonBitov komplet merilnih testov za serializacijo, ki na isti množici podatkov primerja zmogljivost in velikost knjižnice `icode`, knjižnice `moonbitlang/protobuf` ter standardne knjižnice `@json`.
+QPe4-zKwCA1vUIS8il5i3g # Množica testnih podatkov
+3KiXREbeh8RoWgptrYJvqQ `log`: 10.000 strukturiranih dostopnih dnevniških vnosov
+5u5yxljW_YJOUAKbLPBMdw `mesh`: 3D-mreža s 25.000 trikotničnih oglišč
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500 globoko gnezdenih shranjenih stanj igralcev
+es5cD75lKE6TSYKy43i-yA `mk48`: 1.000 sličic posodobitev entitet in terena v realnem času
+vcSVfZswLso9Jl7vPMQVaA # Izvedba ocenjevanja
+SVM-wgH36ynCuHZAugaspQ Izvedite merilne teste v načinu release tako v Native kot v Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Izvedite vse preverjanja dvostranskega kodiranja in dekodiranja ter preizkuse dimljenja `@bench`:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Analiza zmogljivosti in ustvarjanje grafikonov
+neioJOs0IVSNENSVRGbZpA Zberite vzorce najobremenjenejših mest s profilerjem Native Time Profiler (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Izvozite besedilni vmesni kod Wasm-GC (WAT) za analizo vstavkov in preverjanj meja:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Lokalno si ogledajte ali naložite SVG-grafikon s primerjavo treh knjižnic ter posodobite dokumentacijo ocenjevanja:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/sq/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ Suited e testeve referencë për serializimin në MoonBit, e cila krahason performancën dhe madhësinë e `icode`, `moonbitlang/protobuf` dhe bibliotekës standarde `@json` mbi të njëjtin grup të dhënash.
+QPe4-zKwCA1vUIS8il5i3g # Grupi i të dhënave për testim
+3KiXREbeh8RoWgptrYJvqQ `log`: 10 000 regjistra të strukturuar të qasjes
+5u5yxljW_YJOUAKbLPBMdw `mesh`: rrjetë me 25 000 kulme trekëndëshash 3D
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500 arkiva lojtarësh me ndërthurje të thellë
+es5cD75lKE6TSYKy43i-yA `mk48`: 1 000 kuadra përditësimi në kohë reale të entiteteve dhe terrenit
+vcSVfZswLso9Jl7vPMQVaA # Ekzekutimi i vlerësimit
+SVM-wgH36ynCuHZAugaspQ Ekzekutoje teste referencë në modalitetin release, veçmas në Native dhe Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Ekzekutoje të gjithë verifikimin e përsëritur të kodimit/dekodimit dhe testeve të shpejtë `@bench`:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Analiza e performancës dhe gjenerimi i grafikëve
+neioJOs0IVSNENSVRGbZpA Merr mostrat e pikave nxehtë nga Native Time Profiler (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Eksportoj kodin ndërmjetës tekstual të Wasm-GC (WAT) për analizimin e inlajmimit dhe kontrollit të kufijve:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Shiko lokalisht ose ngarko grafikun SVG me krahasimin e tri bibliotekave dhe përditëso dokumentin e vlerësimit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/sr/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ MoonBit paket za referentna testiranja serializacije, koji na istom skupu podataka upoređuje performanse i veličinu `icode`, `moonbitlang/protobuf` i standardne biblioteke `@json`.
+QPe4-zKwCA1vUIS8il5i3g # Skup podataka za testiranje
+3KiXREbeh8RoWgptrYJvqQ `log`: 10.000 strukturiranih zapisa dnevnika pristupa
+5u5yxljW_YJOUAKbLPBMdw `mesh`: 25.000 3D trokutnih mreža temena
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500 duboko ugnježđenih sačuvanih stanja igrača
+es5cD75lKE6TSYKy43i-yA `mk48`: 1.000 kadrova ažuriranja entiteta i terena u realnom vremenu
+vcSVfZswLso9Jl7vPMQVaA # Pokretanje procene
+SVM-wgH36ynCuHZAugaspQ Izvršite release referentna testiranja pod Native i Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Izvršite sve dvosmerne provere kodiranja i dekodiranja i `@bench` dimne testove:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Profiling performansi i generisanje grafikona
+neioJOs0IVSNENSVRGbZpA Prikupite uzorke vrućih tačaka Native Time Profiler-a (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Izvezite tekstualni međukod Wasm-GC (WAT) za analizu inlinisanja i provera granica:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Lokalno pregledajte ili učitajte SVG grafikone poređenja tri biblioteke i ažurirajte dokument procene:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/sv/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ Suite för MoonBit-serialiseringsbenchmarks som jämför prestanda och storlek för `icode`, `moonbitlang/protobuf` och standardbiblioteket `@json` på samma datamängd.
+QPe4-zKwCA1vUIS8il5i3g # Testdata
+3KiXREbeh8RoWgptrYJvqQ `log`: 10 000 strukturerade åtkomstloggar
+5u5yxljW_YJOUAKbLPBMdw `mesh`: 25 000 3D-triangelnätverk med hörnpunkter
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500 djupt nästlade spelarlager
+es5cD75lKE6TSYKy43i-yA `mk48`: 1 000 ramar med realtidsuppdateringar av entiteter och terräng
+vcSVfZswLso9Jl7vPMQVaA # Kör utvärdering
+SVM-wgH36ynCuHZAugaspQ Kör release-benchmarken respektive i Native och Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Kör alla kod/avkod-omgångsvalideringar och `@bench`-smoketest:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Prestandaanalys och diagramgenerering
+neioJOs0IVSNENSVRGbZpA Samla in hotspotsprover från Native Time Profiler (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Exportera Wasm-GC:s textbaserade mellanformat (WAT) för analys av inlining och gränskontroller:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Förhandsgranska lokalt eller ladda upp SVG-diagrammet som jämför de tre biblioteken och uppdatera utvärderingsdokumentationen:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/sw/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ Seti ya majaribio ya kulinganisha uandikishaji wa MoonBit, ikilinganisha utendaji na ukubwa wa `icode`, `moonbitlang/protobuf` na maktaba sanifu ya `@json` chini ya mkusanyiko uleule wa data.
+QPe4-zKwCA1vUIS8il5i3g # Mkusanyiko wa data ya majaribio
+3KiXREbeh8RoWgptrYJvqQ `log`: rekodi 10,000 za matumizi zilizopangwa kimuundo
+5u5yxljW_YJOUAKbLPBMdw `mesh`: gridi ya vijiti 25,000 vya pembetatu za 3D
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: faili 500 za uhifadhi wa wachezaji zilizojirarudia kina
+es5cD75lKE6TSYKy43i-yA `mk48`: fremu 1,000 za sasisho kwa muda halisi za viumbe na ardhi
+vcSVfZswLso9Jl7vPMQVaA # Kuendesha tathmini
+SVM-wgH36ynCuHZAugaspQ Endesha majaribio ya kulinganisha ya release kwenye Native na Wasm-GC kando:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Endesha uhalalishaji wote wa kurudi-kwenda wa uandikishaji na uondokaji pamoja na majaribio ya msingi ya `@bench`:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Uchambuzi wa utendaji na utengenezaji wa michoro
+neioJOs0IVSNENSVRGbZpA Chukua sampuli za sehemu zenye joto kutoka Native Time Profiler (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Toa msimbo wa kati wa maandishi wa Wasm-GC (WAT) ili kuchambua uunganishaji wa ndani na ukaguzi wa mipaka:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Angalia michoro ya SVG inayolinganisha maktaba tatu karibu au ipakie, kisha sasisha hati ya tathmini:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/ta/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ MoonBit சீரிக்கேஷன் அடிப்படைச் சோதனைத் தொகுதி, ஒரே தொகுப்புத் தரவுத்தொகுப்புகளின் கீழ் `icode`, `moonbitlang/protobuf` மற்றும் தரநிலை நூலகம் `@json`-இன் செயல்திறனையும் அளவையும் ஒப்பிடுகிறது。
+QPe4-zKwCA1vUIS8il5i3g # சோதனைத் தரவுத்தொகுப்புகள்
+3KiXREbeh8RoWgptrYJvqQ `log`：10,000 கட்டமைக்கப்பட்ட அணுகல் பதிவுகள்
+5u5yxljW_YJOUAKbLPBMdw `mesh`：25,000 3D முக்கோண உச்சி மெஷ்கள்
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`：500 ஆழமான சிற்றமைப்பு விளையாட்டாளர் சேமிப்பு கோப்புகள்
+es5cD75lKE6TSYKy43i-yA `mk48`：1,000 நிகழ்நேர உருவம்-நிலப்பரப்பு புதுப்பிப்புப் படக்கட்டங்கள்
+vcSVfZswLso9Jl7vPMQVaA # மதிப்பீடுகளை இயக்கு
+SVM-wgH36ynCuHZAugaspQ Native மற்றும் Wasm-GC கீழ் வெளியீட்டு அடிப்படைச் சோதனைகளைத் தனித்தனியாக இயக்கு：
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA அனைத்து ஆக்கம்-தொலைவு சுழற்சி சரிபார்ப்புகளையும் `@bench` புகைச் சோதனைகளையும் இயக்கு：
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # செயல்திறன் பகுப்பாய்வு மற்றும் சார்பு உருவாக்கம்
+neioJOs0IVSNENSVRGbZpA Native நேரப் பகுப்பாய்வின் முக்கிய மாதிரிகளைச் சேகரி (macOS `xctrace`)：
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Wasm-GC உரை நடுநிலைக் கோடானை (WAT) ஏற்றுமதி செய்து, இன்லைனிங் மற்றும் எல்லைச் சோதனைகளைப் பகுப்பாய்வு செய்：
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ உள்ளூர் முன்னோட்டத்தைப் பாரு அல்லது மூன்று நூலக ஒப்பீட்டு SVG சார்புகளைப் பதிவேற்று, மேலும் மதிப்பீட்டு ஆவணத்தைப் புதுப்பி：
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/te/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ MoonBit సీరియలైజేషన్ బెంచ్‌మార్క్ టెస్ట్ సూట్, ఒకే డేటాసెట్ బ్యాచ్‌పై `icode`, `moonbitlang/protobuf` మరియు ప్రామాణిక లైబ్రరీ `@json` యొక్క పనితీరు మరియు పరిమాణాలను పోల్చుతుంది。
+QPe4-zKwCA1vUIS8il5i3g # టెస్ట్ డేటాసెట్
+3KiXREbeh8RoWgptrYJvqQ `log`: 10,000 నిర్మాణాత్మక యాక్సెస్ లాగ్‌లు
+5u5yxljW_YJOUAKbLPBMdw `mesh`: 25,000 3D త్రికోణ శీర్షాల గ్రిడ్
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500 లోతైన నెస్టెడ్ ప్లేయర్ సేవ్‌లు
+es5cD75lKE6TSYKy43i-yA `mk48`: 1,000 రియల్‌టైమ్ ఎంటిటీ మరియు టెర్రెయిన్ అప్డేట్ ఫ్రేమ్‌లు
+vcSVfZswLso9Jl7vPMQVaA # మూల్యాంకనం నెలకొల్పడం
+SVM-wgH36ynCuHZAugaspQ Native మరియు Wasm-GC పరిస్థితుల్లో విడుదల బెంచ్‌మార్క్‌లను విడివిడిగా నెలకొలపండి：
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA అన్ని ఎన్‌కోడ్-డీకోడ్ రౌండ్‌ట్రిప్ ధృవీకరణలు మరియు `@bench` స్మోక్ టెస్ట్‌లను నెలకొలపండి：
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # పనితీరు విశ్లేషణ మరియు ఛార్ట్ సృష్టి
+neioJOs0IVSNENSVRGbZpA Native Time Profiler హాట్‌స్పాట్ నమూనాలను సేకరించండి (macOS `xctrace`)：
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Wasm-GC టెక్స్ట్ ఇంటర్మీడియట్ కోడ్ (WAT)ను ఎగుమతి చేసి ఇన్‌లీనింగ్ మరియు బౌండరీ చెక్‌లను విశ్లేషించండి：
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ స్థానికంగా ప్రివ్యూ చేయండి లేదా మూడు లైబ్రరీల పోలిక SVG ఛార్ట్‌ను అప్‌లోడ్ చేసి మూల్యాంకన పత్రాన్ని నవీకరించండి：
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/tg/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ Маҷмӯи санҷишҳои меъёрии сериализатсияи MoonBit, ки дар як маҷмӯи додаҳо самаранокӣ ва ҳаҷми `icode`, `moonbitlang/protobuf` ва китобхонаи стандартӣ `@json`-ро муқоиса мекунад.
+QPe4-zKwCA1vUIS8il5i3g # Маҷмӯи додаҳои санҷишӣ
+3KiXREbeh8RoWgptrYJvqQ `log`: 10 ҳазор сабти дастрасии сохторёфта
+5u5yxljW_YJOUAKbLPBMdw `mesh`: 25 ҳазор қуллаи шабакаи сегонаҳои 3D
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500 захираи бозигар бо сохтори чуқур дохилшуда
+es5cD75lKE6TSYKy43i-yA `mk48`: 1 ҳазор кадри навсозии воқеии объектҳо ва рельеф
+vcSVfZswLso9Jl7vPMQVaA # Гузаронидани арзёбӣ
+SVM-wgH36ynCuHZAugaspQ Дар Native ва Wasm-GC санҷишҳои меъёрии release-ро алоҳида иҷро кунед:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Ҳамаи санҷишҳои дуҷонибаи рамзгузорӣ ва рамзкушоӣ ва санҷишҳои ҳокии `@bench`-ро иҷро кунед:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Таҳлили самаранокӣ ва тавлиди диаграммаҳо
+neioJOs0IVSNENSVRGbZpA Намунаҳои гармро аз Native Time Profiler ҷамъоварӣ кунед (дар macOS бо `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Коди миёнаи матнии Wasm-GC (WAT)-ро барои таҳлили инлайнинг ва санҷишҳои сарҳадӣ бароварда бароед:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Диаграммаи SVG-и муқоисавии се китобхонаро маҳаллан пешнамоиш кунед ё боргирӣ намуда, ҳуҷҷати арзёбиро навсозӣ кунед:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/th/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ ชุดทดสอบเกณฑ์การอนุกรมข้อมูลของ MoonBit เปรียบเทียบประสิทธิภาพและขนาดของ `icode`, `moonbitlang/protobuf` และไลบรารีมาตรฐาน `@json` ภายใต้ชุดข้อมูลเดียวกัน。
+QPe4-zKwCA1vUIS8il5i3g # ชุดข้อมูลทดสอบ
+3KiXREbeh8RoWgptrYJvqQ `log`：รายการล็อกการเข้าถึงแบบมีโครงสร้าง 10,000 รายการ
+5u5yxljW_YJOUAKbLPBMdw `mesh`：กริดจุดยอดสามเหลี่ยม 3D จำนวน 25,000 จุด
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`：ไฟล์เซฟข้อมูลผู้เล่นแบบฝังตัวลึก 500 ไฟล์
+es5cD75lKE6TSYKy43i-yA `mk48`：เฟรมอัปเดตเอนทิตีและภูมิทัศน์แบบเรียลไทม์ 1,000 เฟรม
+vcSVfZswLso9Jl7vPMQVaA # การรันการประเมิน
+SVM-wgH36ynCuHZAugaspQ รันเกณฑ์ทดสอบ release ทั้งบน Native และ Wasm-GC：
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA รันการตรวจสอบตัวเข้ารหัส/ถอดรหัสแบบรอบทางทั้งหมดและทดสอบ smoke `@bench`：
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # การวิเคราะห์ประสิทธิภาพและการสร้างกราฟ
+neioJOs0IVSNENSVRGbZpA จับตัวอย่างจุดร้อนจาก Time Profiler บน Native（macOS `xctrace`）：
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA ส่งออกโค้ดกลางแบบข้อความ Wasm-GC（WAT）เพื่อวิเคราะห์การอินไลน์และการตรวจสอบขอบเขต：
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ พรีวิวในท้องถิ่นหรืออัปโหลดกราฟ SVG เปรียบเทียบสามไลบรารีแล้วอัปเดตเอกสารการประเมิน：
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/tl/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ Isang suite ng benchmark sa serialization ng MoonBit na naghahambing ng performance at laki ng `icode`, `moonbitlang/protobuf`, at standard library na `@json` gamit ang iisang batch ng dataset.
+QPe4-zKwCA1vUIS8il5i3g # Dataset para sa pagsubok
+3KiXREbeh8RoWgptrYJvqQ `log`：10,000 structured access log
+5u5yxljW_YJOUAKbLPBMdw `mesh`：25,000 3D triangle vertex mesh
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`：500 player save file na may malalim na nesting
+es5cD75lKE6TSYKy43i-yA `mk48`：1,000 real-time entity at terrain update frame
+vcSVfZswLso9Jl7vPMQVaA # Pagsasagawa ng pagsusuri
+SVM-wgH36ynCuHZAugaspQ Patakbuhin ang release benchmark sa bawat isa sa Native at Wasm-GC：
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Patakbuhin ang lahat ng round-trip validation sa encoding/decoding at ang `@bench` smoke test：
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Pagsusuri sa performance at pagbuo ng chart
+neioJOs0IVSNENSVRGbZpA Kolektahin ang mga hot-spot sample mula sa Native Time Profiler（macOS `xctrace`）：
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA I-export ang text intermediate code（WAT）ng Wasm-GC para suriin ang inlining at boundary check：
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Preview nang lokal o i-upload ang SVG chart na naghahambing sa tatlong library, at i-update ang dokumento ng pagsusuri：
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/tr/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ MoonBit serileştirme referans test paketi, aynı veri kümeleri üzerinde `icode`, `moonbitlang/protobuf` ve standart kütüphane `@json` performansını ve boyutunu karşılaştırır.
+QPe4-zKwCA1vUIS8il5i3g # Test veri setleri
+3KiXREbeh8RoWgptrYJvqQ `log`：10.000 yapılandırılmış erişim kaydı
+5u5yxljW_YJOUAKbLPBMdw `mesh`：25.000 3B üçgen tepe noktası ızgarası
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`：500 derin iç içe geçmiş oyuncu kayıt dosyası
+es5cD75lKE6TSYKy43i-yA `mk48`：1.000 gerçek zamanlı varlık ve arazi güncelleme karesi
+vcSVfZswLso9Jl7vPMQVaA # Değerlendirmeyi çalıştır
+SVM-wgH36ynCuHZAugaspQ release referans testlerini sırasıyla Native ve Wasm-GC ortamlarında çalıştırın：
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Tüm kodlama/çözme gidip-geli doğrulamasını ve `@bench` duman testlerini çalıştırın：
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Performans profilleme ve grafik oluşturma
+neioJOs0IVSNENSVRGbZpA Native Time Profiler sıcak nokta örneklerini toplayın (macOS `xctrace`)：
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Wasm-GC metin ara kodunu (WAT) dışa aktararak satır içi ve sınır denetimlerini analiz edin：
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Yerel önizleme yapın veya üç kütüphane karşılaştırmalı SVG grafiğini yükleyip değerlendirme belgesini güncelleyin：
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/tt/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ MoonBit сериаллаштыру базис сынау җыелмасы бер үк мәгълүматлар җыелмасында `icode`, `moonbitlang/protobuf` һәм стандарт китапханә `@json` җитештерүчәнлеген һәм күләмен чагыштыра.
+QPe4-zKwCA1vUIS8il5i3g # Сынау мәгълүматлары җыелмасы
+3KiXREbeh8RoWgptrYJvqQ `log`: 10 мең структурирланган керү журналы язмасы
+5u5yxljW_YJOUAKbLPBMdw `mesh`: 25 мең 3D өчпочмак түбәләреннән торган челтәр
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500 тирән эч эчкә ясалган уенчы сакланмасы
+es5cD75lKE6TSYKy43i-yA `mk48`: 1 мең реаль вакыттагы объектлар һәм җир рельефы яңарту кадрлары
+vcSVfZswLso9Jl7vPMQVaA # Бәяләүне үткәрү
+SVM-wgH36ynCuHZAugaspQ release базис сынауларын Native һәм Wasm-GC шартларында аерым үткәрү:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA барлык кодлау-кодтан ачу туры-кайтау тикшерүләрен һәм `@bench` дымлы сынауларын үткәрү:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Җитештерүчәнлекне анализлау һәм графиклар төзү
+neioJOs0IVSNENSVRGbZpA Native Time Profiler ярдәмендә иң актив өлешләргә кагылышлы үрнәкләр җыю (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Wasm-GC текст урта кодын (WAT) экспортлап, инлайнын һәм чикләрне тикшерүне анализлау:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ өч китапханәне чагыштыручы SVG-графикларны җирле рәвештә карау яки йөкләү һәм бәяләү документларын яңарту:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/ug/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ MoonBit سېرىياللاش ئاساسلىق سىناق توپلىمى؛ ئوخشاش بىر پارتا سانلىق مەلۇمات توپلىمىدا `icode`، `moonbitlang/protobuf` بىلەن ئۆلچەملىك كىتابخانا `@json` نىڭ ئىقتىدارى ۋە ھەجىمىنى سېلىشتۇرىدۇ.
+QPe4-zKwCA1vUIS8il5i3g # سىناق سانلىق مەلۇمات توپلىمى
+3KiXREbeh8RoWgptrYJvqQ `log`：10 مىڭ خاتىرىلىك قۇرۇلمىلىق زىيارەت خاتىرىسى
+5u5yxljW_YJOUAKbLPBMdw `mesh`：25 مىڭ دانە 3D ئۈچبۇلۇڭلۇق چوققا تورى
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`：500 دانە چوڭقۇر قەۋەتلەنگەن ئوينىغۇچى ساقلاش ھۆججىتى
+es5cD75lKE6TSYKy43i-yA `mk48`：1 مىڭ دانە ھەقىقىي ۋاقىتلىق ئەترەت ۋە يەر شەكلى يېڭىلاش رامكىسى
+vcSVfZswLso9Jl7vPMQVaA # باھالاشنى ئىجرا قىلىش
+SVM-wgH36ynCuHZAugaspQ Native ۋە Wasm-GC تە ئايرىم-ئايرىم ھالدا release ئاساسلىق سىنىقىنى ئىجرا قىلىڭ：
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA بارلىق كودلاش-ئېچىش قارمۇقارشى تەكشۈرۈشلىرى ۋە `@bench` دىملىق سىناقلىرىنى ئىجرا قىلىڭ：
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # ئىقتىدار تەھلىلى ۋە دىياگرامما ھاسىل قىلىش
+neioJOs0IVSNENSVRGbZpA Native Time Profiler نىڭ قىزىق نۇقتا ئەۋرىشكىلىرىنى توپلاڭ (macOS `xctrace`)：
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Wasm-GC نىڭ تېكىستلىك ئوتتۇرا كودىنى (WAT) چىقىرىپ ئىچكىگە قوشۇش ۋە چېگرا تەكشۈرۈشنى تەھلىل قىلىڭ：
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ يەرلىك ئالدىن كۆرۈش ياكى ئۈچ كىتابخانا سېلىشتۇرۇش SVG دىياگراممىسىنى يوللاپ باھالاش ھۆججىتىنى يېڭىلاڭ：
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/uk/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ Набір еталонних тестів серіалізації MoonBit, що порівнює продуктивність та розмір `icode`, `moonbitlang/protobuf` і стандартної бібліотеки `@json` на спільному наборі даних。
+QPe4-zKwCA1vUIS8il5i3g # Набір тестових даних
+3KiXREbeh8RoWgptrYJvqQ `log`：10 тис. структурованих журналів доступу
+5u5yxljW_YJOUAKbLPBMdw `mesh`：сітка з 25 тис. вершин 3D-трикутників
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`：500 глибоко вкладених збережень гравців
+es5cD75lKE6TSYKy43i-yA `mk48`：1 тис. кадрів оновлень сутностей і рельєфу в реальному часі
+vcSVfZswLso9Jl7vPMQVaA # Запуск оцінювання
+SVM-wgH36ynCuHZAugaspQ Запустити еталонні тести у режимі release як під Native, так і під Wasm-GC：
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Виконати всі перевірки зворотного циклу кодування/декодування та дим-тести `@bench`：
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Профілювання продуктивності та генерація діаграм
+neioJOs0IVSNENSVRGbZpA Зібрати вибірки гарячих точок за допомогою Native Time Profiler (`xctrace` на macOS)：
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Експортувати текстовий проміжний код Wasm-GC (WAT) для аналізу інлайнування та перевірки меж：
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Оглянути локально або завантажити SVG-діаграму порівняння трьох бібліотек і оновити документацію з оцінювання：
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/ur/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ مونبِٹ سیریلائزیشن بنچ مارک ٹیسٹ سوئٹ، ایک ہی ڈیٹا سیٹ کے تحت `icode`، `moonbitlang/protobuf` اور اسٹینڈرڈ لائبریری `@json` کی کارکردگی اور حجم کا موازنہ۔
+QPe4-zKwCA1vUIS8il5i3g # ٹیسٹ ڈیٹا سیٹس
+3KiXREbeh8RoWgptrYJvqQ `log`: 10 ہزار سٹرکچرڈ ایکسیس لاگ ریکارڈ
+5u5yxljW_YJOUAKbLPBMdw `mesh`: 25 ہزار 3D ٹرائی ایگل ویرٹیکس میش
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500 گہرے اندرونی تہوں والے پلیئر سیو فائل
+es5cD75lKE6TSYKy43i-yA `mk48`: 1 ہزار ریئل ٹائم اینٹٹی اور ٹیرین اپڈیٹ فریمز
+vcSVfZswLso9Jl7vPMQVaA # بنچ مارکس چلانا
+SVM-wgH36ynCuHZAugaspQ Native اور Wasm-GC دونوں کے تحت ریلیز بنچ مارکس چلائیں:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA تمام انکوڈ/ڈیکوڈ راؤنڈ ٹریپ ویلیڈیشن اور `@bench` سموک ٹیسٹس چلائیں:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # کارکردگی پروفائلنگ اور چارٹ جنریشن
+neioJOs0IVSNENSVRGbZpA Native ٹائم پروفائلر کے ہوٹ اسپوٹ نمونے جمع کریں (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Wasm-GC ٹیکسٹ انٹر میڈیٹ کوڈ (WAT) برآمد کریں تاکہ ان لائننگ اور باؤنڈز چیکس کا تجزیہ کیا جا سکے:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ تین لائبریریوں کے موازنے والا SVG چارٹ مقامی طور پر دیکھیں یا اپ لوڈ کریں اور ایوالیویشن دستاویز اپڈیٹ کریں:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/uz/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ MoonBit serializatsiya bazaviy testlar to'plami — bir xil ma'lumotlar to'plamida `icode`, `moonbitlang/protobuf` va standart kutubxonadagi `@json` unumdorligi hamda hajmini taqqoslaydi.
+QPe4-zKwCA1vUIS8il5i3g # Test ma'lumotlari to'plami
+3KiXREbeh8RoWgptrYJvqQ `log`: 10 mingta tuzilgan kirish loglari
+5u5yxljW_YJOUAKbLPBMdw `mesh`: 25 mingta 3D uchburchak uchlari tarmog'i
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500 ta chuqur ichma-ich joylashgan o'yinchi saqlanma fayli
+es5cD75lKE6TSYKy43i-yA `mk48`: 1 mingta real vaqt rejimida yangilangan obyektlar va yer sirti kadrari
+vcSVfZswLso9Jl7vPMQVaA # Baholashni ishga tushirish
+SVM-wgH36ynCuHZAugaspQ Native va Wasm-GC muhitlarida release bazaviy testlarini alohida ishga tushiring:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Barcha kodlash-dekodlash ikki tomonlama tekshiruvlari hamda `@bench` dastlabki testlarini ishga tushiring:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Unumdorlik tahlili va grafiklarni yaratish
+neioJOs0IVSNENSVRGbZpA Native Time Profiler yordamida eng ko'p vaqt sarflaydigan namunalarni yig'ing (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Wasm-GC matnli oraliq kodini (WAT) eksport qilib, ichki funksiyalarni qo'shish va chegaraviy tekshiruvlarni tahlil qiling:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Uchta kutubxona taqqoslangan SVG grafiklarini mahalliy ko'rib chiqing yoki yuklab, baholash hujjatlarini yangilang:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/vi/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ Bộ kiểm thử chuẩn hiệu năng (benchmark) chuỗi hóa MoonBit, so sánh hiệu năng và kích thước của `icode`, `moonbitlang/protobuf` và thư viện chuẩn `@json` trên cùng một nhóm bộ dữ liệu.
+QPe4-zKwCA1vUIS8il5i3g # Bộ dữ liệu kiểm thử
+3KiXREbeh8RoWgptrYJvqQ `log`: 10.000 nhật ký truy cập có cấu trúc
+5u5yxljW_YJOUAKbLPBMdw `mesh`: 25.000 lưới đỉnh hình tam giác 3D
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`: 500 tệp lưu game người chơi lồng nhau sâu
+es5cD75lKE6TSYKy43i-yA `mk48`: 1.000 khung cập nhật thực thể và địa hình thời gian thực
+vcSVfZswLso9Jl7vPMQVaA # Chạy đánh giá
+SVM-wgH36ynCuHZAugaspQ Chạy benchmark bản release lần lượt trên Native và Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA Chạy toàn bộ kiểm tra vòng tròn mã hóa/giải mã và kiểm thử khói `@bench`:
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # Phân tích hiệu năng và tạo biểu đồ
+neioJOs0IVSNENSVRGbZpA Thu thập mẫu hotspot từ Native Time Profiler (macOS `xctrace`):
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA Xuất mã trung gian Wasm-GC dạng văn bản (WAT) để phân tích inlining và kiểm tra biên:
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ Xem trước cục bộ hoặc tải lên biểu đồ SVG so sánh ba thư viện và cập nhật tài liệu đánh giá:
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```
+@README.md/zh-TW/EKVrJCyE6bbiDzfiftEqug
+FdTHFJbPKnvmVqqSZxz3CQ # icode/bench
+Wxm2Rvn2i9HiyHsx8H5ssQ MoonBit 序列化基準測試套件，在同一批資料集下比較 `icode`、`moonbitlang/protobuf` 與標準函式庫 `@json` 的效能與體積。
+QPe4-zKwCA1vUIS8il5i3g # 測試資料集
+3KiXREbeh8RoWgptrYJvqQ `log`：1 萬筆結構化存取日誌
+5u5yxljW_YJOUAKbLPBMdw `mesh`：2.5 萬個 3D 三角形頂點網格
+ZOt4waY-LSSo6oKLdvJGpA `minecraft_savedata`：500 個深層巢狀玩家存檔
+es5cD75lKE6TSYKy43i-yA `mk48`：1 千筆即時實體與地形更新影格
+vcSVfZswLso9Jl7vPMQVaA # 執行評測
+SVM-wgH36ynCuHZAugaspQ 分別在 Native 與 Wasm-GC 下執行 release 基準測試：
+84MNbPqybBXcVFq6tDEmOA ```bash
+DZBqOCygg1GL3XL687NW5A moon run --release --target native icode/bench
+dyH5RiJFuLFjjEV2k1oFYA moon run --release --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+ax-I52mhQE-nMtZ5QHoeGA 執行所有編解碼往返驗證與 `@bench` 冒煙測試：
+84MNbPqybBXcVFq6tDEmOA ```bash
+DklSPjhGCw-Qv-Zq9o5_1g moon test --target native icode/bench
+PS3OqQBx7S6HYaVQJn0qUg moon test --target wasm-gc icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+IMcnPF2fwt4fk8LeouVYdQ # 效能剖析與圖表產生
+neioJOs0IVSNENSVRGbZpA 收集 Native Time Profiler 熱點樣本（macOS `xctrace`）：
+84MNbPqybBXcVFq6tDEmOA ```bash
+lA4222mVbrj3W8li3po6BQ moon run --release --target native --profile icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+9dWwN5DFb4Y7XkzeKYUVIA 匯出 Wasm-GC 文字中間碼（WAT）以分析內聯與邊界檢查：
+84MNbPqybBXcVFq6tDEmOA ```bash
+BNL7BC0jlWcXY0WxFwFtow moon build --release --target wasm-gc --output-wat icode/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+nJ5zCRUdL0SJnfTv0FKXjQ 本機預覽或上傳三庫比較 SVG 圖表，並更新評測文件：
+84MNbPqybBXcVFq6tDEmOA ```bash
+EkIpWmYqYuTf1ru3zNldrw ./icode/bench/script/render.js --preview /tmp/svg_preview
+pB4QFZ2QvpszUDN7z-LBzA ./icode/bench/script/render.js
+j9puHgaNvpb1sY_XsgqlVw ```

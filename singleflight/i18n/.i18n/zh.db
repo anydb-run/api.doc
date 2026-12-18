@@ -1,0 +1,78 @@
+$iuhXq_rIAY6WpzodKzgoNQ
+g3NG1HVazEVvCJSZWATnSA # singleflight
+sSXX0eikIl85DRkDEwCHmw 基于 [rt](https://github.com/anydb-run/api/tree/main/rt) 构建的并发去重执行原语库，同时支持 Native 与 Wasm-GC 目标。
+Egc5EqPBDpSvKl6un4uDBA 当多个异步协程并发请求同一操作（如建连、拓扑刷新、语句预编译或缓存回源）时，仅由首个发起方执行一次并将结果或错误广播给其余等待方。
+TavC9qa-0VxLnyqVAHBTug # 使用示例
+5ShwIt-qYNgEi1LgxqVB8A 在 `moon.pkg` 中引入：
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0YwrFUwb9H14HB8kty4wNg "anydb/api/rt",
+t_bBPU2KU8IK2KJR8DaMhA "anydb/api/singleflight",
+j9puHgaNvpb1sY_XsgqlVw ```
+GBo9hIqb3KF5w4bg0gXSLg 对同一键的并发调用自动合并为单次执行：
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+Wd6ZfggrU7TUFzgMRA8bsw // 按键去重执行器，完成后自动清理内部键表
+2lrgkQ12n9OZWmRZpBw_2w let group : @singleflight.Group[String, String] = @singleflight.Group()
+q6kx_cS1170Fy9-5Lp1upg let results = @rt.all([
+CyPmrEfAo9ozorPadtN_7A () => group.run("user:1", () => "loaded"),
+fnn1svDH3UFI2BJyqvpGeA () => group.run("user:1", () => "duplicate"),
+CeDdFn0p5ChrSzqfzaMWjQ // 单槽去重器无需键值映射，适合重连或全局刷新
+04kJ13fJtiFPpzisociUsQ let flight : @singleflight.Flight[Int] = @singleflight.Flight()
+iBXJPSLboL3b0LCpjkiDZw let value = flight.run(() => 42)
+j9puHgaNvpb1sY_XsgqlVw ```
+heTpiW2NUxWTJ7wJ2NgxZw # 取消语义与特性
+7ucp7Nm-pTBWbyDqXXsvmw 单个跟随等待方被取消时仅解除自身等待，不影响执行中的主协程与其他等待方
+r4gHAObfmtifQllPVdPuzw 主协程被取消时向所有等待方抛出 `FlightCancelled` 错误并清理挂起状态
+aw6S9Je6LyG0dKWggnf93A 提供 `forget()` 分离当前进行中的调用，使后续请求开启新执行而不影响既有等待方
+V5u8fWDwBSft_XXJS0Z0mg `Group[K, V]` 在执行完成或异常退出时按实例标识清理键项，避免误删 `forget` 后新建的条目
+W5RoG9RiPq57Km0_NDO9cQ # 接口说明
+evUHbVmIkC0OLQBT9UYTlg # 单槽去重
+swflsWl42rs7BO8aYoOuPA `Flight()`：创建单槽去重器
+wgHcID0KhvmRKAXA6BfGBw `run(f)`：并发合并执行异步闭包 `f`
+VER8XRehFoEvlDMBDoIdWg `is_active()` / `forget()`：查询是否有主协程执行中，或分离当前在途状态
+6otftw9uN7cLn0OG_fZF5g # 按键分组去重
+39ZdjHmwkk8vn5KA8SvFIA `Group()`：创建按键去重分组
+ilc0WGiokjdV6seryanyrA `run(key, f)`：按 `key` 合并并发异步调用
+Ru1D3xkQpMKzvl72rJIAJg `is_active(key)` / `forget(key)` / `length()` / `clear()`：查询键状态、分离单键或重置分组
+IwPpsMi12VvpzJQf80JFng # 错误类型
+GcXa-bFSJPRbcpBbN7WFzg `FlightError::FlightCancelled`：主执行协程被取消时向跟随等待方抛出的错误，提供 `message()` 方法
+yKkoGFMwGWnGG02aD5RyRA 源码与测试见 [singleflight](https://github.com/anydb-run/api/tree/main/singleflight)。
+@README.md/en/iuhXq_rIAY6WpzodKzgoNQ
+g3NG1HVazEVvCJSZWATnSA # singleflight
+sSXX0eikIl85DRkDEwCHmw A concurrent deduplication execution primitive library built on [rt](https://github.com/anydb-run/api/tree/main/rt), supporting both Native and Wasm-GC targets.
+Egc5EqPBDpSvKl6un4uDBA When multiple async coroutines concurrently request the same operation (e.g., connection establishment, topology refresh, statement precompilation, or cache origin fetch), only the first requester executes it once and broadcasts the result or error to the remaining waiters.
+TavC9qa-0VxLnyqVAHBTug # Usage Example
+5ShwIt-qYNgEi1LgxqVB8A Import in `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0YwrFUwb9H14HB8kty4wNg "anydb/api/rt",
+t_bBPU2KU8IK2KJR8DaMhA "anydb/api/singleflight",
+j9puHgaNvpb1sY_XsgqlVw ```
+GBo9hIqb3KF5w4bg0gXSLg Concurrent calls for the same key are automatically merged into a single execution:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+Wd6ZfggrU7TUFzgMRA8bsw // Key-based deduplication executor; automatically cleans up its internal key table after completion
+2lrgkQ12n9OZWmRZpBw_2w let group : @singleflight.Group[String, String] = @singleflight.Group()
+q6kx_cS1170Fy9-5Lp1upg let results = @rt.all([
+CyPmrEfAo9ozorPadtN_7A () => group.run("user:1", () => "loaded"),
+fnn1svDH3UFI2BJyqvpGeA () => group.run("user:1", () => "duplicate"),
+CeDdFn0p5ChrSzqfzaMWjQ // The single-slot deduplicator requires no key-value mapping; suitable for reconnection or global refresh
+04kJ13fJtiFPpzisociUsQ let flight : @singleflight.Flight[Int] = @singleflight.Flight()
+iBXJPSLboL3b0LCpjkiDZw let value = flight.run(() => 42)
+j9puHgaNvpb1sY_XsgqlVw ```
+heTpiW2NUxWTJ7wJ2NgxZw # Cancellation Semantics and Features
+7ucp7Nm-pTBWbyDqXXsvmw When a single follower waiter is cancelled, only its own wait is released, leaving the running primary coroutine and other waiters unaffected
+r4gHAObfmtifQllPVdPuzw When the primary coroutine is cancelled, a `FlightCancelled` error is thrown to all waiters and pending state is cleaned up
+aw6S9Je6LyG0dKWggnf93A Provides `forget()` to detach the current in-flight call, so subsequent requests start a new execution without affecting existing waiters
+V5u8fWDwBSft_XXJS0Z0mg `Group[K, V]` cleans up key entries by instance identifier upon completion or abnormal exit, preventing accidental deletion of entries created after `forget`
+W5RoG9RiPq57Km0_NDO9cQ # Interface Description
+evUHbVmIkC0OLQBT9UYTlg # Single-Slot Deduplication
+swflsWl42rs7BO8aYoOuPA `Flight()`: Creates a single-slot deduplicator
+wgHcID0KhvmRKAXA6BfGBw `run(f)`: Concurrently merges and executes the asynchronous closure `f`
+VER8XRehFoEvlDMBDoIdWg `is_active()` / `forget()`: Queries whether a main coroutine is currently executing, or detaches the current in-flight state
+6otftw9uN7cLn0OG_fZF5g # Key-Grouped Deduplication
+39ZdjHmwkk8vn5KA8SvFIA `Group()`: Creates a key-grouped deduplication group
+ilc0WGiokjdV6seryanyrA `run(key, f)`: Merges concurrent asynchronous calls by `key`
+Ru1D3xkQpMKzvl72rJIAJg `is_active(key)` / `forget(key)` / `length()` / `clear()`: query key status, detach a single key, or reset the group
+IwPpsMi12VvpzJQf80JFng # Error Type
+GcXa-bFSJPRbcpBbN7WFzg `FlightError::FlightCancelled`: the error thrown to follower waiters when the primary execution coroutine is cancelled, with a `message()` method
+yKkoGFMwGWnGG02aD5RyRA See [singleflight](https://github.com/anydb-run/api/tree/main/singleflight) for source code and tests.

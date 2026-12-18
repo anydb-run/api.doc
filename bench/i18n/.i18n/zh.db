@@ -1,0 +1,2075 @@
+$smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA 跨子包共享的性能微基准辅助库，提供自适应中位数计时器、确定性测试数据构建器与 JSON 指标格式化工具，支持 Native、Wasm、Wasm-GC 与 JS 目标。
+TavC9qa-0VxLnyqVAHBTug # 使用示例
+5ShwIt-qYNgEi1LgxqVB8A 在 `moon.pkg` 中引入：
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg 使用自适应中位数计时器测量同步与异步内核耗时，并输出统一结构化指标：
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // 准备确定性输入切片并执行自适应微基准计时
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // 按字节吞吐格式输出 JSON 指标
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # 接口说明
+kWMG3O3Ad3X--nUU2WbobQ # 自适应中位数计时
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`：通过单次预热或时间预算校准迭代次数并返回 `(median_us, xor_sink)`
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`：测量异步工作负载的每轮中位数微秒耗时
+81mzokvGK4anYI-UDnnSXw # 确定性数据与 JSON 指标
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`：生成跨基准测试可复现的伪随机字节序列
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`：构建标准基准结果 JSON 对象
+ejoCO5uTUQ3SYzpmyJ612A 源码与测试见 [bench](https://atomgit.com/anydb/api/tree/main/bench)。
+@README.md/en/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA A performance microbenchmark helper library shared across sub-packages, providing an adaptive median timer, a deterministic test data builder, and JSON metric formatting utilities, with support for Native, Wasm, Wasm-GC, and JS targets.
+TavC9qa-0VxLnyqVAHBTug # Usage Example
+5ShwIt-qYNgEi1LgxqVB8A Import in `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Use the adaptive median timer to measure synchronous and asynchronous kernel latency, and emit unified structured metrics:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Prepare deterministic input slices and run adaptive microbenchmark timing
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // Emit JSON metrics in bytes-per-second throughput format
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # API Reference
+kWMG3O3Ad3X--nUU2WbobQ # Adaptive Median Timing
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: Calibrates iteration count via a single warm-up run or a time budget, and returns `(median_us, xor_sink)`
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: Measures per-round median microsecond latency for asynchronous workloads
+81mzokvGK4anYI-UDnnSXw # Deterministic Data and JSON Metrics
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: Generates reproducible pseudo-random byte sequences across benchmark runs
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: Constructs standard benchmark result JSON objects
+ejoCO5uTUQ3SYzpmyJ612A See [bench](https://atomgit.com/anydb/api/tree/main/bench) for source code and tests.
+@README.md/ja/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA サブパッケージ間で共有するパフォーマンス・マイクロベンチマーク補助ライブラリ。適応型中央値タイマー、決定論的なテストデータビルダー、JSON メトリックフォーマットユーティリティを提供し、Native、Wasm、Wasm-GC、JS ターゲットに対応。
+TavC9qa-0VxLnyqVAHBTug # 使用例
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg` で導入：
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg 適応型中央値タイマーを使用して同期・非同期カーネルの所要時間を計測し、統一された構造化メトリックを出力する：
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // 決定論的な入力スライスを準備し、適応型マイクロベンチマーク計時を実行
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // バイトスループット形式で JSON メトリックを出力
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # インターフェース説明
+kWMG3O3Ad3X--nUU2WbobQ # 適応型中央値計時
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`：単一ウォームアップまたは時間予算で反復回数をキャリブレーションし、`(median_us, xor_sink)` を返す
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`：非同期ワークロードのラウンドごとの中央値マイクロ秒所要時間を計測
+81mzokvGK4anYI-UDnnSXw # 決定論的データと JSON メトリック
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`：ベンチマークテスト間で再現可能な疑似乱数バイト列を生成
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`：標準ベンチマーク結果の JSON オブジェクトを構築
+ejoCO5uTUQ3SYzpmyJ612A ソースコードとテストは [bench](https://atomgit.com/anydb/api/tree/main/bench) を参照。
+@README.md/de/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Gemeinsam über Subpakete hinweg genutzte Hilfsbibliothek für Performance-Mikrobenchmarks. Stellt einen adaptiven Median-Timer, einen deterministischen Testdaten-Builder sowie ein JSON-Metriken-Formatierungstool bereit und unterstützt die Zielplattformen Native, Wasm, Wasm-GC und JS.
+TavC9qa-0VxLnyqVAHBTug # Verwendungbeispiele
+5ShwIt-qYNgEi1LgxqVB8A In `moon.pkg` importieren:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Messung der Ausführungszeit synchroner und asynchroner Kernels mit dem adaptiven Median-Timer sowie Ausgabe einheitlicher strukturierter Metriken:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Deterministische Eingabe-Slices vorbereiten und adaptives Mikrobenchmark-Timing ausführen
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // JSON-Metriken im Bytes-Durchsatz-Format ausgeben
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # API-Referenz
+kWMG3O3Ad3X--nUU2WbobQ # Adaptives Median-Timing
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: Kalibriert die Iterationsanzahl über ein einmaliges Warm-up oder ein Zeitbudget und gibt `(median_us, xor_sink)` zurück
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: Misst die Median-Ausführungszeit in Mikrosekunden pro Runde für asynchrone Workloads
+81mzokvGK4anYI-UDnnSXw # Deterministische Daten und JSON-Metriken
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: Erzeugt reproduzierbare pseudozufällige Bytesequenzen über Benchmarks hinweg
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: Erzeugt standardisierte JSON-Objekte für Benchmarkergebnisse
+ejoCO5uTUQ3SYzpmyJ612A Quellcode und Tests unter [bench](https://atomgit.com/anydb/api/tree/main/bench).
+@README.md/ar/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA مكتبة مساعدة مشتركة بين الحزم الفرعية لاختبارات الأداء المصغّرة، توفّر عدّاد وسيط تكيّفي وباني بيانات اختبار حتمي وأدوات تنسيق مؤشرات JSON، وتدعم أهداف Native وWasm وWasm-GC وJS.
+TavC9qa-0VxLnyqVAHBTug # مثال الاستخدام
+5ShwIt-qYNgEi1LgxqVB8A الاستيراد في `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg استخدام عدّاد الوسيط التكيّفي لقياس مدد التشغيل المتزامن وغير المتزامن للأنوية، مع إخراج مؤشرات موحّدة مهيكلة:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // تجهيز شرائح إدخال حتمية وتنفيذ عدّاد قياس مصغّر تكيّفي
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // إخراج مؤشرات JSON بصيغة معدل انتقال البايتات
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # وصف الواجهات
+kWMG3O3Ad3X--nUU2WbobQ # عدّاد الوسيط التكيّفي
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: يعاير عدد التكرارات عبر جلسة إحماء واحدة أو ميزانية زمنية ويعيد `(median_us, xor_sink)`
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: يقيس الوسيط بالميكروثانية لكل دورة في الأعباء غير المتزامنة
+81mzokvGK4anYI-UDnnSXw # البيانات الحتمية ومؤشرات JSON
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: توليد تسلسل بايتات شبه عشوائي قابل للتكرار عبر اختبارات الأداء
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: بناء كائن JSON قياسي لنتائج اختبارات الأداء
+ejoCO5uTUQ3SYzpmyJ612A انظر إلى [bench](https://atomgit.com/anydb/api/tree/main/bench) للكود المصدر والاختبارات.
+@README.md/ko/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA 서브패키지 간 공유하는 성능 마이크로벤치마크 헬퍼 라이브러리로, 적응형 중앙값 타이머, 결정적 테스트 데이터 빌더 및 JSON 지표 포맷터 도구를 제공하며 Native, Wasm, Wasm-GC 및 JS 타겟을 지원합니다.
+TavC9qa-0VxLnyqVAHBTug # 사용 예시
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg` 에 포함:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg 적응형 중앙값 타이머로 동기 및 비동기 커널 소모 시간을 측정하고, 통일된 구조화된 지표를 출력합니다:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // 결정적 입력 슬라이스를 준비하고 적응형 마이크로벤치마크 타이밍을 실행
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // 바이트 스루풋 형식으로 JSON 지표를 출력
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # 인터페이스 설명
+kWMG3O3Ad3X--nUU2WbobQ # 적응형 중앙값 타이밍
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: 단일 프리런 또는 시간 예산으로 반복 횟수를 보정하고 `(median_us, xor_sink)` 를 반환
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: 비동기 워크로드의 라운드별 중앙값 마이크로초 소모 시간을 측정
+81mzokvGK4anYI-UDnnSXw # 결정적 데이터 및 JSON 지표
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: 벤치마크 간 재현 가능한 의사난수 바이트 시퀀스를 생성
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: 표준 벤치마크 결과 JSON 객체를 구성
+ejoCO5uTUQ3SYzpmyJ612A 소스 코드 및 테스트는 [bench](https://atomgit.com/anydb/api/tree/main/bench) 를 참고하세요.
+@README.md/hi/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA उप-पैकेज के बीच साझा प्रदर्शन माइक्रो-बेंचमार्क यूटिलिटी लाइब्रेरी, जिसमें एडैप्टिव मीडियन टाइमर, डिटर्मिनिस्टिक टेस्ट डेटा बिल्डर और JSON मेट्रिक्स फॉरमैटिंग टूल शामिल हैं; Native, Wasm, Wasm-GC और JS टार्गेट का समर्थन।
+TavC9qa-0VxLnyqVAHBTug # उपयोग उदाहरण
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg` में शामिल करें:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg एडैप्टिव मीडियन टाइमर से सिंक्रोनस और असिंक्रोनस कोरल समय मापें, तथा एकसंगत संरचित मेट्रिक्स आउटपुट करें:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // डिटर्मिनिस्टिक इनपुट स्लाइस तैयार करें और एडैप्टिव माइक्रो-बेंचमार्क टाइमिंग चलाएँ
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // बाइट थ्रूपुट प्रारूप में JSON मेट्रिक्स आउटपुट करें
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # इंटरफ़ेस विवरण
+kWMG3O3Ad3X--nUU2WbobQ # एडैप्टिव मीडियन टाइमिंग
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: एकल वार्म-अप या समय बजट से कैलिब्रेटेड इटरेशन संख्या और `(median_us, xor_sink)` लौटाना
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: असिंक्रोनस वर्कलोड की प्रति राउंड मीडियन माइक्रोसेकंड समय मापना
+81mzokvGK4anYI-UDnnSXw # डिटर्मिनिस्टिक डेटा और JSON मेट्रिक्स
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: बेंचमार्क-क्रॉस में पुनरुत्पादित करने योग्य योज्य-अव्यावहारिक बाइट शृंखला उत्पन्न करना
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: मानक बेंचमार्क परिणाम JSON ऑबजेक्ट निर्मित करना
+ejoCO5uTUQ3SYzpmyJ612A स्रोत कोड और परीक्षण [bench](https://atomgit.com/anydb/api/tree/main/bench) में देखें।
+@README.md/nl/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Een gedeelde prestatie-microbenchmarkhulpbibliotheek over subpakketten, die een adaptieve mediaantimer, een deterministische testdata-builder en JSON-metricsformatteringstools biedt, met ondersteuning voor Native, Wasm, Wasm-GC en JS targets.
+TavC9qa-0VxLnyqVAHBTug # Gebruiksvoorbeelden
+5ShwIt-qYNgEi1LgxqVB8A In `moon.pkg` importeren:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Meet de duur van synchrone en asynchrone kernels met de adaptieve mediaantimer en produceer uniforme gestructureerde metrics:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Deterministische ingangs-slices voorbereiden en adaptieve microbenchmarktiming uitvoeren
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // JSON-metrics uitgeben in byte-doorvoerformaat
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Interfacetoelichting
+kWMG3O3Ad3X--nUU2WbobQ # Adaptieve mediaantiming
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: kalibreert het aantal iteraties via eenmalige opwarmronde of tijdsbudget en geeft `(median_us, xor_sink)` terug
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: meet de mediaan-duur in microsecondes per ronde voor asynchrone werkloads
+81mzokvGK4anYI-UDnnSXw # Deterministische data en JSON-metrics
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: genereert reproduceerbare pseudo-ervelige bytesequenties die consistent zijn over benchmarktests heen
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: bouwt standaard JSON-objecten voor benchmarkresultaten
+ejoCO5uTUQ3SYzpmyJ612A Zie [bench](https://atomgit.com/anydb/api/tree/main/bench) voor broncode en tests.
+@README.md/fr/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Bibliothèque utilitaire de micro-benchmarking de performances partagée entre sous-paquets, fournissant un minuteur adaptatif à médiane, un générateur de données de test déterministes et un outil de formatage des métriques JSON, compatible avec les cibles Native, Wasm, Wasm-GC et JS.
+TavC9qa-0VxLnyqVAHBTug # Exemples d'utilisation
+5ShwIt-qYNgEi1LgxqVB8A Importer dans `moon.pkg` :
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Mesurer les temps d'exécution des noyaux synchrones et asynchrones à l'aide du minuteur adaptatif à médiane, puis exporter des métriques structurées unifiées :
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Préparer un slice d'entrée déterministe et exécuter le micro-benchmark adaptatif
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // Exporter les métriques JSON au format débit en octets
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Description des interfaces
+kWMG3O3Ad3X--nUU2WbobQ # Minuteur adaptatif à médiane
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)` : calibre le nombre d'itérations via un préchauffage unique ou un budget temporel, et renvoie `(median_us, xor_sink)`
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)` : mesure le temps médian en microsecondes par tour pour une charge de travail asynchrone
+81mzokvGK4anYI-UDnnSXw # Données déterministes et métriques JSON
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)` : génère des séquences d'octets pseudo-aléatoires reproductibles entre les benchmarks
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)` : construit des objets JSON conformes aux résultats standards de benchmarking
+ejoCO5uTUQ3SYzpmyJ612A Le code source et les tests sont disponibles dans [bench](https://atomgit.com/anydb/api/tree/main/bench).
+@README.md/ca/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Biblioteca d'auxili de microbenchmark de rendiment compartida entre subpaquets, que ofereix temporitzadors de mediana adaptativa, constructors de dades de prova deterministes i eines de format de mètriques JSON, amb suport per a objectius Native, Wasm, Wasm-GC i JS.
+TavC9qa-0VxLnyqVAHBTug # Exemple d'ús
+5ShwIt-qYNgEi1LgxqVB8A Importació a `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Mesura el temps de nucli síncron i asíncron mitjançant el temporitzador de mediana adaptativa i emet mètriques estructurades unificades:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Prepara talls d'entrada deterministes i executa el cronometratge de microbenchmark adaptatiu
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // Emet mètriques JSON en format de rendiment per byte
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Descripció de la interfície
+kWMG3O3Ad3X--nUU2WbobQ # Cronometratge de mediana adaptatiu
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: calibra el nombre d'iteracions mitjançant una sola preescalfada o un pressupost temporal i retorna `(median_us, xor_sink)`
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: mesura el temps en microsegons de la mediana per ronda de càrregues de treball asíncrones
+81mzokvGK4anYI-UDnnSXw # Dades deterministes i mètriques JSON
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: genera seqüències de bytes pseudoaleatoris reproducibles entre proves de benchmark
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: construeix objectes JSON estàndard de resultats de benchmark
+ejoCO5uTUQ3SYzpmyJ612A El codi font i les proves es troben a [bench](https://atomgit.com/anydb/api/tree/main/bench).
+@README.md/tr/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Alt paketler arasında paylaşılan performans mikro-benchmark yardımcı kütüphanesi; uyarlanabilir medyan süre sayacı, deterministik test verisi oluşturucu ve JSON metrik biçimlendirme aracı sunar, Native, Wasm, Wasm-GC ve JS hedeflerini destekler.
+TavC9qa-0VxLnyqVAHBTug # Kullanım Örneği
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg` içine dışa aktarın:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Uyarlanabilir medyan süre sayacı ile senkron ve asenkron çekirdek sürelerini ölçün ve birleşik yapılandırılmış metrikleri dışa aktarın:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Deterministik giriş dilimlerini hazırla ve uyarlanabilir mikro-benchmark zamanlamasını çalıştır
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // JSON metrikleri bayt geçiş hızı biçiminde dışa aktar
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Arayüz Açıklaması
+kWMG3O3Ad3X--nUU2WbobQ # Uyarlanabilir Medyan Zamanlama
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: Tek ısınma turu veya zaman bütçesiyle yineleme sayısını kalibre eder ve `(median_us, xor_sink)` döndürür
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: Asenkron iş yüklerinin tur başına medyan mikrosaniye sürelerini ölçer
+81mzokvGK4anYI-UDnnSXw # Deterministik Veri ve JSON Metrikleri
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: Benchmark'ler arasında tekrarlanabilen sözde-rastgele bayt dizileri üretir
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: Standart benchmark sonuç JSON nesnelerini oluşturur
+ejoCO5uTUQ3SYzpmyJ612A Kaynak kod ve testler için [bench](https://atomgit.com/anydb/api/tree/main/bench) bölümüne bakın.
+@README.md/mr/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA उप-पॅकेजमध्ये सामायिक केलेली प्रदर्शन मायक्रोबेनचमार्क सहाय्यक लायब्ररी, ज्यात ऑडॅप्टिव्ह मीडियन टायमर, निश्चित चाचणी-डेटा बिल्डर व JSON मेट्रिक्स फॉरमॅटिंग टूल उपलब्ध आहे; Native, Wasm, Wasm-GC व JS टार्गेट्स समर्थित करत आहे.
+TavC9qa-0VxLnyqVAHBTug # वापर उदाहरणे
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg` मध्ये आणतः
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg सिंक व असिंक कोरचा वेळ मोजण्यासाठी ऑडॅप्टिव्ह मीडियन टायमर वापरून एकसंध संरचनात्मक मेट्रिक्स काढा:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // निश्चित इनपुट स्लाइस तयार करून ऑडॅप्टिव्ह मायक्रोबेनच टायमिंग चालवा
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // बाइट थ्रूपुट फॉरमॅटमध्ये JSON मेट्रिक्स काढा
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # इंटरफेस स्पष्टीकरण
+kWMG3O3Ad3X--nUU2WbobQ # ऑडॅप्टिव्ह मीडियन टायमिंग
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: एका वेळच्या प्रीहिट किंवा वेळ-बजेटद्वारे इटरेशन संख्या कॅलिब्रेट करून `(median_us, xor_sink)` परत देते
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: असिंक वर्कलोडच्या प्रत्येक राउंडची मीडियन मायक्रोसेकंड खर्च मोजते
+81mzokvGK4anYI-UDnnSXw # निश्चित डेटा व JSON मेट्रिक्स
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: विविध बेनचमार्कमध्ये पुन्हा-उत्पादनशील प्युडो-रँडम बाइट सिक्वेन्स तयार करते
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: प्रमाणित बेनचमार्क निकषाचे JSON ऑब्जेक्ट तयार करते
+ejoCO5uTUQ3SYzpmyJ612A सोर्स कोड व चाचण्या [bench](https://atomgit.com/anydb/api/tree/main/bench) पहा.
+@README.md/bn/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA সাব-প্যাকেজের মধ্যে শেয়ারকৃত পারফরম্যান্স মাইক্রো-বেঞ্চমার্ক সহায়ক লাইব্রেরি, যা অ্যাডাপ্টিভ মিডিয়ান টাইমার, নির্ধারিত পরীক্ষার ডেটা বিল্ডার এবং JSON ইন্ডিকেটর ফরম্যাটার টুল প্রদান করে; Native, Wasm, Wasm-GC এবং JS টার্গেটকে সমর্থন করে।
+TavC9qa-0VxLnyqVAHBTug # ব্যবহারের উদাহরণ
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg`-এ অন্তর্ভুক্ত করুন:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg অ্যাডাপ্টিভ মিডিয়ান টাইমার ব্যবহার করে সিংক্রোনাস ও অসিংক্রোনাস কোরেলের সময়কাল পরিমাপ করুন এবং একীভূত কাঠামোভিত্তিক ইন্ডিকেটর নির্গত করুন:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // নির্ধারিত ইনপুট স্লিস প্রস্তুত করুন এবং অ্যাডাপ্টিভ মাইক্রো-বেঞ্চমার্ক টাইমিং চালু করুন
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // বাইট থ্রুপুট ফরম্যাটে JSON ইন্ডিকেটর নির্গত করুন
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # ইন্টারফেস বিবরণ
+kWMG3O3Ad3X--nUU2WbobQ # অ্যাডাপ্টিভ মিডিয়ান টাইমিং
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: একবার উষ্ণকরণ বা সময়-বাজেটের মাধ্যমে ইটারেশন সংখ্যা ক্যালিব্রেট করে `(median_us, xor_sink)` প্রত্যাবর্তন করে
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: অসিংক্রোনাস ওয়ার্কলোডের প্রতি রাউন্ডের মিডিয়ান মাইক্রোসেকেন্ড সময়কাল পরিমাপ করে
+81mzokvGK4anYI-UDnnSXw # নির্ধারিত ডেটা এবং JSON ইন্ডিকেটর
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: বেঞ্চমার্ক পরীক্ষার মধ্যবর্তীতে পুনরুৎপাদনযোগ্য মৃদু-যাদৃচ্ছিক বাইট অনুক্রম তৈরি করে
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: মানক বেঞ্চমার্ক ফলাফলের JSON অবজেক্ট নির্মাণ করে
+ejoCO5uTUQ3SYzpmyJ612A সোর্স কোড ও পরীক্ষার জন্য দেখুন [bench](https://atomgit.com/anydb/api/tree/main/bench)।
+@README.md/vi/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Thư viện hỗ trợ đo vi chuẩn hiệu năng dùng chung giữa các sub-package, cung cấp bộ đếm thời gian trung vị thích ứng, trình xây dựng dữ liệu kiểm thử xác định và công cụ định dạng chỉ số JSON, hỗ trợ các mục tiêu Native, Wasm, Wasm-GC và JS.
+TavC9qa-0VxLnyqVAHBTug # Ví dụ sử dụng
+5ShwIt-qYNgEi1LgxqVB8A Import vào `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Sử dụng bộ đếm thời gian trung vị thích ứng để đo thời gian tiêu thụ của nhân đồng bộ và bất đồng bộ, sau đó xuất ra các chỉ số có cấu trúc thống nhất:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Chuẩn bị lát cắt đầu vào xác định và thực hiện đo vi chuẩn thích ứng
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // Xuất chỉ số JSON theo định dạng thông lượng byte
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Mô tả giao diện
+kWMG3O3Ad3X--nUU2WbobQ # Đếm thời gian trung vị thích ứng
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: hiệu chỉnh số lần lặp thông qua một lần khởi tạo nóng hoặc ngân sách thời gian, rồi trả về `(median_us, xor_sink)`
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: đo thời gian tiêu thụ trung vị theo micro giây cho mỗi vòng của khối lượng công việc bất đồng bộ
+81mzokvGK4anYI-UDnnSXw # Dữ liệu xác định và chỉ số JSON
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: tạo chuỗi byte giả ngẫu nhiên có thể tái hiện giữa các bài kiểm tra vi chuẩn
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: xây dựng đối tượng JSON kết quả kiểm tra vi chuẩn tiêu chuẩn
+ejoCO5uTUQ3SYzpmyJ612A Mã nguồn và bài kiểm tra xem tại [bench](https://atomgit.com/anydb/api/tree/main/bench).
+@README.md/pl/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Współdzielona między podpakietami biblioteka pomocnicza do mikrobenchmarków wydajnościowych, oferująca adaptacyjny timer mediany, generator deterministycznych danych testowych oraz narzędzie do formatowania metryk JSON, z obsługą celów Native, Wasm, Wasm-GC i JS.
+TavC9qa-0VxLnyqVAHBTug # Przykład użycia
+5ShwIt-qYNgEi1LgxqVB8A Import w `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Wymierzenie czasu synchronicznych i asynchronicznych rdzeni za pomocą adaptacyjnego timera mediany oraz wygenerowanie ujednoliconych, strukturalnych metryk:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Przygotowanie deterministycznego wejściowego wycinka i wykonanie adaptacyjnego pomiaru mikrobenchmarku
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // Wygenerowanie metryk JSON w formacie przepustowości bajtowej
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Opis interfejsu
+kWMG3O3Ad3X--nUU2WbobQ # Adaptacyjny pomiar mediany
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: kalibruje liczbę iteracji poprzez pojedyncze rozgrzanie lub budżet czasowy i zwraca `(median_us, xor_sink)`
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: mierzy medianowy czas w mikrosekundach na rundę dla asynchronicznych obciążeń
+81mzokvGK4anYI-UDnnSXw # Deterministyczne dane i metryki JSON
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: generują odtwarzalną sekwencję pseudolosowych bajtów spójną między benchmarkami
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: budują standardowy obiekt JSON wyników benchmarku
+ejoCO5uTUQ3SYzpmyJ612A Źródło i testy znajdują się w [bench](https://atomgit.com/anydb/api/tree/main/bench).
+@README.md/it/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Libreria ausiliaria per microbenchmark di prestazioni condivisa tra sottopacchetti, che fornisce un timer a mediana adattivo, un costruttore di dati di test deterministici e uno strumento di formattazione delle metriche JSON, con supporto per i target Native, Wasm, Wasm-GC e JS.
+TavC9qa-0VxLnyqVAHBTug # Esempio d'uso
+5ShwIt-qYNgEi1LgxqVB8A Introdurre in `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Utilizzare il timer a mediana adattivo per misurare i tempi di esecuzione del kernel sincrono e asincrono e produrre metriche strutturate unificate:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Preparare una slice di input deterministico ed eseguire la temporizzazione del microbenchmark adattivo
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // Esportare le metriche JSON nel formato di throughput in byte
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Descrizione delle interfacce
+kWMG3O3Ad3X--nUU2WbobQ # Temporizzazione a mediana adattiva
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: calibra il numero di iterazioni tramite un singolo pre-riscaldamento o un budget temporale e restituisce `(median_us, xor_sink)`
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: misura il tempo mediano in microsecondi per ogni ciclo di un carico di lavoro asincrono
+81mzokvGK4anYI-UDnnSXw # Dati deterministici e metriche JSON
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: genera sequenze di byte pseudo-casuali riproducibili tra diversi benchmark
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: costruisce oggetti JSON standard per i risultati dei benchmark
+ejoCO5uTUQ3SYzpmyJ612A Per il codice sorgente e i test, consultare [bench](https://atomgit.com/anydb/api/tree/main/bench).
+@README.md/ms/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Library utiliti mikrobenchmark prestasi yang dikongsi merentas subpaket, menyediakan pemasa median adaptif, pembina data ujian deterministik dan alat penformatan metrik JSON, menyokong sasaran Native, Wasm, Wasm-GC dan JS.
+TavC9qa-0VxLnyqVAHBTug # Contoh Penggunaan
+5ShwIt-qYNgEi1LgxqVB8A Import dalam `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Gunakan pemasa median adaptif untuk mengukur masa teras sinkron dan asinkron, serta hasilkan metrik terstruktur yang seragam:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Sediakan slais input deterministik dan jalankan pemasa mikrobenchmark adaptif
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // Hasilkan metrik JSON dalam format throughput bait
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Penerangan Antara Muka
+kWMG3O3Ad3X--nUU2WbobQ # Pemasa Median Adaptif
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: Kalibrasi bilangan iterasi melalui pemanasan tunggal atau bajet masa, kemudian mengembalikan `(median_us, xor_sink)`
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: Mengukur masa median mikrosaet setiap pusingan untuk beban kerja asinkron
+81mzokvGK4anYI-UDnnSXw # Data Deterministik dan Metrik JSON
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: Menghasilkan jana urutan pseudo-acak bait yang boleh diulang gunakan merentas benchmark
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: Membina objek JSON hasil benchmark piawai
+ejoCO5uTUQ3SYzpmyJ612A Rujuk kod sumber dan ujian di [bench](https://atomgit.com/anydb/api/tree/main/bench).
+@README.md/fi/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Alipakkeiden välillä jaettu suorituskyky-mikrobenchmarkointiapulaiskirjasto, joka tarjoaa adaptiivisen mediaaniajanmittarin, deterministisen testidatan rakentajan ja JSON-mittausten muotoittelutyökalut. Tukee Native-, Wasm-, Wasm-GC- ja JS-kohdevaihtoehtoja.
+TavC9qa-0VxLnyqVAHBTug # Käyttötapa
+5ShwIt-qYNgEi1LgxqVB8A Tuo `moon.pkg`-tiedostoon:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Käytä adaptiivista mediaaniajanmittaria mittaamaan synkronisten ja asynkronisten ydinkoodien kuluja sekä tulosta yhdenmukaiset rakenteelliset mittaukset:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Valmistella deterministinen syöttöviilu ja suorittaa adaptiivinen mikrobenchmarkointi
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // Tulosta JSON-mittaukset tavutuhannon muodossa
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Rajapinnan kuvaus
+kWMG3O3Ad3X--nUU2WbobQ # Adaptiivinen mediaaniajanmittaus
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: Kalibroi iteratioiden määrän kerran esilämityksellä tai aikabudjettiin ja palauttaa `(median_us, xor_sink)`
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: Mittaa asynkronisten työkuormien kierokohtaisen mediaanin mikrosekunneissa
+81mzokvGK4anYI-UDnnSXw # Deterministinen data ja JSON-mittaukset
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: Luo benchmarkien välillä toistettavan pseudosatuksen tavusekvenssin
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: Rakentaa standardin benchmarkituloksia kuvaavan JSON-olion
+ejoCO5uTUQ3SYzpmyJ612A Lähdekoodi ja testit löytyvät kohdasta [bench](https://atomgit.com/anydb/api/tree/main/bench).
+@README.md/id/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Pustaka bantuan microbenchmark performa yang dapat dibagikan antar subpaket, menyediakan timer median adaptif, pembuat data uji deterministik, dan alat pemformatan metrik JSON, serta mendukung target Native, Wasm, Wasm-GC, dan JS.
+TavC9qa-0VxLnyqVAHBTug # Contoh penggunaan
+5ShwIt-qYNgEi1LgxqVB8A Masukkan ke dalam `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Gunakan timer median adaptif untuk mengukur waktu eksekusi kernel sinkron dan asinkron, lalu keluarkan metrik terstruktur yang seragam:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Siapkan irisan input deterministik dan jalankan penentuan waktu microbenchmark adaptif
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // Keluarkan metrik JSON dalam format throughput per byte
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Deskripsi antarmuka
+kWMG3O3Ad3X--nUU2WbobQ # Penentuan waktu median adaptif
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: melakukan kalibrasi jumlah iterasi melalui satu kali pemanasan atau alokasi waktu, lalu mengembalikan `(median_us, xor_sink)`
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: mengukur waktu median mikrosekon per putaran untuk beban kerja asinkron
+81mzokvGK4anYI-UDnnSXw # Data deterministik dan metrik JSON
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: menghasilkan urutan byte pseudorandom yang dapat direproduksi di seluruh pengujian benchmark
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: membangun objek JSON hasil benchmark standar
+ejoCO5uTUQ3SYzpmyJ612A Kode sumber dan pengujian dapat dilihat di [bench](https://atomgit.com/anydb/api/tree/main/bench).
+@README.md/da/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Hjæpebibliotek til ydeevne-mikrobenchmarking, der deles på tværs af subpakker. Biblioteket tilbyder en adaptiv median-tidsmåler, en deterministisk bygger til testdata og et JSON-måleformatværktøj, og understøtter målene Native, Wasm, Wasm-GC og JS.
+TavC9qa-0VxLnyqVAHBTug # Brugseksempel
+5ShwIt-qYNgEi1LgxqVB8A Indfør i `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Brug den adaptive median-tidsmåler til at måle forbrugstid for synkrone og asynkrone kerner og udskriv ensartede strukturerede målinger:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Forbered deterministiske input-arrays og udfør adaptiv mikrobenchmark-tidsmåling
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // Udskriv JSON-målinger i byte-gennemstrømningsformat
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Grænsefladebeskrivelse
+kWMG3O3Ad3X--nUU2WbobQ # Adaptiv median-tidsmåling
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: Kalibrerer antallet af iterationer via én opvarmningskørsel eller et tidsbudget og returnerer `(median_us, xor_sink)`
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: Måler den mediannede mikrosekunderpr. runde for asynkrone arbejdsbelastninger
+81mzokvGK4anYI-UDnnSXw # Deterministiske data og JSON-målinger
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: Genererer pseudotilfældige bytesekvenser, der kan gengives på tværs af benchmarktest
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: Bygger standard-JSON-objekter for benchmarkresultater
+ejoCO5uTUQ3SYzpmyJ612A Se kildekode og test i [bench](https://atomgit.com/anydb/api/tree/main/bench).
+@README.md/he/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA ספריית עזר למיקרו־בנצ'מרק של ביצועים, שותפת בין חביות משנה, המספקת מד־זמן חציוני אדפטיבי, בונה נתוני בדיקה דטרמיניסטיים וכלי פורמט JSON להצגת מדדים; תומכת יעדים Native, Wasm, Wasm-GC ו־JS.
+TavC9qa-0VxLnyqVAHBTug # דוגמת שימוש
+5ShwIt-qYNgEi1LgxqVB8A השקה ב־`moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg שימוש במד־זמן חציוני אדפטיבי למדידת משך זמן ליבות סנכרוניים ואסינכרוניים, והצגת מדדים מבניים אחידים:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // הכנת פרוסים קלט דטרמיניסטיים והרצת מדידת מיקרו־בנצ'מרק אדפטיבית
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // ייצוא מדדי JSON בפורמט תפוקת בייטים
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # תיאור ממשק
+kWMG3O3Ad3X--nUU2WbobQ # מדידת חציון אדפטיבית
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: כיול מספר איטרציות באמצעות התאמנות יחידה או תקציב זמן, ומחזיר `(median_us, xor_sink)`
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: מדידת משך החציון במיקרו־שניות לכל מחזור עבור עומסים אסינכרוניים
+81mzokvGK4anYI-UDnnSXw # נתונים דטרמיניסטיים ומדדי JSON
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: יצירת רצפי בייטים פסו־אקראיים חוזרים מבחינת בנצ'מרקים
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: בניית אובייקטי JSON לתוצאות בנצ'מרק סטנדרטיות
+ejoCO5uTUQ3SYzpmyJ612A קוד המקור והבדיקות נמצאים ב־[bench](https://atomgit.com/anydb/api/tree/main/bench).
+@README.md/sv/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Ett hjälplibrarium för prestandamikrobenchmarks som delas mellan subpaket, med adaptiva median-timers, deterministiska testdatabyggare och verktyg för formatering av JSON-mått, med stöd för målen Native, Wasm, Wasm-GC och JS.
+TavC9qa-0VxLnyqVAHBTug # Exempel på användning
+5ShwIt-qYNgEi1LgxqVB8A Importera i `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Mät den synkrona och asynkrona kärntiden med en adaptiv median-timer och skriv ut enhetliga strukturerade mått:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Förbered deterministiska indatasekvenser och kör adaptiv mikrobenchmark-timering
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // Skriv ut JSON-mått i bytegenomströmningsformat
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Gränssnittsbeskrivning
+kWMG3O3Ad3X--nUU2WbobQ # Adaptiv median-timering
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: Kalibrerar antalet iterationer med en enda uppvärmning eller en tidsbudget och returnerar `(median_us, xor_sink)`
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: Mäter mediantiden i mikrosekunder per körning för asynkrona arbetsbelastningar
+81mzokvGK4anYI-UDnnSXw # Deterministiska data och JSON-mått
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: Genererar pseudorandoma bytesekvenser som kan reproduceras mellan benchmarktest
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: Skapar standardiserade JSON-objekt för benchmarkresultat
+ejoCO5uTUQ3SYzpmyJ612A Källkod och tester finns i [bench](https://atomgit.com/anydb/api/tree/main/bench).
+@README.md/lt/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Tarp pakičių bendrinama našumo mikrobenchmarkų pagalbos biblioteka, teikianti adaptinį medianos laiko matuoklį, deterministinį testo duomenų generatorių ir JSON rodiklių formatavimo įrankius, palaikančią Native, Wasm, Wasm-GC ir JS tikslus.
+TavC9qa-0VxLnyqVAHBTug # Naudoimo pavyzdys
+5ShwIt-qYNgEi1LgxqVB8A Įtraukti į `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Naudoti adaptinį medianos laiko matuoklį sinchroninių ir asinchroninių branduolių užtrūkimo matavimui bei uniformuotų struktūruotų rodiklių išvedimui:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Paruošti deterministinį įėjimo skynelį ir vykdyti adaptinį mikrobenchmarko laiko matavimą
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // Išvesti JSON rodiklius, formatuotus pagal baitų pralaidumą
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Sąsajos aprašymas
+kWMG3O3Ad3X--nUU2WbobQ # Adaptinis medianos laiko matavimas
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: per vienkartinius įkaitinimo ciklus arba laiko biudžetą kalibruoja iteracijų skaičių ir grąžina `(median_us, xor_sink)`
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: matuoja asinchroninių apkrovų medianinį mikrosekundžių užtrūkimą per ratą
+81mzokvGK4anYI-UDnnSXw # Deterministiniai duomenys ir JSON rodikliai
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: generuoja tarp benchmarkų atkartojamą pseudoatsitiktinę baitų seką
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: suformuoja standartinį benchmarko rezultatų JSON objektą
+ejoCO5uTUQ3SYzpmyJ612A Šaltinio kodas ir testai – žr. [bench](https://atomgit.com/anydb/api/tree/main/bench).
+@README.md/cs/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Pomocná knihovna pro výkonové mikrobenchmarky sdílená mezi subbalíčky, poskytující adaptivní mediánový časovač, deterministický generátor testovacích dat a formátovač metrik JSON, se podporou cílů Native, Wasm, Wasm-GC a JS.
+TavC9qa-0VxLnyqVAHBTug # Příklady použití
+5ShwIt-qYNgEi1LgxqVB8A Vložte do `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Pomocí adaptivního mediánového časovače změřte dobu trvání synchronních i asynchronních jádrových operací a exportujte jednotné strukturované metriky:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Připravte deterministický vstupní slice a proveďte adaptivní mikrobenchmarkové měření
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // Exportujte metriky JSON ve formátu průtoku po bytech
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Popis rozhraní
+kWMG3O3Ad3X--nUU2WbobQ # Adaptivní mediánové časování
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: pomocí jednorázového zahřátí nebo časového rozpočtu kalibruje počet iterací a vrací `(median_us, xor_sink)`
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: měří mediánovou dobu trvání každého kola asynchronní zátěže v mikrosekundách
+81mzokvGK4anYI-UDnnSXw # Deterministická data a metriky JSON
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: generuje reprodukovatelné posloupnosti pseudonáhodných bajtů napříč benchmarky
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: vytváří standardní JSON objekty výsledků benchmarků
+ejoCO5uTUQ3SYzpmyJ612A Zdrojový kód a testy najdete v [bench](https://atomgit.com/anydb/api/tree/main/bench).
+@README.md/kk/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Под-пакеттер арасында бөлісілетін өнімділік микро-өлшеу көмекші кітапханасы, бейімделгіш медиана уақыт өлшегі, детерминистік тесттік деректер құрылысшысы және JSON көрсеткіштерін пішімдеу құралдарын ұсынады; Native, Wasm, Wasm-GC және JS нысандарын қолдайды.
+TavC9qa-0VxLnyqVAHBTug # Қолдану мысалы
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg` ірімдісіне енгізу:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Бейімделгіш медиана уақыт өлшегі арқылы синхронды және асинхронды ядролық жұмыс уақытын өлшей отырып, біріктірілген құрылымды көрсеткіштерді шығарады:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Детерминистік кіріс тізбегін дайындап, бейімделгіш микро-өлшеуді орындау
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // Байт өткізгіштік пішімі бойынша JSON көрсеткіштерін шығару
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Интерфейс сипаттамасы
+kWMG3O3Ad3X--nUU2WbobQ # Бейімделгіш медиана уақыт өлшеу
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: Бір ретті жылыту немесе уақыт қорытындысы арқылы итерация санын келісіп, `(median_us, xor_sink)` қайтарады
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: Асинхронды жүктеменің әр айналымдағы медиана микросекундтық жұмыс уақытын өлшейді
+81mzokvGK4anYI-UDnnSXw # Детерминистік деректер және JSON көрсеткіштері
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: Микро-өлшеулер арасында қайталанатын жалған кездейсоқ байт тізбектерін генерлейді
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: Стандартты өлшеу нәтижесі JSON объектісін құрайды
+ejoCO5uTUQ3SYzpmyJ612A Код көзі мен тесттер [bench](https://atomgit.com/anydb/api/tree/main/bench) бөлімінде орналасқан.
+@README.md/fa/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA کتابخانهٔ کمکی برای ریزسنجی عملکرد، قابل اشتراک‌گذاری بین زیربسته‌ها؛ شامل تایمر میانهٔ تطبیقی، سازندهٔ دادهٔ آزمایشی قطعی و ابزار قالب‌بندی شاخص‌های JSON است و از اهداف Native، Wasm، Wasm-GC و JS پشتیبانی می‌کند.
+TavC9qa-0VxLnyqVAHBTug # نمونهٔ استفاده
+5ShwIt-qYNgEi1LgxqVB8A در `moon.pkg` وارد کنید:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg از تایمر میانهٔ تطبیقی برای اندازه‌گیری زمان هسته‌های همگام و ناهمگام استفاده کنید و شاخص‌های ساختارمند یکپارچه را خروجی بگیرید:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // آماده‌سازی برش ورودی قطعی و اجرای ریزسنجی تطبیقی
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // خروجی‌گیری شاخص‌های JSON به‌شکل نرخ انتقال بایت
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # توضیحات رابط
+kWMG3O3Ad3X--nUU2WbobQ # زمان‌سنجی میانهٔ تطبیقی
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: با یک مرحلهٔ گرم‌کردن یا بودجهٔ زمانی، تعداد تکرارها را تنظیم کرده و `(median_us, xor_sink)` را برمی‌گرداند
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: زمان میانهٔ میکروثانیه‌ای هر دور از بار کاری ناهمگام را اندازه‌گیری می‌کند
+81mzokvGK4anYI-UDnnSXw # دادهٔ قطعی و شاخص‌های JSON
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: دنباله‌های بایتی شبه‌تصادفی قابل تکرار را برای سراسر آزمایش‌های ریزسنجی تولید می‌کنند
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: اشیاء JSON استاندارد برای نتایج ریزسنجی می‌سازند
+ejoCO5uTUQ3SYzpmyJ612A کد منبع و آزمایش‌ها را در [bench](https://atomgit.com/anydb/api/tree/main/bench) ببینید.
+@README.md/th/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA ไลบรารีช่วยสำหรับการวัดประสิทธิภาพระดับไมโครที่ใช้ร่วมกันข้ามซูปเพกเกจ จัดหาตัวจับเวลาค่ามัธยฐานแบบปรับตัวเอง ตัวสร้างข้อมูลทดสอบแบบกำหนดค่าได้ และเครื่องมือจัดรูปแบบตัวชี้วัด JSON รองรับเป้าหมาย Native, Wasm, Wasm-GC และ JS
+TavC9qa-0VxLnyqVAHBTug # ตัวอย่างการใช้งาน
+5ShwIt-qYNgEi1LgxqVB8A นำเข้าใน `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg ใช้ตัวจับเวลาค่ามัธยฐานแบบปรับตัวเองเพื่อวัดเวลาที่ใช้ในเคอร์เนลแบบซิงโครนัสและอะซิงโครนัส พร้อมแสดงผลตัวชี้วัดแบบมีโครงสร้างที่เป็นมาตรฐาน:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // เตรียมอินพุตแบบกำหนดค่าได้และดำเนินการจับเวลาไมโครเบENCHMARKแบบปรับตัวเอง
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // แสดงผลตัวชี้วัด JSON ในรูปแบบปริมาณงานต่อไบต์
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # คำอธิบายอินเทอร์เฟซ
+kWMG3O3Ad3X--nUU2WbobQ # การจับเวลาค่ามัธยฐานแบบปรับตัวเอง
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: ปรับจำนวนรอบการทำงานผ่านการวอร์มอัพครั้งเดียวหรือการปรับเทียบตามงบประมาณเวลา แล้วคืนค่า `(median_us, xor_sink)`
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: วัดเวลาค่ามัธยฐานเป็นไมโครวินาทีต่อรอบของภาระงานแบบอะซิงโครนัส
+81mzokvGK4anYI-UDnnSXw # ข้อมูลแบบกำหนดค่าได้และตัวชี้วัด JSON
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: สร้างลำดับไบต์เทียมสุ่มที่ทำซ้ำได้ข้ามการทดสอบเบENCHMARK
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: สร้างอ็อบเจกต์ JSON สำหรับผลลัพธ์เบENCHMARKมาตรฐาน
+ejoCO5uTUQ3SYzpmyJ612A ดูซอร์สโค้ดและการทดสอบได้ที่ [bench](https://atomgit.com/anydb/api/tree/main/bench).
+@README.md/no/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Felles ytelses-mikrobenchmark-hjelpebibliotek tverrgående underpakker, som tilbyr adaptiv median-tidsmåler, deterministisk testdata-bygget og JSON-metrikkgenerator, med støtte for Native-, Wasm-, Wasm-GC- og JS-mål.
+TavC9qa-0VxLnyqVAHBTug # Brukseksempel
+5ShwIt-qYNgEi1LgxqVB8A Importer i `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Bruk adaptiv median-tidsmåler for å måle synkron og asynkron kjernetid, og skriv ut felles strukturell metrikk:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Forbered deterministiske inngangsslice og utfør adaptiv mikrobenchmark
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // Skriv ut JSON-metrikk i bytegjennomstrømningsformat
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Grensesnittbeskrivelse
+kWMG3O3Ad3X--nUU2WbobQ # Adaptiv median-tidmåling
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: Kalibrerer antall iterasjoner ved enkeltforvarming eller tidsbudsjett og returnerer `(median_us, xor_sink)`
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: Måler median-mikrosekundtid per runde for asynkrone arbeidslast
+81mzokvGK4anYI-UDnnSXw # Deterministiske data og JSON-metrikk
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: Genererer reproduserbare pseudotilfeldige byte-sekvenser tverrgående benchmarktest
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: Bygger standard benchmarkresultat som JSON-objekt
+ejoCO5uTUQ3SYzpmyJ612A Kildekode og tester finnes i [bench](https://atomgit.com/anydb/api/tree/main/bench).
+@README.md/sk/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Pomožná knižnica pre výkonostné mikrobenchmarky zdieľaná medzi subbalíkmi, poskytujúca adaptívny mediánový časovač, deterministický generátor testovacích údajov aj formátovač JSON metrík; podporuje ciele Native, Wasm, Wasm-GC a JS.
+TavC9qa-0VxLnyqVAHBTug # Príklad použitia
+5ShwIt-qYNgEi1LgxqVB8A Importujte do `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Pomocou adaptívneho mediánového časovača zmerajte trvanie synchronných aj asynchronných jadier a vygenerujte jednotné štruktúrované metriky:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Pripravte deterministický vstupný snippet a spustite adaptívne mikrobenchmarkové meranie
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // Výstup metrík v JSON formáte podľa priepustnosti v bajtoch
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Popis rozhrania
+kWMG3O3Ad3X--nUU2WbobQ # Adaptívne meranie mediánu
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: kalibrácia počtu iterácií jedným zahrievacím cyklom alebo časovým rozpočtom, vráti `(median_us, xor_sink)`
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: meranie mediánového trvania v mikrosekundách na kolo pre asynchronné pracovné záťaže
+81mzokvGK4anYI-UDnnSXw # Deterministické údaje a JSON metriky
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: generovanie reprodukovateľných pseudonáhodných sekvencií bajtov naprieč benchmarkmi
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: zostavenie štandardného JSON objektu s výsledkom benchmarku
+ejoCO5uTUQ3SYzpmyJ612A Zdrojový kód a testy nájdete v [bench](https://atomgit.com/anydb/api/tree/main/bench).
+@README.md/uz/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Subpaketlar o‘rtasida umumiy foydalaniladigan unumdorlik mikrobenchmark yordamchi kutubxonasi; moslashuvchan medianali taymer, deterministik test ma’lumotlari konstruktori va JSON ko‘rsatkich formatlash vositasini taqdim etadi; Native, Wasm, Wasm-GC hamda JS maqsadlarini qo‘llab-quvvatlaydi.
+TavC9qa-0VxLnyqVAHBTug # Foydalanish misoli
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg` ga kiritish:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Moslashuvchan medianali taymer yordamida sinxron va asinxron yadro operatsiyalarining sarf vaqtini o‘lchash hamda yagona tuzilgan ko‘rsatkichlarni chiqarish:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Deterministik kirish slice’ini tayyorlab moslashuvchan mikrobenchmark taymerini ishga tushirish
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // Bayt o‘tkazish qobiliyati formatida JSON ko‘rsatkichlarini chiqarish
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Interfeys tushuntirishlari
+kWMG3O3Ad3X--nUU2WbobQ # Moslashuvchan medianali taymer
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: bitta isitish bosqichi yoki vaqt budjeti orqali iteratsiyalar sonini kalibrlab, `(median_us, xor_sink)` ni qaytaradi
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: asinxron yuklamaning har bir davridagi medianali mikrosekund vaqtini o‘lchaydi
+81mzokvGK4anYI-UDnnSXw # Deterministik ma’lumotlar va JSON ko‘rsatkichlari
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: benchmark testlari bo‘ylab takrorlanadigan soxta tasodifiy bayt ketma-ketligini yaratadi
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: standart benchmark natijalari uchun JSON obyektini tuzadi
+ejoCO5uTUQ3SYzpmyJ612A Manba kodi va testlar [bench](https://atomgit.com/anydb/api/tree/main/bench) da ko‘rsatilgan.
+@README.md/hr/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Pomoćna biblioteka za mikrobenchmarke performansi koja se dijeli među podpaketima; pruža adaptivni medijanski tajmer, deterministički generator testnih podataka i alat za formatiranje JSON metrika, uz podršku za ciljeve Native, Wasm, Wasm-GC i JS.
+TavC9qa-0VxLnyqVAHBTug # Primjer upotrebe
+5ShwIt-qYNgEi1LgxqVB8A Uključite u `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Mjerite trajanje sinhronih i asinkronih jezgera pomoću adaptivnog medijanskog tajmera te izlazite ujednačene strukturirane metrike:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Pripremite deterministički ulazni rez i izvršite adaptivno mjerenje mikrobenchmarka
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // Izlazite JSON metrike u formatu protoka po bajtu
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Opis sučelja
+kWMG3O3Ad3X--nUU2WbobQ # Adaptivno medijansko mjerenje vremena
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: kalibrira broj iteracija jednom fazom zagrijavanja ili vremenskim proračunom te vraća `(median_us, xor_sink)`
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: mjeri medijansko trajanje u mikrosekundama po rundi asinkronog radnog opterećenja
+81mzokvGK4anYI-UDnnSXw # Deterministički podaci i JSON metrike
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: generira ponovljive pseudoslučajne nizove bajtova među benchmark testovima
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: izrađuje standardni JSON objekt rezultata benchmarka
+ejoCO5uTUQ3SYzpmyJ612A Izvorni kod i testovi dostupni su u [bench](https://atomgit.com/anydb/api/tree/main/bench).
+@README.md/ur/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA کثیر سب پیکج شیئر کی جانے والی پرفارمنس مائیکرو بینچ مارکنگ کی معاون لائبریری، جو ایڈاپٹو میڈین ٹائمر، ڈیٹرمنسٹک ٹیسٹ ڈیٹا بلڈر اور JSON میٹرکس فارمیٹر فراہم کرتی ہے، اور Native، Wasm، Wasm-GC اور JS اہداف کی حمایت کرتی ہے۔
+TavC9qa-0VxLnyqVAHBTug # استعمال کی مثال
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg` میں شامل کریں:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg ایڈاپٹو میڈین ٹائمر کے ذریعے متناظر اور غیر متناظر کرنل کے وقت ناپیں اور یکساں ساخت یافتہ میٹرکس آؤٹ پٹ کریں:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // ڈیٹرمنسٹک ان پٹ سلائس تیار کریں اور ایڈاپٹو مائیکرو بینچ ٹائمنگ انجام دیں
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // بائٹ تھروپٹ فارمیٹ میں JSON میٹرکس آؤٹ پٹ کریں
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # انٹرفیس کی وضاحت
+kWMG3O3Ad3X--nUU2WbobQ # ایڈاپٹو میڈین ٹائمنگ
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: ایک بار وارم اپ یا وقت کی حد کے ذریعے تکراروں کی تعداد کی کالیبریشن کرکے `(median_us, xor_sink)` واپس کرتا ہے
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: غیر متناظر ورک لوڈ کے ہر دور کی میڈین مائیکروسیکنڈ کھپت ناپتا ہے
+81mzokvGK4anYI-UDnnSXw # ڈیٹرمنسٹک ڈیٹا اور JSON میٹرکس
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: بینچ مارک ٹیسٹس میں دوبارہ تیار کیے جا سکنے والے جعلی بے ترتیب بائٹ سلسلے بناتا ہے
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: معیاری بینچ مارک نتائج کا JSON آبجیکٹ بناتا ہے
+ejoCO5uTUQ3SYzpmyJ612A ماخذ کوڈ اور ٹیسٹ [bench](https://atomgit.com/anydb/api/tree/main/bench) میں موجود ہیں۔
+@README.md/gl/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Biblioteca auxiliar de microbenchmarks de rendemento compartida entre subpaquetes, que fornece un temporizador de mediana adaptativo, un construtor de datos de proba determinísticos e ferramentas de formato de métricas en JSON, con soporte para Native, Wasm, Wasm-GC e JS.
+TavC9qa-0VxLnyqVAHBTug # Exemplos de uso
+5ShwIt-qYNgEi1LgxqVB8A Importa en `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Usa o temporizador de mediana adaptativo para medir a duración dos núcleos síncronos e asíncronos e emitir métricas estruturadas unificadas:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Preparar a fatía de entrada determinística e executar a cronometaxe do microbenchmark adaptativo
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // Emitir as métricas en JSON no formato de throughput de bytes
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Descrición da interfaz
+kWMG3O3Ad3X--nUU2WbobQ # Cronometaxe de mediana adaptativa
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: calibra o número de iteracións mediante un único exercicio previo ou un orzamento de tempo e devolve `(median_us, xor_sink)`
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: mide os microsegundos de mediana por rodada para cargas de traballo asíncronas
+81mzokvGK4anYI-UDnnSXw # Datos determinísticos e métricas en JSON
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: xera secuencias pseudorandomas de bytes reproducibles entre microbenchmarks
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: constrúe obxectos JSON estándar de resultados de benchmark
+ejoCO5uTUQ3SYzpmyJ612A Para o código fonte e as probas, consulta [bench](https://atomgit.com/anydb/api/tree/main/bench).
+@README.md/sw/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Kituo cha kusaidia cha microbenchmark cha utendaji kinachoshirikiwa kati ya vipaki vidogo, kinachotoa saa ya wastani wa kati inayojitumika, jenga la data za majaribio zinazotabirika na zana za kuandaa vipimo vya JSON, kinachouliza malengo ya Native, Wasm, Wasm-GC na JS.
+TavC9qa-0VxLnyqVAHBTug # Mfano wa matumizi
+5ShwIt-qYNgEi1LgxqVB8A Ingiza katika `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Tumia saa ya wastani wa kati inayojitumika kupima muda unaotumika na kiini cha synchronous na asynchronous, kisha toa vipimo vya muundo ulio sawa:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Andaa orodha ya inputi zinazotabirika na utekeleze upimaji wa microbenchmark unaojitolea
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // Toa vipimo vya JSON kwa muundo wa mwingiliano wa byte
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Maelezo ya kiolesura
+kWMG3O3Ad3X--nUU2WbobQ # Saa ya wastani wa kati inayojitumika
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: huamua idadi ya iteresheni kupitia upangaji wa kuipasha joto mara moja au bajeti ya muda, kisha hurudisha `(median_us, xor_sink)`
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: hupima muda wa microsecondi wa wastani wa kati wa kila mzunguko wa mzigo wa kazi wa asynchronous
+81mzokvGK4anYI-UDnnSXw # Data zinazotabirika na vipimo vya JSON
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: huzalisha mfuatano wa byte za bandia unaoonekana tena katika majaribio tofauti ya benchmark
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: huunda vitu vya JSON vya kawaida vya matokeo ya benchmark
+ejoCO5uTUQ3SYzpmyJ612A Msimbo chanzo na majaribio vipo katika [bench](https://atomgit.com/anydb/api/tree/main/bench).
+@README.md/el/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Βιβλιοθήκη υποστήριξης μικροδοκιμών επιδόσεων που μοιράζονται μεταξύ υποπακέτων, παρέχοντας προσαρμοστικό χρονομετρητή διαμέσου, κατασκευαστή ντετερμινιστικών δεδομένων δοκιμής και εργαλείο μορφοποίησης μετρικών JSON, με υποστήριξη για τους στόχους Native, Wasm, Wasm-GC και JS.
+TavC9qa-0VxLnyqVAHBTug # Παράδειγμα χρήσης
+5ShwIt-qYNgEi1LgxqVB8A Εισαγωγή στο `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Χρησιμοποιήστε τον προσαρμοστικό χρονομετρητή διαμέσου για να μετρήσετε τον χρόνο εκτέλεσης των συγχρονών και ασύγχρονων πυρήνων και να εξάγετε ενοποιημένες δομημένες μετρήσεις:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Προετοιμάστε ντετερμινιστικές τομές εισόδου και εκτελέστε προσαρμοστική χρονομέτρηση μικροδοκιμών
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // Εξάγετε μετρήσεις JSON σε μορφή ροής byte
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Περιγραφή διεπαφής
+kWMG3O3Ad3X--nUU2WbobQ # Προσαρμοστική χρονομέτρηση διαμέσου
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: προσαρμόζει τον αριθμό επαναλήψεων μέσω ενός κύκλου προθέρμανσης ή χρονικού προϋπολογισμού και επιστρέφει `(median_us, xor_sink)`
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: μετρά τη διάμεσο κατανάλωση μικροδευτερολέπτων ανά γύρο για ασύγχρονα φορτία εργασίας
+81mzokvGK4anYI-UDnnSXw # Ντετερμινιστικά δεδομένα και μετρήσεις JSON
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: δημιουργεί αναπαραγώγιμες ψευδοτυχαίες ακολουθίες byte μεταξύ δοκιμών αναφοράς
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: κατασκευάζει αντικείμενα JSON τυπικών αποτελεσμάτων δοκιμών αναφοράς
+ejoCO5uTUQ3SYzpmyJ612A Ο πηγαίος κώδικας και οι δοκιμές βρίσκονται στο [bench](https://atomgit.com/anydb/api/tree/main/bench).
+@README.md/eu/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Subpaket artean partekatutako errendimendu-mikroproba laguntzailearen liburutegia; denbora-erloju mediano adaptatiboa, proba-datu zehatzak eraikitzeko tresna eta JSON neurrien formatu-tresna eskaintzen ditu, eta Native, Wasm, Wasm-GC eta JS helburuak onartzen ditu.
+TavC9qa-0VxLnyqVAHBTug # Erabilera-adibidea
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg` fitxategian sartu:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Erabili denbora-erloju mediano adaptatiboa nukleo sinkrono eta asinkronoen denbora neurtzeko, eta neurri egituratu bateratuak atera:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Prepara sarrera-ekoak zehatzak eta exekutatu mikroproba denbora-erloju adaptatiboa
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // Atera JSON neurriak byte-ko zama-ahalmenaren formatuan
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Interfazearen azalpena
+kWMG3O3Ad3X--nUU2WbobQ # Denbora-erloju mediano adaptatiboa
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: behin berotze baten edo denbora-aurrekontu baten bidez iterazio-kopurua kalibratzen du, eta `(median_us, xor_sink)` itzultzen du
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: karga asinkronoaren ziklo bakoitzeko mediana mikrosegundoko denbora neurtzen du
+81mzokvGK4anYI-UDnnSXw # Datu zehatzak eta JSON neurriak
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: mikroproba artean errepikagarriak diren byte-sekuentzia pseudoinkak sortzen ditu
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: oinarrizko emaitzen JSON objektu estandarrak sortzen ditu
+ejoCO5uTUQ3SYzpmyJ612A Iturburu-kodea eta probak [bench](https://atomgit.com/anydb/api/tree/main/bench) linkean daude.
+@README.md/sq/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Bibliotekë ndihmëse e përbashkët midis nënbashkëve për mikrobazë performanse; ofron kronometër mediane adaptive, konstruktor i të dhënave deterministe për testim dhe mjet formattiimi treguesish JSON, me mbështetje për qëllimet Native, Wasm, Wasm-GC dhe JS.
+TavC9qa-0VxLnyqVAHBTug # Shembull përdorimi
+5ShwIt-qYNgEi1LgxqVB8A Hyje në `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Përdor kronometër mediane adaptive për të matur kohën e bërthorave sinkrone dhe asinkrone, dhe del me tregues të përbashkët të strukturuar:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Përgatit sllica hyrjeje deterministe dhe ekzekuton kohëzimmëri mikrobaze adaptive
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // Del tregues JSON në format fluksi byte-esh
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Shpjegim interfaqeje
+kWMG3O3Ad3X--nUU2WbobQ # Kohëzimmëri mediane adaptive
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: përmes një ngrohjeje të vetme ose buxheti kohor kalibron numrin e iteracioneve dhe kthen `(median_us, xor_sink)`
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: mat kohën mediane në mikrosekonda për çdo raund të ngarkesës së punimeve asinkrone
+81mzokvGK4anYI-UDnnSXw # Të dhëna deterministe dhe tregues JSON
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: gjeneron sekuencë pseudo-të rastësishme byte-eshme të ripërsëritshme përmes testeve bazë
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: ndërtues objekte standarde JSON për rezultate bazë
+ejoCO5uTUQ3SYzpmyJ612A Kodi burimor dhe testet shihni [bench](https://atomgit.com/anydb/api/tree/main/bench).
+@README.md/af/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA 'n Prestasie-mikrobensjien-hulplibrary wat tussen subpakkette gedeel word, met 'n aanpasbare mediaantydmetteur, 'n deterministiese toetsdatakonstrueerder en JSON-metriekformateringshulpmiddels; dit ondersteun Native-, Wasm-, Wasm-GC- en JS-doelwitte.
+TavC9qa-0VxLnyqVAHBTug # Gebruiksvoorbeeld
+5ShwIt-qYNgEi1LgxqVB8A Voeg dit in `moon.pkg` in:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Gebruik die aanpasbare mediaantydmetteur om die sinchroniese en asinkroniese kern-tydverbruik te meet, en lewer eenvormige gestruktureerde metrieke:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Berei deterministiese invoerskyfies voor en voer die aanpasbare mikrobensjien-tydmetting uit
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // Lewer JSON-metrieke in deurset-per-greep-formaat
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Koppelvlakbeskrywing
+kWMG3O3Ad3X--nUU2WbobQ # Aanpasbare mediaantydmetting
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: kalibreer die aantal iterasies deur een opwarmpoort of tydbegroting en gee `(median_us, xor_sink)` terug
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: meet die mediaanmikrosekondes per ronde van asinkroniese werklaaie
+81mzokvGK4anYI-UDnnSXw # Deterministiese data en JSON-metrieke
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: genereer herhaalbare pseudowillekeurige greepreekse oor mikrobensjien-toetse
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: bou standaard JSON-objekte vir mikrobensjienresultate
+ejoCO5uTUQ3SYzpmyJ612A Sien [bench](https://atomgit.com/anydb/api/tree/main/bench) vir bronkode en toetse.
+@README.md/uk/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Бібліотека допоміжних засобів для мікроперформанс-тестування, спільно використовується між підпакетами; надає адаптивний таймер медіанного часу, засіб побудови детермінованих тестових даних та інструмент форматування метрик у JSON, підтримує цілі Native, Wasm, Wasm-GC та JS.
+TavC9qa-0VxLnyqVAHBTug # Приклад використання
+5ShwIt-qYNgEi1LgxqVB8A Імпортуйте у `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Виміряйте час виконання синхронних і асинхронних ядер за допомогою адаптивного таймера медіанного часу та виведіть уніфіковані структуровані метрики:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Підготуйте детермінований вхідний слайс і виконайте адаптивне мікроперформанс-вимірювання
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // Виведіть метрики JSON у форматі пропускної здатності за байтами
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Опис інтерфейсів
+kWMG3O3Ad3X--nUU2WbobQ # Адаптивне вимірювання медіанного часу
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: калібрує кількість ітерацій за допомогою одного попереднього прогону або часового бюджету та повертає `(median_us, xor_sink)`
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: вимірює медіанний час у мікросекундах для кожного раунду асинхронного навантаження
+81mzokvGK4anYI-UDnnSXw # Детерміновані дані та метрики JSON
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: генерує псевдовипадкові послідовності байтів, відтворювані між мікроперформанс-тестами
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: створює стандартні об'єкти JSON із результатами мікроперформанс-тестів
+ejoCO5uTUQ3SYzpmyJ612A Джерельний код і тести див. у [bench](https://atomgit.com/anydb/api/tree/main/bench).
+@README.md/hu/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Csomagon átívelő, megosztott teljesítmény-mikrobenchmark-kiegészítő könyvtár, amely adaptív mediánidőzítőt, determinisztikus tesztaadat-építőt és JSON-mutatóformázó eszközt kínál, Native, Wasm, Wasm-GC és JS célokra.
+TavC9qa-0VxLnyqVAHBTug # Példahasználat
+5ShwIt-qYNgEi1LgxqVB8A Importálás a `moon.pkg` fájlban:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Az adaptív mediánidőzítővel méri a szinkron és aszinkron magműveletek időigényét, majd egységes, strukturált mutatókat ad ki:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Determinisztikus bemeneti szelet elkészítése és adaptív mikrobenchmark-időzítés végrehajtása
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // JSON-mutatók kiadása bájtonkénti átviteli sebesség formátumban
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Felületi ismertető
+kWMG3O3Ad3X--nUU2WbobQ # Adaptív mediánidőzítés
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: egyetlen előmelegítéssel vagy időkeret-alapú kalibrációval állítja be az iterációk számát, majd visszaadja a `(median_us, xor_sink)` értéket
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: megméri az aszinkronos munkaterhelés ciklusankenti medián mikroszekundumos időigényét
+81mzokvGK4anYI-UDnnSXw # Determinisztikus adatok és JSON-mutatók
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: olyan pszeudováletlen bájtsorozatot generál, amely benchmarkokon át reproduktálható
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: standard benchmarkeredményt tartalmazó JSON-objektumot épít fel
+ejoCO5uTUQ3SYzpmyJ612A A forráskód és a tesztek itt érhetők el: [bench](https://atomgit.com/anydb/api/tree/main/bench).
+@README.md/az/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Alt paketlər arasında paylaşılabilən performans mikrobenchmark köməkçi kitabxanası; adaptiv median vaxtlayıcı, determinativ test məlumatları qurucusu və JSON metrik formatlaşdırma alətləri təqdim edir, həmçinin Native, Wasm, Wasm-GC və JS hədəflərini dəstəkləyir.
+TavC9qa-0VxLnyqVAHBTug # İstifadə nümunəsi
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg` faylına daxil edin:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Adaptiv median vaxtlayıcıdan sinxron və asinxron nüvə əməliyyatlarının vaxtını ölçmək və vahid strukturlu metrikalar çıxarmaq üçün istifadə edin:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Determinativ giriş dilimini hazırlayın və adaptiv mikrobenchmark vaxtlayıcısını işə salın
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // Bayt ötürmə sürəti formatında JSON metrikalarını çıxarın
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Arayüz izahı
+kWMG3O3Ad3X--nUU2WbobQ # Adaptiv median vaxtlama
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: bir dəfəlik qızdırma və ya vaxt büdcəsi vasitəsilə iterasiya sayını kalibrləyir və `(median_us, xor_sink)` qaytarır
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: asinxron iş yükünün hər turundakı median mikrosekund vaxtını ölçür
+81mzokvGK4anYI-UDnnSXw # Determinativ məlumatlar və JSON metrikaları
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: müxtəlif benchmark testləri arasında təkrarlanabilən saxta təsadüfi bayt ardıcıllıqları yaradır
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: standart benchmark nəticələri üçün JSON obyektləri yaradır
+ejoCO5uTUQ3SYzpmyJ612A Mənbə kodu və testlər [bench](https://atomgit.com/anydb/api/tree/main/bench) bölməsindədir.
+@README.md/sr/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Заједничка библиотека за помоћ у перформансним микро-бенчмарк тестовима преко подпакета; обезбеђује адаптивни медијански тајмер, детерминистичке градиоце тест-података и алатке за форматирање JSON метрика, уз подршку за Native, Wasm, Wasm-GC и JS циљеве.
+TavC9qa-0VxLnyqVAHBTug # Пример коришћења
+5ShwIt-qYNgEi1LgxqVB8A Унесите у `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Користите адаптивни медијански тајмер за мерење времена синхроних и асинхроних језгара и излаз са унификованим структураним метрикама:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Припремите детерминистички улазни сеч и извршите адаптивно микро-бенчмарк мерење времена
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // Испишите JSON метрике у формату пропусности бајта
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Објашњење интерфејса
+kWMG3O3Ad3X--nUU2WbobQ # Адаптивно мерење медијане времена
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: калибрација броја итерација једним загревањем или буџетом времена, повратак `(median_us, xor_sink)`
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: мерење медијанског времена у микросекундама по кругу за асинхрона оптерећења
+81mzokvGK4anYI-UDnnSXw # Детерминистички подаци и JSON метрике
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: генерише псеудонаумилне бајтовске секвенце репродуцибилне преко бенчмаркова
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: конструише стандардне JSON објекте резултата бенчмаркова
+ejoCO5uTUQ3SYzpmyJ612A Изворни код и тестови: [bench](https://atomgit.com/anydb/api/tree/main/bench).
+@README.md/pa/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA ਕ੍ਰਾਸ-ਸਬਪੈਕ ਸਾਂਝੇ ਕਰਨਯੋਗ ਪ੍ਰਦਰਸ਼ਨ ਮਾਈਕਰੋ-ਬੈਂਚਮਾਰਕ ਸਹਾਇਕ ਲਾਇਬ੍ਰੇਰੀ, ਜੋ ਅਨੁਕੂਲੀ ਮੱਧਿਕਾ ਟਾਈਮਰ, ਨਿਰਧਾਰਤ ਪਰੀਖਣ ਡਾਟਾ ਬਿਲਡਰ ਅਤੇ JSON ਮੈਟ੍ਰਿਕਸ ਫਾਰਮੈਟ ਕਰਨ ਵਾਲੇ ਟੂਲ ਪ੍ਰਦਾਨ ਕਰਦੀ ਹੈ, ਅਤੇ Native, Wasm, Wasm-GC ਤੇ JS ਟਾਰਗੇਟਾਂ ਦਾ ਸਮਰਥਨ ਕਰਦੀ ਹੈ।
+TavC9qa-0VxLnyqVAHBTug # ਵਰਤੋਂ ਦੀ ਉਦਾਹਰਨ
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg` ਵਿੱਚ ਸ਼ਾਮਲ ਕਰੋ:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg ਅਨੁਕੂਲੀ ਮੱਧਿਕਾ ਟਾਈਮਰ ਦੀ ਵਰਤੋਂ ਕਰਕੇ ਸਿੰਕਰੋਨਸ ਅਤੇ ਐਸਿੰਕਰੋਨਸ ਕਰਨਲ ਦੇ ਸਮਾਂ-ਖਪਤ ਨੂੰ ਮਾਪੋ, ਅਤੇ ਇਕਸਾਰ ਸੰਰਚਿਤ ਮੈਟ੍ਰਿਕਸ ਆਉਟਪੁੱਟ ਕਰੋ:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // ਨਿਰਧਾਰਤ ਇਨਪੁੱਟ ਸਲਾਈਸ ਤਿਆਰ ਕਰੋ ਅਤੇ ਅਨੁਕੂਲੀ ਮਾਈਕਰੋ-ਬੈਂਚਮਾਰਕ ਟਾਈਮਿੰਗ ਚਲਾਓ
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // ਬਾਈਟ ਥ੍ਰੁਪੁੱਟ ਫਾਰਮੈਟ ਵਿੱਚ JSON ਮੈਟ੍ਰਿਕਸ ਆਉਟਪੁੱਟ ਕਰੋ
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # ਇੰਟਰਫੇਸ ਵੇਰਵਾ
+kWMG3O3Ad3X--nUU2WbobQ # ਅਨੁਕੂਲੀ ਮੱਧਿਕਾ ਟਾਈਮਿੰਗ
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: ਇੱਕ ਵਾਰ ਵਾਰਮ-ਅੱਪ ਜਾਂ ਸਮਾਂ-ਬਜਟ ਰਾਹੀਂ ਇਟਰੇਸ਼ਨਾਂ ਦੀ ਗਿਣਤੀ ਕੈਲੀਬ੍ਰੇਟ ਕਰਦਾ ਹੈ ਅਤੇ `(median_us, xor_sink)` ਵਾਪਸ ਕਰਦਾ ਹੈ
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: ਐਸਿੰਕਰੋਨਸ ਵਰਕਲੋਡ ਦੇ ਹਰੇਕ ਰਾਊਂਡ ਦੀ ਮੱਧਿਕਾ ਮਾਈਕਰੋਸਕਿੰਡ ਸਮਾਂ-ਖਪਤ ਮਾਪਦਾ ਹੈ
+81mzokvGK4anYI-UDnnSXw # ਨਿਰਧਾਰਤ ਡਾਟਾ ਅਤੇ JSON ਮੈਟ੍ਰਿਕਸ
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: ਬੈਂਚਮਾਰਕਾਂ ਵਿੱਚ ਦੁਬਾਰਾ ਪੈਦਾ ਕੀਤੇ ਜਾ ਸਕਣ ਵਾਲੇ ਨਕਲੀ-ਯਾਦ੍ਰਿਚਛਿਕ ਬਾਈਟ ਸੀਕਵੈਂਸ ਤਿਆਰ ਕਰਦੇ ਹਨ
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: ਮਿਆਰੀ ਬੈਂਚਮਾਰਕ ਨਤੀਜਿਆਂ ਦੇ JSON ਆਬਜੈਕਟ ਬਣਾਉਂਦੇ ਹਨ
+ejoCO5uTUQ3SYzpmyJ612A ਸੋਰਸ ਕੋਡ ਅਤੇ ਟੈਸਟ [bench](https://atomgit.com/anydb/api/tree/main/bench) ਵਿੱਚ ਦੇਖੋ।
+@README.md/is/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Hjálparefni fyrir úrkomulegar smásjöld, samþýtt milli undirmálaflokka, veitir sjálfvirk miðgildistímatæk, ákvarðanlegar prófatölumyndir og JSON-mælistíflutningsverkfæri, með stuðningi við Native, Wasm, Wasm-GC og JS markmið.
+TavC9qa-0VxLnyqVAHBTug # Notadæmi
+5ShwIt-qYNgEi1LgxqVB8A Leitað inn í `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Mæla samstillta og asynkróna kjarnatíma með sjálfvirku miðgildistímatæki og skreita út samræmdar uppgróðraðar mælingar:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Undirbúa ákvarðanlegan inntakaskurð og framkvæma sjálfvirka smásjöldstímatöku
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // Skreita úr JSON mælingum með gægulegri mögnun
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Grunnalýsing
+kWMG3O3Ad3X--nUU2WbobQ # Sjálfvirkt miðgildistímatök
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: Bestilla fjöldi ítrunana með einni upphitun eða tímaáætlan og skila `(median_us, xor_sink)`
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: Mæla miðgildis mikrósekúndatíma á hverja umferð asynkróns vinnuslags
+81mzokvGK4anYI-UDnnSXw # Ákvarðanleg gögn og JSON mælingar
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: Munna ákvarðanlega hallhvífla gæguögn sem endurtekinleg er milli sjaldar
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: Samaða staðlaðar sjaldarkokkar JSON hluta
+ejoCO5uTUQ3SYzpmyJ612A Upprúnarkóða og prófanir sjá [bench](https://atomgit.com/anydb/api/tree/main/bench).
+@README.md/ro/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Bibliotecă auxiliară de micro-benchmarking, partajată între subpachete, care oferă cronometre mediane adaptive, constructori de date de test deterministe și unelte de formatare a metricilor JSON, cu suport pentru ținte Native, Wasm, Wasm-GC și JS.
+TavC9qa-0VxLnyqVAHBTug # Exemplu de utilizare
+5ShwIt-qYNgEi1LgxqVB8A În `moon.pkg`, introduceți:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Folosiți cronometrul median adaptiv pentru a măsura latența nucleelor sincrone și asincrone și pentru a emite metrici structurate unitare:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Pregătește o secvență de intrare deterministă și execută cronometrarea adaptivă a micro-benchmark-ului
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // Afișează metrici JSON în format de debit pe byte
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Descrierea interfeței
+kWMG3O3Ad3X--nUU2WbobQ # Cronometraj median adaptiv
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: calibrează numărul de iterații printr-o singură încălzire sau printr-un buget temporal și returnează `(median_us, xor_sink)`
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: măsoară latența mediană (în microsecunde) pe rundă pentru sarcini de lucru asincrone
+81mzokvGK4anYI-UDnnSXw # Date deterministe și metrici JSON
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: generează secvențe pseudo-aleătoare de bytes reproducibile între testele de benchmark
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: construiește obiecte JSON standard pentru rezultatele de benchmark
+ejoCO5uTUQ3SYzpmyJ612A Codul sursă și testele: [bench](https://atomgit.com/anydb/api/tree/main/bench).
+@README.md/lv/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Veiktspējas mikrobenchmarku palīgbibliotēka, kas koplietojama starpakām, piedāvā adaptīvu mediānas taimeru, determinētu testa datu konstructoru un JSON rādītāju formatēšanas rīku, atbalstot Native, Wasm, Wasm-GC un JS mērķus.
+TavC9qa-0VxLnyqVAHBTug # Lietošanas piemērs
+5ShwIt-qYNgEi1LgxqVB8A Importēt `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Izmantot adaptīvo mediānas taimeri, lai izmērītu sinhrono un asinhrono kodila darbības ilgumu, un izvadīt vienotus strukturētus rādītājus:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Sagatavot determinētu ievades šķēlumu un izpildīt adaptīvu mikrobenchmarka taimēšanu
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // Izvadīt JSON rādītājus baitu caurlaides formātā
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Saskarnes apraksts
+kWMG3O3Ad3X--nUU2WbobQ # Adaptīvā mediānas taimēšana
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: ar vienu iepriekšējo sildījumu vai laika budžeta kalibrēšanu pielāgo iterāciju skaitu un atgriež `(median_us, xor_sink)`
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: izmēra asinhronas slodzes katra cikla mediānas mikrosekunžu ilgumu
+81mzokvGK4anYI-UDnnSXw # Determinēti dati un JSON rādītāji
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: ģenerē atkārtojamu pseidogadījuma baitu secību, kas pieejama visos benchmarkos
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: izveido standarta benchmarka rezultātu JSON objektu
+ejoCO5uTUQ3SYzpmyJ612A Sākotnējais kods un testi pieejami [bench](https://atomgit.com/anydb/api/tree/main/bench).
+@README.md/gd/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Leabharlann chuideachaidh airson beanch-mharcadh mion-chuideachail coileanaidh a cho-roinn eadar fo-phacaidean, a’ toirt seachad tiomair meadhanachd inbheach, togair airson dàta deuchainn chinnteach, agus inneal foirmleachaidh comharran JSON, le taic do chinn-uidhe Native, Wasm, Wasm-GC is JS.
+TavC9qa-0VxLnyqVAHBTug # Eisimpleir cleachdaidh
+5ShwIt-qYNgEi1LgxqVB8A Roghnaich a-steach ann an `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Cleachd an tiomair meadhanachd inbheach gus ùine nan cridheachan co-òrdanaichte is neo-cho-òrdanaichte a thomhas, agus cuir a-mach comharran structaraichte aonaichte:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Ullich sliseag-inntrigidh chinnteach agus ruith beanch-mharcadh mion-ùine inbheach
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // Cuir a-mach comharran JSON ann an cruth reata-sgaoilaidh bait
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Mìneachadh nan eadar-aghaidhean
+kWMG3O3Ad3X--nUU2WbobQ # Tiomair meadhanachd inbheach
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: a’ dearbhadh àireamh nan itearachaidhean le aon chuairt theasachaidh no buidseit-ùine, agus a’ tilleadh `(median_us, xor_sink)`
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: a’ tomhas ùine mhiocro-shèicand meadhanach gach cuairt airson luchd-obrach neo-cho-òrdanaichte
+81mzokvGK4anYI-UDnnSXw # Dàta cinnteach is comharran JSON
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: a’ gineadh sreathan bait pseudo-shuaimhneach a ghabhas ath-riochdachadh thar deuchainnean beanch-mharcachaidh
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: a’ togail oidean JSON àbhaisteach airson toraidhean beanch-mharcachaidh
+ejoCO5uTUQ3SYzpmyJ612A Faic [bench](https://atomgit.com/anydb/api/tree/main/bench) airson a’ chòd tùsail agus na deuchainnean.
+@README.md/be/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Агульная для падпакаэтаў дапаможная бібліятэка мікрабэнчмаркавання перфармансу, якая прапануе адаптыўны таймер медыаны, дэтэрміністычны канструктар тэставых дадзеных і інструмент фарматавання метрык JSON, з падтрымкай мэт Native, Wasm, Wasm-GC і JS.
+TavC9qa-0VxLnyqVAHBTug # Прыклад выкарыстання
+5ShwIt-qYNgEi1LgxqVB8A Імпартаванне ў `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Выкарыстанне адаптыўнага таймера медыаны для вымярэння трываласці сінхронных і асінхронных ядраў, з вывадам аб'яднаных структураваных метрык:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Падрыхтоўка дэтэрміністычных увадных сэрэяў і выкананне адаптыўнага мікрабэнчмаркавання
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // Вывад метрык JSON у фармаце прайпускной здольнасці па байтах
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Апісанне інтэрфейсу
+kWMG3O3Ad3X--nUU2WbobQ # Адаптыўнае вымярэнне медыаны
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: каліброўка колькасці ітэрацый праз адзіночны разгравальны праход або часовы бюджэт, вяртае `(median_us, xor_sink)`
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: вымярэнне медыйнага часу ў мікрасекундах на кожны раўнд для асінхронных нагрузак
+81mzokvGK4anYI-UDnnSXw # Дэтэрміністычныя дадзеныя і метрыкі JSON
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: генерацыя псеўдавыпадковых байтавых пасядцоў, аднаўляльных паміж бэнчмаркамі
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: стварэнне стандартных JSON-аб'ектаў вынікаў бэнчмаркавання
+ejoCO5uTUQ3SYzpmyJ612A Крынічны код і тэсты: [bench](https://atomgit.com/anydb/api/tree/main/bench).
+@README.md/mn/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Дэдэглэгүүдийн хооронд хуваарилах үр ашигын микро-базн хэмжилтийн туслах сан, өөрөө тохиолох медиан хугацаа хэмжигч, тогтоосон тестийн өгөгдөл бүтээгч болон JSON хэмжигдэхүүн форматчлалын хэрэгсэл агуулсан, Native, Wasm, Wasm-GC болон JS зэрэг зорилтуудыг дэмждэг。
+TavC9qa-0VxLnyqVAHBTug # Хэрэглээний жишээ
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg`-д оруулах:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Өөрөө тохиолох медиан хугацаа хэмжигчээр синк ба асинк керний зарцуулалтыг хэмжиж, нэгдсэн бүтцэтэй хэмжигдэхүүн гаргах:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Тогтоосон оролдлагын хэсгийг бэлдэж өөрөө тохиолох микро-базн хэмжилт гүйцэтгэх
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // Байтын нүүрслэлтийн хэлбэрээр JSON хэмжигдэхүүн гаргах
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Интерфейсийн тайлбар
+kWMG3O3Ad3X--nUU2WbobQ # Өөрөө тохиолох медиан хугацаа хэмжилт
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: Нэг удаагийн дуслал эсвэл хугацааны хувааржаар итерацийн тоог тохируулж `(median_us, xor_sink)` буцаах
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: Асинк ачааллын дугаар бүрийн медиан микро-секунд хугацааг хэмжих
+81mzokvGK4anYI-UDnnSXw # Тогтоосон өгөгдөл ба JSON хэмжигдэхүүн
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: Базн хэмжилтүүдийн хооронд давтана боломжтой нөөцлөн санамсаргүй байтын дараалал бүтээх
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: Стандарт базн үр дүнгийн JSON объектийг бүтээх
+ejoCO5uTUQ3SYzpmyJ612A Эх коод болон тестийг [bench](https://atomgit.com/anydb/api/tree/main/bench)-д хараарай。
+@README.md/tt/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Субпакетлар арасында уртак кулланыла торган җитештерүчәнлек микро-бенчмаркы ярдәмче китапханәсе; ул адаптив медиан таймерын, детерминистик сынау мәгълүматлары төзүчесен һәм JSON күрсәткечләрен форматлау коралын тәкъдим итә, шулай ук Native, Wasm, Wasm-GC һәм JS максат платформаларын хуплый.
+TavC9qa-0VxLnyqVAHBTug # Куллану мисалы
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg` файлына кертегез:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Адаптив медиан таймеры ярдәмендә синхрон һәм асинхрон ядро операцияләренең вакыт чыгымнарын үлчәп, бердәм структуризацияләнгән күрсәткечләрне чыгарыгыз:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Детерминистик кереш слайсын әзерләп, адаптив микро-бенчмарк таймерын эшләтегез
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // Байт буенча үткәрүчәнлек форматында JSON күрсәткечләрен чыгарыгыз
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Интерфейс аңлатмасы
+kWMG3O3Ad3X--nUU2WbobQ # Адаптив медиан таймингы
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: бер тапкыр җылыту яки вакыт бюджеты ярдәмендә итерацияләр санын көйләп, `(median_us, xor_sink)` кыйммәтен кайтара
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: асинхрон эш йөкләмәсенең һәр раундындагы медиан микросекунд вакытын үлчи
+81mzokvGK4anYI-UDnnSXw # Детерминистик мәгълүматлар һәм JSON күрсәткечләре
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: микро-бенчмарклар аша кабатланучы псевдочырак байтлар эзлеклелеген тудыра
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: стандарт бенчмарк нәтиҗәләре өчен JSON объекты төзи
+ejoCO5uTUQ3SYzpmyJ612A Чыганак коды һәм сынаулар [bench](https://atomgit.com/anydb/api/tree/main/bench) бүлегендә.
+@README.md/sl/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Deljena pomožna knjižnica za mikrobenchmark performans med podpakami, ki ponuja prilagodljiv medianski časovomer, deterministični graditelj podatkov za testiranje in orodje za oblikovanje JSON metrik; podpira cilje Native, Wasm, Wasm-GC in JS.
+TavC9qa-0VxLnyqVAHBTug # Primer uporabe
+5ShwIt-qYNgEi1LgxqVB8A Uvoz v `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Uporaba prilagodljivega medianskega časovomeru za merjenje trajanja sinhronih in asinhronih jedr ter izpis enotnih strukturiranih metrik:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Pripravi deterministični vhodni razrez in izvedi prilagodljivo mikrobenchmarkiranje
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // Izpiši JSON metrike v obliki bajtnega pretoka
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Opis vmesnika
+kWMG3O3Ad3X--nUU2WbobQ # Prilagodljivo mediansko časovanje
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: kalibrira število iteracij z enkratno ogrevanjem ali časovnim proračunom in vrne `(median_us, xor_sink)`
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: meri mediansko mikrosekundno trajanje na krog asinhronega dela
+81mzokvGK4anYI-UDnnSXw # Deterministični podatki in JSON metrike
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: generira pseudonaključno bajtno zaporedje, reproducibilno med benchmarki
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: konstruirajo standardne JSON objekte benchmark rezultatov
+ejoCO5uTUQ3SYzpmyJ612A Virni koda in testi so na voljo na [bench](https://atomgit.com/anydb/api/tree/main/bench).
+@README.md/ne/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA उप-प्याकेजहरूबीच साझा गरिने प्रदर्शन माइक्रो-बेन्चमार्क सहायक लाइब्रेरी, जसले अनुकूली माध्यिका टाइमर, निश्चिततापूर्ण परीक्षण डेटा बिल्डर र JSON मेट्रिक्स फर्म्याटर उपलब्ध गराउँछ; Native, Wasm, Wasm-GC र JS लक्ष्यहरूलाई समर्थन गर्छ।
+TavC9qa-0VxLnyqVAHBTug # प्रयोग उदाहरण
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg` मा समावेश गर्नुहोस्:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg अनुकूली माध्यिका टाइमर प्रयोग गरी सिङ्क्रोनस र एसिङ्क्रोनस कर्नेलको समय खपत मापन गर्नुहोस् र एकीकृत संरचित मेट्रिक्स आउटपुट गर्नुहोस्:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // निश्चिततापूर्ण इनपुट स्लाइस तयार पारेर अनुकूली माइक्रो-बेन्चमार्क टाइमिङ चलाउनुहोस्
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // बाइट थ्रुपुट फर्म्याटमा JSON मेट्रिक्स आउटपुट गर्नुहोस्
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # इन्टरफेस विवरण
+kWMG3O3Ad3X--nUU2WbobQ # अनुकूली माध्यिका टाइमिङ
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: एकपटकको वार्म-अप वा समय बजेटमार्फत इटरेसन सङ्ख्या क्यालिब्रेट गरी `(median_us, xor_sink)` फिर्ता गर्छ
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: एसिङ्क्रोनस वर्कलोडको प्रत्येक राउन्डको माध्यिका माइक्रोसेकन्ड खपत मापन गर्छ
+81mzokvGK4anYI-UDnnSXw # निश्चिततापूर्ण डेटा र JSON मेट्रिक्स
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: विभिन्न बेन्चमार्क परीक्षणहरूमा पुनरुत्पादनयोग्य छद्म-यादृच्छिक बाइट अनुक्रम उत्पन्न गर्छ
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: मानक बेन्चमार्क परिणामको JSON वस्तु निर्माण गर्छ
+ejoCO5uTUQ3SYzpmyJ612A सोर्स कोड र परीक्षणहरू [bench](https://atomgit.com/anydb/api/tree/main/bench) मा हेर्नुहोस्।
+@README.md/tl/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Libreria ng mikro-benchmark na nakabahagi sa mga subpackage, naglalaman ng adaptive median timer, deterministic na test data builder, at JSON metric formatting tool; sumusuporta sa Native, Wasm, Wasm-GC, at JS na target.
+TavC9qa-0VxLnyqVAHBTug # Mga Halimbawa ng Paggamit
+5ShwIt-qYNgEi1LgxqVB8A I-import sa `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Gamitin ang adaptive median timer upang sukatin ang oras ng sync at async kernel, at i-outputs ang unified structured metric:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Ihanda ang deterministic na input slice at mag-run ng adaptive micro-benchmark timing
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // I-output ang JSON metric sa byte throughput format
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Mga Interface
+kWMG3O3Ad3X--nUU2WbobQ # Adaptive Median Timing
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: Icalibrate ang bilang ng iterasyon gamit ang single warmup o time budget, at bumalik ang `(median_us, xor_sink)`
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: Sukatin ang per-round median microsecond na oras ng async workload
+81mzokvGK4anYI-UDnnSXw # Deterministic na Data at JSON Metric
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: Gumawa ng reproducible na pseudo-random na byte sequence sa pagitan ng mga benchmark
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: Gumawa ng standard na benchmark result JSON object
+ejoCO5uTUQ3SYzpmyJ612A Ang source code at tests ay makikita sa [bench](https://atomgit.com/anydb/api/tree/main/bench).
+@README.md/et/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Jagatud jõudluse mikrobenchmarkimise abiteek, mis pakub adaptiivset mediaan-taimerit, deterministlikku testandmete ehitajat ja JSON mõõdikute vormindamistööriista ning toetab sihtmärke Native, Wasm, Wasm-GC ja JS.
+TavC9qa-0VxLnyqVAHBTug # Kasutusnäide
+5ShwIt-qYNgEi1LgxqVB8A Tooge sisse `moon.pkg`-is:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Kasutage adaptiivset mediaan-taimerit sünkroonsete ja asünkroonsete tuumade kestuse mõõtmiseks ning väljastage ühisteid struktureeritud mõõdikuid:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Valmistage deterministlik sisendviil ja täitke adaptiivne mikrobenchmarki mõõtemine
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // Väljastage JSON mõõdikud baitleku vormingus
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Liidese kirjeldus
+kWMG3O3Ad3X--nUU2WbobQ # Adaptiivne mediaan-taime
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: kalibreerib iteratsioonide arvu ühe soojendusajaga või ajaeelarve alusel ning tagastab `(median_us, xor_sink)`
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: mõõdab asünkroonse töökoormuse iga vooru mediaankestust mikrosekundites
+81mzokvGK4anYI-UDnnSXw # Deterministlikud andmed ja JSON mõõdikud
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: genereerib benchmarkide vahel reprodutseeritava pseudajuhusliku baitekahani
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: loob standardse benchmarkitulemuse JSON-objekti
+ejoCO5uTUQ3SYzpmyJ612A Allikas ja testid: [bench](https://atomgit.com/anydb/api/tree/main/bench).
+@README.md/zh-TW/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA 跨子包共享的性能微基準輔助庫，提供自適應中位數計時器、確定性測試資料建構器與 JSON 指標格式化工具，支援 Native、Wasm、Wasm-GC 與 JS 目標。
+TavC9qa-0VxLnyqVAHBTug # 使用範例
+5ShwIt-qYNgEi1LgxqVB8A 在 `moon.pkg` 中引入：
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg 使用自適應中位數計時器測量同步與非同步核心耗時，並輸出統一結構化指標：
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // 準備確定性輸入切片並執行自適應微基準計時
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // 按位元組吞吐量格式輸出 JSON 指標
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # 介面說明
+kWMG3O3Ad3X--nUU2WbobQ # 自適應中位數計時
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`：透過單次預熱或時間預算校準迭代次數並回傳 `(median_us, xor_sink)`
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`：測量非同步工作負載的每輪中位數微秒耗時
+81mzokvGK4anYI-UDnnSXw # 確定性資料與 JSON 指標
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`：產生跨基準測試可重現的偽隨機位元組序列
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`：建構標準基準結果 JSON 物件
+ejoCO5uTUQ3SYzpmyJ612A 原始碼與測試見 [bench](https://atomgit.com/anydb/api/tree/main/bench)。
+@README.md/bg/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Споделена между подпакети помощна библиотека за микроперформансови бенчмарки, предлагаща адаптивен медианен таймер, детерминиран конструктор на тестови данни и инструмент за форматиране на JSON метрики, с поддръжка за цели Native, Wasm, Wasm-GC и JS.
+TavC9qa-0VxLnyqVAHBTug # Пример за употреба
+5ShwIt-qYNgEi1LgxqVB8A Включете в `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Използвайте адаптивния медианен таймер, за да измерите времето на синхронни и асинхронни ядрени операции и да изведете единни структурирани метрики:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Подгответе детерминиран входен слайс и изпълнете адаптивно микробенчмарк измерване
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // Изведете JSON метриките във формат на байтова пропускателна способност
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Описание на интерфейса
+kWMG3O3Ad3X--nUU2WbobQ # Адаптивно медианно измерване
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: калибрира броя итерации чрез единично загряване или времева квота и връща `(median_us, xor_sink)`
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: измерва медианното време в микросекунди за всеки цикъл на асинхронно натоварване
+81mzokvGK4anYI-UDnnSXw # Детерминирани данни и JSON метрики
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: генерира възпроизводим псевдослучаен байтов низ, репродуцируем между различни бенчмарк тестове
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: създава стандартен JSON обект с резултати от бенчмарк
+ejoCO5uTUQ3SYzpmyJ612A Изходният код и тестовете са в [bench](https://atomgit.com/anydb/api/tree/main/bench).
+@README.md/mk/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Споделена меѓу подпакувања помошна библиотека за перформансни микро-бенчмарк, која пружа адаптивен медијански тајмер, детерминистички генератор за тестови податоци и JSON форматер за метрики, со поддршка за Native, Wasm, Wasm-GC и JS цели.
+TavC9qa-0VxLnyqVAHBTug # Примери за употреба
+5ShwIt-qYNgEi1LgxqVB8A Внесувајте во `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Користете адаптивен медијански тајмер за мерење на синхроните и асинхроните јадрени трошоци и објавување на унифицирани структурирани метрики:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Приготови детерминистички влезен срез и изврши адаптивно микро-бенчмарк мерење
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // Прикажи JSON метрики во формат на бајтен промет
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Објаснување на интерфејсот
+kWMG3O3Ad3X--nUU2WbobQ # Адаптивно медијанско мерење
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: Калибира бројот на итерации преку едно загревање или временски буџет и враќа `(median_us, xor_sink)`
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: Мери медијанско микросекундно време по рунда за асинхрони работни оптоварувања
+81mzokvGK4anYI-UDnnSXw # Детерминистички податоци и JSON метрики
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: Генерира псеудослучни бајтни секвенци репродуцибилни низ бенчмарк тестови
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: Конструира стандардни JSON објекти за резултати од бенчмарк
+ejoCO5uTUQ3SYzpmyJ612A Изворниот код и тестовите се наоѓаат во [bench](https://atomgit.com/anydb/api/tree/main/bench).
+@README.md/nn/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Hjelpelibrary for ytelsesmikrobenchmarking som kan delast mellom subpakkar, med adaptiv median-tidtakar, deterministisk testdatabyggjar og JSON-målformattering. Støttar Native, Wasm, Wasm-GC og JS som mål.
+TavC9qa-0VxLnyqVAHBTug # Bruksempel
+5ShwIt-qYNgEi1LgxqVB8A Inkluder i `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Mål tida til synkron og asynkron kjernefunksjonalitet med den adaptive median-tidtakaren, og skriv ut einsarta strukturerte mål:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Gjer klar deterministiske inndatasnuttar og køyr adaptiv mikrobenchmark-tidtaking
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // Skriv ut JSON-mål i bytegjennomstrøymingsformat
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Grensesnittskjering
+kWMG3O3Ad3X--nUU2WbobQ # Adaptiv median-tidtaking
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: Kalibrerer iterasjonstalet med éin oppvarmingsrunde eller eit tidsbudsjett og returnerer `(median_us, xor_sink)`
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: Måler median-tida i mikrosekund per runde for asynkron arbeidsbelastning
+81mzokvGK4anYI-UDnnSXw # Deterministiske data og JSON-mål
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: Genererer pseudotilfeldige bytesekvensar som er reproduserbare på tvers av benchmarkar
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: Lagar standard JSON-objekt for benchmarkresultat
+ejoCO5uTUQ3SYzpmyJ612A Kjeldekode og testar finn du i [bench](https://atomgit.com/anydb/api/tree/main/bench).
+@README.md/or/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA ସବ୍‌ପ୍ୟାକେଜ୍‌ଗୁଡ଼ିକ ମଧ୍ୟରେ ସେୟାର୍ କରାଯାଉଥିବା ପ୍ରଦର୍ଶନ ମାଇକ୍ରୋବେଞ୍ଚମାର୍କ ସହାୟକ ଲାଇବ୍ରେରି, ଯାହା ଆଡାପ୍ଟିଭ୍ ମିଡିଆନ୍ ଟାଇମର୍, ନିର୍ଦ୍ଧାରିତ ପରୀକ୍ଷଣ ଡାଟା ବିଲ୍ଡର୍ ଏବଂ JSON ମେଟ୍ରିକ୍ସ ଫର୍ମାଟ୍ଟିଂ ଟୁଲ୍ ପ୍ରଦାନ କରେ, Native, Wasm, Wasm-GC ଓ JS ଟାର୍ଗେଟ୍‌ଗୁଡ଼ିକୁ ସମର୍ଥନ କରେ।
+TavC9qa-0VxLnyqVAHBTug # ବ୍ୟବହାର ଉଦାହରଣ
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg` ରେ ଆମଦାନି କରନ୍ତୁ:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg ଆଡାପ୍ଟିଭ୍ ମିଡିଆନ୍ ଟାଇମର୍ ବ୍ୟବହାର କରି ସିଙ୍କ୍ରୋନସ୍ ଓ ଆସିଙ୍କ୍ରୋନସ୍ କର୍ଣ୍ଣେଲ୍ ସମୟ-ଖର୍ଚ୍ଚ ମାପନ୍ତୁ, ଏବଂ ଏକକରୂପ ଗଠନାତ୍ମକ ମେଟ୍ରିକ୍ସ ଆଉଟପୁଟ୍ କରନ୍ତୁ:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // ନିର୍ଦ୍ଧାରିତ ଇନ୍‌ପୁଟ୍ ସ୍ଲାଇସ୍ ପ୍ରସ୍ତୁତ କରି ଆଡାପ୍ଟିଭ୍ ମାଇକ୍ରୋବେଞ୍ଚମାର୍କ ଟାଇମିଂ ସଂପାଦନ କରନ୍ତୁ
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // ବାଇଟ୍ ଥ୍ରୁପୁଟ୍ ଫର୍ମାଟରେ JSON ମେଟ୍ରିକ୍ସ ଆଉଟପୁଟ୍ କରନ୍ତୁ
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # ଇଣ୍ଟରଫେସ୍ ବ୍ୟାଖ୍ୟା
+kWMG3O3Ad3X--nUU2WbobQ # ଆଡାପ୍ଟିଭ୍ ମିଡିଆନ୍ ଟାଇମିଂ
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: ଗୋଟିଏ ପ୍ରିହିଟ୍ କିମ୍ବା ସମୟ ବଜେଟ୍ ମାଧ୍ୟମରେ ଇଟରେସନ୍ ସଂଖ୍ୟା କ୍ୟାଲିବ୍ରେଟ୍ କରି `(median_us, xor_sink)` ଫେରାଏ
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: ଆସିଙ୍କ୍ରୋନସ୍ କାର୍ଯ୍ୟଭାରର ପ୍ରତି ରାଉଣ୍ଡ ମିଡିଆନ୍ ମାଇକ୍ରୋସେକେଣ୍ଡ ଖର୍ଚ୍ଚ ମାପେ
+81mzokvGK4anYI-UDnnSXw # ନିର୍ଦ୍ଧାରିତ ଡାଟା ଓ JSON ମେଟ୍ରିକ୍ସ
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: ବେଞ୍ଚମାର୍କଗୁଡ଼ିକ ମଧ୍ୟରେ ପୁନରୁତ୍ପାଦନଯୋଗ୍ୟ ସ୍ୟୁଡୋ-ର୍ୟାଣ୍ଡମ୍ ବାଇଟ୍ ଅନୁକ୍ରମ ସୃଷ୍ଟି କରେ
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: ମାନକ ବେଞ୍ଚମାର୍କ ଫଳାଫଳ JSON ଅବଜେକ୍ଟ ତିଆରି କରେ
+ejoCO5uTUQ3SYzpmyJ612A ସୋର୍ସ କୋଡ୍ ଓ ପରୀକ୍ଷଣଗୁଡ଼ିକ [bench](https://atomgit.com/anydb/api/tree/main/bench) ରେ ଦେଖନ୍ତୁ।
+@README.md/ckb/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA کتێبخانەیەکی هاوبەشی مایکرۆبنچمارکی کرداری لە نێو ژێرپاکێجەکاندا، کە کاتگرتەری ڕێکسەندنەوەیی مەیانەیی، دروستکەری داتای تاقیکردنەوەی دیاریکراو و ئامرازەکانی ڕێکخستنی شێوەزاری پێوەری JSON پێشکەش دەکات، و پشتگیری ئامانجەکانی Native، Wasm، Wasm-GC و JS دەکات.
+TavC9qa-0VxLnyqVAHBTug # نموونەی بەکارهێنان
+5ShwIt-qYNgEi1LgxqVB8A لە `moon.pkg` یداخراو:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg بە کاتگرتەری ڕێکسەندنەوەیی مەیانەیی، کاتی ناوەڕاستی کارە هاوسەنگ و نەهاوسەنگەکان دەسنووسدێت و پێوەرە ڕێکوپێکراوەکانی پێکداو دەخاتە دەرەوە:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // چێکردنی خراوەی داتای دیاریکراو و جێبەجێکردنی کاتبردنی مایکرۆبنچمارکی ڕێکسەندنەوەیی
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // خەرجکردنی پێوەرەکانی JSON بە شێوەی ڕوودانی بایت
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # ڕوونکردنەوەی دەرگاکان
+kWMG3O3Ad3X--nUU2WbobQ # کاتبردنی ڕێکسەندنەوەیی مەیانەیی
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: لە ڕێگای پشکی ڕووکارکردن یان بودجەی کاتی، ژمارەی دووبارەبوونەوەکان ڕێک دەخاتەوە و `(median_us, xor_sink)` دەگەڕێنێتەوە
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: کاتی مەیانەیی میکرۆچرکەیی هەر جارێکە بۆ بارەکارە نەهاوسەنگەکان دەسنووسدێت
+81mzokvGK4anYI-UDnnSXw # داتای دیاریکراو و پێوەرەکانی JSON
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: دۆزینەوەی زنجیرەی بایتە ڕەندۆمی ڕەتکراوی ڕەتکراوی ڕەتکراوە لە نێو تاقیکردنەوەکانی بنچمارک
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: دروستکردنی ئامرازە ستانداردی JSON بۆ ئەنجامە بنچمارکەکان
+ejoCO5uTUQ3SYzpmyJ612A سەرچەمە ڕەسەن و تاقیکردنەوەکان لە [bench](https://atomgit.com/anydb/api/tree/main/bench) دەدۆزرێنەوە.
+@README.md/eo/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Helpa biblioteko por rendimentaj mikrobencmarkoj, kundividata inter subpaketoj; provizas adaptan medianan tempigilon, determinisman konstruilon de testaj datumoj kaj JSON-ilon por formatado de indikiloj; subtenas la celojn Native, Wasm, Wasm-GC kaj JS.
+TavC9qa-0VxLnyqVAHBTug # Ekzemplo de uzo
+5ShwIt-qYNgEi1LgxqVB8A Enkonduku en `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Uzu la adaptan medianan tempigilon por mezuri la daŭron de sinkronaj kaj asinkronaj kernoj, kaj eligu unuigitajn strukturitajn indikilojn:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Preparu determinisman enigan tranĉaĵon kaj plenumu adaptan mikrobencmarkan tempigon
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // Eligu JSON-indikilojn laŭ la formato de baita trafluado
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Interfaca priskribo
+kWMG3O3Ad3X--nUU2WbobQ # Adaptana mediana tempigo
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: per unu varmigado aŭ tempobuĝeta kalibrado determinas la nombron da iteracioj kaj returnas `(median_us, xor_sink)`
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: mezuras la medianan mikrosekundan daŭron por ĉiu rondo de asinkrona laborkariko
+81mzokvGK4anYI-UDnnSXw # Deterministaj datumoj kaj JSON-indikiloj
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: generas pseŭdohazardajn baitajn sekvencojn reproducteblajn inter mikrobencmarkoj
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: konstruas normajn JSON-objektojn de mikrobencmarkaj rezultoj
+ejoCO5uTUQ3SYzpmyJ612A La fontkodo kaj testoj troviĝas ĉe [bench](https://atomgit.com/anydb/api/tree/main/bench).
+@README.md/ug/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA كۆپ تارماقلىق باغلاملار ئارىسىدا ئورتاق ئىشلىتىلىدىغان ئىقتىدار مىكروئۆلچەش ياردەمچى كىتابخانىسى بولۇپ، مۇۋاپىقلاشقان ئوتتۇرا قىممەت ۋاقىت ئۆلچىگۈچى، بەلگىلىك نەتىجىلىك سىناق سانلىق مەلۇمات قۇرغۇچى ۋە JSON كۆرسەتكۈچ شەكىللەندۈرگۈچ قوراللارنى تەمىنلەيدۇ؛ Native، Wasm، Wasm-GC ۋە JS نىشانلىرىنى قوللايدۇ.
+TavC9qa-0VxLnyqVAHBTug # ئىشلىتىش مىسالى
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg` غا كىرگۈزۈڭ:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg مۇۋاپىقلاشقان ئوتتۇرا قىممەت ۋاقىت ئۆلچىگۈچى ئارقىلىق سىنخرون ۋە ئاسىنخرون يادرو مەشغۇلاتلىرىنىڭ ۋاقىت سەرپىياتىنى ئۆلچەپ، بىر تۇتاش قۇرۇلمىلىق كۆرسەتكۈچلەرنى چىقىرىڭ:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // بەلگىلىك نەتىجىلىك كىرگۈزۈش تىزىقىنى تەييارلاپ، مۇۋاپىقلاشقان مىكروئۆلچەش ۋاقىت ئۆلچەشنى ئىجرا قىلىڭ
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // بايت ئېقىم سۈرئىتى شەكلىدە JSON كۆرسەتكۈچلىرىنى چىقىرىڭ
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # ئارايۈز چۈشەندۈرۈشى
+kWMG3O3Ad3X--nUU2WbobQ # مۇۋاپىقلاشقان ئوتتۇرا قىممەت ۋاقىت ئۆلچەش
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: بىر قېتىملىق ئالدىن قىزىتىش ياكى ۋاقىت چەكلىمىسى ئارقىلىق تەكرارلاش قېتىم سانىنى تەڭشەپ، `(median_us, xor_sink)` نى قايتۇرىدۇ
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: ئاسىنخرون يۈكنىڭ ھەر بىر دەۋرىدىكى ئوتتۇرا قىممەت مىكروسانىيە ۋاقىت سەرپىياتىنى ئۆلچەيدۇ
+81mzokvGK4anYI-UDnnSXw # بەلگىلىك سانلىق مەلۇمات ۋە JSON كۆرسەتكۈچلىرى
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: مىكروئۆلچەش سىناقلىرى ئارىسىدا قايتا ھاسىل قىلىشقا بولىدىغان ساختا تاسادىپىي بايت تىزىقىنى يارىتىدۇ
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: ئۆلچەملىك ئۆلچەش نەتىجىسى JSON ئوبيېكتىنى قۇرىدۇ
+ejoCO5uTUQ3SYzpmyJ612A باشلانغۇچ كود ۋە سىناقلىرىنى [bench](https://atomgit.com/anydb/api/tree/main/bench) دىن كۆرۈڭ.
+@README.md/ta/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA உட்பொதிப்புகளுக்கு இடையே பகிரப்படும் செயல்திறன் நுண்மதிப்பீட்டு உதவி நூலகம்; தன்னிச்சையான மத்திய மதிப்பு நேரக்கருவி, நிச்சயமான சோதனைத் தரவு உருவாக்கி மற்றும் JSON அளவீட்டு வடிவமைப்புக் கருவிகளை வழங்குகிறது. Native, Wasm, Wasm-GC மற்றும் JS இலக்குகளை ஆதரிக்கிறது.
+TavC9qa-0VxLnyqVAHBTug # பயன்பாட்டு எடுத்துக்காட்டு
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg` இல் இணைக்கவும்:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg தன்னிச்சையான மத்திய மதிப்பு நேரக்கருவியைப் பயன்படுத்தி ஒருங்கிணைந்த மற்றும் ஒருங்கிணையாத கரு நேரத்தை அளவிட்டு, ஒரே மாதிரியான கட்டமைக்கப்பட்ட அளவீடுகளை வெளியிடுங்கள்:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // நிச்சயமான உள்ளீட்டுத் தொகுப்பைத் தயாரித்து, தன்னிச்சையான நுண்மதிப்பீட்டு நேர அளவீட்டைச் செயல்படுத்தவும்
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // பைட்டுகள் மற்றும் வேக வடிவில் JSON அளவீடுகளை வெளியிடவும்
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # இடைமுக விளக்கம்
+kWMG3O3Ad3X--nUU2WbobQ # தன்னிச்சையான மத்திய மதிப்பு நேர அளவீடு
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: ஒருமுறை முன்னெடுப்பு அல்லது நேர வரம்பு மூலம் சுழற்சிகளின் எண்ணிக்கையைச் சீரமைத்து, `(median_us, xor_sink)` என்பதைத் திருப்பி அளிக்கிறது
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: ஒருங்கிணையாத சுமைகளின் ஒவ்வொரு சுற்றிலும் நிகழும் மத்திய மதிப்பு மைக்ரோவினாடி நேரத்தை அளவிடுகிறது
+81mzokvGK4anYI-UDnnSXw # நிச்சயமான தரவு மற்றும் JSON அளவீடுகள்
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: நுண்மதிப்பீட்டுச் சோதனைகளுக்கு இடையே மறுஉருவாக்கக்கூடிய போலி-யாதுச் சீரற்ற பைட்டுக் கோர்வைகளை உருவாக்குகின்றன
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: தரநிலை நுண்மதிப்பீட்டு முடிவுகளுக்கான JSON பொருள்களை உருவாக்குகின்றன
+ejoCO5uTUQ3SYzpmyJ612A மூலக் குறியீடு மற்றும் சோதனைகள் [bench](https://atomgit.com/anydb/api/tree/main/bench) இல் காணப்படுகின்றன.
+@README.md/cy/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Llyfrgell gymorth ar gyfer microfeini prawf perfformiad a rennir rhwng is-bacl, sy'n darparu timer canolig addasol, adeiladydd data profi pendant a phrifstrwythwch metrigau JSON, ac sy'n cefnogi targetiau Native, Wasm, Wasm-GC a JS.
+TavC9qa-0VxLnyqVAHBTug # Enghraifft o ddefnydd
+5ShwIt-qYNgEi1LgxqVB8A Yn `moon.pkg`, ymgorfforwch:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Defnyddiwch y timer canolig addasol i fesur amser gweithredu'r craidd mewn modd cydamserol ac anghydamserol, a allbynnwch fetrigau strwythuredig unffurf:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Paratowch slis mewnffordd pendant a gweithredwch y microfeini prawf addasol
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // Allbynnwch fetrigau JSON yn y fformat trawsnewid fesul bait
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Esboniad o'r rhyngwyneb
+kWMG3O3Ad3X--nUU2WbobQ # Timer canolig addasol
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: trwy un cynnesiad neu gyfaddarebu cyllid amser, cyfaddawdu nifer yr iteriadau a dychwelyd `(median_us, xor_sink)`
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: mesur amser mesur canolig mewn microilenni ym mhob rownd o'r llwyth gwaith anghydamserol
+81mzokvGK4anYI-UDnnSXw # Data pendant a metrigau JSON
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: cynhyrchu dilyniannau baitau gwyneb hap y gellir eu hail-gynhyrchu ar draws profion microfeini
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: adeiladu gwrthrychau JSON safonol ar gyfer canlyniadau profion microfeini
+ejoCO5uTUQ3SYzpmyJ612A Gweler [bench](https://atomgit.com/anydb/api/tree/main/bench) am y cod ffynhonnell a'r profion.
+@README.md/ku/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Pirtûkxaneya alîkar a mîkrobenchmarkên performansê ya parvekirî di navbera binpakkiran de; demjimêrên navînî yên adaptîf, avakirvanên daneyên testê yên diyarker û amûrên formatkirina pîvanên JSON pêşkêş dike, û armancên Native, Wasm, Wasm-GC û JS piştgirî dike.
+TavC9qa-0VxLnyqVAHBTug # Mînaka bikaranînê
+5ShwIt-qYNgEi1LgxqVB8A Di `moon.pkg` de bixin:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Bi demjimêra navînî ya adaptîf dema navokî ya hevaheng û nehevaheng bipîvin û pîvanên avahîdar ên yekgirtî derxin:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Parçeyên têketina diyarker amade bikin û demjimêra mîkrobenchmarka adaptîf pêk bînin
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // Pîvanên JSON bi forma kapasîteya derbasbûna byteyan derxin
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Şiroveya rêberrûyiyan
+kWMG3O3Ad3X--nUU2WbobQ # Demjimêra navînî ya adaptîf
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: bi yek germkirin an budajeya demê hejmara dubareyan sererast dike û `(median_us, xor_sink)` vedigerîne
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: dema navînî ya mîkroçirkeyan a her dorê ji bo barên kar ên nehevaheng dipîve
+81mzokvGK4anYI-UDnnSXw # Daneyên diyarker û pîvanên JSON
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: rêzeyên byteyên na-tesadufî yên ku di navbera testên mîkrobenchmark de dikarin bên dubarekirin çêdike
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: objeyên JSON ên standard ên encamên mîkrobenchmarkê ava dike
+ejoCO5uTUQ3SYzpmyJ612A Koda çavkanî û test li [bench](https://atomgit.com/anydb/api/tree/main/bench) hene.
+@README.md/te/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA సబ్-ప్యాకేజీల మధ్య పంచుకునే పనితీరు మైక్రో-బెంక్‌మార్క్ సహాయక లైబ్రరీ, అనుకూల మధ్యకాల సమయ నిర్మాత, నిర్ధిష్ట పరీక్ష డేటా నిర్మాత మరియు JSON సూచకాలి వ్యవస్థీకరణ సాధనాలను అందిస్తుంది, Native, Wasm, Wasm-GC మరియు JS లక్ష్యాలకు మద్దతు ఇస్తుంది.
+TavC9qa-0VxLnyqVAHBTug # ఉపయోగ ఉదాహరణలు
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg` లో చేర్చండి：
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg అనుకూల మధ్యకాల టైమర్ను ఉపయోగించి సింక్రొనస్ మరియు అసింక్రొనస్ కెర్నల్ వ్యయాలను కొలిచి, ఏకీకృత నిర్మాణాత్మక సూచకాలి నిర్గమించండి：
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // నిర్ధిష్ట ఇన్‌పుట్ స్లైస్‌లను సిద్ధం చేసి అనుకూల మైక్రో-బెంక్‌మార్క్ సమయ నిర్మాతను నడపండి
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // బైట్ థ్రు‌పెట్ ఫార్మాట్‌లో JSON సూచకాలి నిర్గమించండి
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # ఇంటర్‌ఫేస్ వివరణ
+kWMG3O3Ad3X--nUU2WbobQ # అనుకూల మధ్యకాల సమయ నిర్మాత
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`：ఏకేతిక ప్రీహీట్ లేదా సమయ బడ్జెట్ ద్వారా ఇటరేషన్ల సంఖ్యను కాలిబ్రేట్ చేసి `(median_us, xor_sink)` వాపసీ చేస్తుంది
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`：అసింక్రొనస్ వర్క్‌లోడ్‌ యొక్క ప్రతి రౌండ్ మధ్యకాల మైక్రోసెకండ్ వ్యయాన్ని కొలుస్తుంది
+81mzokvGK4anYI-UDnnSXw # నిర్ధిష్ట డేటా మరియు JSON సూచకాలు
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`：బెంక్‌మార్క్ పరీక్షల మధ్య పునరుత్పత్తి చేయగల వ్యతిరేక-యాదృచ్ఛిక బైట్ శ్రేణులను సృష్టిస్తుంది
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`：ప్రామాణిక బెంక్‌మార్క్ ఫలితం JSON వస్తువులను నిర్మిస్తుంది
+ejoCO5uTUQ3SYzpmyJ612A వాహనీయ కోడ్ మరియు పరీక్షలకు [bench](https://atomgit.com/anydb/api/tree/main/bench) చూడండి.
+@README.md/am/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA በብዙ ንኡስ ፓኬጆች የሚካፈል የአፈጻጸም ማይክሮቤንችማር ረዳት ላይብረሪ፤ አዳፕቲቭ ሚዲያን ታይመር፣ ዲተርሚኒስቲክ የሙከራ ውሂብ ቢልደር እና የJSON መለኪያ ፎርማተር ይሰጣል፤ Native፣ Wasm፣ Wasm-GC እና JS ዒላማዎችን ይደግፋል።
+TavC9qa-0VxLnyqVAHBTug # የአጠቃቀም ምሳሌ
+5ShwIt-qYNgEi1LgxqVB8A በ`moon.pkg` ውስጥ ያስገቡ፦
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg አዳፕቲቭ ሚዲያን ታይመርን በመጠቀም የሲንክሮናስ እና አሲንክሮናስ ከርነል ጊዜን ለመለካት ሲሰሩ፣ አንድ ዓይነት ስትራክቸር ያለውን መለኪያ አውጡ፦
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // ዲተርሚኒስቲክ የእታወቅ ስሌት ስሪትን ዝግጁ አድርጎ አዳፕቲቭ ማይክሮቤንችማርን ያስኬዱ
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // በባይት የመተላለፍ ፍጥነት ፎርማት የJSON መለኪያዎችን አውጡ
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # የኢንተርፌስ ማብራሪያ
+kWMG3O3Ad3X--nUU2WbobQ # አዳፕቲቭ ሚዲያን ታይምንግ
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`፦ በአንድ ጊዜ የማሞቂያ ወይም በጊዜ ባጀት የድግግሞሽ ብዛትን ያስተካክላል እና `(median_us, xor_sink)`ን ይመልሳል።
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`፦ የአሲንክሮናስ የሥራ ጫናን በእያንዳንዱ ዙር የሚወስደውን ሚዲያን ማይክሮሰከንድ ይለካል።
+81mzokvGK4anYI-UDnnSXw # ዲተርሚኒስቲክ ውሂብ እና JSON መለኪያዎች
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`፦ በቤንችማር ሙከራዎች መካከል ሊደገም የሚችል ሐሰተኛ የዘፈቀደ ባይት ቅደም ተከተል ይፈጥራል።
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`፦ መደበኛ የቤንችማር ውጤት JSON ኦብጀክት ይገነባል።
+ejoCO5uTUQ3SYzpmyJ612A የምንጭ ኮዱ እና ሙከራዎች በ[bench](https://atomgit.com/anydb/api/tree/main/bench) ውስጥ ይገኛሉ።
+@README.md/tg/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Китоби ёрирасоии микро-бенчмарки иҷроиш, ки байни зерпакетҳо мубодила мешавад; таймери адаптивии медианӣ, сохтгари додаҳои санҷишии муайян ва абзори форматикунонии нишондиҳандаҳои JSON-ро пешниҳод мекунад ва ҳадафҳои Native, Wasm, Wasm-GC ва JS-ро дастгирӣ мекунад.
+TavC9qa-0VxLnyqVAHBTug # Мисоли истифода
+5ShwIt-qYNgEi1LgxqVB8A Дар `moon.pkg` ворид кунед:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Таймери адаптивии медианиро барои чен кардани вақти иҷрои ядрои синхронӣ ва асинхронӣ истифода барда, нишондиҳандаҳои якхелаи сохторёфта бароварда кунед:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Тайёр кардани срези вуруди муайян ва иҷрои микро-бенчмарки адаптивии ченкунии вақт
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // Баровардани нишондиҳандаҳои JSON дар формати сарпаи байтӣ
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Шарҳи интерфейсҳо
+kWMG3O3Ad3X--nUU2WbobQ # Ченкунии вақт бо таймери адаптивии медианӣ
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: аз рӯи як давраи гармкунӣ ё буҷаи вақтӣ шумораи такрорҳоро мутобиқ карда, `(median_us, xor_sink)`-ро бармегардонад
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: вақти миёнаи микросониёи ҳар даври боркунии асинхрониро чен мекунад
+81mzokvGK4anYI-UDnnSXw # Додаҳои муайян ва нишондиҳандаҳои JSON
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: пайдарпаии тасодуфӣ-сохтаи байтҳоро тавлид мекунад, ки дар байни санҷишҳои меъёрӣ такроршаванда аст
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: объектҳои JSON-и меъёрӣ барои натиҷаҳои санҷиш месозанд
+ejoCO5uTUQ3SYzpmyJ612A Манбаъ ва санҷишҳоро дар [bench](https://atomgit.com/anydb/api/tree/main/bench) бинед.
+@README.md/ka/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA რამდენიმე სუბპაკეტში საერთო გამოყენებისთვის განკუთვნილი წარმადობის მიკრობენჩმარკის დამხმარე ბიბლიოთეკა, რომელიც გთავაზობთ ადაპტიურ მედიანურ დროის გაზომვის ინსტრუმენტს, დეტერმინისტული სატესტო მონაცემების შემქმნელსა და JSON ინდიკატორების ფორმატირების ინსტრუმენტს და მხარს უჭერს Native, Wasm, Wasm-GC და JS მიზნებს.
+TavC9qa-0VxLnyqVAHBTug # გამოყენების მაგალითი
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg`-ში შემოიტანეთ:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg გამოიყენეთ ადაპტიური მედიანური დროის გაზომვის ინსტრუმენტი სინქრონული და ასინქრონული ბირთვის შესრულების დროის გასაზომად და გამოატანეთ ერთიანი სტრუქტურირებული ინდიკატორები:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // მოამზადეთ დეტერმინისტული შეყვანის სლაიცი და შეასრულეთ ადაპტიური მიკრობენჩმარკის დროის გაზომვა
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // JSON ინდიკატორები გამოატანეთ ბაიტებში გამოთვლილი გამტარუნარიანობის ფორმატით
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # ინტერფეისის აღწერა
+kWMG3O3Ad3X--nUU2WbobQ # ადაპტიური მედიანური დროის გაზომვა
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: ერთი წინასწარი გაშვებით ან დროის ბიუჯეტის მიხედვით აკალიბრებს იტერაციების რაოდენობას და აბრუნებს `(median_us, xor_sink)`-ს
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: აზომავს ასინქრონული დატვირთვის თითოეული ციკლის მედიანურ მიკროწამებში გამოყენებულ დროს
+81mzokvGK4anYI-UDnnSXw # დეტერმინისტული მონაცემები და JSON ინდიკატორები
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: ქმნის ბენჩმარკების განმავლობაში გამეორებად პსევდოშემთხვევით ბაიტურ მიმდევრობებს
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: ქმნის სტანდარტული ბენჩმარკის შედეგების JSON ობიექტებს
+ejoCO5uTUQ3SYzpmyJ612A წყაროკოდი და ტესტები ნახეთ [bench](https://atomgit.com/anydb/api/tree/main/bench).
+@README.md/ky/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Аралык пакеттерде бөлүшүлүүчү өндүрүмдүүлүктүн микро-бенчмаркына арналган жардамчы китепкана; ал адаптивдүү медианалык таймерди, детерминисттик тесттик маалыматтарды түзүүчүнү жана JSON көрсөткүчтөрүн форматтоочу куралды сунуштайт, ошондой эле Native, Wasm, Wasm-GC жана JS максаттарына колдоо көрсөтөт.
+TavC9qa-0VxLnyqVAHBTug # Колдонуу мисалы
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg` файлына киргизиңиз:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Адаптивдүү медианалык таймерди колдонуп, синхрондуу жана асинхрондуу өзөктүк операциялардын убакыт чыгымдарын өлчөп, бирдиктүү түзүмдөлгөн көрсөткүчтөрдү чыгарыңыз:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Детерминисттик киргизүү слайсын даярдап, адаптивдүү микро-бенчмарк таймерин иштетиңиз
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // Байт боюнча өткөрүмдүүлүк форматында JSON көрсөткүчтөрүн чыгарыңыз
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Интерфейстердин түшүндүрмөсү
+kWMG3O3Ad3X--nUU2WbobQ # Адаптивдүү медианалык таймерлөө
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`：бир жолку жылытуу же убакыт чектеме аркылуу итерациялардын санын калибрлеп, `(median_us, xor_sink)` натыйжасын кайтарат
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`：асинхрондуу жүктөмдүн ар бир раундундагы медианалык микросекундалык убакыт чыгымдарын өлчөйт
+81mzokvGK4anYI-UDnnSXw # Детерминисттик маалыматтар жана JSON көрсөткүчтөрү
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`：ар башка бенчмарктарда кайталануучу псевдококусай байттардын ырааттуулугун түзөт
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`：стандарттуу бенчмарктын натыйжасы үчүн JSON объектин түзөт
+ejoCO5uTUQ3SYzpmyJ612A Булак код жана тесттер [bench](https://atomgit.com/anydb/api/tree/main/bench) бөлүмүндө.
+@README.md/gu/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA સબ-પેક વચ્ચે શેર થતી પ્રદર્શન માઇક્રો-બેન્ચમાર્કિંગ સહાયક લાઇબ્રેરી, જે આધારિત મધ્યાંક ટાઇમર, નિશ્ચિત ટેસ્ટ ડેટા બિલ્ડર અને JSON મેટ્રિક ફોર્મેટિંગ ટૂલ પૂરી પાડે છે, Native, Wasm, Wasm-GC અને JS ટાર્ગેટ્સનું સમર્થન કરે છે.
+TavC9qa-0VxLnyqVAHBTug # ઉપયોગનું ઉદાહરણ
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg` માં રસીદ કરવું:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg આધેરી મધ્યાંક ટાઈમરનો ઉપયોગ કરીને સિંક્રનિયસ અને એસિંક્રનિયસ કોરનો સમય માપો, અને એકમીકૃત સ્ટ્રક્ચરેડ મેટ્રિક્સ નીકાસો:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // નિશ્ચિત ઇનપુટ સ્લાઇસ તૈયાર કરો અને આધેરી માઈક્રો-બેન્ચમાર્ક ટાઈમિંગ ચલાવો
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // બાઇટ થ્રુપુટ ફોર્મેટ પ્રમાણે JSON મેટ્રિક્સ નીકાસો
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # ઇન્ટરફેસ વર્ણન
+kWMG3O3Ad3X--nUU2WbobQ # આધેરી મધ્યાંક ટાઈમિંગ
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`：એક અવખતની વોર્મ-અપ અથવા સમય બજેટ દ્વારા પુનરાવર્તિઓની સંખ્યા કેલિબ્રેટ કરો અને `(median_us, xor_sink)` પરત કરો
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`：એસિંક્રનિયસ વર્કલોડના દરેક રાઉન્ડનો મધ્યાંક માઇક્રોસેકન્ડ ખર્ચ માપો
+81mzokvGK4anYI-UDnnSXw # નિશ્ચિત ડેટા અને JSON મેટ્રિક્સ
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`：બેન્ચમાર્ક ટેસ્ટિંગમાં પ્રતિ-વર્ત્ય પસૂડો-રેન્ડમ બાઇટ શ્રેણી બનાવો
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`：માનક બેન્ચમાર્ક પરિણામ JSON નીતિ બનાવો
+ejoCO5uTUQ3SYzpmyJ612A સ્રોત કોડ અને ટેસ્ટ [bench](https://atomgit.com/anydb/api/tree/main/bench) માં જુઓ.
+@README.md/my/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA အပိုကိစ္စများအကြား မျှဝေသုံးစွဲသော စွမ်းဆောင်ရည် မိုက်ခရိုဘင်ချ်မာက် အကူအညီ library တစ်ခုဖြစ်ပြီး၊ အလိုအလျောက်ညှိနှိုင်းသော median timing tool၊ သေချာပေါက် test data builder နှင့် JSON metric formatting tool တို့ကို ပံ့ပိုးပေးကာ Native၊ Wasm၊ Wasm-GC နှင့် JS target များကို ထောက်ပံ့သည်။
+TavC9qa-0VxLnyqVAHBTug # အသုံးပြုပုံ နမူနာ
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg` တွင် ဝင်ရောက်ခေါ်ဆိုရန်။
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg အလိုအလျောက်ညှိနှိုင်းသော median timer ဖြင့် sync နှင့် async kernel အချိန်ကုန်ခန်းမှုကို တိုင်းတာပြီး ပုံစံတစ်မျိုးတည်းဖြင့် ဖွဲ့စည်းထားသော metric များကို ထုတ်ပေးပါ။
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // သေချာပေါက် input slice ကို ပြင်ဆင်ပြီး အလိုအလျောက်ညှိနှိုင်းသည့် micro benchmark timing ကို လုပ်ဆောင်သည်
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // byte throughput ပုံစံဖြင့် JSON metric များကို ထုတ်ပေးသည်
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Interface ရှင်းလင်းချက်
+kWMG3O3Ad3X--nUU2WbobQ # အလိုအလျောက်ညှိနှိုင်းသော Median Timing
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`：တစ်ကြိမ်သာ warm-up သို့မဟုတ် အချိန် budget အရ iteration အရေအတွက်ကို ချိန်ညှိပြီး `(median_us, xor_sink)` ကို ပြန်ပေးသည်။
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`：async workload ၏ round တစ်ခုစီအတွက် median microsecond အချိန်ကုန်ခန်းမှုကို တိုင်းတာသည်။
+81mzokvGK4anYI-UDnnSXw # သေချာပေါက် Data နှင့် JSON Metric
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`：benchmark စမ်းသပ်မှုအသီးသီးတွင် ထပ်တလဲလဲရရှိနိုင်သော pseudo-random byte sequence များကို ဖန်တီးသည်။
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`：စံ benchmark ရလဒ် JSON object များကို တည်ဆောက်သည်။
+ejoCO5uTUQ3SYzpmyJ612A Source code နှင့် test များကို [bench](https://atomgit.com/anydb/api/tree/main/bench) တွင် ဖတ်ရှုနိုင်သည်။
+@README.md/hy/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Կազմաթաթարային ենթապակետերի միջև կիսվող մեծանիշային միկրոբենչմարկային օգնական գրադարան, ինչը մատուցում է հարմարվողական մեդիանային ժամանակացույց, որոշողական թեստային տվյալների կառուցիչ և JSON ցուցիչների ձևավորման գործիքներ, աջակցում է Native, Wasm, Wasm-GC և JS նպատակներին։
+TavC9qa-0VxLnyqVAHBTug # Օգտագործման օրինակ
+5ShwIt-qYNgEi1LgxqVB8A Կոչ անել `moon.pkg`-ում.
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Օգտագործել հարմարվողական մեդիանային ժամանակացույցը՝ չափելու համատեքստային և ասինխրոն ծառայական միջուկի ժամանականցումները, և դուրս տալ միասնական կառուցվածքային ցուցիչներ.
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Նախապատրաստել որոշողական մուտքային կտոր և կատարել հարմարվողական միկրոբենչմարկային ժամանակացույց
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // Գրել JSON ցուցիչներ բայթային ապրոդուկտիվության ձևաչափով
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Ինտերֆեյսի նկարագրություն
+kWMG3O3Ad3X--nUU2WbobQ # Հարմարվողական մեդիանային ժամանակացույց
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`՝ մեկ անգամ սկսնական ջեռուցման կամ ժամանակային բյուջեի միջոցով կալիբրել քայլերի քանակը և վերադարձնել `(median_us, xor_sink)`
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`՝ չափել ասինխրոն գործառնական ծանրաբեռնվածության յուրաքանչյուր փուլի մեդիանային միկրովայրկյանային ժամանականցումը
+81mzokvGK4anYI-UDnnSXw # Որոշողական տվյալներ և JSON ցուցիչներ
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`՝ ապահովել բենչմարկային թեստերի միջև վերարտադրվող կեղծ պատահական բայթային հաջորդազանգվածներ
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`՝ կառուցել ստանդարտ բենչմարկային արդյունքների JSON օբյեկտ
+ejoCO5uTUQ3SYzpmyJ612A Օրիգինալ կոդն ու թեստերը տե՛ս [bench](https://atomgit.com/anydb/api/tree/main/bench)-ում։
+@README.md/kn/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA ಸಬ್‌ಪ್ಯಾಕ್‌ಗಳ ನಡುವೆ ಹಂಚಿಕೊಳ್ಳುವ ಪರ್ಫಾರ್ಮೆನ್ಸ್ ಮೈಕ್ರೋ-ಬೆಂಚ್‌ಮಾರ್ಕ್ ಹೆಲ್ಪರ್ ಲೈಬ್ರೇರಿ, ಅಡ್ಯಾಪ್ಟಿವ್ ಮೀಡಿಯನ್ ಟೈಮರ್, ಡಿಟರ್‌ಮಿನಿಸ್ಟಿಕ್ ಟೆಸ್ಟ್ ಡೇಟಾ ಬಿಲ್ಡರ್ ಮತ್ತು JSON ಮೆಟ್ರಿಕ್ಸ್ ಫಾರ್ಮ್ಯಾಟಿಂಗ್ ಟೂಲ್‌ಗಳನ್ನು ಒದಗಿಸುತ್ತದೆ, Native, Wasm, Wasm-GC ಮತ್ತು JS ಗುರಿಗಳನ್ನು ಬೆಂಬಲಿಸುತ್ತದೆ.
+TavC9qa-0VxLnyqVAHBTug # ಬಳಕೆಯ ಉದಾಹರಣೆ
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg` ನಲ್ಲಿ ಆಮದೊಳಸಿ:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg ಅಡ್ಯಾಪ್ಟಿವ್ ಮೀಡಿಯನ್ ಟೈಮರ್‌ ಬಳಸಿ ಸಿಂಕ್ರೋನಸ್ ಮತ್ತು ಅಸಿಂಕ್ರೋನಸ್ ಕರ್ನಲ್ ಸಮಯವನ್ನು ಅಳತೆ ಮಾಡಿ, ಏಕರೂಪದ ರಚನಾತ್ಮಕ ಮೆಟ್ರಿಕ್ಸ್‌ಗಳನ್ನು ಔಟ್‌ಪುಟ್ ಮಾಡಿ:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // ಡಿಟರ್‌ಮಿನಿಸ್ಟಿಕ್ ಇನ್‌ಪುಟ್ ಸ್ಲೈಸ್‌ಗಳನ್ನು ಸಿದ್ಧಪಡಿಸಿ ಅಡ್ಯಾಪ್ಟಿವ್ ಮೈಕ್ರೋ-ಬೆಂಚ್‌ಮಾರ್ಕ್ ಟೈಮಿಂಗ್‌ ಅನ್ನು ಪ್ರಯೋಗಿಸಿ
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // ಬೈಟ್-ಥ್ರೂಪುಟ್ ಪ್ರಾರ್ಪತ್ಯದಲ್ಲಿ JSON ಮೆಟ್ರಿಕ್ಸ್‌ಗಳನ್ನು ಔಟ್‌ಪುಟ್ ಮಾಡಿ
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # ಇಂಟರ್‌ಫೇಸ್ ವಿವರಣೆ
+kWMG3O3Ad3X--nUU2WbobQ # ಅಡ್ಯಾಪ್ಟಿವ್ ಮೀಡಿಯನ್ ಟೈಮಿಂಗ್
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: ಏಕದ ಹೀಟಿಂಗ್ ಅಥವಾ ಸಮಯ ಬಜೆಟ್ ಮೂಲಕ ಇಟರೇಷನ್ ಸಂಖ್ಯೆಯನ್ನು ಕ್ಯಾಲಿಬ್ರೇಟ್ ಮಾಡಿ `(median_us, xor_sink)` ಹಿಂತಿರುಗಿಸುತ್ತದೆ
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: ಅಸಿಂಕ್ರೋನಸ್ ವರ್ಕ್‌ಲೋಡ್‌ನ ಪ್ರತಿ ಪರಿಭ್ರಮಣೆಯ ಮೀಡಿಯನ್ ಮೈಕ್ರೋಸೆಕೆಂಡ್ ಸಮಯವನ್ನು ಅಳತೆ ಮಾಡುತ್ತದೆ
+81mzokvGK4anYI-UDnnSXw # ಡಿಟರ್‌ಮಿನಿಸ್ಟಿಕ್ ಡೇಟಾ ಮತ್ತು JSON ಮೆಟ್ರಿಕ್ಸ್
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: ಬೆಂಚ್‌ಮಾರ್ಕ್ ಪರೀಕ್ಷೆಗಳಲ್ಲಿ ಮರುಪ್ರಾಪ್ತಿಸಬಹುದಾದ ಸೂದ್ರಾಂಡ್ ಬೈಟ್ ಅನುಕ್ರಮಗಳನ್ನು ಉತ್ಪಾದಿಸುತ್ತದೆ
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: ಪ್ರಮಾಣಿತ ಬೆಂಚ್‌ಮಾರ್ಕ್ ಫಲಿತಾಂಶ JSON ವಸ್ತುಗಳನ್ನು ನಿರ್ಮಿಸುತ್ತದೆ
+ejoCO5uTUQ3SYzpmyJ612A ಮೂಲ ಕೋಡ್ ಮತ್ತು ಪರೀಕ್ಷೆಗಳನ್ನು [bench](https://atomgit.com/anydb/api/tree/main/bench) ನಲ್ಲಿ ನೋಡಿ.
+@README.md/es/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Biblioteca auxiliar de microbenchmarking de rendimiento compartida entre subpaquetes, que proporciona un temporizador de mediana adaptativo, generadores de datos de prueba deterministas y herramientas de formato de métricas JSON, compatible con objetivos Native, Wasm, Wasm-GC y JS.
+TavC9qa-0VxLnyqVAHBTug # Ejemplo de uso
+5ShwIt-qYNgEi1LgxqVB8A Importar en `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Utilice el temporizador de mediana adaptativo para medir el tiempo de ejecución de kernels síncronos y asíncronos, y generar métricas estructuradas unificadas:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Preparar una porción de entrada determinista y ejecutar la medición de microbenchmark adaptativa
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // Generar métricas JSON en formato de rendimiento por bytes
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Descripción de la interfaz
+kWMG3O3Ad3X--nUU2WbobQ # Medición de mediana adaptativa
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: calibra el número de iteraciones mediante un calentamiento único o un presupuesto de tiempo y devuelve `(median_us, xor_sink)`
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: mide el tiempo medio en microsegundos por ronda de cargas de trabajo asíncronas
+81mzokvGK4anYI-UDnnSXw # Datos deterministas y métricas JSON
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: genera secuencias de bytes pseudoaleatorias reproducibles entre pruebas de benchmark
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: construye objetos JSON de resultados de benchmark estándar
+ejoCO5uTUQ3SYzpmyJ612A El código fuente y las pruebas se encuentran en [bench](https://atomgit.com/anydb/api/tree/main/bench).
+@README.md/km/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA បណ្តុំឧបករណ៍ជំនួយសម្រាប់ការវាស់ស្ទង់ប្រសិទ្ធភាពមីក្រូ ដែលចែករំលែកគ្នាក្នុងចំណោមប៉ាក់រង ផ្តល់ម៉ោងវាស់ពេលមធ្យមនិយមដែលអាចសម្របខ្លួន ឧបករណ៍បង្កើតទិន្នន័យតេស្តដែលកំណត់ជាក់លាក់ និងឧបករណ៍រៀបចំទម្រង់សូចនាក់ JSON គាំទ្រគោលដៅ Native Wasm Wasm-GC និង JS។
+TavC9qa-0VxLnyqVAHBTug # ឧទាហរណ៍ប្រើប្រាស់
+5ShwIt-qYNgEi1LgxqVB8A នាំចូលក្នុង `moon.pkg`៖
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg ប្រើម៉ោងវាស់ពេលមធ្យមនិយមដែលអាចសម្របខ្លួន ដើម្បីវាស់រយៈពេលដែលខ្វែងស៊ីនគ្រូ និងខ្វែងអស៊ីនគ្រូចំណាយ ហើយបញ្ចេញសូចនាក់រចនាសម្ព័ន្ធដែលមានស្តង់ដារតែមួយ៖
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // ត្រៀមស្លាយស់ទិន្នន័យដែលកំណត់ជាក់លាក់ ហើយដំណើរការការវាស់ពេលមីក្រូដែលអាចសម្របខ្លួន
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // បញ្ចេញសូចនាក់ JSON តាមទម្រង់បរិមាណទិន្នន័យដែលផ្ទេរបានក្នុងមួយបៃត់
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # ការពិពណ៌នាអំពីចំណុចប្រាស់
+kWMG3O3Ad3X--nUU2WbobQ # ការវាស់ពេលមធ្យមនិយមដែលអាចសម្របខ្លួន
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`៖ កំណត់ចំនួនវគ្គដោយការកម្តៅម្តង ឬការកែតម្រូវតាមថវិកាពេលវេលា ហើយបង្ហាញ `(median_us, xor_sink)`
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`៖ វាស់រយៈពេលមីក្រូវិនាទីមធ្យមនិយមក្នុងមួយវគ្គ សម្រាប់បន្ទុកការងារអស៊ីនគ្រូ
+81mzokvGK4anYI-UDnnSXw # ទិន្នន័យដែលកំណត់ជាក់លាក់ និងសូចនាក់ JSON
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`៖ បង្កើតលំដាប់បៃត់ក្លែងធ្វើ ដែលអាចបង្កើតឡើងដដែលក្នុងការវាស់ស្ទង់ផ្សេងៗ
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`៖ បង្កើតវត្ថុ JSON សម្រាប់លទ្ធផលវាស់ស្ទង់ស្តង់ដារ
+ejoCO5uTUQ3SYzpmyJ612A ឃើញកូដប្រភព និងការតេស្តនៅ [bench](https://atomgit.com/anydb/api/tree/main/bench)។
+@README.md/as/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA সাবপেকেজসমূহৰ মাজত সাৰ্বজনীন পৰফৰ্মেন্স মাইক্ৰো-বেঞ্চমাৰ্ক সহায়ক লাইব্ৰেৰী, যিয়ে ৰিহাইৰাপ্ৰিমীয়া মিডিয়ান টাইমাৰ, নিৰ্ধাৰিত টেষ্ট ডেটা বিল্ডাৰ আৰু JSON মেট্ৰিক ফৰ্মেটাৰ সঁজুলি প্ৰদান কৰে; Native, Wasm, Wasm-GC আৰু JS টাৰ্গেট সমৰ্থিত।
+TavC9qa-0VxLnyqVAHBTug # ব্যৱহাৰৰ উদাহৰণ
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg`-ত সোমোৱা:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg ৰিহাইৰাপ্ৰিমীয়া মিডিয়ান টাইমাৰ ব্যৱহাৰ কৰি সিংক্ৰেনাচাস আৰু অ-সিংক্ৰেনাচাস কোৰেলৰ সময় জুখি, একীভূত সংগঠিত মিট্ৰিক নিৰ্গত কৰা:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // নিৰ্ধাৰিত ইনপুট স্লাইচ প্ৰস্তুত কৰি ৰিহাইৰাপ্ৰিমীয়া মাইক্ৰবেঞ্চমাৰ্ক টাইমিং চলাওৱা
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // বাইট থ্ৰুপুট ৰূপত JSON মিট্ৰিক নিৰ্গত কৰা
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # ইন্টাৰফেচ বিৱৰণ
+kWMG3O3Ad3X--nUU2WbobQ # ৰিহাইৰাপ্ৰিমীয়া মিডিয়ান টাইমিং
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: একবাৰ হিট বা সময়ৰ বাজেটৰ জৰিয়তে ইটেৰেশ্যন সংখ্যা কেলিব্ৰেট কৰি `(median_us, xor_sink)` প্ৰতিৱৰ্তন কৰে
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: অ-সিংক্ৰেনাচাস ৱৰ্কলাডৰ প্ৰতি ৰাউণ্ডৰ মিডিয়ান মাইক্ৰ'ছেকেণ্ড সময় জুখে
+81mzokvGK4anYI-UDnnSXw # নিৰ্ধাৰিত ډাটা আৰু JSON মিট্ৰিক
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: বেঞ্চমাৰ্ক টেষ্টসমূহত পুনৰ্নিৰ্মিত জোৱাৰীয় বাইট শ্ৰেণী উৎপাদন কৰে
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: মানক বেঞ্চমাৰ্ক ফলাফলৰ JSON অবজেক্ট নিৰ্মাণ কৰে
+ejoCO5uTUQ3SYzpmyJ612A সৰ্স কোড আৰু টেষ্ট [bench](https://atomgit.com/anydb/api/tree/main/bench)-ত চাওক।
+@README.md/lo/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA ຫ້ອງປະກອບຊ່ວຍທົດສອບເບນຊ໌ປະສິດທິພາບຂະໜາດນ້ອຍທີ່ແບ່ງປັນລະຫວ່າງຊັ້ນຜັງ, ໃຫ້ຕົວຈັບເວລາຄ່າມັດທະຍະທີ່ປັບຕົວໄດ້, ຕົວສ້າງຂໍ້ມູນທົດສອບແບບກຳນົດຄ່າໄດ້ ແລະ ເຄື່ອງມືຈັດຮູບແບບຕົວຊີ້ວັດ JSON, ຮອງຮັບເປົ້າໝາຍ Native, Wasm, Wasm-GC ແລະ JS.
+TavC9qa-0VxLnyqVAHBTug # ຕົວຢ່າງການໃຊ້ງານ
+5ShwIt-qYNgEi1LgxqVB8A ນຳເຂົ້າໃນ `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg ໃຊ້ຕົວຈັບເວລາຄ່າມັດທະຍະທີ່ປັບຕົວໄດ້ເພື່ອວັດແທກເວລາໃນແກນໃນໂໝດສົດໄລ ແລະ ໂໝດອະສົງໄຂ, ແລະ ສົ່ງອອກຕົວຊີ້ວັດໂຄງສ້າງເອກະພາບ:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // ກະກຽມຊິບຂໍ້ມູນອິນພຸດແບບກຳນົດຄ່າໄດ້ ແລະ ດຳເນີນການຈັບເວລາເບນຊ໌ຂະໜາດນ້ອຍແບບປັບຕົວໄດ້
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // ສົ່ງອອກຕົວຊີ້ວັດ JSON ໃນຮູບແບບຜົນຜະລິດຕໍ່ໄບ
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # ຄຳອະທິບາຍອິນເຕີເຟດ
+kWMG3O3Ad3X--nUU2WbobQ # ການຈັບເວລາຄ່າມັດທະຍະທີ່ປັບຕົວໄດ້
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: ກຳນົດຄ່າຈຳນວນຄັ້ງການເຮັດຊ້ຳຜ່ານການອຸ່ນເຄື່ອງໜຶ່ງຄັ້ງ ຫຼື ການປັບຄ່າຕາມງົບປະມານເວລາ ແລະ ສົ່ງຄືນ `(median_us, xor_sink)`
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: ວັດແທກເວລາຄ່າມັດທະຍະຕໍ່ໜ່ວຍໄມໂຄຣວິນາທີຂອງແຕ່ລະຮອບສຳລັບບາດລູກຮ້ອນແບບອະສົງໄຂ
+81mzokvGK4anYI-UDnnSXw # ຂໍ້ມູນແບບກຳນົດຄ່າໄດ້ ແລະ ຕົວຊີ້ວັດ JSON
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: ສ້າງລຳດັບໄບແບບສຸ່ມປອມທີ່ສາມາດຜະລິດຄືເກົ່າໄດ້ຂ້າມການທົດສອບເບນຊ໌
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: ສ້າງອັບເຈັກ JSON ຂອງຜົນການທົດສອບເບນຊ໌ມາດຕະຖານ
+ejoCO5uTUQ3SYzpmyJ612A ເບິ່ງຊອບແວແຫຼ່ງທີ່ມາ ແລະ ການທົດສອບໄດ້ທີ່ [bench](https://atomgit.com/anydb/api/tree/main/bench).
+@README.md/pt/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Biblioteca auxiliar de microbenchmarks de desempenho compartilhada entre subpacotes, fornecendo temporizador de mediana adaptativo, construtor de dados de teste determinísticos e ferramenta de formatação de métricas em JSON, com suporte a alvos Native, Wasm, Wasm-GC e JS.
+TavC9qa-0VxLnyqVAHBTug # Exemplos de uso
+5ShwIt-qYNgEi1LgxqVB8A Importe em `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Use o temporizador de mediana adaptativo para medir o tempo de execução do kernel em modos síncrono e assíncrono, e gere métricas estruturadas unificadas:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Prepare fatias de entrada determinísticas e execute a temporização de microbenchmark adaptativa
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // Gere métricas em JSON no formato de vazão em bytes
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Documentação da API
+kWMG3O3Ad3X--nUU2WbobQ # Temporização de mediana adaptativa
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: calibra o número de iterações por meio de uma única fase de aquecimento ou de um orçamento de tempo, retornando `(median_us, xor_sink)`
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: mede o tempo em microssegundos da mediana por rodada para cargas de trabalho assíncronas
+81mzokvGK4anYI-UDnnSXw # Dados determinísticos e métricas em JSON
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: gera sequências de bytes pseudorrandômicas reproduzíveis entre diferentes benchmarks
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: constrói objetos JSON padrão para resultados de benchmark
+ejoCO5uTUQ3SYzpmyJ612A O código-fonte e os testes estão em [bench](https://atomgit.com/anydb/api/tree/main/bench).
+@README.md/ga/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Leabharlann tacaíochta micre-thionchair feidhmíochta atá roinnte trasna fhoipicí, a sholáthraíonn táscairí meáchain oithriúla, tógálaithe sonraí tástála dheimhneacha, agus uirlisí formáidaithe méid JSON, ag tacáil le spriocphointí Native, Wasm, Wasm-GC agus JS.
+TavC9qa-0VxLnyqVAHBTug # Sampla Úsáide
+5ShwIt-qYNgEi1LgxqVB8A Iolraigh i `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Úsáid an táscairí meáchain oithriúil chun am na gcarnáltaí shioncronaigh agus asioncronacha a thomhas, agus aschur méid struchtúrtha aontaithe:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Ullamaigh slís ionchuir dheimhneach agus rith an táscaireacht mhicre-thionchair oithriúil
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // Aschur méid JSON i bhfoirm rith bíte
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Míniú Eangaire
+kWMG3O3Ad3X--nUU2WbobQ # Táscaireacht Mheáchain Oithriúil
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: Calbraíonn sé líon na gcúrsaí trí theolach amháin nó buiséad ama, agus filltear `(median_us, xor_sink)`
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`：Tomhais an meánach ama micreashoicindí ar gach babhta den lód oibre asioncronaigh
+81mzokvGK4anYI-UDnnSXw # Sonraí cinntitheacha agus táscairí JSON
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`：Gin sraith bhiteanna bréagrandamacha in-athdhéanta trasna thástálacha tagarmhairc
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`：Cruthaigh oibjeacht JSON chaighdeánach torthaí tagarmhairc
+ejoCO5uTUQ3SYzpmyJ612A Féach ar an bhfóinsechód agus ar na tástálacha in [bench](https://atomgit.com/anydb/api/tree/main/bench).
+@README.md/si/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA උළු උප්‍රාංශ අතර හිමි වන උසම්චාරය මයික්‍රෝ-බෙන්චමාක් සහාය පුස්තකාලයක්, ස්වයංයෝග්‍ය මධ්‍යස්ථාන කාල මිනුම්කරු, නිර්ණයාත්මක පරීක්ෂා දත්ත නිර්මාණකරු සහ JSON මිනුම්කරු සැකසුම් උපකරණ සපයන අතර, Native, Wasm, Wasm-GC සහ JS ඉලක්ක වලට අනුගමනය කරයි.
+TavC9qa-0VxLnyqVAHBTug # භාවිතා උදාහරණ
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg` තුළ ආයාත කරන්න:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg ස්වයංයෝග්‍ය මධ්‍යස්ථාන කාල මිනුම්කරුවෙන් සමකාලීන සහ අසමකාලීන කෝර් කාලය මැන, එකම ව්‍යුහගත මිනුම්කරු ප්‍රතිදානය කරන්න:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // නිර්ණයාත්මක ආදානය කපුරුවක් සෑදී ස්වයංයෝ
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // බයිට් ප්‍රවාහන ආකාරයෙන් JSON දර්ශක ප්‍රදානය කරයි
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # අතුරුමුහුණත විස්තරය
+kWMG3O3Ad3X--nUU2WbobQ # ස්වයංඡීව මධ්‍යස්ථ කාලනය
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`：එක වාර්ම්-අප් එකක් හෝ කාල මාදිලියක් මඟින් අනුකරණ වාර ගණන සූක්ෂ්මව සකසා `(median_us, xor_sink)` ආපසු ලබා දේ
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`：අසමකාලීන වැඩ බරේ සෑම චක්‍රයක මධ්‍යම මයික්‍රෝ තත්පර වියදම මනි
+81mzokvGK4anYI-UDnnSXw # නිර්ද්‍රව්‍ය දත්ත සහ JSON දර්ශක
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`：සමාධාෘත මූලාශ්‍ර පරීක්ෂණ අතර ප්‍රතිනිෂ්පාදනය කළ හැකි ව්‍යාජ-අහඹු බයිට් අනුක්‍රමයක් උත්පාදනය කරයි
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`：සම්මත මූලාශ්‍ර පරීක්ෂණ ප්‍රතිඵල JSON වස්තු ගොඩනඟයි
+ejoCO5uTUQ3SYzpmyJ612A මූල කේතය සහ පරීක්ෂණ [bench](https://atomgit.com/anydb/api/tree/main/bench) හි බලන්න。
+@README.md/ru/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA Библиотека для кросс-пакетного совместного использования микробенчмарков производительности, предоставляющая адаптивный медианный таймер, детерминированный конструктор тестовых данных и инструмент форматирования метрик в JSON, с поддержкой целевых платформ Native, Wasm, Wasm-GC и JS.
+TavC9qa-0VxLnyqVAHBTug # Пример использования
+5ShwIt-qYNgEi1LgxqVB8A Подключите в `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg Используйте адаптивный медианный таймер для измерения времени выполнения синхронных и асинхронных ядерных операций и вывода унифицированных структурированных метрик:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // Подготовьте детерминированный входной срез и выполните адаптивное микробенчмарковое измерение времени
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // Выведите метрики в формате JSON с показателями пропускной способности в байтах
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # Описание интерфейсов
+kWMG3O3Ad3X--nUU2WbobQ # Адаптивный медианный таймер
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`: калибрует количество итераций за счёт одной разовой разминки или временного бюджета и возвращает `(median_us, xor_sink)`
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`: измеряет медианное время выполнения каждой итерации асинхронной рабочей нагрузки в микросекундах
+81mzokvGK4anYI-UDnnSXw # Детерминированные данные и метрики JSON
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`: генерирует воспроизводимые между бенчмарками последовательности псевдослучайных байтов
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`: создаёт стандартные JSON-объекты результатов бенчмарков
+ejoCO5uTUQ3SYzpmyJ612A Исходный код и тесты доступны в [bench](https://atomgit.com/anydb/api/tree/main/bench).
+@README.md/ml/smuRbHeeKR-ipPfXETANzw
+khQHMfTVL4VLJdJFnSz-Ug # bench
+m0dOA3gPiV7eUipRkzviQA സബ്‌പാക്കുകൾക്കിടയിൽ പങ്കിടുന്ന പ്രകടന മൈക്രോ-ബഞ്ച്‌മാർക്ക് സഹായ ലൈബ്രറി, അഡാപ്റ്റീവ് മെഡിയൻ ടൈമർ, നിശ്ചിത ടെസ്റ്റ് ഡാറ്റാ ബിൽഡർ, JSON സൂചക ഫോർമാറ്റർ എന്നിവ നൽകുന്നു, Native, Wasm, Wasm-GC, JS ടാർഗറ്റുകൾ പിന്തുണയ്ക്കുന്നു.
+TavC9qa-0VxLnyqVAHBTug # ഉപയോഗ ഉദാഹരണം
+5ShwIt-qYNgEi1LgxqVB8A `moon.pkg`-ൽ ഉൾപ്പെടുത്തുക:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+0A-b5c0BLcB6LYZc-1gKaw "anydb/api/bench" @bench_util,
+j9puHgaNvpb1sY_XsgqlVw ```
+9HFc1gHGzPggG6ov3KcPvg അഡാപ്റ്റീവ് മെഡിയൻ ടൈമർ ഉപയോഗിച്ച് സിംക്രണീകൃതവും അസിംക്രണീകൃതവുമായ കേർണൽ സമയം അളക്കുകയും ഏകീകൃത ഘടനാപരമായ സൂചകങ്ങൾ പുറത്തുവിടുകയും ചെയ്യുക:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+IyjLjnq9FJxoA-lPGqgzAg // നിശ്ചിത ഇൻപുട്ട് സ്ലൈസുകൾ തയ്യാറാക്കി അഡാപ്റ്റീവ് മൈക്രോ-ബഞ്ച്‌മാർക്ക് ടൈമിംഗ് നടത്തുക
+5lxDwsvDVMR_f2jN6BWQCA let payload = @bench_util.make_bytes(4096)
+i0Bm1Ubj3xZQ5GSsImt4Lw let (us, sink) = @bench_util.measure_us(() => payload[0].to_int(), max_iters=2048)
+L4avZXwiP2_vXYb5V134PA // ബൈറ്റ് ത്രൂപ്പുട് രൂപത്തിൽ JSON സൂചകങ്ങൾ പുറത്തുവിടുക
+KVnYPVHfncV5ydOklWF6Sw let metric = @bench_util.metric_bytes("hash_4k", us, payload.length())
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # ഇന്റർഫേസ് വിവരണം
+kWMG3O3Ad3X--nUU2WbobQ # അഡാപ്റ്റീവ് മെഡിയൻ ടൈമിംഗ്
+AL8jVtAml7yExS7sWpaoag `measure_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?, min_iters?)`：ഒരൊറ്റ പ്രീഹീറ്റ് അല്ലെങ്കിൽ സമയ ബജറ്റ് വഴി ഇടർഷൻ എണ്ണം ക്രമീകരിച്ച് `(median_us, xor_sink)` തിരികെ നൽകുന്നു
+BaPUZtxxo41nAhIVwayFKg `measure_async_us(f, max_iters?, cal_us?, samples?, slow_us?, slow_iters?, med_us?, med_iters?)`：അസിംക്രണീകൃത വർക്ക്‌ലോഡിന്റെ ഓരോ റൗണ്ടിലെയും മെഡിയൻ മൈക്രോസെക്കൻഡ് സമയം അളക്കുന്നു
+81mzokvGK4anYI-UDnnSXw # നിശ്ചിത ഡാറ്റയും JSON സൂചകങ്ങളും
+7iGQbAGzJdyQZuOiZfckgg `make_bytes(length, mul?, add?)` / `make_fixedarray(length, mul?, add?)`：ബഞ്ച്‌മാർക്ക് ടെസ്റ്റുകൾക്കിടയിൽ പുനരുൽപ്പാദിപ്പിക്കാവുന്ന സ്യൂഡോ-റാൻഡം ബൈറ്റ് ശ്രേണികൾ സൃഷ്ടിക്കുന്നു
+1ae6lVTCTXg-rpyNliRSAw `metric_us(id, us)` / `metric_bytes(id, us, bytes)` / `metric_pair(id, ours_us, ref_us, bytes)`：സ്റ്റാൻഡേർഡ് ബഞ്ച്‌മാർക്ക് ഫല JSON ഓബ്ജക്റ്റുകൾ നിർമ്മിക്കുന്നു
+ejoCO5uTUQ3SYzpmyJ612A സോഴ്സ് കോഡും ടെസ്റ്റുകളും [bench](https://atomgit.com/anydb/api/tree/main/bench) കാണുക.

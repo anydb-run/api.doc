@@ -1,0 +1,68 @@
+$6_GbB55gfXiQ7GOvS4bCKw
+OGJXWxllrUTdtVVbGy6d1w # psl
+tPtW53X8P7z1nsP-kOye6Q 纯 MoonBit 实现的 ICANN 公共后缀列表查询库，支持 Native、Wasm-GC、Wasm 与 JS 目标。
+WTD9RLdG3P-MDfpt6XTPNQ 通过编译期生成的扁平化逆序标签前缀树字节表实现零初始化开销查询，用于提取可注册主域名、判定公共后缀及校验 Cookie 作用域，支持通配符、例外规则、国际化域名与零拷贝字节切片。
+TavC9qa-0VxLnyqVAHBTug # 使用示例
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+COLPVMIrGzzycZucJHq_tQ // 提取可注册主域名与公共后缀
+5JFAeht82xh-MZm_AaO1Yw let root = @psl.domain_str("sub.api.example.co.uk") // Some("example.co.uk")
+atQPhcv6-F7m2bviTkETUA let suf = @psl.suffix_str("sub.api.example.co.uk") // Some("co.uk")
+o59g8rHwwC6KNQV0rRXmBg let is_pub = @psl.is_public_suffix("co.uk") // true
+vJVLIuySRpQXMkBEcGtEeA // 从主机端口或完整 URL 中提取主域名
+T9D73CaRsoa2AID2YiMNbg let host_dom = @psl.host_port_tld("api.example.com.cn:8443") // "example.com.cn"
+pqYeScTBr-zwzg6tT5Sdiw let url_dom = @psl.url_tld("https://sub.example.co.uk:443/a/b?x=1") // "example.co.uk"
+m1FwZrxk61fAmRgpVCpXmQ // 严格模式提取，适用于 Set-Cookie Domain 校验（拒绝 IP 与 localhost）
+diL7HPGDyicerLs6Jdms9g let cookie_dom = @psl.registrable("api.example.com.cn") // Some("example.com.cn")
+JgYxQ5GN-0o6lyaQiX3oPQ // 零拷贝字节切片查询
+pDU5Y0wH9tyfcbcw8LuChA if @psl.domain_bytes(b"a.b.example.co.uk") is Some(db) {
+LVNw_tkGN-a6cy6dQTR86Q let dom_slice = db.view()
+ZrVJDszsSNhPUu6GC_zTmw let suf_slice = db.suffix().view()
+79KEFTRf6Om43I9okI7SxQ ignore((dom_slice, suf_slice))
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # 接口说明
+IzSilQZjGbqbf-UAUi0C4g # 字符串与切片查询
+keXQqgFQ3gnQ05PSLqa5xQ `domain(host)` / `domain_str(host)` / `domain_view(host)`：解析输入主机的可注册域名，依次返回 `Domain?`、`String?` 与 `StringView?`
+mjKaFGGYuUrjLuZdf3IsfA `suffix(host)` / `suffix_str(host)`：匹配输入主机的公共后缀部分，返回 `Suffix?` 与 `String?`
+PGa2XSRILwOopnlrmcZlfA `is_public_suffix(host)`：判断给定主机名本身是否为公共后缀
+S_kdz64UNVQw4pqjaUB-Xg `registrable(host)`：严格提取适合作为 `Set-Cookie` `Domain` 属性的可注册域名，拒绝 IP 字面量、`localhost` 及其子域与裸公共后缀
+C_nPCY9267z5NH7jjmORCA `tld(domain)` / `host_port_tld(host)` / `url_host_port(url)` / `url_tld(url)`：从域名、带端口主机或完整 URL 中提取主域名，输入为 IP 或无效域名时原样保留
+l5DUCuh69haP1g5bNDsIsQ # 零拷贝字节查询与表对象
+dEXeV5n7giNbTDlCgC7Sfw `domain_bytes(host)` / `suffix_bytes(host)`：直接对 `BytesView` 执行查询，返回 `DomainBytes?` 与 `SuffixBytes?`
+EuxILUA7Z7kIJrzAlXCysA `icann_table()`：返回内置静态 ICANN 公共后缀查找表 `PslTable`，提供 `domain`、`domain_bytes`、`suffix` 与 `suffix_bytes` 方法
+o8KL2FXXcB20eBl5qqfTXA `Domain` / `Suffix`：分别提供 `to_string()`、`suffix()` 与 `is_icann()`、`is_fqdn()` 方法
+6GlX90u5ug_zh8NVqWBzaA `DomainBytes` / `SuffixBytes`：分别提供 `view()`、`suffix()` 与 `is_icann()`、`is_fqdn()` 方法
+foekSDzr9Dg8jcd8vgPmMg 源码与测试见 [psl](https://github.com/anydb-run/api/tree/main/psl)。
+@README.md/en/6_GbB55gfXiQ7GOvS4bCKw
+OGJXWxllrUTdtVVbGy6d1w # psl
+tPtW53X8P7z1nsP-kOye6Q Pure MoonBit implementation of an ICANN Public Suffix List lookup library, supporting Native, Wasm-GC, Wasm, and JS targets.
+WTD9RLdG3P-MDfpt6XTPNQ Zero-initialization-overhead queries are achieved through compile-time-generated flattened inverted-label prefix tree byte tables, used for extracting registrable domains, determining public suffixes, and validating cookie scopes, with support for wildcards, exception rules, internationalized domain names, and zero-copy byte slices.
+TavC9qa-0VxLnyqVAHBTug # Usage Examples
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+COLPVMIrGzzycZucJHq_tQ // Extract registrable domain and public suffix
+5JFAeht82xh-MZm_AaO1Yw let root = @psl.domain_str("sub.api.example.co.uk") // Some("example.co.uk")
+atQPhcv6-F7m2bviTkETUA let suf = @psl.suffix_str("sub.api.example.co.uk") // Some("co.uk")
+o59g8rHwwC6KNQV0rRXmBg let is_pub = @psl.is_public_suffix("co.uk") // true
+vJVLIuySRpQXMkBEcGtEeA // Extract the main domain from a host:port or full URL
+T9D73CaRsoa2AID2YiMNbg let host_dom = @psl.host_port_tld("api.example.com.cn:8443") // "example.com.cn"
+pqYeScTBr-zwzg6tT5Sdiw let url_dom = @psl.url_tld("https://sub.example.co.uk:443/a/b?x=1") // "example.co.uk"
+m1FwZrxk61fAmRgpVCpXmQ // Strict-mode extraction, suitable for Set-Cookie Domain validation (rejects IP and localhost)
+diL7HPGDyicerLs6Jdms9g let cookie_dom = @psl.registrable("api.example.com.cn") // Some("example.com.cn")
+JgYxQ5GN-0o6lyaQiX3oPQ // Zero-copy byte slice query
+pDU5Y0wH9tyfcbcw8LuChA if @psl.domain_bytes(b"a.b.example.co.uk") is Some(db) {
+LVNw_tkGN-a6cy6dQTR86Q let dom_slice = db.view()
+ZrVJDszsSNhPUu6GC_zTmw let suf_slice = db.suffix().view()
+79KEFTRf6Om43I9okI7SxQ ignore((dom_slice, suf_slice))
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # API Reference
+IzSilQZjGbqbf-UAUi0C4g # String and Slice Queries
+keXQqgFQ3gnQ05PSLqa5xQ `domain(host)` / `domain_str(host)` / `domain_view(host)`: Parse the input host's registrable domain, returning `Domain?`, `String?`, and `StringView?` respectively.
+mjKaFGGYuUrjLuZdf3IsfA `suffix(host)` / `suffix_str(host)`: Match the public suffix portion of the input host, returning `Suffix?` and `String?`.
+PGa2XSRILwOopnlrmcZlfA `is_public_suffix(host)`: Determine whether the given hostname itself is a public suffix.
+S_kdz64UNVQw4pqjaUB-Xg `registrable(host)`: Strictly extract a registrable domain suitable for the `Set-Cookie` `Domain` attribute, rejecting IP literals, `localhost` and its subdomains, and bare public suffixes.
+C_nPCY9267z5NH7jjmORCA `tld(domain)` / `host_port_tld(host)` / `url_host_port(url)` / `url_tld(url)`: Extract the main domain from a domain, host with port, or full URL; IP or invalid domain inputs are preserved as-is.
+l5DUCuh69haP1g5bNDsIsQ # Zero-Copy Byte Queries and Table Object
+dEXeV5n7giNbTDlCgC7Sfw `domain_bytes(host)` / `suffix_bytes(host)`: Query directly against a `BytesView`, returning `DomainBytes?` and `SuffixBytes?`.
+EuxILUA7Z7kIJrzAlXCysA `icann_table()`: Return the built-in static ICANN public suffix lookup table `PslTable`, providing `domain`, `domain_bytes`, `suffix`, and `suffix_bytes` methods.
+o8KL2FXXcB20eBl5qqfTXA `Domain` / `Suffix`: Provide `to_string()`, `suffix()` and `is_icann()`, `is_fqdn()` methods respectively.
+6GlX90u5ug_zh8NVqWBzaA `DomainBytes` / `SuffixBytes`: Provide `view()`, `suffix()` and `is_icann()`, `is_fqdn()` methods respectively.
+foekSDzr9Dg8jcd8vgPmMg See [psl](https://github.com/anydb-run/api/tree/main/psl) for source code and tests.

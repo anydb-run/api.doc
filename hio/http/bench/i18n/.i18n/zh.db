@@ -1,0 +1,1577 @@
+$eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ HTTP 协议基础组件、中间件管线与 HTTP/1.1 管线化服务微基准套件，测量请求头解析、路由分发与内存管道连接处理耗时。
+PjiDyQ0vnZpjBnOJPkn5oA 涵盖 [http/base](https://github.com/anydb-run/api/tree/main/http/base)、[http/srv](https://github.com/anydb-run/api/tree/main/http/srv)、[http/mw](https://github.com/anydb-run/api/tree/main/http/mw) 与 [http/h1](https://github.com/anydb-run/api/tree/main/http/h1)，真实环回 TCP 对比见 [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp)。
+ApWoN7zEQ8LUiQJViX-Ssg # 运行方式
+aX3A_q-LBmCcIjOnVZeKyg 在 Native 或 Wasm-GC 下运行内存级 HTTP 微基准：
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw 一键运行 Native、Wasm-GC 微基准与环回 TCP 对照测试：
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # 评测项目
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`：`Headers` 大小写不敏感查询、设置与删除操作
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`：`@base.cookie_get` 从多键值对 `Cookie` 请求头提取指定字段
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`：`Router` 经过 `Cors`、`RealIp` 与 `TraceLog` 中间件栈的 `PUT` 路由分发
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`：`@h1.serve_conn` 在内存管道上的 HTTP/1.1 管线化 `GET` 与 `PUT` 请求处理
+@README.md/en/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ Micro-benchmark suite for core HTTP protocol components, middleware pipelines, and HTTP/1.1 pipelined serving, measuring the latency of request-header parsing, route dispatch, and in-memory pipe connection handling.
+PjiDyQ0vnZpjBnOJPkn5oA Covers [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) and [http/h1](https://github.com/anydb-run/api/tree/main/http/h1); see [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp) for real loopback TCP comparisons.
+ApWoN7zEQ8LUiQJViX-Ssg # How to Run
+aX3A_q-LBmCcIjOnVZeKyg Run in-memory HTTP micro-benchmarks under Native or Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Run Native, Wasm-GC micro-benchmarks, and loopback TCP comparison tests in one command:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Benchmarks
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: case-insensitive lookup, set, and delete operations on `Headers`
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` extracting a specific field from a multi-pair `Cookie` request header
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: `PUT` route dispatch on `Router` through the `Cors`, `RealIp`, and `TraceLog` middleware stack
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: pipelined HTTP/1.1 `GET` and `PUT` request handling via `@h1.serve_conn` over in-memory pipes
+@README.md/be/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ Камплект мікрабенчмаркаў базавых кампанентаў пратаколу HTTP, канвея сярэднікаў і пайплайнавага сервісу HTTP/1.1, які вымярае час разбору загалоўкаў запытаў, дыспачынгінгу маршрутаў і апрацоўкі злучэнняў у памятавым канале.
+PjiDyQ0vnZpjBnOJPkn5oA Ахоплівае [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) і [http/h1](https://github.com/anydb-run/api/tree/main/http/h1); сапраўднае loopback TCP-параўнанне — у [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp).
+ApWoN7zEQ8LUiQJViX-Ssg # Спосаб запуску
+aX3A_q-LBmCcIjOnVZeKyg Запуск памятных HTTP-мікрабенчмаркаў у рэжыме Native або Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Адзін запуск: мікрабенчмаркі Native і Wasm-GC разам з сапраўднымі loopback TCP-параўнальнымі тэстамі:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Пункты вымярэння
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: незалежныя ад рэгістру аперацыі пошуку, усталявання і выдалення для `Headers`
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` — вылучэнне пазначаных паляў з запытнага загалоўка `Cookie`, які змяшчае некалькі пар ключ-значэнне
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: дыспачынгінг `PUT`-маршрутаў праз `Router` з канвеям сярэднікаў `Cors`, `RealIp` і `TraceLog`
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: `@h1.serve_conn` — апрацоўка пайплайнавых запытаў `GET` і `PUT` па HTTP/1.1 на памятным канале
+@README.md/id/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ Suite mikro-benchmark untuk komponen dasar protokol HTTP, alur middleware, dan layanan pipelining HTTP/1.1, yang mengukur waktu parsing header permintaan, distribusi rute, dan pemrosesan koneksi pipa memori.
+PjiDyQ0vnZpjBnOJPkn5oA Mencakup [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw), dan [http/h1](https://github.com/anydb-run/api/tree/main/http/h1); perbandingan TCP loopback yang sesungguhnya dapat dilihat di [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp).
+ApWoN7zEQ8LUiQJViX-Ssg # Cara Menjalankan
+aX3A_q-LBmCcIjOnVZeKyg Jalankan mikro-benchmark HTTP tingkat memori di bawah Native atau Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Jalankan mikro-benchmark Native, Wasm-GC, dan tes perbandingan TCP loopback dalam satu perintah:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Item Evaluasi
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: Operasi pencarian, penetapan, dan penghapusan `Headers` yang tidak peka terhadap huruf besar-kecil
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` mengekstrak field tertentu dari header permintaan `Cookie` yang berisi banyak pasangan kunci-nilai
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: Distribusi rute `PUT` oleh `Router` melalui tumpukan middleware `Cors`, `RealIp`, dan `TraceLog`
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: Pemrosesan permintaan HTTP/1.1 pipelining `GET` dan `PUT` oleh `@h1.serve_conn` pada pipa memori
+@README.md/ru/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ Микробенчмарк базовых компонентов протокола HTTP, конвейера промежуточного ПО и конвейерного сервиса HTTP/1.1, измеряющий время разбора заголовков запросов, маршрутизации и обработки соединений через pipe в памяти.
+PjiDyQ0vnZpjBnOJPkn5oA Включает [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) и [http/h1](https://github.com/anydb-run/api/tree/main/http/h1). Сравнение через реальный loopback TCP см. в [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp).
+ApWoN7zEQ8LUiQJViX-Ssg # Способ запуска
+aX3A_q-LBmCcIjOnVZeKyg Запуск HTTP-микробенчмарка на уровне памяти в среде Native или Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Одним запуском: микробенчмарки Native и Wasm-GC плюс контрольный тест loopback TCP:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Замеряемые показатели
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: операции поиска, установки и удаления в `Headers` без учёта регистра
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` — извлечение указанного поля из заголовка `Cookie` с несколькими парами «ключ-значение»
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: маршрутизация `PUT`-запроса через `Router` со стеком промежуточного ПО `Cors`, `RealIp` и `TraceLog`
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: обработка конвейерных HTTP/1.1 `GET` и `PUT` запросов через `@h1.serve_conn` на pipe в памяти
+@README.md/lv/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ HTTP protokola pamata komponentu, starpniecības cauruļvadu un HTTP/1.1 cauruļvadu pakalpojumu mikrotestu komplekts, kas mēra pieprasījumu galviņu parsēšanas, maršrutēšanas un atmiņas cauruļvadu savienojumu apstrādes laiku.
+PjiDyQ0vnZpjBnOJPkn5oA Ietver [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) un [http/h1](https://github.com/anydb-run/api/tree/main/http/h1); reāla loopback TCP salīdzinājums skatāms [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp).
+ApWoN7zEQ8LUiQJViX-Ssg # Palaišanas veids
+aX3A_q-LBmCcIjOnVZeKyg Palaist atmiņas līmeņa HTTP mikrotestus Native vai Wasm-GC vidē:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Ar vienu komandu palaist Native un Wasm-GC mikrotestus, kā arī loopback TCP salīdzinājuma testu:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Benchmarķi
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: `Headers` reģistra neatkarīgas meklēšanas, iestatīšanas un dzēšanas darbības
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` norādītā lauka izguve no `Cookie` pieprasījuma galviņas ar vairākiem atslēgvērtu pāriem
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: `Router` veiktā `PUT` maršrutēšana, izmantojot `Cors`, `RealIp` un `TraceLog` starpnieka kārtu
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: `@h1.serve_conn` veiktā HTTP/1.1 cauruļvadu `GET` un `PUT` pieprasījumu apstrāde atmiņas cauruļvadā
+@README.md/it/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ Suite di microbenchmark per i componenti di base del protocollo HTTP, le pipeline di middleware e i servizi di pipeline HTTP/1.1, che misura i tempi di elaborazione del parsing degli header di richiesta, della distribuzione del routing e del trattamento delle connessioni tramite pipe in memoria.
+PjiDyQ0vnZpjBnOJPkn5oA Comprende [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) e [http/h1](https://github.com/anydb-run/api/tree/main/http/h1); per il confronto reale tramite TCP loopback, consultare [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp).
+ApWoN7zEQ8LUiQJViX-Ssg # Modalità di esecuzione
+aX3A_q-LBmCcIjOnVZeKyg Esecuzione dei microbenchmark HTTP a livello di memoria in ambiente Native o Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Esecuzione in un solo comando dei microbenchmark Native e Wasm-GC e del test di confronto TCP loopback:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Progetti sottoposti a benchmark
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: operazioni di ricerca, impostazione e rimozione case-insensitive su `Headers`
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: estrazione di un campo specifico da un header di richiesta `Cookie` con più coppie chiave-valore tramite `@base.cookie_get`
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: distribuzione del routing `PUT` tramite `Router` attraversando la stack di middleware `Cors`, `RealIp` e `TraceLog`
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: elaborazione di richieste HTTP/1.1 pipelined `GET` e `PUT` su pipe in memoria tramite `@h1.serve_conn`
+@README.md/zh-TW/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ HTTP 協議基礎組件、中間件管線與 HTTP/1.1 管線化服務微基準套件，量測請求頭解析、路由分發與記憶體管道連接處理耗時。
+PjiDyQ0vnZpjBnOJPkn5oA 涵蓋 [http/base](https://github.com/anydb-run/api/tree/main/http/base)、[http/srv](https://github.com/anydb-run/api/tree/main/http/srv)、[http/mw](https://github.com/anydb-run/api/tree/main/http/mw) 與 [http/h1](https://github.com/anydb-run/api/tree/main/http/h1)，真實環回 TCP 對比見 [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp)。
+ApWoN7zEQ8LUiQJViX-Ssg # 運行方式
+aX3A_q-LBmCcIjOnVZeKyg 在 Native 或 Wasm-GC 下運行記憶體級 HTTP 微基準：
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw 一鍵運行 Native、Wasm-GC 微基準與環回 TCP 對照測試：
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # 評測項目
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`：`Headers` 大小寫不敏感查詢、設定與刪除操作
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`：`@base.cookie_get` 從多鍵值對 `Cookie` 請求頭提取指定欄位
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`：`Router` 經過 `Cors`、`RealIp` 與 `TraceLog` 中間件棧的 `PUT` 路由分發
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`：`@h1.serve_conn` 在記憶體管道上的 HTTP/1.1 管線化 `GET` 與 `PUT` 請求處理
+@README.md/gd/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ Kit beag-thomhais airson pàirtean bunaiteach phròtacal HTTP, pìoban eadar-mheadhanach agus seirbheisean pìobachaidh HTTP/1.1, a' tomhas ùine phròiseasaidh airson mìneachadh ceann-lìn iarrtasan, sgaoileadh ruathair agus ceanglaichean pìoba cuimhne.
+PjiDyQ0vnZpjBnOJPkn5oA A' còmhdach [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) agus [http/h1](https://github.com/anydb-run/api/tree/main/http/h1); faic [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp) airson coimeas TCP cearcall-fìor.
+ApWoN7zEQ8LUiQJViX-Ssg # Dòigh ruith
+aX3A_q-LBmCcIjOnVZeKyg Ruitheadh beag-thomhais HTTP aig ìre na cuimhne fo Native no Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Ruitheadh aon-bhriogaidh airson beag-thomhais Native agus Wasm-GC, còmhla ri deuchainn choimeas TCP cearcall:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Pròiseactan measaidh
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: obrachaidhean lorgaidh, suidheachaidh agus sguoireadh neo-chùis-litrichean airson `Headers`
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` a' tarraing raon sònraichte à ceann-lìn `Cookie` ioma-phàir-uchd
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: sgaoileadh ruathair `PUT` tro stac eadar-mheadhanach `Cors`, `RealIp` agus `TraceLog` ann an `Router`
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: pròiseasadh iarrtasan pìobachaidh HTTP/1.1 `GET` agus `PUT` aig `@h1.serve_conn` thairis air pìoba cuimhne
+@README.md/km/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ ឈុតតេស្តមីក្រូសម្រាប់ប្រៀបធៀប មាសភាគមូលដ្ឋាននៃពិធីការ HTTP ខ្សែសង្វាក់មីដឺវែរ និងសេវាប៉ាយបូលីន HTTP/1.1 ដើម្បីវាស់វែងរយៈពេលដែលចំណាយលើការវិភាគស្វ៊ីសក្បាលសំណើ ការចែកចាយរ៉ូត និងការដំណើរការតភ្ជាប់ប៉ាយបូលីនក្នុងអង្គចងចាំ។
+PjiDyQ0vnZpjBnOJPkn5oA គ្របដណ្ដប់លើ [http/base](https://github.com/anydb-run/api/tree/main/http/base)、[http/srv](https://github.com/anydb-run/api/tree/main/http/srv)、[http/mw](https://github.com/anydb-run/api/tree/main/http/mw) និង [http/h1](https://github.com/anydb-run/api/tree/main/http/h1)។ សម្រាប់ការប្រៀបធៀប TCP តាមរយៈការតភ្ជាប់វិលត្រឡប់ជាក់ស្ដែង សូមមើល [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp)។
+ApWoN7zEQ8LUiQJViX-Ssg # របៀបដំណើរការ
+aX3A_q-LBmCcIjOnVZeKyg ដំណើរការតេស្តមីក្រូ HTTP កម្រិតអង្គចងចាំក្រោម Native ឬ Wasm-GC៖
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw ដំណើរការតេស្តមីក្រូ Native និង Wasm-GC ព្រមទាំងតេស្តប្រៀបធៀប TCP វិលត្រឡប់ដោយបញ្ជាតែមួយ៖
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # ប្រភេទតេស្ត
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`៖ ប្រតិបត្តិករស្វែងរក កំណត់ និងលុប `Headers` ដែលមិនពិចារណាលើអក្សរធំ-តូច
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`៖ `@base.cookie_get` ដកស្រង់វាលដែលបានកំណត់ពីស្វ៊ីសក្បាលសំណើ `Cookie` ដែលមានគូគន្លឹះ-តម្លៃច្រើន
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`៖ ការចែកចាយរ៉ូត `PUT` ដោយ `Router` ដែលឆ្លងកាត់ស្តេកមីដឺវែរ `Cors`、`RealIp` និង `TraceLog`
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`៖ ការដំណើរការសំណើ `GET` និង `PUT` ប៉ាយបូលីន HTTP/1.1 ដោយ `@h1.serve_conn` លើប៉ាយបូលីនក្នុងអង្គចងចាំ
+@README.md/cy/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ Dillad HTTP sylfaenol, piblinellau cyfrwng a chynllun mesuriadau micro gwasanaeth HTTP/1.1 pibiedig, yn mesur amser parodi rhagosodiadau, rhannu llwybr a gweithgaredd cysylltiad pibell mewn mynegion.
+PjiDyQ0vnZpjBnOJPkn5oA Mae'n cwmpasu [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) a [http/h1](https://github.com/anydb-run/api/tree/main/http/h1), gweler [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp) ar gyfer cymhariaeth TCP loopback go iawn.
+ApWoN7zEQ8LUiQJViX-Ssg # Sut i weithredu
+aX3A_q-LBmCcIjOnVZeKyg Gweithredu mesuriadau micro HTTP ar lefel mynegion o dan Native neu Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Gweithredu mewn un clic: mesuriadau micro Native, Wasm-GC a phrofiadau cymhariaeth loopback TCP:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Eitemau asesu
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: gweithrediadau parodi, osod a dileu `Headers` heb sensitifedd capswl
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` yn tynnu ffield penodol o bennyn `Cookie` lluosog pâr allwedd-gwerth
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: rhannu llwybr `PUT` trwy `Router` dros biblinell gyfrwng o `Cors`, `RealIp` a `TraceLog`
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: gweithgaredd cae HTTP/1.1 pibiedig `GET` a `PUT` trwy `@h1.serve_conn` ar bibell mewn mynegion
+@README.md/tl/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ HTTP protocol basic components, middleware pipeline, at HTTP/1.1 pipelining service microbenchmark suite para sukatin ang oras ng pag-parse ng request header, routing distribution, at pagproseso ng memory pipe connection.
+PjiDyQ0vnZpjBnOJPkn5oA Kasama ang [http/base](https://github.com/anydb-run/api/tree/main/http/base)、[http/srv](https://github.com/anydb-run/api/tree/main/http/srv)、[http/mw](https://github.com/anydb-run/api/tree/main/http/mw) at [http/h1](https://github.com/anydb-run/api/tree/main/http/h1); para sa totoong loopback TCP comparison, tingnan ang [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp).
+ApWoN7zEQ8LUiQJViX-Ssg # Paraan ng pagpapatakbo
+aX3A_q-LBmCcIjOnVZeKyg Patakbuhin ang memory-level HTTP microbenchmark sa ilalim ng Native o Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Isang-click na pagpapatakbo ng Native, Wasm-GC microbenchmark, at loopback TCP comparison test:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Mga sinusuring item
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: case-insensitive na pag-query, pag-set, at pag-delete sa `Headers`
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: kinukuha ng `@base.cookie_get` ang tinukoy na field mula sa multi-key-value `Cookie` request header
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: `PUT` routing distribution ng `Router` sa pamamagitan ng `Cors`, `RealIp`, at `TraceLog` middleware stack
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: pagproseso ng HTTP/1.1 pipelined `GET` at `PUT` requests sa memory pipe gamit ang `@h1.serve_conn`
+@README.md/tr/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ HTTP protokolünün temel bileşenleri, ara katman boru hatları ve HTTP/1.1 boru hattı hizmetleri için mikro performans test paketi; istek başlıklarının ayrıştırılması, yönlendirme dağıtımı ve bellek boru hattı bağlantı işleme sürelerini ölçer.
+PjiDyQ0vnZpjBnOJPkn5oA [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) ve [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) modüllerini kapsar; gerçek döngüsel TCP karşılaştırması için [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp) dizinine bakınız.
+ApWoN7zEQ8LUiQJViX-Ssg # Çalıştırma Yöntemleri
+aX3A_q-LBmCcIjOnVZeKyg Bellek düzeyinde HTTP mikro performans testlerini Native veya Wasm-GC altında çalıştırın:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Native, Wasm-GC mikro performans testlerini ve döngüsel TCP karşılaştırma testini tek komutla çalıştırın:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Değerlendirme Projeleri
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: `Headers` nesnesinde büyük/küçük harf duyarlı olmayan sorgulama, ayarlama ve silme işlemleri
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` ile çoklu anahtar-değer çifti içeren `Cookie` istek başlığından belirtilen alanları çıkarma
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: `Router`'ın `Cors`, `RealIp` ve `TraceLog` ara katman yığınından geçen `PUT` yönlendirme dağıtımı
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: `@h1.serve_conn` ile bellek boru hattı üzerinde HTTP/1.1 boru hattı `GET` ve `PUT` isteklerinin işlenmesi
+@README.md/fa/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ مجموعهٔ میکروبنچمارک پایهٔ اجزای پروتکل HTTP، خط لولهٔ میان‌افزارها و سرویس‌های خط لوله‌ای HTTP/1.1 برای اندازه‌گیری زمان پردازش تحلیل سرآیند درخواست، توزیع مسیریابی و اتصال‌های خط لولهٔ حافظه.
+PjiDyQ0vnZpjBnOJPkn5oA شامل [http/base](https://github.com/anydb-run/api/tree/main/http/base)، [http/srv](https://github.com/anydb-run/api/tree/main/http/srv)، [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) و [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) است؛ مقایسهٔ واقعی TCP در حلقهٔ محلی را در [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp) ببینید.
+ApWoN7zEQ8LUiQJViX-Ssg # نحوهٔ اجرا
+aX3A_q-LBmCcIjOnVZeKyg اجرای میکروبنچمارک HTTP سطح حافظه در محیط Native یا Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw اجرای یک‌دست میکروبنچمارک‌های Native و Wasm-GC و آزمون مقایسه‌ای TCP حلقهٔ محلی:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # موارد ارزیابی
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: عملیات جست‌وجو، تنظیم و حذف در `Headers` بدون در نظر گرفتن بزرگی و کوچکی حروف
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: استخراج فیلد مشخص‌شده از سرآیند `Cookie` با چندین جفت کلید-مقدار توسط `@base.cookie_get`
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: توزیع مسیریابی درخواست `PUT` در `Router` پس از عبور از پشتهٔ میان‌افزارهای `Cors`، `RealIp` و `TraceLog`
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: پردازش درخواست‌های خط لوله‌ای HTTP/1.1 از نوع `GET` و `PUT` توسط `@h1.serve_conn` روی خط لولهٔ حافظه
+@README.md/gu/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ HTTP પ્રોટોકોલના મૂળભૂત ઘટકો, મિડલવેર પાઇપલાઇન અને HTTP/1.1 પાઇપલાઇન્ડ સેવા માટેનું માઇક્રો-બેન્ચમાર્ક સુટ, જે રિક્વેસ્ટ હેડર પાર્સિંગ, રૂટિંગ ડિસ્ટ્રિબ્યુશન અને મેમરી પાઇપ કનેક્શન પ્રોસેસિંગમાં લાગતો સમય માપે છે.
+PjiDyQ0vnZpjBnOJPkn5oA [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) અને [http/h1](https://github.com/anydb-run/api/tree/main/http/h1)ને આવરી લે છે; વાસ્તવિક લૂપબેક TCP સરખામણી માટે [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp) જુઓ.
+ApWoN7zEQ8LUiQJViX-Ssg # ચલાવવાની રીત
+aX3A_q-LBmCcIjOnVZeKyg Native અથવા Wasm-GC હેઠળ મેમરી-લેવલ HTTP માઇક્રો-બેન્ચમાર્ક ચલાવો:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Native, Wasm-GC માઇક્રો-બેન્ચમાર્ક અને લૂપબેક TCP સરખામણી પરીક્ષણ એક ક્લિકમાં ચલાવો:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # મૂલ્યાંકન પ્રોજેક્ટ્સ
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: `Headers` માં કેસ-અસંવેદનશીલ શોધ, સેટ અને ડિલીટ ઓપરેશન્સ
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` દ્વારા મલ્ટી-કી-વેલ્યૂ `Cookie` રિક્વેસ્ટ હેડરમાંથી નિર્દિષ્ટ ફિલ્ડ નિષ્કર્ષિત કરે છે
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: `Cors`, `RealIp` અને `TraceLog` મિડલવેર સ્ટેકમાંથી પસાર થતા `Router`નું `PUT` રૂટિંગ ડિસ્ટ્રિબ્યુશન
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: `@h1.serve_conn` દ્વારા મેમરી પાઇપ પર HTTP/1.1 પાઇપલાઇન્ડ `GET` અને `PUT` રિક્વેસ્ટ પ્રોસેસિંગ
+@README.md/si/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ HTTP ප්‍රොටෝකෝල මූලික සංරචක, මැදිස්ථාන පයිප්ලයින් සහ HTTP/1.1 පයිප්ලයින්කරණ සේවා සුෂ්ම පරීක්ෂණ කට්ටලය; ඉල්ලීම් හැඩ විශ්ලේෂණය, මාර්ගගත කිරීම සහ මතක පයිප්ලයින් සම්බන්ධතා සැකසීමට ගතවන කාලය මනිනු ලැබේ.
+PjiDyQ0vnZpjBnOJPkn5oA [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) සහ [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) අඩංගු වන අතර, සැබෑ ලූප්-බැක් TCP සංසන්දනය [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp) හි බලන්න.
+ApWoN7zEQ8LUiQJViX-Ssg # ක්‍රියාත්මක කිරීමේ ක්‍රමය
+aX3A_q-LBmCcIjOnVZeKyg Native හෝ Wasm-GC යටතේ මතක මට්ටමේ HTTP සුෂ්ම පරීක්ෂණ ක්‍රියාත්මක කරන්න:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw එක් ක්ලික් එකකින් Native, Wasm-GC සුෂ්ම පරීක්ෂණ සහ ලූප්-බැක් TCP සංසන්දන පරීක්ෂණ ක්‍රියාත්මක කරන්න:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # ඇගයීම් විෂයයන්
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: `Headers` හි අකුරු-විශේෂයෙන් අසංවේදී සෙවීම්, සැකසුම් සහ මකා ඉවත් කිරීම් ක්‍රියාකාරකම්
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` මඟින් බහු-තාන්තු-මූල්‍ය `Cookie` ඉල්ලීම් හැඩයකින් නිශ්චිත ක්ෂේත්‍ර ප්‍රථාරණය කිරීම
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: `Router` විසින් `Cors`, `RealIp` සහ `TraceLog` මැදිස්ථාන කඳුරක් හරහා සිදු කරන `PUT` මාර්ගගත කිරීම
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: `@h1.serve_conn` මඟින් මතක පයිප්ලයින් මත සිදු කරන HTTP/1.1 පයිප්ලයින්කරණ `GET` සහ `PUT` ඉල්ලීම් සැකසීම
+@README.md/el/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ Βασικά συστατικά του πρωτοκόλλου HTTP, αγωγός ενδιάμεσου λογισμικού και μικροβεντσάματα για αγωγική εξυπηρέτηση HTTP/1.1, που μετρούν τον χρόνο ανάλυσης κεφαλίδων αιτήματος, διανομής δρομολόγησης και επεξεργασίας συνδέσεων αγωγού μνήμης.
+PjiDyQ0vnZpjBnOJPkn5oA Καλύπτει τα [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) και [http/h1](https://github.com/anydb-run/api/tree/main/http/h1)· για σύγκριση με πραγματικό TCP loopback, δείτε το [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp).
+ApWoN7zEQ8LUiQJViX-Ssg # Τρόπος εκτέλεσης
+aX3A_q-LBmCcIjOnVZeKyg Εκτέλεση μικροβεντσαμάτων HTTP σε επίπεδο μνήμης σε περιβάλλον Native ή Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Εκτέλεση με ένα κλικ των μικροβεντσαμάτων Native και Wasm-GC, καθώς και της δοκιμής σύγκρισης με TCP loopback:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Στοιχεία αξιολόγησης
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: λειτουργίες αναζήτησης, ορισμού και διαγραφής ανεξάρτητες από πεζά-κεφαλαία γράμματα για τα `Headers`
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: εξαγωγή συγκεκριμένου πεδίου από κεφαλίδα αιτήματος `Cookie` με πολλαπλά ονόματα-αξίες μέσω του `@base.cookie_get`
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: διανομή δρομολόγησης αιτήματος `PUT` μέσω της στοίβας ενδιάμεσου λογισμικού `Cors`, `RealIp` και `TraceLog` στον `Router`
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: επεξεργασία αιτημάτων HTTP/1.1 αγωγού τύπου `GET` και `PUT` μέσω του `@h1.serve_conn` σε αγωγό μνήμης
+@README.md/kn/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ HTTP ಪ್ರೋಟೋಕಾಲ್‌ನ ಮೂಲ ಘಟಕಗಳು, ಮಧ್ಯವರ್ತಿ ಪೈಪ್‌ಲೈನ್ ಮತ್ತು HTTP/1.1 ಪೈಪ್‌ಲೈನ್‌ಡ್ ಸರ್ವಿಸ್ ಮೈಕ್ರೋಬೆಂಚ್‌ಮಾರ್ಕ್ ಸೂಟ್, ಅನುರೋಧ ಹೆಡರ್ ಪಾರ್ಸಿಂಗ್, ರೂಟಿಂಗ್ ಡಿಸ್ಟ್ರಿಬ್ಯೂಷನ್ ಮತ್ತು ಮೆಮೊರಿ ಪೈಪ್ ಕನೆಕ್ಷನ್ ಪ್ರೊಸೆಸಿಂಗ್ ಕಾಲಾವಧಿಯನ್ನು ಅಳೆಯುತ್ತದೆ.
+PjiDyQ0vnZpjBnOJPkn5oA [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) ಮತ್ತು [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) ಅನ್ನು ಒಳಗೊಂಡಿದೆ; ವಾಸ್ತವಿಕ ಲೂಪ್‌ಬ್ಯಾಕ್ TCP ಹೋಲಿಕೆಗಾಗಿ [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp) ನೋಡಿ.
+ApWoN7zEQ8LUiQJViX-Ssg # ನಡೆಸುವ ವಿಧಾನ
+aX3A_q-LBmCcIjOnVZeKyg Native ಅಥವಾ Wasm-GC ಅಡಿಯಲ್ಲಿ ಮೆಮೊರಿ-ಸ್ತರದ HTTP ಮೈಕ್ರೋಬೆಂಚ್‌ಮಾರ್ಕ್‌ಗಳನ್ನು ನಡೆಸಿ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw ಒಂದೇ ಕ್ಲಿಕ್‌ನಲ್ಲಿ Native, Wasm-GC ಮೈಕ್ರೋಬೆಂಚ್‌ಮಾರ್ಕ್‌ಗಳು ಮತ್ತು ಲೂಪ್‌ಬ್ಯಾಕ್ TCP ಹೋಲಿಕೆ ಪರೀಕ್ಷೆಗಳನ್ನು ನಡೆಸಿ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # ಮೌಲ್ಯಮಾಪನ ಐಟಂಗಳು
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: `Headers` ಅನ್ನು ಕೇಸ್-ಅಸೆನ್ಸಿಟಿವ್ ಆಗಿ ಕ್ವೇರಿ ಮಾಡುವ, ಸೆಟ್ ಮಾಡುವ ಮತ್ತು ಅಳಿಸುವ ಕಾರ್ಯಾಚರಣೆಗಳು
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` ಬಳಸಿ ಮಲ್ಟಿ-ಕೀ-ವ್ಯಾಲ್ಯೂ `Cookie` ಅನುರೋಧ ಹೆಡರ್‌ನಿಂದ ನಿರ್ದಿಷ್ಟ ಫೀಲ್ಡ್‌ಗಳನ್ನು ಹೊರತೆಗೆಯುವುದು
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: `Cors`, `RealIp` ಮತ್ತು `TraceLog` ಮಧ್ಯವರ್ತಿ ಸ್ಟ್ಯಾಕ್‌ಗಳ ಮೂಲಕ ಹಾದುಹೋಗುವ `Router` ನ `PUT` ರೂಟಿಂಗ್ ವಿತರಣೆ
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: `@h1.serve_conn` ಮೆಮೊರಿ ಪೈಪ್‌ನಲ್ಲಿ HTTP/1.1 ಪೈಪ್‌ಲೈನ್‌ಡ್ `GET` ಮತ್ತು `PUT` ಅನುರೋಧಗಳನ್ನು ಸಂಸ್ಕರಿಸುವುದು
+@README.md/gl/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ Conxuntos de microbenchmarking para os compoñentes básicos do protocolo HTTP, o encadeamento de middleware e o servizo de pipeline HTTP/1.1, que miden o tempo de análise dos cabeceiros de solicitude, a distribución do enrutamento e o procesamento de conexións mediante canles de memoria.
+PjiDyQ0vnZpjBnOJPkn5oA Inclúe [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) e [http/h1](https://github.com/anydb-run/api/tree/main/http/h1); para unha comparación real mediante TCP de bucle, véxase [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp).
+ApWoN7zEQ8LUiQJViX-Ssg # Modo de execución
+aX3A_q-LBmCcIjOnVZeKyg Executar microbenchmarking HTTP a nivel de memoria en Native ou Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Executar cun só comando os microbenchmarking en Native e Wasm-GC, así como a proba comparativa mediante TCP de bucle:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Probas realizadas
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: operacións de consulta, establecemento e eliminación en `Headers`, independentemente de maiúsculas e minúsculas
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` extrae un campo especificado dun cabeceiro de solicitude `Cookie` con múltiples pares clave-valor
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: distribución de rutas `PUT` no `Router` a través da cadea de middleware formada por `Cors`, `RealIp` e `TraceLog`
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: procesamento de solicitudes HTTP/1.1 en modo pipeline mediante `@h1.serve_conn` nunha canle de memoria, tanto para `GET` como para `PUT`
+@README.md/mk/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ Микробенчмарк-сета за основни HTTP компоненти, цевковод на посреднички и конвейерни HTTP/1.1 услуги; мери време за парсирање на заглавја на барања, распределба на рутирање и обработка на мемориски pipe врски.
+PjiDyQ0vnZpjBnOJPkn5oA Опфаќа [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) и [http/h1](https://github.com/anydb-run/api/tree/main/http/h1); споредба со реален loopback TCP е достапна во [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp).
+ApWoN7zEQ8LUiQJViX-Ssg # Начин на извршување
+aX3A_q-LBmCcIjOnVZeKyg Извршете микробенчмарк на HTTP на мемориско ниво под Native или Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Со една команда извршете ги Native и Wasm-GC микробенчмарковите и loopback TCP споредбениот тест:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Предмети за мерење
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: операции за пребарување, поставување и бришење на `Headers` без разлика на големи/мали букви
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` извлекување на наведено поле од `Cookie` заглавје со повеќе клуч-вредности
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: распределба на `PUT` рутирање преку стек од посреднички `Cors`, `RealIp` и `TraceLog` во `Router`
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: обработка на конвейерни HTTP/1.1 `GET` и `PUT` барања преку `@h1.serve_conn` на мемориска pipe
+@README.md/sq/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ Paketa e mikrobenchmark-eve për komponentët bazë të protokollit HTTP, pipeline-t e middleware-ve dhe shërbimet me pipeline HTTP/1.1; mat kohën e analizimit të kryeve të kërkesave, shpërndarjes së rrugëve dhe përpunimit të lidhjeve në pipeline-in e memories.
+PjiDyQ0vnZpjBnOJPkn5oA Përfshin [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) dhe [http/h1](https://github.com/anydb-run/api/tree/main/http/h1); për krahasim real me TCP loopback, shihni [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp).
+ApWoN7zEQ8LUiQJViX-Ssg # Mënyra e ekzekutimit
+aX3A_q-LBmCcIjOnVZeKyg Ekszekutoni mikrobenchmark-et HTTP në nivel memorie në Native ose Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Ekszekutoni me një komandë mikrobenchmark-et Native dhe Wasm-GC si edhe testin krahasues me TCP loopback:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Projektet e vlerësimit
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: veprimet e kërkimit, vendosjes dhe fshirjes në `Headers`, pa dalluar shkronjat e mëdha nga të vogla
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` nxjerr fushën e caktuar nga krye kërkeses `Cookie` me shumë çifte kyç-vlerë
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: shpërndarja e rrugës `PUT` nga `Router` përmes stivës së middleware-ve `Cors`, `RealIp` dhe `TraceLog`
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: përpunimi i kërkesave HTTP/1.1 me pipeline `GET` dhe `PUT` nga `@h1.serve_conn` në pipeline-in e memories
+@README.md/fr/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ Kit de microbenchmarks couvrant les composants de base du protocole HTTP, les pipelines de middleware et le service de pipelining HTTP/1.1, mesurant le temps de traitement de l'analyse des en-têtes de requête, de la distribution du routage et des connexions par pipeline mémoire.
+PjiDyQ0vnZpjBnOJPkn5oA Couvre [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) et [http/h1](https://github.com/anydb-run/api/tree/main/http/h1). Pour une comparaison réelle en TCP loopback, voir [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp).
+ApWoN7zEQ8LUiQJViX-Ssg # Mode d'exécution
+aX3A_q-LBmCcIjOnVZeKyg Exécuter les microbenchmarks HTTP au niveau de la mémoire en mode Native ou Wasm-GC :
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Exécuter en un clic les microbenchmarks Native et Wasm-GC ainsi que le test comparatif en TCP loopback :
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Éléments évalués
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64` : opérations de recherche, de définition et de suppression insensibles à la casse sur `Headers`
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64` : extraction d'un champ spécifié à partir d'un en-tête de requête `Cookie` multi-clés via `@base.cookie_get`
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16` : distribution du routage `PUT` par le `Router` à travers la pile de middleware `Cors`, `RealIp` et `TraceLog`
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10` : traitement de requêtes `GET` et `PUT` en pipelining HTTP/1.1 par `@h1.serve_conn` sur un pipeline mémoire
+@README.md/nn/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ HTTP-protokollens grunnkomponentar, mellomvarepipelinar og mikrobensjettsett for HTTP/1.1-pipelining, som mår tidsbruk ved analyse av førespurnadshodar, rutingdistribusjon og handsaming av minnepipelinkoplingar.
+PjiDyQ0vnZpjBnOJPkn5oA Dekkjer [http/base](https://github.com/anydb-run/api/tree/main/http/base)、[http/srv](https://github.com/anydb-run/api/tree/main/http/srv)、[http/mw](https://github.com/anydb-run/api/tree/main/http/mw) og [http/h1](https://github.com/anydb-run/api/tree/main/http/h1). Samanlikning med ekte TCP-loopback finn du i [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp).
+ApWoN7zEQ8LUiQJViX-Ssg # Korleis køyre
+aX3A_q-LBmCcIjOnVZeKyg Køyre minnebaserte HTTP-mikrobensjett med Native eller Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Køyre Native- og Wasm-GC-mikrobensjett saman med TCP-loopback-samanlikningstest med ein kommando:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Testpunkt
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: `Headers`-operasjonar for skiftelagsuavhengig oppslag, oppdatering og sletting
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` hentar eit spesifikt felt frå ein `Cookie`-førespurnadshode med fleire nøkkel-verdi-par
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: `Router`-rutingdistribusjon av ein `PUT`-førespurnad gjennom middleware-stakkane `Cors`, `RealIp` og `TraceLog`
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: `@h1.serve_conn` handsamar HTTP/1.1-pipelina `GET`- og `PUT`-førespurnadar over ein minnepipeline
+@README.md/eo/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ Mikrobenchmarka kolektivo pri bazaj komponantoj de la HTTP-protokolo, pipo de mezmoluloj kaj HTTP/1.1-pipigitaj servoj, mezuranta la konsumitan tempon de analizado de petokapoj, distribuado de vojoj kaj prilaborado de konektoj tra memori-pipo.
+PjiDyQ0vnZpjBnOJPkn5oA Kovras [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) kaj [http/h1](https://github.com/anydb-run/api/tree/main/http/h1); komparo kun vera ringloka TCP troviĝas ĉe [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp).
+ApWoN7zEQ8LUiQJViX-Ssg # Maniero ruli
+aX3A_q-LBmCcIjOnVZeKyg Ekzektu la memori-nivelan HTTP-mikrobenchmarkon sub Native aŭ Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Ekzektu per unu komando la mikrobenchmarkojn sub Native kaj Wasm-GC, kune kun la kompara testo de TCP-ringloko:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Taksitaj objektoj
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: interrogo, instalo kaj forigo de `Headers`, ne distingante suprajn de malaltajn literojn
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` elprenas specifan kampon el `Cookie`-petokapo enhanta plurajn ŝlosel-valorajn parojn
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: `PUT`-voj-distribuado de `Router` tra la mezmolula stako `Cors`, `RealIp` kaj `TraceLog`
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: prilaborado de HTTP/1.1-pipigitaj `GET`- kaj `PUT`-petoj fare de `@h1.serve_conn` sur memori-pipo
+@README.md/de/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ Basiskomponenten des HTTP-Protokolls, Middleware-Pipelines und Microbenchmark-Suite für HTTP/1.1-Pipelining-Dienste; misst die Verarbeitungsdauer von Request-Header-Parsing, Routing-Dispat­chung und Memory-Pipe-Verbindungsverarbeitung.
+PjiDyQ0vnZpjBnOJPkn5oA Umfasst [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) und [http/h1](https://github.com/anydb-run/api/tree/main/http/h1); für einen Vergleich mit echtem TCP-Loopback siehe [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp).
+ApWoN7zEQ8LUiQJViX-Ssg # Ausführung
+aX3A_q-LBmCcIjOnVZeKyg Microbenchmark-HTTP-Benchmarks auf Memory-Ebene unter Native oder Wasm-GC ausführen:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Native- und Wasm-GC-Microbenchmarks sowie den TCP-Loopback-Vergleichstest mit einem Befehl ausführen:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Bewertete Tests
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: Groß-/kleinschreibungsunempfindliche Abfrage, Setzung und Löschung von `Headers`
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` extrahiert ein angegegebenes Feld aus einem `Cookie`-Request-Header mit mehreren Schlüssel-Wert-Paaren
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: `PUT`-Routing im `Router` über den Middleware-Stack aus `Cors`, `RealIp` und `TraceLog`
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: Verarbeitung pipelinierter HTTP/1.1-`GET`- und `PUT`-Anfragen über `@h1.serve_conn` in einer Memory-Pipe
+@README.md/sl/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ Osnovne komponente protokola HTTP, cevovodi vmesne programske opreme in mikronadzorni nabor za storitve HTTP/1.1 s cevovodnim načinom, ki meri čas za analizo zahtevkovnih glav, razpršitev poti in obdelavo povezav prek pomnilniških cevovodov.
+PjiDyQ0vnZpjBnOJPkn5oA Obsega [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) in [http/h1](https://github.com/anydb-run/api/tree/main/http/h1); primerjavo z resničnim povratnim TCP-jem najdete v [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp).
+ApWoN7zEQ8LUiQJViX-Ssg # Način izvajanja
+aX3A_q-LBmCcIjOnVZeKyg Izvedite mikronadzor HTTP-ja na ravni pomnilnika v okolju Native ali Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Z eno ukazom izvedite mikronadzore Native in Wasm-GC ter primerjalni test s povratnim TCP-jem:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Meritve
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: neobčutljive poiskave, nastavitve in brisanja v `Headers`
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` izloči določeno polje iz zahtevkovne glave `Cookie` z več ključi in vrednostmi
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: razpršitev poti za zahtevek `PUT` prek steka vmesne programske opreme `Router`, ki vključuje `Cors`, `RealIp` in `TraceLog`
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: obdelava cevovodnih zahtevkov HTTP/1.1 `GET` in `PUT` prek `@h1.serve_conn` v pomnilniškem cevovodu
+@README.md/az/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ HTTP protokolunun əsas komponentləri, aralıq proqram xətləri və HTTP/1.1 pipeline xidmətləri üçün mikrobenchmark dəsti; sorğu başlıqlarının emalı, marşrutlaşdırma və yaddaş pipeline bağlantılarının işlənməsi müddətini ölçür.
+PjiDyQ0vnZpjBnOJPkn5oA [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) və [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) modulalarını əhatə edir; real loopback TCP müqayisəsi üçün [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp) bölməsinə baxın.
+ApWoN7zEQ8LUiQJViX-Ssg # İşəsalma qaydası
+aX3A_q-LBmCcIjOnVZeKyg Yaddaş səviyyəli HTTP mikrobenchmarkını Native və ya Wasm-GC rejimində işlədin:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Native, Wasm-GC mikrobenchmarklarını və loopback TCP müqayisə testini bir kliklə işlədin:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Qiymətləndirmə parametrləri
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: `Headers` obyektində böyük/kiçik hərflərdən asılı olmayan axtarış, təyin və silmə əməliyyatları
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` funksiyası ilə çoxkeyfli `Cookie` sorğu başlığından müəyyən edilmiş sahəni çıxarma
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: `Router`-ın `Cors`, `RealIp` və `TraceLog` aralıq proqram yığınından keçən `PUT` marşrutlaşdırma əməliyyatı
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: `@h1.serve_conn` funksiyasının yaddaş pipeline-ı üzərində HTTP/1.1 pipeline `GET` və `PUT` sorğularını emalı
+@README.md/et/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ HTTP-protokolli põhikomponentide, vahetarkvara torustike ja HTTP/1.1 torustikteenuste mikrobenchmarkide komplekt, mis mõõdab pärispealkirjade analüüsimise, marsruudijaotuse ning mälutorustikuühenduste töötlemise kulu.
+PjiDyQ0vnZpjBnOJPkn5oA Hõlmab [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) ja [http/h1](https://github.com/anydb-run/api/tree/main/http/h1); reaalset sising-TCP võrdlust vt [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp).
+ApWoN7zEQ8LUiQJViX-Ssg # Käivitamine
+aX3A_q-LBmCcIjOnVZeKyg Käivitage mälutasemel HTTP-mikrobenchmark Native'i või Wasm-GC režiimis:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Käivitage ühe käsklusega Native'i ja Wasm-GC mikrobenchmarkid ning sising-TCP võrdlusrakendus:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Mikrobotse
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: `Headers`i suurtähevälistamatu pärispealkirjade otsing, seadistus ja kustutamine
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` eraldab määratud välja mitme klahvi-väärtusepaariga `Cookie`-pärispealkirjast
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: `Router`i `PUT`-marsruudijaotus läbi `Cors`, `RealIp` ja `TraceLog` vahetarkvarakihtide
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: `@h1.serve_conn` töötleb mälutorustikus HTTP/1.1 torustikuga `GET`- ja `PUT`-päringuid
+@README.md/ka/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ HTTP პროტოკოლის ფუძე კომპონენტების, შუალედური პროგრამული მილსადენისა და HTTP/1.1 პაიპლაინ სერვისის მიკრობენჩმარკის ნაკრები, რომელიც ზომავს მოთხოვნის თავსართების გაანალიზების, მარშრუტის განაწილებისა და მეხსიერებების მილსადენის კავშირების დამუშავების დროს.
+PjiDyQ0vnZpjBnOJPkn5oA მოიცავს [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) და [http/h1](https://github.com/anydb-run/api/tree/main/http/h1); რეალური ლუპბეკი TCP-ის შედარება იხილეთ [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp).
+ApWoN7zEQ8LUiQJViX-Ssg # გაშვების წესი
+aX3A_q-LBmCcIjOnVZeKyg მეხსიერების დონის HTTP მიკრობენჩმარკების გაშვება Native ან Wasm-GC რეჟიმში:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw ერთი კლიკით გაშვდეს Native-ის, Wasm-GC-ის მიკრობენჩმარკები და ლუპბეკი TCP-ის შედარებითი ტესტი:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # ტესტირების პროექტები
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: `Headers`-ის დიდი/პატარა ასოების მიუხედავად მოძიების, დაყენებისა და წაშლის ოპერაციები
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get`-ით მრავალსაღებრიანი `Cookie` მოთხოვნის თავსართიდან მითითებული ველის ამოღება
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: `Router`-ის მიერ `Cors`, `RealIp` და `TraceLog` შუალედური სტეკს გადიან `PUT` მარშრუტის განაწილება
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: `@h1.serve_conn`-ის მიერ მეხსიერებების მილსადენზე HTTP/1.1 პაიპლაინის `GET` და `PUT` მოთხოვნების დამუშავება
+@README.md/tt/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ HTTP протоколының нигез компонентлары, арадаш программа конвейерлары һәм HTTP/1.1 конвейерлау хезмәтләре микро-өлгеләү җыелмасы; сорау башлыкларын ачу, юнәлешләргә бүлү һәм хәтер конвейеры аша тоташуларны эшкәртү вакытын үлчи.
+PjiDyQ0vnZpjBnOJPkn5oA [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) һәм [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) өлкәләрен үз эченә ала; чын эчке TCP чагыштыруы өчен [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp) карагыз.
+ApWoN7zEQ8LUiQJViX-Ssg # Эшләтү ысулы
+aX3A_q-LBmCcIjOnVZeKyg Native яки Wasm-GC шартларында хәтер дәрәҗәсендәге HTTP микро-өлгеләүләрен эшләтегез:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Native һәм Wasm-GC микро-өлгеләүләрен, шулай ук эчке TCP чагыштыру сынауын бер төймә белән эшләтегез:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Бәяләү проектлары
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: `Headers` объектларында баш хәрефкә карамыйча эзләү, кыйммәт билгеләү һәм бетерү операцияләре
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` ярдәмендә күп ачкыч-кыйммәтле `Cookie` сорау башлыгыннан билгеләнгән кырны чыгару
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: `Router` модуленең `Cors`, `RealIp` һәм `TraceLog` арадаш программа стегы аша `PUT` сорауларын юнәлешләргә бүлүе
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: `@h1.serve_conn` тарафыннан хәтер конвейерында HTTP/1.1 конвейерлаулы `GET` һәм `PUT` сорауларын эшкәртү
+@README.md/mn/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ HTTP протоколын үндсэн бүрэлдэхүүн хэсэг, интермедварын гал тогоо болон HTTP/1.1-ийн гал тогоолсон үйлчилгээний микро-базны багц. Хүсэлтийн толгойн задлан, маршрутын тараах болон санах ойн гал тогооны холболтын боловсруулалтын зарцуулах хугацааг хэмждэг.
+PjiDyQ0vnZpjBnOJPkn5oA [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) болон [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) багцуудыг хамарна. Бодит тойрог TCP-ийн харьцуулалтыг [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp)-аас үзнэ үү.
+ApWoN7zEQ8LUiQJViX-Ssg # Ажиллуулах арга
+aX3A_q-LBmCcIjOnVZeKyg Native эсвэл Wasm-GC дор санах ойн түвшний HTTP микро-базны ажиллуулах:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Native, Wasm-GC микро-базны болон тойрог TCP-ийн харьцуулалтын тестийг нэг товчоор ажиллуулах:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Үнэлгээний төрөл
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: `Headers`-ийн том, жижиг үсгээс үл хамаарах хайлт, тохиргоо болон устгалтын үйлдэл
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` ашиглан олон түлхүүр-хүртээлтэй `Cookie` хүсэлтийн толгойноос тодорхой талбарыг гарган авах
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: `Router`-ийн `Cors`, `RealIp` болон `TraceLog` интермедварын багцын дундуур өнгөрөх `PUT` маршрутын тараах үйлдэл
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: `@h1.serve_conn` ашиглан санах ойн гал тогоон дээр HTTP/1.1-ийн гал тогоолсон `GET` болон `PUT` хүсэлтийг боловсруулах
+@README.md/ku/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ Kîta mîkro-pîvanan a pêkhateyên bingehîn ên protokola HTTP, lîneya navîn û xizmeta lîneyîkerî ya HTTP/1.1; dema xwendina serşokên daxwazê, belavkirina rêçê û pêvajoya girêdanên boriyên bîranînê dipîve.
+PjiDyQ0vnZpjBnOJPkn5oA Ev [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) û [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) dihewîne; ji bo berawirdkirina rastîn a TCP-ya vegerandinê, binêre [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp).
+ApWoN7zEQ8LUiQJViX-Ssg # Awayê xebitandinê
+aX3A_q-LBmCcIjOnVZeKyg Di bin Native an Wasm-GC de mîkro-pîvanên HTTP yên asta bîranînê bixebitîne:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Bi yek klîkê mîkro-pîvanên Native û Wasm-GC herwiha testa berawirdkirinê ya TCP-ya vegerandinê bixebitîne:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Projeyên pîvanê
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: Operasyonên lêgerîn, danîn û jêbirinê yên `Headers` ku ji mezinahiya tîpan ve bêbandor in
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` ji serşoka daxwazê ya `Cookie` ya bi gelek cotên mîheng-û-nirxan qada diyarkirî derdixe
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: Belavkirina rêça `PUT` ji `Router` ve piştî derbasîbûna staka navînên `Cors`, `RealIp` û `TraceLog`
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: Pêvajoya daxwazên HTTP/1.1 yên lîneyîkerî yên `GET` û `PUT` li ser boriya bîranînê bi `@h1.serve_conn`
+@README.md/as/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ HTTP প্ৰটকলৰ মৌলিক উপাদান, মিডলৱেয়াৰ পাইপলাইন আৰু HTTP/1.1 পাইপলাইনিং সেৱাৰ মাইক্ৰ'বেঞ্চমাৰ্ক সূট — অনুৰোধ হেডাৰ বিশ্লেষণ, ৰুটিং বিতৰণ আৰু মেম'ৰি পাইপ সংযোগ প্ৰক্ৰিয়াকৰণৰ সময় জুখে।
+PjiDyQ0vnZpjBnOJPkn5oA [http/base](https://github.com/anydb-run/api/tree/main/http/base)、[http/srv](https://github.com/anydb-run/api/tree/main/http/srv)、[http/mw](https://github.com/anydb-run/api/tree/main/http/mw) আৰু [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) অন্তৰ্ভুক্ত; বাস্তৱ লুপবেক TCP তুলনাৰ বাবে [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp) চাওক।
+ApWoN7zEQ8LUiQJViX-Ssg # চলাই দিয়াৰ ধৰণ
+aX3A_q-LBmCcIjOnVZeKyg Native বা Wasm-GC-ত মেম'ৰি-স্তৰৰ HTTP মাইক্ৰ'বেঞ্চমাৰ্ক চলাই দিয়ক:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw এক ক্লিকত Native, Wasm-GC মাইক্ৰ'বেঞ্চমাৰ্ক আৰু লুপবেক TCP তুলনামূলক পৰীক্ষা চলাই দিয়ক:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # মূল্যায়ন প্ৰকল্প
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: `Headers`-ৰ কেছ-অসংবেদনশীল অনুসন্ধান, সেট আৰু মুছুন কৰাৰ কাৰ্য
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get`-এ বহু কী-মানযুক্ত `Cookie` অনুৰোধ হেডাৰৰ পৰা নিৰ্দিষ্ট ক্ষেত্ৰ উলিওৱা
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: `Cors`, `RealIp` আৰু `TraceLog` মিডলৱেয়াৰ ষ্টেকৰ মাজেৰে `Router`-ৰ `PUT` ৰুটিং বিতৰণ
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: মেম'ৰি পাইপত `@h1.serve_conn`-ৰ HTTP/1.1 পাইপলাইনিং `GET` আৰু `PUT` অনুৰোধ প্ৰক্ৰিয়াকৰণ
+@README.md/ga/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ Comhpháirteanna bunúsacha phrótacal HTTP, píblíne meánbhogearraí agus sraith bheagbhreathnuithe ar sheirbhísí píblínithe HTTP/1.1, a thomhaiseann am anailíse ceannteidil iarratas, dáileadh bealaigh agus próiseáil nascanna píblíne cuimhne.
+PjiDyQ0vnZpjBnOJPkn5oA Cumhdaíonn sé [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) agus [http/h1](https://github.com/anydb-run/api/tree/main/http/h1); féach [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp) do chomparáid fíor-TCP timpeallaithe.
+ApWoN7zEQ8LUiQJViX-Ssg # Modh rite
+aX3A_q-LBmCcIjOnVZeKyg Rith beagbhreathnuithe HTTP leibhéal cuimhne faoi Native nó Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Rith na beagbhreathnuithe Native agus Wasm-GC, ina lcóimh leis an tástáil chomparáide TCP timpeallaithe, le haon chlice:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Gnéithe measúnaithe
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: Oibríochtaí cuardaigh, socraithe agus scriosta ar `Headers`, neamhspleách ar chás litreacha
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` ag tarraingt réimse sonraithe as ceannteideal iarratais `Cookie` ilphéire eochairluach
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: Dáileadh bealaigh `PUT` ag an `Router` trí stac meánbhogearraí `Cors`, `RealIp` agus `TraceLog`
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: Próiseáil iarratais `GET` agus `PUT` píblínithe HTTP/1.1 ag `@h1.serve_conn` ar phíblíne cuimhne
+@README.md/tg/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ Маҷмӯи микробенчмаркҳои ҷузъҳои асосии протоколи HTTP, қатори миёнаравҳо ва хидматҳои конвейерии HTTP/1.1, ки барои чен кардани вақти таҳлили сарлавҳаҳои дархост, тақсимоти роҳнамоӣ ва коркарди пайвастҳои қубури хотирӣ истифода мешавад.
+PjiDyQ0vnZpjBnOJPkn5oA Шамил сохтани [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) ва [http/h1](https://github.com/anydb-run/api/tree/main/http/h1); муқоисаи воқеии TCP-и ҳалқагирӣ дар [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp) бинед.
+ApWoN7zEQ8LUiQJViX-Ssg # Тарзи иҷро
+aX3A_q-LBmCcIjOnVZeKyg Микробенчмаркҳои HTTP-и сатҳи хотирӣро дар муҳити Native ё Wasm-GC иҷро кунед:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Микробенчмаркҳои Native ва Wasm-GC-ро бо як клик иҷро карда, санҷиши муқоисавии TCP-и ҳалқагириро иҷро кунед:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Бандҳои арзёбӣ
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: амалҳои ҷустуҷӯ, муайянкунии ва нест кардани `Headers`, ки ба ҳолати ҳарфҳо беэътиборанд
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` аз сарлавҳаи дархости `Cookie` бо чанд ҷуфти калиду арзиш майдони муайянро мебарояд
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: тақсимоти роҳнамоии `PUT` тавассути стеккани миёнаравҳои `Cors`, `RealIp` ва `TraceLog` дар `Router`
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: коркарди дархостҳои конвейерии HTTP/1.1 аз навъҳои `GET` ва `PUT` тавассути `@h1.serve_conn` дар қубури хотирӣ
+@README.md/is/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ Grunnþættir HTTP-samskiptareglunnar, millihugbúnaðarleiðir og örviðmótaseytta fyrir línuröðuða HTTP/1.1-þjónustu, sem mælir tíma sem tekur að greina höfuð, beina leið og vinna tengingar í minnisrási.
+PjiDyQ0vnZpjBnOJPkn5oA Fellur undir [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) og [http/h1](https://github.com/anydb-run/api/tree/main/http/h1); samanburður á raunhæfu loopback TCP er að finna í [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp).
+ApWoN7zEQ8LUiQJViX-Ssg # Hvernig keyrt er
+aX3A_q-LBmCcIjOnVZeKyg Keyrið örviðmót fyrir HTTP á minnisstigi með Native eða Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Keyrið örviðmót fyrir Native og Wasm-GC ásamt loopback TCP-samanburðarprófi með einum smelli:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Matsefni
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: Óháð stefraháttinum – fyrirspurnir, stillingar og eyðing á `Headers`
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` sækir tiltekinn reit úr `Cookie`-höfuði með mörgum lykil-gildipörum
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: `Router` beinir `PUT`-umferð um millihugbúnaðarstak `Cors`, `RealIp` og `TraceLog`
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: `@h1.serve_conn` vinnur línuröðuðar `GET`- og `PUT`-beiðnir í HTTP/1.1 yfir minnisrás
+@README.md/ne/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ HTTP प्रोटोकलका आधारभूत घटक, मिडलवेयर पाइपलाइन र HTTP/1.1 पाइपलाइनिङ सेवाका लागि माइक्रोबेन्चमार्क सुट; अनुरोध हेडर पार्सिङ, राउट वितरण र मेमोरी पाइप कनेक्सन प्रशोधनमा लाग्ने समय मापन गर्दछ।
+PjiDyQ0vnZpjBnOJPkn5oA [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) र [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) लाई समेट्छ; वास्तविक लूपब्याक TCP तुलना [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp) मा हेर्नुहोस्।
+ApWoN7zEQ8LUiQJViX-Ssg # चलाउने तरिका
+aX3A_q-LBmCcIjOnVZeKyg Native वा Wasm-GC मा मेमोरी-स्तरीय HTTP माइक्रोबेन्चमार्क चलाउनुहोस्:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Native, Wasm-GC माइक्रोबेन्चमार्क र लूपब्याक TCP तुलनात्मक परीक्षण एकै क्लिकमा चलाउनुहोस्:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # मूल्याङ्कन आइटमहरू
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: `Headers` का केस-इन्सेन्सिटिभ खोज, सेट र डिलिट सञ्चालन
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` ले बहु-कुञ्जी-मानयुक्त `Cookie` अनुरोध हेडरबाट निर्दिष्ट फिल्ड निकाल्ने गर्छ
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: `Cors`, `RealIp` र `TraceLog` मिडलवेयर स्ट्याक हुँदै `Router` को `PUT` राउट वितरण
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: `@h1.serve_conn` ले मेमोरी पाइपमा HTTP/1.1 पाइपलाइनिङ गरिएका `GET` र `PUT` अनुरोध प्रशोधन
+@README.md/af/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ Basiskomponente van die HTTP-protokol, middleware-pyplyne en ’n HTTP/1.1-pyplyniedienste-mikrotoetsstel wat die verwerkingstyd vir kop-ontleding, roeteverspreiding en geheuepyplynverbindinge meet.
+PjiDyQ0vnZpjBnOJPkn5oA Omvat [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) en [http/h1](https://github.com/anydb-run/api/tree/main/http/h1); vir ’n werklike TCP-lus-terug-vergelyking sien [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp).
+ApWoN7zEQ8LUiQJViX-Ssg # Bedieningsmetode
+aX3A_q-LBmCcIjOnVZeKyg Voer die geheuevlak-HTTP-mikrotoets onder Native of Wasm-GC uit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Voer met een klik die Native- en Wasm-GC-mikrotoets sowel as die TCP-lus-terug-vergelykingstoets uit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Toetsitems
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: `Headers`-navrae, -instellings en -verwysings wat nie hoofslettergevoelig is nie
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` onttrek die gespesifiseerde veld uit ’n `Cookie`-versoekkop met veelvoudige sleutel-waardepare
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: `Router` se `PUT`-roeteverspreiding deur die `Cors`, `RealIp` en `TraceLog`-middlewarestapel
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: `@h1.serve_conn` se verwerking van HTTP/1.1-pyplyniede `GET`- en `PUT`-versoeke oor ’n geheuepyplyn
+@README.md/ro/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ Componente de bază ale protocolului HTTP, pipeline-uri de middleware și un set de micro-benchmark-uri pentru servicii pipeline HTTP/1.1, care măsoară timpul de parsare a antetelor de cerere, distribuirea rutelor și gestionarea conexiunilor pe pipeline-uri de memorie.
+PjiDyQ0vnZpjBnOJPkn5oA Acoperă [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) și [http/h1](https://github.com/anydb-run/api/tree/main/http/h1); pentru comparația reală prin TCP loopback, consultați [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp).
+ApWoN7zEQ8LUiQJViX-Ssg # Mod de rulare
+aX3A_q-LBmCcIjOnVZeKyg Rulați micro-benchmark-urile HTTP la nivel de memorie în Native sau Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Rulați cu o singură comandă micro-benchmark-urile Native și Wasm-GC, precum și testul comparativ prin TCP loopback:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Proiecte evaluate
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: operațiuni de interogare, setare și ștergere insensibile la majuscule/minuscule pe `Headers`
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` extrage câmpul specificat din antetul de cerere `Cookie` cu mai multe perechi cheie-valoare
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: distribuirea rutelor `PUT` prin stiva de middleware `Cors`, `RealIp` și `TraceLog` în `Router`
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: procesarea cererilor pipeline HTTP/1.1 `GET` și `PUT` pe un pipeline de memorie prin `@h1.serve_conn`
+@README.md/cs/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ Sada mikrobenchmarků pro základní komponenty protokolu HTTP, pipeline middleware a pipeline službu HTTP/1.1, měřící dobu analýzy hlaviček požadavků, směrování a zpracování spojení přes paměťové potrubí.
+PjiDyQ0vnZpjBnOJPkn5oA Zahrnuje [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) a [http/h1](https://github.com/anydb-run/api/tree/main/http/h1). Skutečné srovnání přes TCP v lokálním okruhu najdete v [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp).
+ApWoN7zEQ8LUiQJViX-Ssg # Spuštění
+aX3A_q-LBmCcIjOnVZeKyg Spusťte paměťový mikrobenchmark HTTP v prostředí Native nebo Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Jedním příkazem spusťte mikrobenchmarky Native a Wasm-GC i srovnávací test přes TCP v lokálním okruhu:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Testované položky
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: operace vyhledávání, nastavování a odstraňování v `Headers` (nerozlišující velikost písmen)
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` extrahuje zadané pole z požadavkové hlavičky `Cookie` s více klíč-hodnotovými páry
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: směrování požadavku `PUT` přes `Router` s middleware zásobníkem `Cors`, `RealIp` a `TraceLog`
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: zpracování pipeline požadavků `GET` a `PUT` protokolem HTTP/1.1 pomocí `@h1.serve_conn` v paměťovém potrubí
+@README.md/ckb/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ کۆمەڵەی بنەڕەتیی پێکهاتەکانی پرۆتۆکۆڵی HTTP، پایپلاینی میدڵوێر و کیتی مایکرۆبێنچمارکی خزمەتگوزاریی پایپلاینی HTTP/1.1، بۆ پێوانەکردنی کاتی پێویست بۆ شیکردنەوەی سەری داواکاری، دابەشکردنی ڕووت و پرۆسەکردنی پەیوەندیی پایپلاینی بیرگە.
+PjiDyQ0vnZpjBnOJPkn5oA پێکهاتووە لە [http/base](https://github.com/anydb-run/api/tree/main/http/base)، [http/srv](https://github.com/anydb-run/api/tree/main/http/srv)، [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) و [http/h1](https://github.com/anydb-run/api/tree/main/http/h1)؛ بۆ بەراوردکردنی ڕاستەقینەی TCPی ڕاگەڕاندنەوە، بڕوانە [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp).
+ApWoN7zEQ8LUiQJViX-Ssg # شێوازی کارپێکردن
+aX3A_q-LBmCcIjOnVZeKyg مایکرۆبێنچمارکی HTTPی ئاستی بیرگە لە ژێر Native یان Wasm-GCدا بەڕێوە ببە:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw بە یەک کلیک مایکرۆبێنچمارکی Native و Wasm-GC، هەروەها تاقیکردنەوەی بەراوردکاریی TCPی ڕاگەڕاندنەوە بەڕێوە ببە:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # بابەتەکانی هەڵسەنگاندن
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`：کرداری گەڕان، دانان و سڕینەوەی `Headers` کە جیاوازیی نێوان پیتی گەورە و بچووک لەبەرچاو ناگرێت
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`：`@base.cookie_get` بۆ دەرهێنانی فیلدی دیاریکراو لە سەری داواکاریی `Cookie`ی چەند-کلیل-بەها
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`：دابەشکردنی ڕووتی داواکاریی `PUT` لەلایەن `Router` دوای تێپەڕاندن لە ستاکی میدڵوێرەکانی `Cors`، `RealIp` و `TraceLog`
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`：پرۆسەکردنی داواکاریی پایپلاینی HTTP/1.1ی `GET` و `PUT` لەلایەن `@h1.serve_conn` لەسەر پایپلاینی بیرگە
+@README.md/my/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ HTTP ပရိုတိုကော အခြေခံအစိတ်အပိုင်းများ၊ middleware pipeline များနှင့် HTTP/1.1 pipeline ဝန်ဆောင်မှု micro-benchmark suite၊ request header ဖတ်ရှုခြင်း၊ route ခွဲဝေခြင်းနှင့် memory pipeline connection ကို ကိုင်တွယ်သည့် အချိန်ကို တိုင်းတာသည်။
+PjiDyQ0vnZpjBnOJPkn5oA [http/base](https://github.com/anydb-run/api/tree/main/http/base)、[http/srv](https://github.com/anydb-run/api/tree/main/http/srv)、[http/mw](https://github.com/anydb-run/api/tree/main/http/mw) နှင့် [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) တို့ အပါအဝင်၊ လက်တွေ့ loopback TCP နှိုင်းယှဉ်မှုကို [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp) တွင် ကြည့်ရှုနိုင်သည်။
+ApWoN7zEQ8LUiQJViX-Ssg # လည်ပတ်နည်း
+aX3A_q-LBmCcIjOnVZeKyg Native သို့မဟုတ် Wasm-GC အောက်တွင် memory-level HTTP micro-benchmarks ကို လည်ပတ်ပါ：
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Native၊ Wasm-GC micro-benchmarks နှင့် loopback TCP နှိုင်းယှဉ်စမ်းသပ်မှုတို့ကို တစ်ချက်တည်းဖြင့် လည်ပတ်ပါ：
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # အကဲဖြတ်မည့်ပရောဂျက်များ
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`：`Headers` ၏ case-insensitive ရှာဖွေခြင်း၊ သတ်မှတ်ခြင်းနှင့် ဖျက်ရှင်းခြင်း လုပ်ဆောင်ချက်များ
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`：`@base.cookie_get` ဖြင့် multi-key-value `Cookie` request header မှ သတ်မှတ်ထားသော field ကို ဆွဲယူခြင်း
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`：`Router` ကို `Cors`၊ `RealIp` နှင့် `TraceLog` middleware stack များ ဖြတ်သန်းပြီး `PUT` route ခွဲဝေခြင်း
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`：`@h1.serve_conn` ဖြင့် memory pipeline ပေါ်တွင် HTTP/1.1 pipeline `GET` နှင့် `PUT` request များကို ကိုင်တွယ်ခြင်း
+@README.md/hy/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ HTTP արձանագրության հիմնական բաղադրիչների, միջնորդավորման շղթաների և HTTP/1.1 պայփլայնինգի ծառայությունների միկրոբենչմարքի հավաքածու, չափող հարցման գլխավորների վերլուծման, ուղղորդման բաշխման և հիշողության պայփլայնային կապերի մշակման ժամանակը։
+PjiDyQ0vnZpjBnOJPkn5oA Ընդգրկում է [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) և [http/h1](https://github.com/anydb-run/api/tree/main/http/h1)։ Իրական լուպբեք TCP համեմատությունը տե՛ս [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp)։
+ApWoN7zEQ8LUiQJViX-Ssg # Գործարկման եղանակը
+aX3A_q-LBmCcIjOnVZeKyg Native կամ Wasm-GC միջավայրում գործարկել հիշողության մակարդակի HTTP միկրոբենչմարքերը․
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Մեկ հրամանով գործարկել Native-ի, Wasm-GC-ի միկրոբենչմարքերը և լուպբեք TCP համեմատական թեստը․
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Բենչմարքի առարկաներ
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`․ `Headers`-ի մեծ/փոքրատառերի նկատմամբ անզգայուն որոնման, սահմանման և ջնջման գործողություններ
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`․ `@base.cookie_get`-ով բազմաթիվ բանալի-արժեքային `Cookie` հարցման գլխավորից նշված դաշտի արժեքի քաղում
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`․ `Router`-ի՝ `Cors`, `RealIp` և `TraceLog` միջնորդավորման կուտակով անցնող `PUT` ուղղորդման բաշխում
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`․ `@h1.serve_conn`-ի կողմից հիշողության պայփլայնային կապի վրա HTTP/1.1 պայփլայնինգով `GET` և `PUT` հարցումների մշակում
+@README.md/sv/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ Mikrobenchmarkssvit för HTTP-protokollets baskomponenter, middleware-pipelines och HTTP/1.1-pipeliningtjänst, mäter latens för tolkning av begärningshuvuden, rutt-distribution och hantering av anslutningar via minnespipelinor.
+PjiDyQ0vnZpjBnOJPkn5oA Inkluderar [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) och [http/h1](https://github.com/anydb-run/api/tree/main/http/h1). För jämförelse med verklig TCP-loopback, se [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp).
+ApWoN7zEQ8LUiQJViX-Ssg # Körning
+aX3A_q-LBmCcIjOnVZeKyg Kör HTTP-mikrobenchmark på minnesnivå i Native eller Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Kör Native- och Wasm-GC-mikrobenchmark samt loopback TCP-jämförelsetest med ett kommando:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Utvärderingsmoment
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: Skiftlägesoberoende sökning, inställning och radering av `Headers`
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` extraherar ett specificerat fält från en `Cookie`-begärningshuvud med flera nyckel-värde-par
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: `Router` distribuerar en `PUT`-förfrågan genom middleware-stacken `Cors`, `RealIp` och `TraceLog`
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: `@h1.serve_conn` hanterar pipelineda HTTP/1.1-`GET`- och `PUT`-förfrågningar över en minnespipeline
+@README.md/uz/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ HTTP protokolining asosiy komponentlari, vositalar konveyeri va HTTP/1.1 konveyerlashgan xizmatlar uchun mikrobendirnoma to'plami; so'rov sarlavhalarini tahlil qilish, yo'nalish taqsimlash va xotira konveyeri ulanishlarini qayta ishlash sarf vaqtini o'lchaydi.
+PjiDyQ0vnZpjBnOJPkn5oA [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) va [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) paketlarini qamrab oladi; haqiqiy halqa (loopback) TCP taqqoslash uchun [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp) ga qarang.
+ApWoN7zEQ8LUiQJViX-Ssg # Ishga tushirish usuli
+aX3A_q-LBmCcIjOnVZeKyg Xotira darajasidagi HTTP mikrobendirnomalarini Native yoki Wasm-GC rejimida ishga tushiring:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Native, Wasm-GC mikrobendirnomalari va halqa (loopback) TCP taqqoslash sinovini bir bosishda ishga tushiring:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Baholash ko'rsatkichlari
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: `Headers` obyektlarida katta-kiçük harflarga sezgirlisiz qidiruv, qo'yish va o'chirish amallari
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` ko'p kalit-qiymatli `Cookie` so'rov sarlavhasidan belgilangan maydonni ajratib oladi
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: `Router` orqali `Cors`, `RealIp` va `TraceLog` vositalar stog'idan o'tgan `PUT` so'rovining yo'nalish taqsimlashi
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: `@h1.serve_conn` tomonidan xotira konveyerida HTTP/1.1 konveyerlashgan `GET` va `PUT` so'rovlarni qayta ishlash
+@README.md/th/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ ชุดไมโครเบนช์มาร์กสำหรับองค์ประกอบพื้นฐานของโปรโตคอล HTTP, ไปป์ไลน์มิดเดิลแวร์ และการทำพายน์ไลน์ของบริการ HTTP/1.1 เพื่อวัดเวลาในการแยกส่วนหัวคำขอ การจัดเส้นทาง และการประมวลผลเชื่อมต่อผ่านไประบบไปป์ไลน์หน่วยความจำ
+PjiDyQ0vnZpjBnOJPkn5oA ครอบคลุม [http/base](https://github.com/anydb-run/api/tree/main/http/base)、[http/srv](https://github.com/anydb-run/api/tree/main/http/srv)、[http/mw](https://github.com/anydb-run/api/tree/main/http/mw) และ [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) ส่วนการเปรียบเทียบ TCP แบบ loopback จริง ดูได้ที่ [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp)
+ApWoN7zEQ8LUiQJViX-Ssg # วิธีใช้งาน
+aX3A_q-LBmCcIjOnVZeKyg รันไมโครเบนช์มาร์ก HTTP ระดับหน่วยความจำบน Native หรือ Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw รันไมโครเบนช์มาร์ก Native, Wasm-GC และการทดสอบเปรียบเทียบ TCP loopback ด้วยคำสั่งเดียว:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # รายการทดสอบ
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: การค้นหา ตั้งค่า และลบ `Headers` แบบไม่แยกตัวพิมพ์
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` ดึงฟิลด์ที่ระบุจากส่วนหัว `Cookie` แบบหลายคู่คีย์-ค่า
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: การจัดเส้นทาง `PUT` ผ่าน `Router` ซึ่งเข้า.Stack มิดเดิลแวร์ `Cors`, `RealIp` และ `TraceLog`
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: การประมวลผลคำขอ `GET` และ `PUT` แบบ HTTP/1.1 pipelined ผ่าน `@h1.serve_conn` บนไประบบไปป์ไลน์หน่วยความจำ
+@README.md/ar/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ مجموعة اختبارات مرجعية دقيقة لمكوّنات بروتوكول HTTP الأساسية وخطوط البرمجيات الوسيطة وخدمات HTTP/1.1 ذات خطوط الأنابيب، لقياس زمن تحليل رؤوس الطلبات وتوجيه التوزيع ومعالجة اتصالات أنابيب الذاكرة.
+PjiDyQ0vnZpjBnOJPkn5oA تشمل [http/base](https://github.com/anydb-run/api/tree/main/http/base) و[http/srv](https://github.com/anydb-run/api/tree/main/http/srv) و[http/mw](https://github.com/anydb-run/api/tree/main/http/mw) و[http/h1](https://github.com/anydb-run/api/tree/main/http/h1)، وللمقارنة الفعلية عبر TCP في حلقة مغلقة، راجع [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp).
+ApWoN7zEQ8LUiQJViX-Ssg # طريقة التشغيل
+aX3A_q-LBmCcIjOnVZeKyg تشغيل الاختبارات المرجعية الدقيقة لـ HTTP على مستوى الذاكرة في بيئة Native أو Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw تشغيل الاختبارات المرجعية الدقيقة لـ Native وWasm-GC مع اختبار المقارنة عبر TCP في حلقة مغلقة بنقرة واحدة:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # بنود التقييم
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: عمليات الاستعلام والإعداد والحذف غير الحساسة لحالة الأحرف على `Headers`
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: استخراج حقل محدد من رأس طلب `Cookie` متعدد أزواج المفتاح والقيمة باستخدام `@base.cookie_get`
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: توجيه طلب `PUT` عبر مكدس البرمجيات الوسيطة `Cors` و`RealIp` و`TraceLog` في `Router`
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: معالجة طلبات HTTP/1.1 بخطوط أنابيب من نوع `GET` و`PUT` عبر `@h1.serve_conn` على أنابيب الذاكرة
+@README.md/lt/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ HTTP protokolo pagrindinių komponentų, tarpinės programos konvejerių ir HTTP/1.1 konvejerinės paslaugos mikrobendrobenchmarko rinkinys, matuojantis užklausų antraščių analizės, maršrutizavimo ir atminties konvejerio ryšio apdorojimo trukmę.
+PjiDyQ0vnZpjBnOJPkn5oA Apima [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) ir [http/h1](https://github.com/anydb-run/api/tree/main/http/h1); realaus TCP kilpos palyginimą žr. [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp).
+ApWoN7zEQ8LUiQJViX-Ssg # Paleidimo būdas
+aX3A_q-LBmCcIjOnVZeKyg Atminties lygio HTTP mikrobendrobenchmark paleidimas Native arba Wasm-GC aplinkoje:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Vieno paspaudimu paleidžiami Native ir Wasm-GC mikrobendrobenchmarkai bei TCP kilpos palyginamasis testas:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Vertinimo projektai
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`：`Headers` didžiųjų ir mažųjų raidžių atžvilgiu nejautri paieška, nustatymas ir šalinimas
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`：`@base.cookie_get` ištraukia nurodytą lauką iš `Cookie` užklausos antraštės, turinčios kelias raktų ir reikšmių poras
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`：`Router` atlieka `PUT` maršrutizavimą per `Cors`, `RealIp` ir `TraceLog` tarpinių programų krūvą
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`：`@h1.serve_conn` apdoroja HTTP/1.1 konvejerines `GET` ir `PUT` užklausas atminties konveveryje
+@README.md/no/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ Mikrobenchmarksett for grunnleggende HTTP-protokollkomponenter, middleware-pipelines og HTTP/1.1-pipeliningtjenester, som måler tidsforbruk ved analyse av forespørselshoder, rutefordeling og håndtering av minnepipelinekoblinger.
+PjiDyQ0vnZpjBnOJPkn5oA Omfatter [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) og [http/h1](https://github.com/anydb-run/api/tree/main/http/h1). Sammenligning med ekte TCP-loopback finnes i [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp).
+ApWoN7zEQ8LUiQJViX-Ssg # Slik kjører du det
+aX3A_q-LBmCcIjOnVZeKyg Kjør HTTP-mikrobenchmarken på minnenivå med Native eller Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Kjør alle mikrobenchmarkene for Native og Wasm-GC samt TCP-loopback-sammenligningstesten med én kommando:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Evalueringspunkter
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: Skiftestatusufølsom søk, innstilling og sletting av `Headers`
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` uttrekker et bestemt felt fra `Cookie`-forespørselshode med flere nøkkel-verdi-par
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: `PUT`-rutefordeling for `Router` gjennom middleware-stakken med `Cors`, `RealIp` og `TraceLog`
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: `@h1.serve_conn` håndterer pipelinede HTTP/1.1-`GET`- og `PUT`-forespørsler i en minnepipeline
+@README.md/nl/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ HTTP-protocolbasiscomponenten, middleware-pipelines en HTTP/1.1-pipelined-service microbenchmark-suite; meet de verwerkingstijd voor requestheader-parsing, routeringsdistributie en geheugenpipe-verbindingen.
+PjiDyQ0vnZpjBnOJPkn5oA Omvat [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) en [http/h1](https://github.com/anydb-run/api/tree/main/http/h1); voor een echte TCP-loopback-vergelijking zie [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp).
+ApWoN7zEQ8LUiQJViX-Ssg # Uitvoeringswijze
+aX3A_q-LBmCcIjOnVZeKyg Voer geheugenniveau HTTP-microbenchmarks uit onder Native of Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Voer met één commando de Native- en Wasm-GC-microbenchmarks en de TCP-loopback-vergelijkingsuitvoering uit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Beoordeelde onderdelen
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: hoofdletterongevoelige zoek-, instel- en verwijderoperaties op `Headers`
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` extraheert een specifiek veld uit een `Cookie`-requestheader met meerdere sleutel-waardeparen
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: `PUT`-routeringsdistributie via de `Router` door de `Cors`, `RealIp` en `TraceLog`-middleware-stack
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: verwerking van HTTP/1.1-pipelined `GET`- en `PUT`-verzoeken via `@h1.serve_conn` op een geheugenpipe
+@README.md/ja/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ HTTPプロトコル基本コンポーネント、ミドルウェアパイプライン、HTTP/1.1パイプライン化サービス用のマイクロベンチマークスイート。リクエストヘッダー解析、ルーティング配信、メモリパイプ接続処理の所要時間を測定する。
+PjiDyQ0vnZpjBnOJPkn5oA [http/base](https://github.com/anydb-run/api/tree/main/http/base)、[http/srv](https://github.com/anydb-run/api/tree/main/http/srv)、[http/mw](https://github.com/anydb-run/api/tree/main/http/mw)、[http/h1](https://github.com/anydb-run/api/tree/main/http/h1) をカバー。実際のループバックTCPとの比較は [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp) を参照。
+ApWoN7zEQ8LUiQJViX-Ssg # 実行方法
+aX3A_q-LBmCcIjOnVZeKyg Native または Wasm-GC 環境でメモリレベルの HTTP マイクロベンチマークを実行：
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Native・Wasm-GC マイクロベンチマークとループバック TCP 比較テストを一括実行：
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # 評価項目
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`：`Headers` の大小文字を無視したクエリ・設定・削除操作
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`：`@base.cookie_get` による複数キーバリューの `Cookie` リクエストヘッダーからの指定フィールド抽出
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`：`Router` が `Cors`・`RealIp`・`TraceLog` ミドルウェアスタックを経由する `PUT` ルーティング配信
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`：`@h1.serve_conn` によるメモリパイプライン上の HTTP/1.1 パイプライン化 `GET`・`PUT` リクエスト処理
+@README.md/ko/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ HTTP 프로토콜 기본 구성 요소, 미들웨어 파이프라인 및 HTTP/1.1 파이프라이닝 서비스 마이크로 벤치마크 툴킷으로, 요청 헤더 파싱, 라우팅 분산 및 메모리 파이프라인 연결 처리 시간을 측정합니다.
+PjiDyQ0vnZpjBnOJPkn5oA [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) 및 [http/h1](https://github.com/anydb-run/api/tree/main/http/h1)를 포함하며, 실제 루프백 TCP 비교는 [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp)를 참조하세요.
+ApWoN7zEQ8LUiQJViX-Ssg # 실행 방법
+aX3A_q-LBmCcIjOnVZeKyg Native 또는 Wasm-GC 환경에서 메모리 수준 HTTP 마이크로 벤치마크를 실행합니다：
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw 원클릭으로 Native, Wasm-GC 마이크로 벤치마크 및 루프백 TCP 대조 테스트를 실행합니다：
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # 평가 항목
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`：`Headers`의 대소문자 비감응 조회, 설정 및 삭제 작업
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`：`@base.cookie_get`을 사용하여 다중 키-값 `Cookie` 요청 헤더에서 지정된 필드 추출
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`：`Router`가 `Cors`, `RealIp` 및 `TraceLog` 미들웨어 스택을 거치는 `PUT` 라우팅 분산
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`：`@h1.serve_conn`이 메모리 파이프라인에서 처리하는 HTTP/1.1 파이프라이닝 `GET` 및 `PUT` 요청
+@README.md/hi/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ HTTP प्रोटोकॉल के बुनियादी घटक, मिडलवेयर पाइपलाइन और HTTP/1.1 पाइपलाइनिंग सेवा का माइक्रो-बेंचमार्क सूट, जो अनुरोध हेडर पार्सिंग, रूटिंग वितरण और मेमोरी पाइप कनेक्शन प्रोसेसिंग की लागत मापता है।
+PjiDyQ0vnZpjBnOJPkn5oA [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) और [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) शामिल हैं; वास्तविक लूपबैक TCP तुलना के लिए [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp) देखें।
+ApWoN7zEQ8LUiQJViX-Ssg # चलाने का तरीका
+aX3A_q-LBmCcIjOnVZeKyg Native या Wasm-GC के तहत मेमोरी-स्तरीय HTTP माइक्रो-बेंचमार्क चलाएँ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Native, Wasm-GC माइक्रो-बेंचमार्क और लूपबैक TCP तुलनात्मक परीक्षण को एक क्लिक में चलाएँ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # मूल्यांकन आइटम
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`:`Headers` के केस-इनसेंसिटिव क्वेरी, सेट और डिलीट ऑपरेशन
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`:`@base.cookie_get` से मल्टी-की-वैल्यू `Cookie` अनुरोध हेडर में से निर्दिष्ट फ़ील्ड का निष्कर्षण
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`:`Router` का `Cors`, `RealIp` और `TraceLog` मिडलवेयर स्टैक के माध्यम से `PUT` रूटिंग वितरण
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`:`@h1.serve_conn` द्वारा मेमोरी पाइप पर HTTP/1.1 पाइपलाइनिंग `GET` और `PUT` अनुरोध प्रोसेसिंग
+@README.md/ky/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ HTTP протоколунун негизги компоненттери, middleware конвейери жана HTTP/1.1 конвейерлештирилген кызмат үчүн микро-өлчөө топтомун; сурам баштыгын талдоо, жол бөлүштүрүү жана эстутумдук конвейер байланышын иштетүү убактысын өлчөйт.
+PjiDyQ0vnZpjBnOJPkn5oA [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) жана [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) бөлүктөрүн камтыйт; чыныгы loopback TCP салыштыруусу [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp) бөлүгүндө каралат.
+ApWoN7zEQ8LUiQJViX-Ssg # Иштетүү ыкмасы
+aX3A_q-LBmCcIjOnVZeKyg Native же Wasm-GC чөйрөсүндө эстутумдук деңгээлдеги HTTP микро-өлчөөлөрүн иштетүү:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Native, Wasm-GC микро-өлчөөлөрүн жана loopback TCP салыштырмалуу тесттерин бир баскыч менен иштетүү:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Өлчөөлөр
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: `Headers` үчүн регистрге карабастан издөө, коюу жана жок кылуу операциялары
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` аркылуу көп ачкыч-маанилүү `Cookie` сурам баштыгынан белгиленген талааны алуу
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: `Cors`, `RealIp` жана `TraceLog` middleware тизмеси аркылуу `Router` жолунан `PUT` бөлүштүрүү
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: `@h1.serve_conn` аркылуу эстутумдук конвейерде HTTP/1.1 конвейерлештирилген `GET` жана `PUT` сурамдарын иштетүү
+@README.md/bg/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ Базови компоненти на протокола HTTP, конвейер от междинен софтуер и микробенчмарков пакет за конвейерни услуги по HTTP/1.1, измерващ времето за анализ на заглавки, маршрутизиране и обработка на връзки през паметови конвейери.
+PjiDyQ0vnZpjBnOJPkn5oA Обхваща [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) и [http/h1](https://github.com/anydb-run/api/tree/main/http/h1); сравнение с реален TCP в затворен контур вижте в [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp).
+ApWoN7zEQ8LUiQJViX-Ssg # Начин на изпълнение
+aX3A_q-LBmCcIjOnVZeKyg Изпълнете микробенчмарк на HTTP на ниво памет в Native или Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Единична команда за изпълнение на микробенчмарковете в Native и Wasm-GC, както и на сравнителния тест с TCP в затворен контур:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Тествани показатели
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: операции за търсене, задаване и изтриване в `Headers` при безразличие към регистъра
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` извлича зададено поле от заглавка `Cookie` с множество двойки ключ–стойност
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: маршрутизиране на `PUT` през стека от междинен софтуер `Cors`, `RealIp` и `TraceLog` в `Router`
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: обработка на конвейерни `GET` и `PUT` заявки по HTTP/1.1 чрез `@h1.serve_conn` в паметови конвейери
+@README.md/mr/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ HTTP प्रोटोकॉलच्या मूलभूत घटकांसाठी, मिडलवेअर पाइपलाइन आणि HTTP/1.1 पाइपलाइनिंग सेवांसाठी मायक्रो-बेन्चमार्क संच; विनंती हेडर विश्लेषण, रूटिंग वितरण आणि मेमरी पाइप कनेक्शन प्रक्रियेसाठी लागणारा वेळ मोजतो.
+PjiDyQ0vnZpjBnOJPkn5oA [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) आणि [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) यांचा समावेश आहे; वास्तविक लूपबॅक TCP तुलनेसाठी [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp) पहा.
+ApWoN7zEQ8LUiQJViX-Ssg # चालवण्याची पद्धत
+aX3A_q-LBmCcIjOnVZeKyg Native किंवा Wasm-GC खाली मेमरी-स्तरावरील HTTP मायक्रो-बेन्चमार्क चालवा:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw एका क्लिकमध्ये Native, Wasm-GC मायक्रो-बेन्चमार्क आणि लूपबॅक TCP तुलनात्मक चाचणी चालवा:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # मूल्यमापन प्रकल्प
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: `Headers` मधील केस-इन्सेन्सिटिव्ह शोध, सेट आणि डिलीट ऑपरेशन्स
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` वरून अनेक की-व्हॅल्यू जोड्या असलेल्या `Cookie` विनंती हेडरमधून निर्दिष्ट फील्ड काढणे
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: `Cors`, `RealIp` आणि `TraceLog` मिडलवेअर स्टॅकमधून जाणाऱ्या `Router` चे `PUT` रूटिंग वितरण
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: `@h1.serve_conn` द्वारे मेमरी पाइपवरील HTTP/1.1 पाइपलाइन केलेल्या `GET` आणि `PUT` विनंत्यांची प्रक्रिया
+@README.md/es/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ Suite de microbenchmarks para componentes básicos del protocolo HTTP, canalizaciones de middleware y servicios de pipelining HTTP/1.1, que mide el tiempo de análisis de encabezados de solicitud, distribución de rutas y procesamiento de conexiones de canalización en memoria.
+PjiDyQ0vnZpjBnOJPkn5oA Cubre [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) y [http/h1](https://github.com/anydb-run/api/tree/main/http/h1); para la comparación real con TCP de bucle, véase [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp).
+ApWoN7zEQ8LUiQJViX-Ssg # Modo de ejecución
+aX3A_q-LBmCcIjOnVZeKyg Ejecutar microbenchmarks de HTTP a nivel de memoria en Native o Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Ejecutar con un solo comando los microbenchmarks de Native y Wasm-GC junto con la prueba comparativa de TCP de bucle:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Elementos evaluados
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: operaciones de consulta, establecimiento y eliminación en `Headers` sin distinción entre mayúsculas y minúsculas
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: extracción de un campo específico desde un encabezado `Cookie` con múltiples pares clave-valor mediante `@base.cookie_get`
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: distribución de la ruta `PUT` a través de la pila de middlewares `Cors`, `RealIp` y `TraceLog` en `Router`
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: procesamiento de solicitudes `GET` y `PUT` en pipelining HTTP/1.1 sobre una canalización en memoria mediante `@h1.serve_conn`
+@README.md/ml/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ HTTP പ്രോട്ടോക്കോളിന്റെ അടിസ്ഥാന ഘടകങ്ങൾ, മിഡിൽവെയർ പൈപ്പ്‌ലൈനുകൾ, HTTP/1.1 പൈപ്പ്‌ലൈൻ സേവനങ്ങൾ എന്നിവ ഉൾപ്പെടുന്ന മൈക്രോബെഞ്ച്‌മാർക്ക് സ്യൂട്ട്; അഭ്യർഥനാ ഹെഡർ പാർസിംഗ്, റൂട്ടിംഗ് വിതരണം, മെമ്മറി പൈപ്പ്‌ലൈൻ കണക്ഷൻ പ്രോസസ്സിംഗ് എന്നിവയ്ക്ക് വേണ്ട സമയം അളക്കുന്നു.
+PjiDyQ0vnZpjBnOJPkn5oA [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw), [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) എന്നിവ ഉൾപ്പെടുന്നു; യഥാർഥ ലൂപ്പ്ബാക്ക് TCP താരതമ്യത്തിന് [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp) കാണുക.
+ApWoN7zEQ8LUiQJViX-Ssg # പ്രവർത്തിപ്പിക്കുന്ന രീതി
+aX3A_q-LBmCcIjOnVZeKyg Native അല്ലെങ്കിൽ Wasm-GC പരിസ്ഥിതിയിൽ മെമ്മറി-ലെവൽ HTTP മൈക്രോബെഞ്ച്‌മാർക്ക് പ്രവർത്തിപ്പിക്കുക:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Native, Wasm-GC മൈക്രോബെഞ്ച്‌മാർക്കുകൾ, ലൂപ്പ്ബാക്ക് TCP താരതമ്യ പരീക്ഷണം എന്നിവ ഒറ്റ കമാൻഡിൽ പ്രവർത്തിപ്പിക്കുക:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # മൂല്യനിർണയ പദ്ധതികൾ
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: `Headers`-ലെ കേസ്-അസംവേദനാത്മക അന്വേഷണം, സജ്ജീകരണം, നീക്കം എന്നീ പ്രവർത്തനങ്ങൾ
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` ഉപയോഗിച്ച് ഒന്നിലധികം കീ-വാല്യൂ ജോഡികളുള്ള `Cookie` അഭ്യർഥനാ ഹെഡറിൽനിന്ന് നിർദിഷ്ട ഫീൽഡ് എടുത്തുകൊണ്ടുവരുന്നു
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: `Cors`, `RealIp`, `TraceLog` മിഡിൽവെയർ സ്റ്റാക്കുകൾ വഴി കടന്നുപോകുന്ന `Router`-ന്റെ `PUT` റൂട്ടിംഗ് വിതരണം
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: `@h1.serve_conn` ഉപയോഗിച്ച് മെമ്മറി പൈപ്പ്‌ലൈനിൽ HTTP/1.1 പൈപ്പ്‌ലൈൻ ചെയ്ത `GET`, `PUT` അഭ്യർഥനകൾ പ്രോസസ്സ് ചെയ്യുന്നു
+@README.md/eu/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ HTTP protokoloaren osagai oinarriak, bitartekarien katea eta HTTP/1.1 kateatutako zerbitzuen mikro-neurgailu-sorta; eskaera-buruen analisian, bideratze-banaketaetan eta memoria-pipeetako konexioen prozesamenduan gastatutako denbora neurtzen du.
+PjiDyQ0vnZpjBnOJPkn5oA [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) eta [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) osagaiak hartzen ditu barne; benetako loopback TCP konparazioa [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp) ikus daiteke.
+ApWoN7zEQ8LUiQJViX-Ssg # Exekuzio-modua
+aX3A_q-LBmCcIjOnVZeKyg Exekutatu memoriako mailako HTTP mikro-neurgailua Native edo Wasm-GC moduan:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Exekutatu Native eta Wasm-GC mikro-neurgailuak, baita loopback TCP konparazio-proba ere, komando bakarrean:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Ebaluazio-probak
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: `Headers` egituraren letra-handi/txikiarekiko sentikortasunik gabeko bilaketa, ezarpen eta ezabatze-eragiketak
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` erabiliz, `Cookie` eskaera-buruaren balio anitzeko pareetatik zehaztutako atala ateratzea
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: `Router` egiturak `Cors`, `RealIp` eta `TraceLog` bitartekari-stackaren bidez egiten duen `PUT` bideratze-banaketa
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: `@h1.serve_conn` erabiliz, memoria-pipe batean HTTP/1.1en kateatutako `GET` eta `PUT` eskaerak prozesatzea
+@README.md/pt/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ Kit de microbenchmark para componentes básicos do protocolo HTTP, pipeline de middlewares e serviços de pipeline HTTP/1.1, medindo o tempo de análise de cabeçalhos de requisição, distribuição de roteamento e processamento de conexões de pipeline de memória.
+PjiDyQ0vnZpjBnOJPkn5oA Abrange [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) e [http/h1](https://github.com/anydb-run/api/tree/main/http/h1); para comparação real com TCP de loopback, consulte [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp).
+ApWoN7zEQ8LUiQJViX-Ssg # Como executar
+aX3A_q-LBmCcIjOnVZeKyg Execute o microbenchmark HTTP de nível de memória sob Native ou Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Execute com um único comando os microbenchmarks Native e Wasm-GC, além do teste comparativo com TCP de loopback:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Itens avaliados
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: operações de consulta, definição e exclusão insensíveis a maiúsculas e minúsculas em `Headers`
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` extrai campos específicos de um cabeçalho de requisição `Cookie` com múltiplos pares chave-valor
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: distribuição de roteamento `PUT` pelo `Router` através da pilha de middlewares `Cors`, `RealIp` e `TraceLog`
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: `@h1.serve_conn` processa requisições HTTP/1.1 em pipeline `GET` e `PUT` sobre um pipeline de memória
+@README.md/sk/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ Základné komponenty protokolu HTTP, pipeline middleware a mikrobenchmarkový balík pre pipeline služby HTTP/1.1, merajúci čas analýzy hlavičiek požiadaviek, smerovania a spracovania pripojení cez pamäťové potrubia.
+PjiDyQ0vnZpjBnOJPkn5oA Zahŕňa [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) a [http/h1](https://github.com/anydb-run/api/tree/main/http/h1); porovnanie s reálnym TCP loopbackom nájdete v [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp).
+ApWoN7zEQ8LUiQJViX-Ssg # Spôsob spustenia
+aX3A_q-LBmCcIjOnVZeKyg Spustenie mikrobenchmarku HTTP na úrovni pamäte v režime Native alebo Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Jedným príkazom spustenie mikrobenchmarkov pre Native a Wasm-GC aj porovnávací test s TCP loopbackom:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Hodnotené položky
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`： operácie vyhľadávania, nastavovania a odstraňovania v `Headers` nezávislé od veľkosti písmen
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`： `@base.cookie_get` extrahuje zadané polia z požiadavkovej hlavičky `Cookie` obsahujúcej viacero kľúč-hodnotových párov
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`： smerovanie požiadavky `PUT` cez zásobník middleware `Cors`, `RealIp` a `TraceLog` v `Router`
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`： spracovanie pipelineovaných požiadaviek `GET` a `PUT` pomocou `@h1.serve_conn` v pamäťovom potrubí
+@README.md/hu/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ Az HTTP-protokoll alapvető komponenseit, a middleware-ösvényt és az HTTP/1.1-es pipeline-alapú szolgáltatást vizsgáló mikrobenchmark-csomag; a kérelmi fejlécek elemzésének, az útválasztásnak és a memóriacsatornás kapcsolatok kezelésének időigényét méri.
+PjiDyQ0vnZpjBnOJPkn5oA Magában foglalja a [http/base](https://github.com/anydb-run/api/tree/main/http/base), a [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), a [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) és a [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) modulokat; a valós loopback TCP-ös összehasonlításhoz lásd a [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp) részt.
+ApWoN7zEQ8LUiQJViX-Ssg # Használat
+aX3A_q-LBmCcIjOnVZeKyg Memóriaszintű HTTP-mikrobenchmarkok futtatása Native vagy Wasm-GC környezetben:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Native, Wasm-GC mikrobenchmarkok és loopback TCP-ös összehasonlító teszt egy kattintással:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Vizsgált műveletek
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: a `Headers` nagy- és kisbetűket nem megkülönböztető lekérdezése, beállítása és törlése
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: a `@base.cookie_get` által a több kulcs-érték párt tartalmazó `Cookie`-kérelmi fejlécből meghatározott mezők kinyerése
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: a `Router` által végzett `PUT`-kérelmek útválasztása a `Cors`, a `RealIp` és a `TraceLog` middleware-rétegen keresztül
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: az `@h1.serve_conn` által memóriacsatornán végrehajtott HTTP/1.1-es pipeline-olt `GET`- és `PUT`-kérelmek kezelése
+@README.md/sr/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ Основни HTTP компоненти, ланац посредничких софтверских модула и микро-бенчмарк пакет за HTTP/1.1 пипелајн услуге; мерење времена парсирања заглавља захтева, расподеле рутирањем и обраде веза меморијских цевовода.
+PjiDyQ0vnZpjBnOJPkn5oA Обухвата [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) и [http/h1](https://github.com/anydb-run/api/tree/main/http/h1); упоређивање са стварном TCP повратном петљом погледајте у [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp).
+ApWoN7zEQ8LUiQJViX-Ssg # Начин покретања
+aX3A_q-LBmCcIjOnVZeKyg Покретање HTTP микро-бенчмарка на нивоу меморије под Native или Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Покретање Native и Wasm-GC микро-бенчмарка и упоређујућег тестова TCP повратне петље једном командом:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Предмети процене
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: операције неосетљиве на велико- и мало слово за упит, постављање и брисање `Headers`
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` издвајање задатих поља из заглавља захтева `Cookie` са више парова кључ-вредност
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: расподела `PUT` захтева кроз стек модула `Cors`, `RealIp` и `TraceLog` путем `Router`
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: обрада пипелајн `GET` и `PUT` захтева HTTP/1.1 преко `@h1.serve_conn` на меморијском цевоводу
+@README.md/hr/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ Osnovne komponente protokola HTTP, cjevovodi posredničkog softvera i mikrobenchmarkski paket za pipeline servise HTTP/1.1; mjeri vrijeme parsiranja zaglavlja zahtjeva, distribucije putem rutera i obrade veza u memorijskim cjevovodima.
+PjiDyQ0vnZpjBnOJPkn5oA Obuhvaća [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) i [http/h1](https://github.com/anydb-run/api/tree/main/http/h1); usporedbu s stvarnim TCP-om u loopback okruženju pogledajte u [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp).
+ApWoN7zEQ8LUiQJViX-Ssg # Način pokretanja
+aX3A_q-LBmCcIjOnVZeKyg Pokretanje memorijskih HTTP mikrobenchmarks u Native ili Wasm-GC okruženju:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Jednom naredbom pokretanje Native i Wasm-GC mikrobenchmarks te usporednog TCP loopback testa:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Stavke testiranja
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: operacije upita, postavljanja i brisanja za `Headers` neosjetljive na veličinu slova
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` izdvaja zadano polje iz zaglavlja zahtjeva `Cookie` s više ključ-vrijednosnih parova
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: distribucija `PUT` zahtjeva putem `Router`-a kroz stek posredničkog softvera `Cors`, `RealIp` i `TraceLog`
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: obrada HTTP/1.1 pipeline zahtjeva `GET` i `PUT` putem `@h1.serve_conn` u memorijskom cjevovodu
+@README.md/or/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ HTTP ପ୍ରୋଟୋକଲର ମୌଳିକ ଉପାଦାନ, ମିଡଲୱେୟାର ପାଇପଲାଇନ୍ ଏବଂ HTTP/1.1 ପାଇପଲାଇନ୍ଡ ସେଭିସ ମାଇକ୍ରୋବେଞ୍ଚମାର୍କ ସୁଟ୍, ଯାହା ରିକ୍ୱେଷ୍ଟ ହେଡର୍ ପାର୍ସିଂ, ରାଉଟିଂ ଡିଷ୍ଟ୍ରିବ୍ୟୁସନ ଏବଂ ମେମୋରି ପାଇପ୍ କନେକ୍ସନ୍ ହ୍ୟାଣ୍ଡଲିଂରେ ଲାଗୁଥିବା ସମୟ ମାପେ।
+PjiDyQ0vnZpjBnOJPkn5oA [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) ଏବଂ [http/h1](https://github.com/anydb-run/api/tree/main/http/h1)କୁ ଅନ୍ତର୍ଭୁକ୍ତ କରେ; ବାସ୍ତବ ଲୁପ୍‌ବ୍ୟାକ୍ TCP ତୁଳନା ପାଇଁ [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp) ଦେଖନ୍ତୁ।
+ApWoN7zEQ8LUiQJViX-Ssg # ଚାଲାଇବା ପଦ୍ଧତି
+aX3A_q-LBmCcIjOnVZeKyg Native କିମ୍ବା Wasm-GC ଅଧୀନରେ ମେମୋରି-ସ୍ତରୀୟ HTTP ମାଇକ୍ରୋବେଞ୍ଚମାର୍କ ଚାଲାନ୍ତୁ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw ଏକ କ୍ଲିକରେ Native, Wasm-GC ମାଇକ୍ରୋବେଞ୍ଚମାର୍କ ଏବଂ ଲୁପ୍‌ବ୍ୟାକ୍ TCP ତୁଳନାତ୍ମକ ପରୀକ୍ଷଣ ଚାଲାନ୍ତୁ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # ମୂଲ୍ୟାୟନ ପ୍ରକଳ୍ପ
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: `Headers` ର କେସ୍-ଅସମ୍ବେଦନଶୀଳ କ୍ୱେରି, ସେଟ୍ ଏବଂ ଡିଲିଟ୍ ଅପରେସନ୍
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` ଦ୍ୱାରା ବହୁ କୀ-ମୂଲ୍ୟ ଯୁଗଳଯୁକ୍ତ `Cookie` ରିକ୍ୱେଷ୍ଟ ହେଡର୍‌ରୁ ନିର୍ଦ୍ଦିଷ୍ଟ ଫିଲ୍ଡ ବାହାର କରିବା
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: `Cors`, `RealIp` ଏବଂ `TraceLog` ମିଡଲୱେୟାର ଷ୍ଟାକ୍ ଦେଇ `Router` ର `PUT` ରାଉଟିଂ ଡିଷ୍ଟ୍ରିବ୍ୟୁସନ
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: `@h1.serve_conn` ଦ୍ୱାରା ମେମୋରି ପାଇପ୍‌ରେ HTTP/1.1 ପାଇପଲାଇନ୍ଡ `GET` ଏବଂ `PUT` ରିକ୍ୱେଷ୍ଟ ପ୍ରକ୍ରିୟାକରଣ
+@README.md/uk/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ Базові компоненти протоколу HTTP, конвеєр проміжного програмного забезпечення та набір мікробенчмарків конвеєрних сервісів HTTP/1.1, що вимірюють час розбору заголовків запитів, маршрутизації та обробки з'єднань у пам'ятному конвеєрі.
+PjiDyQ0vnZpjBnOJPkn5oA Включає [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) і [http/h1](https://github.com/anydb-run/api/tree/main/http/h1); порівняння з реальним TCP у замкненому контурі див. у [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp).
+ApWoN7zEQ8LUiQJViX-Ssg # Як запустити
+aX3A_q-LBmCcIjOnVZeKyg Запустіть мікробенчмарк HTTP на рівні пам'яті в середовищі Native або Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Запустіть одним кроком мікробенчмарки Native та Wasm-GC, а також контрольний тест TCP у замкненому контурі:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Показники оцінювання
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: нечутливі до регістру операції пошуку, встановлення та видалення в `Headers`
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` витягує задане поле з заголовка запиту `Cookie`, що містить кілька пар ключ–значення
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: маршрутизація запиту `PUT` у `Router` через стек проміжного ПЗ `Cors`, `RealIp` і `TraceLog`
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: обробка конвеєрних запитів `GET` та `PUT` HTTP/1.1 у `@h1.serve_conn` через пам'ятний конвеєр
+@README.md/am/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ የHTTP ፕሮቶኮል መሠረታዊ ክፍሎች፣ የመካከለኛ ሶፍትዌር ፓይፕላይን እና HTTP/1.1 የፒፕላይን ማገልገያ ማይክሮቤንችማርክ ስብስብ፤ የጥያቄ ራስ መተንተን፣ የመንገድ ስርጭት እና የሜሞሪ ፒፕ ድልድይ ማስኬያ ጊዜን ይለካል።
+PjiDyQ0vnZpjBnOJPkn5oA [http/base](https://github.com/anydb-run/api/tree/main/http/base)፣ [http/srv](https://github.com/anydb-run/api/tree/main/http/srv)፣ [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) እና [http/h1](https://github.com/anydb-run/api/tree/main/http/h1)ን ያካትታል፤ የእውነተኛ የዙር-ገቢ TCP ንጽጽር ለማየት [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp) ይመልከቱ።
+ApWoN7zEQ8LUiQJViX-Ssg # አስኬያ ዘዴ
+aX3A_q-LBmCcIjOnVZeKyg በNative ወይም በWasm-GC ሥር የሜሞሪ ደረጃ HTTP ማይክሮቤንችማርክን አስኬዱ፦
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Native፣ Wasm-GC ማይክሮቤንችማርኮችን እና የዙር-ገቢ TCP ንጽጽር ሙከራን በአንድ ጠቅታ አስኬዱ፦
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # የግምገማ ፕሮጀክቶች
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`፦ `Headers` የፊደል መጠንን ሳይመለከት መፈለግ፣ ማስገባት እና መሰረዝ
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`፦ `@base.cookie_get` ከብዙ ቁልፍ-እሴት ያላቸው `Cookie` ራስ ጥያቄ ውስጥ የተወሰነ ሜዳን ይውስዳል
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`፦ `Router` በ`Cors`፣ `RealIp` እና `TraceLog` መካከለኛ ሶፍትዌር ስብስብ ያልፎ የሚደረግ የ`PUT` መንገድ ስርጭት
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`፦ `@h1.serve_conn` በሜሞሪ ፒፕ ላይ የሚያስኬዳቸው HTTP/1.1 የፒፕላይን `GET` እና `PUT` ጥያቄዎች ማስኬያ
+@README.md/kk/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ HTTP хаттамасының негізгі құрамдас бөліктері, орта бағдарламалық құралдар құбыры және HTTP/1.1 конвейерлі қызмет микробенчмарк жиынтығы; сұрау басын талдау, жолдарды тарату және жады құбыры арқылы қосылыстарды өңдеу уақытын өлшейді.
+PjiDyQ0vnZpjBnOJPkn5oA [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) және [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) бағыттарын қамтиды; нақты ішкі қосылыстағы TCP салыстыруына [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp) бағытынан қараңыз.
+ApWoN7zEQ8LUiQJViX-Ssg # Іске қосу тәсілі
+aX3A_q-LBmCcIjOnVZeKyg Native немесе Wasm-GC ортасында жады деңгейіндегі HTTP микробенчмаркін іске қосыңыз:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Native және Wasm-GC микробенчмарктері мен ішкі қосылыстағы TCP салыстырмалы сынағын бір батырмамен іске қосыңыз:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Бағалау элементтері
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`：`Headers` деректеріне регистрге тәуелсіз іздеу, мәнді орнату және жою операциялары
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`：`@base.cookie_get` арқылы бірнеше кілт-мән жұбынан тұратын `Cookie` сұрау басынан белгіленген өрісті алу
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`：`Router` арқылы `Cors`, `RealIp` және `TraceLog` орта бағдарламалық құралдарының стегінен өтетін `PUT` жолдауын тарату
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`：`@h1.serve_conn` арқылы жады құбырындағы HTTP/1.1 конвейерлеуінің `GET` және `PUT` сұрауларын өңдеу
+@README.md/bn/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ HTTP প্রোটোকলের মৌলিক উপাদান, মিডলওয়্যার পাইপলাইন এবং HTTP/1.1 পাইপলাইনিং সার্ভিসের মাইক্রো-বেঞ্চমার্ক সুট, যা অনুরোধ হেডার পার্সিং, রুটিং ডিস্ট্রিবিউশন এবং মেমোরি পাইপলাইন কানেকশন প্রসেসিংয়ের সময় পরিমাপ করে।
+PjiDyQ0vnZpjBnOJPkn5oA এতে [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) এবং [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) অন্তর্ভুক্ত; বাস্তব লুপব্যাক TCP তুলনার জন্য [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp) দেখুন।
+ApWoN7zEQ8LUiQJViX-Ssg # চালানোর পদ্ধতি
+aX3A_q-LBmCcIjOnVZeKyg Native বা Wasm-GC-এ মেমোরি-লেভেল HTTP মাইক্রো-বেঞ্চমার্ক চালান:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Native, Wasm-GC মাইক্রো-বেঞ্চমার্ক এবং লুপব্যাক TCP তুলনামূলক পরীক্ষা এক ক্লিকে চালান:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # মূল্যায়নের আইটেম
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: `Headers`-এর কেস-অনসেঞ্সিটিভ অনুসন্ধান, সেটিং এবং ডিলিট অপারেশন
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` ব্যবহার করে একাধিক কী-ভ্যালু জোড়াযুক্ত `Cookie` অনুরোধ হেডার থেকে নির্দিষ্ট ফিল্ড নির্গত করা
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: `Cors`, `RealIp` এবং `TraceLog` মিডলওয়্যার স্ট্যাকের মধ্য দিয়ে `Router`-এর `PUT` রুটিং ডিস্ট্রিবিউশন
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: `@h1.serve_conn` দ্বারা মেমোরি পাইপলাইনে HTTP/1.1 পাইপলাইনিং `GET` এবং `PUT` অনুরোধ প্রক্রিয়াকরণ
+@README.md/pl/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ Zestaw mikrotestów wydajności dla podstawowych komponentów protokołu HTTP, potoku middleware oraz usług HTTP/1.1 z pipeline'owaniem, mierzący czas parsowania nagłówków żądań, dystrybucji routingu i obsługi połączeń w potokach pamięci.
+PjiDyQ0vnZpjBnOJPkn5oA Obejmuje [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) oraz [http/h1](https://github.com/anydb-run/api/tree/main/http/h1); rzeczywiste porównanie z pętlą zwrotną TCP znajduje się w [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp).
+ApWoN7zEQ8LUiQJViX-Ssg # Sposób uruchamiania
+aX3A_q-LBmCcIjOnVZeKyg Uruchom mikrotesty wydajności HTTP na poziomie pamięci w środowisku Native lub Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Uruchom jednym poleceniem mikrotesty w trybach Native i Wasm-GC oraz test porównawczy z pętlą zwrotną TCP:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Testowane operacje
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: operacje odczytu, ustawiania i usuwania w `Headers` bez rozróżniania wielkości liter
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` wyodrębnia określone pola z nagłówka żądania `Cookie` zawierającego wiele par klucz-wartość
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: dystrybucja żądania `PUT` przez `Router` ze stosami middleware `Cors`, `RealIp` i `TraceLog`
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: obsługa żądań HTTP/1.1 z pipeline'owaniem metodami `GET` i `PUT` w `@h1.serve_conn` na potokach pamięci
+@README.md/ca/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ Kit de microbenchmarking per als components bàsics del protocol HTTP, les canonades de middleware i el servei de pipeline HTTP/1.1, que mesura el temps d'execució del processament dels encapçalaments de sol·licitud, la distribució d'encaminament i les connexions de pipeline de memòria.
+PjiDyQ0vnZpjBnOJPkn5oA Abasta [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) i [http/h1](https://github.com/anydb-run/api/tree/main/http/h1); per a una comparativa real amb TCP de bucle intern, vegeu [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp).
+ApWoN7zEQ8LUiQJViX-Ssg # Com executar-lo
+aX3A_q-LBmCcIjOnVZeKyg Executeu el microbenchmark HTTP a nivell de memòria en entorn Native o Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Executeu amb un sol comandament els microbenchmarks Native i Wasm-GC, així com la prova comparativa amb TCP de bucle intern:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Proves evaluades
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: operacions de consulta, establiment i supressió insensibles a majúscules i minúscules en `Headers`
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` extreu un camp especificat d'un encapçalament `Cookie` amb múltiples clau-valor
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: distribució d'encaminament d'una sol·licitud `PUT` pel `Router` després de passar per la pila de middleware `Cors`, `RealIp` i `TraceLog`
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: processament de sol·licituds HTTP/1.1 de pipeline `GET` i `PUT` mitjançant `@h1.serve_conn` en un pipeline de memòria
+@README.md/lo/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ ຊຸດເຄື່ອງມືວັດແທກປະສິດທິພາບຂັ້ນຕ່ຳສຳລັບອົງປະກອບພື້ນຖານຂອງໂປຣໂຕຄອນ HTTP, ແກນສາຍມິດເວີ ແລະ ບໍລິການ HTTP/1.1 ແບບ pipeline, ເພື່ອວັດແທກເວລາທີ່ໃຊ້ໃນການວິເຄາະຫົວຂໍ້ຄຳຮ້ອງຂໍ, ການຈັດສົ່ງເສັ້ນທາງ ແລະ ການຈັດການການເຊື່ອມຕໍ່ແກນສາຍໜ່ວຍຄວາມຈຳ.
+PjiDyQ0vnZpjBnOJPkn5oA ລວມມີ [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) ແລະ [http/h1](https://github.com/anydb-run/api/tree/main/http/h1), ສຳລັບການປຽບທຽບ TCP loopback ໃນສະພາບແວດລ້ອມຈິງ ໃຫ້ເບິ່ງທີ່ [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp).
+ApWoN7zEQ8LUiQJViX-Ssg # ວິທີການດຳເນີນງານ
+aX3A_q-LBmCcIjOnVZeKyg ດຳເນີນການວັດແທກປະສິດທິພາບຂັ້ນຕ່ຳຂອງ HTTP ໃນລະດັບໜ່ວຍຄວາມຈຳພາຍໃຕ້ Native ຫຼື Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw ດຳເນີນການວັດແທກປະສິດທິພາບຂັ້ນຕ່ຳທັງ Native, Wasm-GC ແລະ ການທົດສອບປຽບທຽບ TCP loopback ດ້ວຍຄຳສັ່ງດຽວ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # ຫົວຂໍ້ການປະເມີນ
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: ການດຳເນີນການສຳຫຼວດ, ຕັ້ງຄ່າ ແລະ ລຶບ `Headers` ໂດຍບໍ່ສຳຄັນຕົວອັກສອນໃຫຍ່ນ້ອຍ
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` ດຶງຟີລດທີ່ກຳນົດຈາກຫົວຂໍ້ຄຳຮ້ອງຂໍ `Cookie` ທີ່ມີຫຼາຍຄູ່ຄีย์-ຄ່າ
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: ການຈັດສົ່ງເສັ້ນທາງ `PUT` ຜ່ານ `Router` ເທິງແກນສາຍມິດເວີເວີ `Cors`, `RealIp` ແລະ `TraceLog`
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: ການຈັດການຄຳຮ້ອງຂໍ HTTP/1.1 ແບບ pipeline ທັງ `GET` ແລະ `PUT` ເທິງແກນສາຍໜ່ວຍຄວາມຈຳໂດຍ `@h1.serve_conn`
+@README.md/fi/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ HTTP-protokollan peruskomponenttien, välityspalvelinputken ja HTTP/1.1-putkistopalvelun mikromittauskokoelma, joka mittaa pyyntöotsikoiden jäsennyksen, reititysjakelun ja muistiputken yhteyskäsitellyn kestot.
+PjiDyQ0vnZpjBnOJPkn5oA Kattaa moduulit [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) ja [http/h1](https://github.com/anydb-run/api/tree/main/http/h1); todellisen TCP-palautusyhteyden vertailu: [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp).
+ApWoN7zEQ8LUiQJViX-Ssg # Käyttötapa
+aX3A_q-LBmCcIjOnVZeKyg Suorita muistitason HTTP-mikromittaukset Native- tai Wasm-GC-ympäristössä:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Suorita yhdellä komennolla Native- ja Wasm-GC-mikromittaukset sekä TCP-palautusyhteyden vertailutesti:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Mittauskohteet
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: `Headers`-rakenteen iso- ja pienikirjaimia erottamattomat haku-, asetus- ja poistotoiminnot
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` poimii halutun kentän useita avain–arvopareja sisältävästä `Cookie`-pyyntöotsikosta
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: `Router`-komponentin `PUT`-reititysjakelu `Cors`-, `RealIp`- ja `TraceLog`-välityspalvelinputken kautta
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: `@h1.serve_conn` käsittelee muistiputkessa HTTP/1.1-putkistona siirtyviä `GET`- ja `PUT`-pyyntöjä
+@README.md/ur/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ HTTP پروٹوکول کے بنیادی اجزا، مڈل ویئر پائپ لائن اور HTTP/1.1 پائپ لائنڈ سروسز کے مائیکرو بینچ مارکنگ سوٹ، جس میں درخواست ہیڈرز کی پارسنگ، روٹنگ ڈسٹری بیوشن اور میموری پائپ کنکشن پراسیسنگ میں لگنے والے وقت کی پیمائش کی جاتی ہے۔
+PjiDyQ0vnZpjBnOJPkn5oA [http/base](https://github.com/anydb-run/api/tree/main/http/base)، [http/srv](https://github.com/anydb-run/api/tree/main/http/srv)، [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) اور [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) کو کور کرتا ہے؛ حقیقی لوپ بیک TCP موازنہ کے لیے [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp) دیکھیں۔
+ApWoN7zEQ8LUiQJViX-Ssg # چلانے کا طریقہ
+aX3A_q-LBmCcIjOnVZeKyg Native یا Wasm-GC کے تحت میموری لیول HTTP مائیکرو بینچ مارکس چلائیں:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Native، Wasm-GC مائیکرو بینچ مارکس اور لوپ بیک TCP کنٹرول ٹیسٹ کو ایک کلک میں چلائیں:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # جائزہ کے آئٹمز
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`：`Headers` میں کیس سے قطع نظر تلاش، سیٹ اور ڈیلیٹ آپریشنز
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`：`@base.cookie_get` کے ذریعے متعدد کیوے ویلیو پیروں والے `Cookie` درخواست ہیڈر سے مخصوص فیلڈز کا استخراج
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`：`Router` کی جانب سے `Cors`، `RealIp` اور `TraceLog` مڈل ویئر اسٹیک کے ذریعے `PUT` روٹنگ ڈسٹری بیوشن
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`：`@h1.serve_conn` کے ذریعے میموری پائپ پر HTTP/1.1 پائپ لائنڈ `GET` اور `PUT` درخواستوں کی پروسیسنگ
+@README.md/te/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ HTTP ప్రోటోకాల్ ప్రాథమిక భాగాలు, మిడిల్‌వేర్ పైప్‌లైన్‌లు మరియు HTTP/1.1 పైప్‌లైనింగ్ సర్వీస్ మైక్రోబెంచ్మార్క్ సెట్, రిక్వెస్ట్ హెడర్ పార్సింగ్, రూట్ విడుదల మరియు మెమరీ పైప్ కనెక్షన్ ప్రాసెసింగ్ సమయాన్ని కొలుస్తుంది.
+PjiDyQ0vnZpjBnOJPkn5oA [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) మరియు [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) లను కవర్ చేస్తుంది; వాస్తవ లూప్‌బ్యాక్ TCP పోలికకు [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp) చూడండి.
+ApWoN7zEQ8LUiQJViX-Ssg # నడపడం
+aX3A_q-LBmCcIjOnVZeKyg Native లేదా Wasm-GC వద్ద మెమరీ-లెవెల్ HTTP మైక్రోబెంచ్‌మార్క్‌ను నడపండి:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Native, Wasm-GC మైక్రోబెంచ్‌మార్క్‌లు మరియు లూప్‌బ్యాక్ TCP పోలిక పరీక్షలను ఒక్క క్లిక్‌తో నడపండి:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # మూల్యాంకన ప్రాజెక్టులు
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: `Headers`లో కేస్-అన్సెన్సిటివ్ విచారణ, సెట్టింగ్ మరియు డిలీట్ ఆపరేషన్లు
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` ద్వారా బహుళ కీ-వాల్యూ జతలు ఉన్న `Cookie` రిక్వెస్ట్ హెడర్ నుంచి నిర్దిష్ట ఫీల్డ్‌ను సంగ్రహించడం
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: `Cors`, `RealIp` మరియు `TraceLog` మిడిల్‌వేర్ స్టాక్ ద్వారా వెళ్లే `Router` యొక్క `PUT` రూటింగ్ విడుదల
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: మెమరీ పైప్‌పై `@h1.serve_conn` ద్వారా HTTP/1.1 పైప్‌లైన్‌డ్ `GET` మరియు `PUT` రిక్వెస్ట్ ప్రాసెసింగ్
+@README.md/he/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ רכיבי בסיס של פרוטוקול HTTP, צינור תוכנות ביניים וסט מיקרו-בנצ'מרק לשירותי פייפליין HTTP/1.1, המודד את זמני ניתוח כותרות בקשה, הפצת נתיבים וטיפול בחיבורי צינור זיכרון.
+PjiDyQ0vnZpjBnOJPkn5oA מכסה את [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) ו-[http/h1](https://github.com/anydb-run/api/tree/main/http/h1); להשוואה אמיתית על TCP במעגל סגור ראו [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp).
+ApWoN7zEQ8LUiQJViX-Ssg # אופן הפעלה
+aX3A_q-LBmCcIjOnVZeKyg הפעלת מיקרו-בנצ'מרק HTTP ברמת זיכרון בסביבת Native או Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw הפעלה בלחיצה אחת של מיקרו-בנצ'מרק Native ו-Wasm-GC יחד עם מבחן ביקורת TCP במעגל סגור:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # פריטי הערכה
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: פעולות query, set ו-delete ל-`Headers` ללא הבחנה באותיות גדולות/קטנות
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` חולט שדה מוגדר מכותרת בקשת `Cookie` המכילה מספר זוגות מפתח-ערך
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: הפצת נתיב `PUT` דרך ערימת תוכנות הביניים `Cors`, `RealIp` ו-`TraceLog` ב-`Router`
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: `@h1.serve_conn` מטפל בבקשות HTTP/1.1 מסוג `GET` ו-`PUT` באמצעות פייפליין על צינור זיכרון
+@README.md/pa/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ HTTP ਪ੍ਰੋਟੋਕੋਲ ਦੇ ਮੂਲ ਘਟਕ, ਮਿਡਲਵੇਅਰ ਪਾਈਪਲਾਈਨ ਅਤੇ HTTP/1.1 ਪਾਈਪਲਾਈਨ ਸੇਵਾ ਮਾਈਕਰੋ-ਬੈਂਚਮਾਰਕ ਸੂਟ, ਜੋ ਰਿਕਵੈਸਟ ਹੈਡਰ ਪਾਰਸਿੰਗ, ਰੂਟਿੰਗ ਡਿਸਟ੍ਰਿਬਿਊਸ਼ਨ ਅਤੇ ਮੈਮੋਰੀ ਪਾਈਪ ਕਨੈਕਸ਼ਨ ਪ੍ਰੋਸੈਸਿੰਗ ਦੇ ਸਮੇਂ ਦਾ ਮਾਪ ਕਰਦਾ ਹੈ।
+PjiDyQ0vnZpjBnOJPkn5oA [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) ਅਤੇ [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) ਨੂੰ ਸ਼ਾਮਲ ਕਰਦਾ ਹੈ; ਵਾਸਤਵਿਕ ਲੂਪਬੈਕ TCP ਤੁਲਨਾ ਲਈ [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp) ਵੇਖੋ।
+ApWoN7zEQ8LUiQJViX-Ssg # ਚਲਾਉਣ ਦਾ ਢੰਗ
+aX3A_q-LBmCcIjOnVZeKyg Native ਜਾਂ Wasm-GC ਹੇਠ ਮੈਮੋਰੀ-ਲੈਵਲ HTTP ਮਾਈਕਰੋ-ਬੈਂਚਮਾਰਕ ਚਲਾਓ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw ਇੱਕ ਕਲਿੱਕ ਨਾਲ Native, Wasm-GC ਮਾਈਕਰੋ-ਬੈਂਚਮਾਰਕ ਅਤੇ ਲੂਪਬੈਕ TCP ਤੁਲਨਾਤਮਕ ਟੈਸਟ ਚਲਾਓ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # ਮੁਲਾਂਕਣ ਪ੍ਰੋਜੈਕਟ
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: `Headers` ਦੇ ਕੇਸ-ਅਨਸੈਂਸਟਿਵ ਪੁੱਛਗਿੱਛ, ਸੈੱਟ ਅਤੇ ਡਿਲੀਟ ਓਪਰੇਸ਼ਨ
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` ਰਾਹੀਂ ਮਲਟੀ-ਕੀ-ਵੈਲਿਊ `Cookie` ਰਿਕਵੈਸਟ ਹੈਡਰ ਤੋਂ ਨਿਰਧਾਰਤ ਫੀਲਡ ਨਿਕਾਲਣਾ
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: `Router` ਵੱਲੋਂ `Cors`, `RealIp` ਅਤੇ `TraceLog` ਮਿਡਲਵੇਅਰ ਸਟੈਕ ਰਾਹੀਂ `PUT` ਰੂਟਿੰਗ ਡਿਸਟ੍ਰਿਬਿਊਸ਼ਨ
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: `@h1.serve_conn` ਵੱਲੋਂ ਮੈਮੋਰੀ ਪਾਈਪ ਉੱਤੇ HTTP/1.1 ਪਾਈਪਲਾਈਨ ਕੀਤੇ `GET` ਅਤੇ `PUT` ਰਿਕਵੈਸਟਾਂ ਦੀ ਪ੍ਰੋਸੈਸਿੰਗ
+@README.md/sw/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ Seti ya majaribio madogo ya vipengele vya msingi vya itifaki ya HTTP, mstari wa programu za kati na huduma za pipeline za HTTP/1.1, inayopima muda wa uchanganuzi wa vichwa vya ombi, usambazaji wa njia na uchakataji wa viungo vya pipeline ya kumbukumbu.
+PjiDyQ0vnZpjBnOJPkn5oA Hujumuisha [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) na [http/h1](https://github.com/anydb-run/api/tree/main/http/h1); kulinganisha halisi la TCP ya kurejea nyuma angalia [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp).
+ApWoN7zEQ8LUiQJViX-Ssg # Jinsi ya kuendesha
+aX3A_q-LBmCcIjOnVZeKyg Endesha majaribio madogo ya HTTP ya kiwango cha kumbukumbu chini ya Native au Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Endesha kwa kubofya mara moja majaribio madogo ya Native na Wasm-GC pamoja na jaribio la kulinganisha la TCP ya kurejea nyuma:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Vipengele vya tathmini
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: Operesheni za kutafuta, kuweka na kufuta `Headers` ambazo hazizingatii tofauti ya herufi kubwa na ndogo
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` inayochota uga ulioainishwa kutoka kwenye vichwa vya ombi vya `Cookie` vyenye jozi nyingi ya kichwa na thamani
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: Usambazaji wa njia ya `PUT` kupitia safu ya programu za kati za `Cors`, `RealIp` na `TraceLog` katika `Router`
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: Uchakataji wa maombi ya pipeline ya HTTP/1.1 ya `GET` na `PUT` chini ya `@h1.serve_conn` kwenye pipeline ya kumbukumbu
+@README.md/ms/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ Suite penanda aras mikro untuk komponen asas protokol HTTP, saluran paip middleware dan perkhidmatan pipelining HTTP/1.1, yang mengukur masa yang diambil untuk penghuraian pengepala permintaan, penghantaran laluan dan pengendalian sambungan paip dalam memori.
+PjiDyQ0vnZpjBnOJPkn5oA Mencakupi [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) dan [http/h1](https://github.com/anydb-run/api/tree/main/http/h1); perbandingan TCP gelung balik sebenar boleh dilihat di [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp).
+ApWoN7zEQ8LUiQJViX-Ssg # Cara menjalankan
+aX3A_q-LBmCcIjOnVZeKyg Jalankan penanda aras mikro HTTP peringkat memori dalam Native atau Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Jalankan penanda aras mikro Native dan Wasm-GC serta ujian perbandingan TCP gelung balik dengan satu klik:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Item penilaian
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: Operasi carian, penetapan dan pemadaman `Headers` yang tidak peka huruf besar/kecil
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` mengekstrak medan yang ditentukan daripada pengepala permintaan `Cookie` yang mengandungi berbilang pasangan kunci-nilai
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: Penghantaran laluan `PUT` oleh `Router` melalui timbunan middleware `Cors`, `RealIp` dan `TraceLog`
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: Pemprosesan permintaan `GET` dan `PUT` pipelining HTTP/1.1 oleh `@h1.serve_conn` pada paip dalam memori
+@README.md/vi/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ Bộ công cụ vi đo lường cơ bản cho các thành phần giao thức HTTP, pipeline middleware và dịch vụ pipeline HTTP/1.1, dùng để đo thời gian xử lý phân tích header yêu cầu, phân phối định tuyến và kết nối pipeline bộ nhớ.
+PjiDyQ0vnZpjBnOJPkn5oA Bao gồm [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) và [http/h1](https://github.com/anydb-run/api/tree/main/http/h1). Để xem so sánh TCP loopback thực tế, tham khảo [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp).
+ApWoN7zEQ8LUiQJViX-Ssg # Cách chạy
+aX3A_q-LBmCcIjOnVZeKyg Chạy vi đo lường HTTP cấp bộ nhớ dưới môi trường Native hoặc Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Chạy một lệnh duy nhất để thực hiện vi đo lường Native, Wasm-GC và bài kiểm tra so sánh TCP loopback:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Các hạng mục đánh giá
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: Thao tác truy vấn, thiết lập và xóa `Headers` không phân biệt chữ hoa chữ thường
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` trích xuất trường chỉ định từ header yêu cầu `Cookie` có nhiều cặp khóa-giá trị
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: Phân phối định tuyến `PUT` của `Router` qua ngăn xếp middleware gồm `Cors`, `RealIp` và `TraceLog`
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: Xử lý yêu cầu `GET` và `PUT` theo cơ chế pipeline HTTP/1.1 của `@h1.serve_conn` trên pipeline bộ nhớ
+@README.md/da/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ Grundlæggende komponenter i HTTP-protokollen, middleware-pipelines og mikrobenchmark-suites til pipelining-tjenester i HTTP/1.1, som måler tiden det tager at analysere forespørgselsoverskrifter, distribuere routing og behandle forbindelser via hukommelsespipelines.
+PjiDyQ0vnZpjBnOJPkn5oA Omfatter [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) og [http/h1](https://github.com/anydb-run/api/tree/main/http/h1). En sammenligning med real TCP-loopback findes i [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp).
+ApWoN7zEQ8LUiQJViX-Ssg # Sådan køres det
+aX3A_q-LBmCcIjOnVZeKyg Kør mikrobenchmark på hukommelsesniveau for HTTP under Native eller Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Kør mikrobenchmark for Native og Wasm-GC samt en sammenlignende test med TCP-loopback med ét klik:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Evalueringsprojekter
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: Følsomme og ikke-følsomme forespørgsler, indstillinger og sletninger af `Headers`
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: `@base.cookie_get` udtrækker angivne felter fra en `Cookie`-forespørgselsoverskrift med flere nøgle-værdi-par
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: `Router`-routingdistribution af `PUT`-forespørgsler gennem middleware-stakken `Cors`, `RealIp` og `TraceLog`
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: Behandling af HTTP/1.1-pipelinede `GET`- og `PUT`-forespørgsler via `@h1.serve_conn` på en hukommelsespipeline
+@README.md/ta/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ HTTP நெறிமுறையின் அடிப்படைக் கூறுகள், மிடில்வேர் பைப்லைன்கள் மற்றும் HTTP/1.1 பைப்லைனிங் சேவை மைக்ரோபெஞ்ச்மார்க் தொகுப்பு; கோரிக்கைத் தலைப்புகளைப் பகுப்பாய்வு செய்தல், வழிநடத்தி விநியோகித்தல் மற்றும் நினைவகப் பைப்லைன் இணைப்புகளைக் கையாளுதல் ஆகியவற்றுக்கான நேரச் செலவுகளை அளவிடுகிறது.
+PjiDyQ0vnZpjBnOJPkn5oA [http/base](https://github.com/anydb-run/api/tree/main/http/base), [http/srv](https://github.com/anydb-run/api/tree/main/http/srv), [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) மற்றும் [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) ஆகியவற்றை உள்ளடக்குகிறது; உண்மையான லூப்ப்பேக் TCP ஒப்பீடு [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp) இல் காணலாம்.
+ApWoN7zEQ8LUiQJViX-Ssg # இயக்க முறை
+aX3A_q-LBmCcIjOnVZeKyg Native அல்லது Wasm-GC சூழலில் நினைவக அளவிலான HTTP மைக்ரோபெஞ்ச்மார்க்கை இயக்கவும்:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw Native, Wasm-GC மைக்ரோபெஞ்ச்மார்க்குகள் மற்றும் லூப்ப்பேக் TCP ஒப்பீட்டுச் சோதனைகளை ஒரே கிளிக்கில் இயக்கவும்:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # மதிப்பீட்டுப் பிரிவுகள்
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`: `Headers`-இல் பெரிய/சிறிய எழுத்து வேறுபாட்டைப் பொருட்படுத்தாத விதத்தில் தேடல், அமைத்தல் மற்றும் நீக்குதல் செயல்பாடுகள்
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`: பல சாவி-மதிப்பு ஜோடிகளைக் கொண்ட `Cookie` கோரிக்கைத் தலைப்பிலிருந்து குறிப்பிட்ட புலத்தைப் பிரித்தெடுக்க `@base.cookie_get` பயன்படுத்துதல்
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`: `Cors`, `RealIp` மற்றும் `TraceLog` மிடில்வேர் தொகுப்பின் வழியாக `Router`-இல் `PUT` வழிநடத்தி விநியோகம்
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`: நினைவகப் பைப்லைனில் `@h1.serve_conn` மூலம் HTTP/1.1 பைப்லைனிங் `GET` மற்றும் `PUT` கோரிக்கைகளைக் கையாளுதல்
+@README.md/ug/eZJyE959GK229RLAUc5ZRg
+--B9Q9ibwpWW9xOedhpUrQ # http/bench
+eJBljwaNlWkPw7iEsLLTOQ HTTP پروتوكولىنىڭ ئاساسىي ئۈستۈرۈملىرى، ئوتتۇرا قاتلام لىنىيەسى ۋە HTTP/1.1 لىنىيەلەندۈرۈلگەن خىزمەت مىكرو-بېنچمارك تىنىملىقى، سوراغ باشلىرىنى تەھلىل قىلىش، يول تەقسىملىشىش ۋە يەددە ئارچا ئۇلىشىش مەشغۇلات ۋاقتىنى ئۆلچەيدۇ.
+PjiDyQ0vnZpjBnOJPkn5oA [http/base](https://github.com/anydb-run/api/tree/main/http/base)، [http/srv](https://github.com/anydb-run/api/tree/main/http/srv)، [http/mw](https://github.com/anydb-run/api/tree/main/http/mw) ۋە [http/h1](https://github.com/anydb-run/api/tree/main/http/h1) نى ئۆز ئىچىگە ئالىدۇ، ھەقىقىي ھالقاق TCP سېلىشتۇرمىسى ئۈچۈن [http/bench/tcp](https://github.com/anydb-run/api/tree/main/http/bench/tcp) نى كۆرۈڭ.
+ApWoN7zEQ8LUiQJViX-Ssg # ئىجرا قىلىش ئۇسۇلى
+aX3A_q-LBmCcIjOnVZeKyg Native ياكى Wasm-GC مودىدا يەددە HTTP مىكرو-بېنچماركىنى ئىجرا قىلىش:
+84MNbPqybBXcVFq6tDEmOA ```bash
+M8JSPAEptREHz-_2JodbrA moon run --release --target native http/bench
+yfNQXjK7j_dqMiyau0iNbQ moon run --release --target wasm-gc http/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+Z2_7sp6MPnshvOcOUPzBAw بىر كېسىشتە Native، Wasm-GC مىكرو-بېنچماركلىرى ۋە ھالقاق TCP سېلىشتۇرما سىناقلىرىنى ئىجرا قىلىش:
+84MNbPqybBXcVFq6tDEmOA ```bash
+-m6cSRTsjNdG6c0PVVwWew bun ./http/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # سىناق قىسىملىرى
+Iy3FJNQgNORHHoTCdLcJfw `headers_get_set_64`：`Headers` نىڭ ھەرىپ كۆلىكىگە سەزىمھار بولمىغان ئىزدەش، تەڭشەش ۋە ئۆچۈرۈش ئۆپېراتسىيەلىرى
+Rpr0dU2PZN5q0VZRBODA5w `cookie_get_multi_64`：`@base.cookie_get` ئارقىلىق كۆپ ۋىلاھ-قىممەت جۈپلىرىدىن تەركىب بولغان `Cookie` سوراۋ تېتۇرىدىن بېرىلگەن مەيدانلارنى چىقىرىۋېتىش
+3hwZXbbK8U0zUwE1PEqZaA `router_mw_put_16`：`Router` نىڭ `Cors`، `RealIp` ۋە `TraceLog` ئوتتۇراچى تىزىقى ئارقىلىق `PUT` رۇت يۆللىنىشى
+Ao--Y_h_yOGZUJ1So3K5tg `h1_pipe_get_20` / `h1_pipe_put_10`：`@h1.serve_conn` ئارقىلىق ئىسپۇرداق بۇرۇدىقتىكى HTTP/1.1 خەۋەر يولىدىن ئۆتۈرۈلگەن `GET` ۋە `PUT` سوراۋلىرىنى بىر تەرەپ قىلىش

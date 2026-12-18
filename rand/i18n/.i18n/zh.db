@@ -1,0 +1,96 @@
+$0eLSgj-zIGLX5kGZkTBzyw
+qDQhiV-Ak6003Rw9ayQQ5w # rand
+zzCpVXdd18ZfpYTnbxNKhA 基于 [ihash](https://atomgit.com/anydb/api/tree/main/ihash) AES-CTR 密钥流驱动的确定性伪随机数生成库，具备块预读缓冲、Lemire 无偏区间采样、可跳转定位（`seek`）与树形分支（`fork`），并实现标准库 `@random.Source` 特征。
+uEK-S91xmWZbVNdELfhQNg 在 Native 目标借助 ARMv8 Crypto AES 与 x86_64 AVX-512 VAES / AES-NI 及 `@ihash.Stream::fill_uint64` 零拷贝批量生成，兼容 Wasm、Wasm-GC 与 JS 目标。
+TavC9qa-0VxLnyqVAHBTug # 使用示例
+5ShwIt-qYNgEi1LgxqVB8A 在 `moon.pkg` 中引入：
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+OPlnLoF33_m1k5tavnvTEA "anydb/api/rand",
+ld0jx_6dPrriPbQ6Mk5rLA "moonbitlang/core/random",
+j9puHgaNvpb1sY_XsgqlVw ```
+NUSz0ktaF5_drFyCg11dhA 生成基础随机数、无偏区间、洗牌、分支子生成器并与标准库对接：
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+EXsV9T64-PMFyJMta7UXpw // 通过无符号种子初始化可复现的随机数生成器
+Wg4HFkRVFrnji2zBBc0jMw let rng = @rand.Rng(seed=42UL)
+dXzyjluf6027NKjZ-Cbl0Q let v = rng.uint64()
+NL7f4vTpeC5iIw84YoMBhQ let r = rng.int32_range(-10, 10)
+dOmnpcwQT86-LoO2sPlMjw let p = rng.double()
+tGhHUdn4g6u2fg9RKm9Wmw // 无偏原地洗牌与随机抽样
+IIEsP9nRZ_UNcDA-82yePQ let items = [1, 2, 3, 4, 5]
+RjKT0-WIV842OqRLJlijFQ rng.shuffle(items)
+vB4cMSZ93_S8JDX3WJKz8w let picked = rng.choose(items)
+KKFwiCInEvIWFRjHjtA9pQ // 派生独立子生成器并按偏移随机跳转
+zS8zsUaZ6KvNpggVo_Fdbg let worker_rng = rng.fork(b"worker-0")
+eKSDWblts416c_zNKAI3gA worker_rng.seek(256UL)
+jWDJgcnK4f33CPacJjHubQ let raw = worker_rng.fill_bytes(64)
+5SYnkTboXIgqQz1OwVrLRQ // 作为随机源传入标准库 @random.Rand
+uYqllAjgSzzGxwuNeIntjw let std_rand = @random.Rand(generator=rng)
+cgYYxfeeez0tHcxpKcVE4A let n = std_rand.int(limit=100)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # 接口说明
+VlJvR4zAQoA99nDn8dipAA `Rng(seed?)` / `Rng::from_bytes(seed)` / `Rng::from_stream(stream)`：从整数种子、`BytesView` 字节序列或已有 `@ihash.Stream` 创建生成器
+rKhA0DA7Xh3mo0pJyqZMkQ `uint64()` / `uint32()` / `int64()` / `int32()` / `boolean()` / `float()` / `double()`：读取基础随机标量与 `[0.0, 1.0)` 均匀浮点
+TC5kyDr6EK3dpDae04Letw `uint32_range(bound)` / `uint64_range(bound)` / `int32_range(lo, hi)`：基于 Lemire 宽乘法拒绝采样的无偏区间整数
+Do9Jp61n-xQd2dDr6TTCWQ `fill_fixedarray(dst, offset?, length?)` / `fill_bytes(len)`：顺序写入或分配填充随机字节
+a-3HEzmVOwkex9W5lbC4Fg `shuffle(arr)` / `choose(arr)`：Fisher-Yates 原地洗牌与基于 `ArrayView` 的零拷贝随机选择
+39jwunxQC8JZ76pZfwpClA `fork(label)` / `seek(pos)`：接收 `BytesView` 标签的独立子流派生与流偏移重定位
+0MreowrVNectEcvZz7PMAQ `@random.Source` 实现：可直接交给 MoonBit 标准库 `@random.Rand` 调用
+hSPAURM6WzjoR7hZLeSyMA # 性能评测
+Gg9tu7ev0fmbvOYk-7djzg ${ ./bench.md }
+eACe6zIVwp30oD3iPkHlYQ 评测源码与绘图脚本见 [rand/bench](https://atomgit.com/anydb/api/tree/main/rand/bench)。
+@README.md/en/0eLSgj-zIGLX5kGZkTBzyw
+qDQhiV-Ak6003Rw9ayQQ5w # rand
+zzCpVXdd18ZfpYTnbxNKhA A deterministic pseudo-random number generation library driven by an [ihash](https://atomgit.com/anydb/api/tree/main/ihash) AES-CTR key stream, featuring block pre-reading buffering, Lemire unbiased interval sampling, seekable positioning (`seek`), and tree-like branching (`fork`), while implementing the standard library `@random.Source` trait.
+uEK-S91xmWZbVNdELfhQNg On Native targets, zero-copy batch generation via ARMv8 Crypto AES, x86_64 AVX-512 VAES / AES-NI, and `@ihash.Stream::fill_uint64`; compatible with Wasm, Wasm-GC, and JS targets.
+TavC9qa-0VxLnyqVAHBTug # Usage Example
+5ShwIt-qYNgEi1LgxqVB8A Add to `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+OPlnLoF33_m1k5tavnvTEA "anydb/api/rand",
+ld0jx_6dPrriPbQ6Mk5rLA "moonbitlang/core/random",
+j9puHgaNvpb1sY_XsgqlVw ```
+NUSz0ktaF5_drFyCg11dhA Generates base random numbers, unbiased intervals, shuffling, branched sub-generators, and integrates with the standard library:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+EXsV9T64-PMFyJMta7UXpw // Initialize a reproducible random number generator from an unsigned seed
+Wg4HFkRVFrnji2zBBc0jMw let rng = @rand.Rng(seed=42UL)
+dXzyjluf6027NKjZ-Cbl0Q let v = rng.uint64()
+NL7f4vTpeC5iIw84YoMBhQ let r = rng.int32_range(-10, 10)
+dOmnpcwQT86-LoO2sPlMjw let p = rng.double()
+tGhHUdn4g6u2fg9RKm9Wmw // Unbiased in-place shuffle and random sampling
+IIEsP9nRZ_UNcDA-82yePQ let items = [1, 2, 3, 4, 5]
+RjKT0-WIV842OqRLJlijFQ rng.shuffle(items)
+vB4cMSZ93_S8JDX3WJKz8w let picked = rng.choose(items)
+KKFwiCInEvIWFRjHjtA9pQ // Derive independent sub-generators and randomly seek by offset
+zS8zsUaZ6KvNpggVo_Fdbg let worker_rng = rng.fork(b"worker-0")
+eKSDWblts416c_zNKAI3gA worker_rng.seek(256UL)
+jWDJgcnK4f33CPacJjHubQ let raw = worker_rng.fill_bytes(64)
+5SYnkTboXIgqQz1OwVrLRQ // Pass as a random source to the standard library @random.Rand
+uYqllAjgSzzGxwuNeIntjw let std_rand = @random.Rand(generator=rng)
+cgYYxfeeez0tHcxpKcVE4A let n = std_rand.int(limit=100)
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # API Reference
+VlJvR4zAQoA99nDn8dipAA `Rng(seed?)` / `Rng::from_bytes(seed)` / `Rng::from_stream(stream)`: Create a generator from an integer seed, a `BytesView` byte sequence, or an existing `@ihash.Stream`
+rKhA0DA7Xh3mo0pJyqZMkQ `uint64()` / `uint32()` / `int64()` / `int32()` / `boolean()` / `float()` / `double()`: Read basic random scalars and uniform floating-point values in `[0.0, 1.0)`
+TC5kyDr6EK3dpDae04Letw `uint32_range(bound)` / `uint64_range(bound)` / `int32_range(lo, hi)`: Unbiased interval integers via Lemire's wide-multiplication rejection sampling
+Do9Jp61n-xQd2dDr6TTCWQ `fill_fixedarray(dst, offset?, length?)` / `fill_bytes(len)`: Sequentially write to or allocate and fill random bytes
+a-3HEzmVOwkex9W5lbC4Fg `shuffle(arr)` / `choose(arr)`: Fisher-Yates in-place shuffling and zero-copy random selection based on `ArrayView`
+39jwunxQC8JZ76pZfwpClA `fork(label)` / `seek(pos)`: Independent substream derivation with a `BytesView` label and stream-offset repositioning
+0MreowrVNectEcvZz7PMAQ `@random.Source` implementation: Can be directly passed to MoonBit's standard library `@random.Rand` for use
+hSPAURM6WzjoR7hZLeSyMA # Performance Benchmarks
+Gg9tu7ev0fmbvOYk-7djzg ${ ./bench.md }
+eACe6zIVwp30oD3iPkHlYQ Benchmark source code and plotting scripts are available at [rand/bench](https://atomgit.com/anydb/api/tree/main/rand/bench).
+$0jk30z7FysycSCGJMTEBNQ
+YrWRPtZiqxpeiOgy07wVcg 基于 Apple M2 Max（ARM64 / ARMv8 Crypto）与 AMD Ryzen AI Max+ 395（x86_64 / AVX-512 VAES），在 Native 与 Wasm-GC release 目标下对比 `@rand.Rng`、MoonBit 标准库 `@random.Rand`（ChaCha8）与 Rust `fastrand` 的标量采样及批量字节填充吞吐：
+niQVU5Hew5ozBIU3tekBXQ ![MoonBit rand 与标准库及 Rust fastrand 吞吐对比](https://x-0.kdns.fr/bxjTSzKA__iLzoMrId_RoIHCVRYDNVwez1OkBt9lgDA)
+7Y_y1uNakaqkcxqzMr81BA `u64_1m`、`u32_range_1m` 与 `f64_1m`：`@rand.Rng` 通过预读缓冲结合 Lemire 无偏乘法拒绝采样提供密码学级流输出
+r_T7fF26tGgO5k5OCSrDiw `fill_64k`：直接向底层数组调用 `@ihash.Stream::fill`，在 Native 目标借助 AES-NI / ARMv8 Crypto 与 VAES 硬件流水线维持线性带宽
+osAl8zRcqdOwmCdNF5VcUw `shuffle_10k`：评估 Fisher-Yates 原地洗牌与区间索引采样的连续访问开销
+zZduaICQMb0y6tteYdxq1Q 对比基线涵盖 Native 下硬件指令路径与 Wasm-GC 下无指令模拟路径，用以区分硬件吞吐与纯寄存器计算差异
+@bench.md/en/0jk30z7FysycSCGJMTEBNQ
+YrWRPtZiqxpeiOgy07wVcg Based on Apple M2 Max (ARM64 / ARMv8 Crypto) and AMD Ryzen AI Max+ 395 (x86_64 / AVX-512 VAES), comparing scalar sampling and bulk byte-fill throughput of `@rand.Rng`, the MoonBit standard library `@random.Rand` (ChaCha8), and Rust `fastrand` under Native and Wasm-GC release targets:
+niQVU5Hew5ozBIU3tekBXQ ![MoonBit rand vs. standard library and Rust fastrand throughput comparison](https://x-0.kdns.fr/bxjTSzKA__iLzoMrId_RoIHCVRYDNVwez1OkBt9lgDA)
+7Y_y1uNakaqkcxqzMr81BA `u64_1m`, `u32_range_1m`, and `f64_1m`: `@rand.Rng` delivers cryptographic-grade stream output via prefetch buffering combined with Lemire unbiased multiplication rejection sampling
+r_T7fF26tGgO5k5OCSrDiw `fill_64k`: Invokes `@ihash.Stream::fill` directly on the underlying array, sustaining linear bandwidth on Native targets through AES-NI / ARMv8 Crypto and VAES hardware pipelines
+osAl8zRcqdOwmCdNF5VcUw `shuffle_10k`: Evaluates contiguous-access overhead of Fisher-Yates in-place shuffling and range-indexed sampling
+zZduaICQMb0y6tteYdxq1Q Comparison baselines cover hardware instruction paths under Native and instruction-free emulation paths under Wasm-GC, to distinguish hardware throughput from pure register-computation differences

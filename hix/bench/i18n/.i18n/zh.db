@@ -1,0 +1,1743 @@
+$RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg `hix` RPC 框架微基准与端到端调度性能测试套件，涵盖线协议编解码、Cookie 编码与服务端并发请求分发，并与 Rust 原生 `hix` 参考实现对比。
+n3KDnl__280-WlS1M-kvcg 核心组件见 [hix/core](https://github.com/anydb-run/api/tree/main/hix/core)、[hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) 与 [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie)。
+ApWoN7zEQ8LUiQJViX-Ssg # 运行方式
+mKg2DoYdbJEL2EiE4HT01Q 在 Native 或 Wasm-GC 下运行 release 基准：
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw 运行 Native、Wasm-GC 与 Rust 对照组全套基准并输出汇总：
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # 评测项目
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`：批量响应帧独立编码与缓冲区复用编码
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`：批量响应帧全量解码与零拷贝视图遍历
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`：`CallLi` 批量请求 `icode` 编解码与参数校验往返
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`：设备 Cookie 的 base64url 编解码吞吐
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`：单次一元调用、并发批量调用与服务端流式推送端到端调度
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`：挂载 `CookieI` 中间件并携带合法设备 Cookie 的完整 RPC 链路耗时
+@README.md/af/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg `hix` RPC-raamwerk se mikrobenchmark- en end-to-end-beplanningsprestasietoetspakket, wat draadprotokol-kodeer/ontkodeer, Cookie-kodering en die verspreiding van gelyktydige versoekings op die bediener dek, en met die oorspronklike Rust `hix`-verwysingsimplementasie vergelyk.
+n3KDnl__280-WlS1M-kvcg Die kernkomponente is te sien in [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) en [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie).
+ApWoN7zEQ8LUiQJViX-Ssg # Bedieningsmetode
+mKg2DoYdbJEL2EiE4HT01Q Voer die release-benchmark onder Native of Wasm-GC uit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Voer die volledige reeks benchmarks vir Native, Wasm-GC en die Rust-kontrogroep uit en lewer ’n opsomming:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Beoordelingsitems
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: onafhanklike kodering van verskeie responsrame en kodering met hergebruik van buffertoestelle
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: volledige ontkodering van verskeie responsrame en deurloping van zero-copy-aansigte
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: `CallLi`-batchversoek se `icode`-kodeer/ontkodeer en parameterverifikasie in ’n heen-en-weer-proses
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: deurspoel van base64url-kodeer/ontkodeer vir toestel-Cookies
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: end-to-end-beplanning van ’n enkele unêre oproep, gelyktydige batch-oproepe en stroomafstootings deur die bediener
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: totale tydsduur van die volledige RPC-ketting wanneer die `CookieI`-middelware aangeheg is en ’n geldige toestel-Cookie saamgedra word
+@README.md/am/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg `hix` RPC ፍሬምወርክ ማይክሮቤንችማርክ እና ከጫፍ እስከ ጫፍ የስልጠነ አሠራር የመሞከሪያ ስብስብ፤ የመስመር ፕሮቶኮል ኢንኮዲንግና ዲኮዲንግ፣ የCookie ኢንኮዲንግ እና በአገልጋይ ላይ የተደራረቡ ጥያቄዎችን ማከፋፈልን የሚያካትት ሲሆን ከRust ተፈጥሯዊ `hix` የማጣቀሻ አፈጻጸም ጋር ይነጻጸራል።
+n3KDnl__280-WlS1M-kvcg ዋና ዋና ክፍሎችን [hix/core](https://github.com/anydb-run/api/tree/main/hix/core)፣ [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) እና [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie) ውስጥ ያያሉ።
+ApWoN7zEQ8LUiQJViX-Ssg # የማስኬድ ዘዴ
+mKg2DoYdbJEL2EiE4HT01Q በNative ወይም በWasm-GC ሥር የrelease ቤንችማርኩን አስኬዱ፦
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw የNative፣ Wasm-GC እና የRust የንጽጽር ቡድን ሙሉ ቤንችማርኮችን አስኬደው አጠቃላይ ውጤቱን ያወጡ፦
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # የግምገማ ፕሮጀክቶች
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`፦ የተገለለ ምላሽ ፍሬሞችን በቡድን የመኮድ እና የቡፈርን እንደገና የመጠቀም ኢንኮዲንግ
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`፦ የተገለለ ምላሽ ፍሬሞችን በሙሉ የመዳከም እና ዜሮ-ኮፒ ተመልካችን በመዝዋት
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`፦ የ`CallLi` ቡድን ጥያቄዎችን `icode` በመኮድና በመዳከም እንዲሁም የመለኪያዎችን በማረጋገጥ የሚከናወን የመሄትና የመመለስ ሂደት
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`፦ የመሣሪያ Cookieን base64url በመኮድና በመዳከም የሚፈጠረው የሥራ መጠን
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`፦ አንድ የአንድ-ወደ-አንድ ጥሪ፣ ተደራራቢ የቡድን ጥሪዎች እና በአገልጋይ ላይ የሚደረግ የስትሪም ማስተላለፍን ከጫፍ እስከ ጫፍ የማስተዳደር
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`፦ `CookieI` መካከለኛ ሶፍትዌርን በማገናኘት እና ትክክለኛ የመሣሪያ Cookieን በመያዝ የሚከናወን ሙሉ የRPC ሂደት ጊዜ
+@README.md/ar/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg مجموعة اختبارات معيارية دقيقة لإطار عمل RPC واختبارات أداء جدولة شاملة من طرف إلى طرف لـ `hix`، تغطي ترميز وفك ترميز بروتوكول الخطوط، وترميز ملفات تعريف الارتباط (Cookie)، وتوزيع الطلبات المتزامنة على الخادم، مع مقارنتها بالتنفيذ المرجعي الأصلي لـ `hix` بلغة Rust.
+n3KDnl__280-WlS1M-kvcg يمكن الاطلاع على المكونات الأساسية في [hix/core](https://github.com/anydb-run/api/tree/main/hix/core) و[hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) و[hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie).
+ApWoN7zEQ8LUiQJViX-Ssg # طريقة التشغيل
+mKg2DoYdbJEL2EiE4HT01Q تشغيل الاختبارات المعيارية للإصدار الإنتاجي (release) في بيئة Native أو Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw تشغيل المجموعة الكاملة من الاختبارات المعيارية لبيئات Native وWasm-GC ومجموعة Rust المرجعية وإخراج ملخص النتائج:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # بنود التقييم
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: الترميز المستقل لإطارات الاستجابة المجمعة وإعادة استخدام المخزن المؤقت للترميز
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: فك ترميز كامل لإطارات الاستجابة المجمعة والتنقل عبر عروض البيانات بدون نسخ
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: ترميز وفك ترميز `icode` لطلبات `CallLi` المجمعة، بالإضافة إلى التحقق من صحة المعلمات في رحلة ذهاب وعودة
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: إنتاجية ترميز وفك ترميز base64url لملف تعريف ارتباط الجهاز (device Cookie)
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: جدولة شاملة من طرف إلى طرف لاستدعاء أحادي، واستدعاءات مجمعة متزامنة، ودفع البيانات المتدفقة من الخادم
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: قياس الوقت المستغرق لمسار RPC الكامل عند تثبيت الوسيط `CookieI` مع حمل ملف تعريف ارتباط جهاز (device Cookie) صالح
+@README.md/as/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg `hix` RPC ফ্ৰেমৱৰ্কৰ মাইক্ৰ’বেঞ্চমাৰ্ক আৰু এণ্ড-টু-এণ্ড শিডিউলিং প্ৰদৰ্শন পৰীক্ষা-সমষ্টি, য'ত ৱায়াৰ প্ৰ'ট'ক'ল এনক'ডিং-ডিক'ডিং, Cookie এনক'ডিং আৰু ছাৰ্ভাৰ-পক্ষৰ সমকালীন অনুৰোধ বিতৰণ অন্তৰ্ভুক্ত; লগতে Rust-ৰ মূল `hix` ৰেফাৰেন্স ইমপ্লিমেণ্টেচনৰ সৈতে তুলনা কৰা হৈছে।
+n3KDnl__280-WlS1M-kvcg মূল উপাদানসমূহ [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) আৰু [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie)-ত চাওক।
+ApWoN7zEQ8LUiQJViX-Ssg # চলোৱাৰ পদ্ধতি
+mKg2DoYdbJEL2EiE4HT01Q Native বা Wasm-GC-ত release বেঞ্চমাৰ্ক চলাওক:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Native, Wasm-GC আৰু Rust নিয়ন্ত্ৰণ-গোটৰ সম্পূৰ্ণ বেঞ্চমাৰ্ক চলাই সাৰাংশ আউটপুট কৰাওক:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # মূল্যায়নৰ বিষয়সমূহ
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: প্ৰতিক্ৰিয়া ফ্ৰেমসমূহৰ স্বতন্ত্ৰ বাল্ক এনক'ডিং আৰু বাফাৰ পুনৰ ব্যৱহাৰ কৰি এনক'ডিং
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: প্ৰতিক্ৰিয়া ফ্ৰেমসমূহৰ সম্পূৰ্ণ ডিক'ডিং আৰু শূন্য-কপি ভিউ ট্ৰাভাৰ্ছেল
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: `CallLi`-ৰ বাল্ক অনুৰোধৰ `icode` এনক'ডিং-ডিক'ডিং আৰু পেৰামিটাৰ যাচাইৰ ৰাউণ্ডট্ৰিপ
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: ডিভাইচ Cookie-ৰ base64url এনক'ডিং-ডিক'ডিং থ্ৰুপুট
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: এটা ইউনেৰী কল, সমকালীন বাল্ক কল আৰু ছাৰ্ভাৰ-পক্ষৰ ষ্ট্ৰীমিং পুশৰ এণ্ড-টু-এণ্ড শিডিউলিং
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: `CookieI` মিডলৱেয়াৰ মাউণ্ট কৰি বৈধ ডিভাইচ Cookie সংলগ্ন কৰা সম্পূৰ্ণ RPC লিংকৰ সময়-ব্যয়
+@README.md/az/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg `hix` RPC çərçivəsi üçün mikrobenchmark və ucdan-uca planlaşdırma performans test dəsti; xətt protokolu kodlaşdırma və açma, Cookie kodlaşdırma, eləcə də server tərəfində paralel sorğuların paylanmasını əhatə edir və Rust-ın yerli `hix` istinad tətbiqi ilə müqayisə aparır.
+n3KDnl__280-WlS1M-kvcg Əsas komponentlər [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) və [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie) qovluqlarında yerləşir.
+ApWoN7zEQ8LUiQJViX-Ssg # İşəsalma qaydası
+mKg2DoYdbJEL2EiE4HT01Q Native və ya Wasm-GC rejimində release benchmarkını işə salın:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Native, Wasm-GC və Rust müqayisə qrupu üçün bütün benchmarkları işlədib ümumi nəticəni çıxarın:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Qiymətləndirmə göstəriciləri
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: cavab çərçivələrinin toplu şəkildə müstəqil kodlaşdırılması və buferlərin təkrar istifadəsi ilə kodlaşdırma
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: cavab çərçivələrinin toplu şəkildə tam açılması və sıfır kopyalama görünüşü ilə traversiya
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: `CallLi` toplu sorğularının `icode` kodlaşdırma və açılması, eləcə də parametrlərin yoxlanılması üzrə gediş-gəliş
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: cihaz Cookie-sinin base64url kodlaşdırma və açılması üzrə məhsuldarlıq
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: tək unary çağırış, paralel toplu çağırışlar və server tərəfindən axınla göndərilmənin ucdan-uca planlaşdırılması
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: `CookieI` middleware-inin qoşulduğu və qüvvədə olan cihaz Cookie-si daşıyan tam RPC zəncirinin icra müddəti
+@README.md/be/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg Набор мікрабэнчмаркаў і канцавых тэстаў прадукцыйнасці планавання для RPC-фреймворку `hix`, які ахоплівае кадаванне і дэкадаванне пратаколу лініі, кадаванне Cookie і размеркаванне адначасовых запытаў на серверы, а таксама параўноўвае вынікі з эталоннай рэалізацыяй `hix` на Rust.
+n3KDnl__280-WlS1M-kvcg Асноўныя кампаненты: [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) і [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie).
+ApWoN7zEQ8LUiQJViX-Ssg # Спосаб запуску
+mKg2DoYdbJEL2EiE4HT01Q Запуск рэлізных бэнчмаркаў у рэжымах Native або Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Запуск поўнага набору бэнчмаркаў для Native, Wasm-GC і кантрольнай групы на Rust з вывадам зводкі:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Тэставыя задачы
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: незалежнае кадаванне пакетаў кадраў адказаў і кадаванне з паўторным выкарыстаннем буфера
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: поўнае дэкадаванне пакетаў кадраў адказаў і абход віджэтаў без капіравання
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: двайны абмен данымі для кадавання і дэкадавання `icode` пакета запытаў `CallLi` з праверкай параметраў
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: прапускная здольнасць кадавання і дэкадавання base64url для Cookie прылады
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: канцавое планаванне адзінкавага выкліку, адначасовых пакетных выклікаў і патокавай перадачы ад сервера
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: час поўнага RPC-ланцужка з падключаным мідлвэрам `CookieI` і сапраўдным Cookie прылады
+@README.md/bg/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg Набор от микробенчмарки и тестове за производителност на планирането от край до край за RPC рамката `hix`, обхващащ кодиране и декодиране на протокола по линията, кодиране на бисквитки и разпределяне на едновременни заявки от сървъра, в сравнение с нативната референтна реализация на `hix` в Rust.
+n3KDnl__280-WlS1M-kvcg Основните компоненти са в [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) и [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie).
+ApWoN7zEQ8LUiQJViX-Ssg # Начин на изпълнение
+mKg2DoYdbJEL2EiE4HT01Q Изпълнение на release бенчмарка в Native или Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Изпълнение на пълния набор бенчмарки за Native, Wasm-GC и контролната група в Rust с извеждане на обобщение:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Измервани показатели
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: независимо кодиране на пакет от кадри на отговор и кодиране с повторно използване на буфер
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: пълно декодиране на пакет от кадри на отговор и обхождане на изгледи без копиране
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: двупосочно кодиране и декодиране на `icode` за пакетни заявки `CallLi` и проверка на параметрите
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: пропускателна способност на кодирането и декодирането base64url на бисквитката на устройството
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: планиране от край до край при еднократно унарно повикване, едновременни пакетни повиквания и поточно предаване от сървъра
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: времето за цялата RPC верига с монтиран middleware `CookieI` и валидна бисквитка на устройството
+@README.md/bn/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg `hix` RPC ফ্রেমওয়ার্কের মাইক্রোবেঞ্চমার্ক এবং এন্ড-টু-এন্ড শিডিউলিং পারফরম্যান্স টেস্ট স্যুট, যার মধ্যে লাইন প্রোটোকল এনকোডিং-ডিকোডিং, কুকি এনকোডিং এবং সার্ভার-সাইড কনকারেন্ট রিকোয়েস্ট ডিস্ট্রিবিউশন রয়েছে, এবং Rust নেটিভ `hix` রেফারেন্স ইমপ্লিমেন্টেশনের সঙ্গে তুলনা করা হয়।
+n3KDnl__280-WlS1M-kvcg মূল কম্পোনেন্ট দেখুন [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) এবং [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie)।
+ApWoN7zEQ8LUiQJViX-Ssg # চালানের পদ্ধতি
+mKg2DoYdbJEL2EiE4HT01Q Native বা Wasm-GC-এ release বেঞ্চমার্ক চালান:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Native, Wasm-GC এবং Rust কন্ট্রোল গ্রুপের পূর্ণাঙ্গ বেঞ্চমার্ক চালিয়ে সামারি আউটপুট দিন:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # মূল্যায়নের আইটেম
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: ব্যাচ রেসপন্স ফ্রেমের স্বাধীন এনকোডিং এবং বাফার রিইউজ এনকোডিং
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: ব্যাচ রেসপন্স ফ্রেমের পূর্ণ ডিকোডিং এবং জিরো-কপি ভিউ ট্রাভার্সাল
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: `CallLi` ব্যাচ রিকোয়েস্টের `icode` এনকোডিং-ডিকোডিং এবং প্যারামিটার ভ্যালিডেশন রাউন্ডট্রিপ
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: ডিভাইস কুকির base64url এনকোডিং-ডিকোডিং থ্রুপুট
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: একক ইউনারি কল, কনকারেন্ট ব্যাচ কল এবং সার্ভার-সাইড স্ট্রিমিং পুশের এন্ড-টু-এন্ড শিডিউলিং
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: `CookieI` মিডলওয়্যার মাউন্ট করে বৈধ ডিভাইস কুকি বহনকারী সম্পূর্ণ RPC ল্যাংকের সময়
+@README.md/ca/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg Conjunt de proves de microbenchmark i rendiment de la programació d'extrem a extrem del framework RPC `hix`, que inclou la codificació i descodificació del protocol de fil, la codificació de cookies i la distribució de sol·licituds concurrents al servidor, i que es compara amb la implementació de referència nativa de Rust `hix`.
+n3KDnl__280-WlS1M-kvcg Els components principals es troben a [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) i [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie).
+ApWoN7zEQ8LUiQJViX-Ssg # Com executar-ho
+mKg2DoYdbJEL2EiE4HT01Q Executeu el benchmark de release en Native o Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Executeu el conjunt complet de benchmarks en Native, Wasm-GC i el grup de control de Rust i en mostreu el resum:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Elements d'avaluació
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: codificació independent de trames de resposta en lots i codificació amb reutilització de búfers
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: descodificació completa de trames de resposta en lots i recorregut de vistes sense còpia
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: codificació i descodificació de l'`icode` de sol·licituds en lots de `CallLi` i anada i tornada de validació de paràmetres
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: rendiment de codificació i descodificació base64url de la cookie del dispositiu
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: programació d'extrem a extrem d'una crida unària, de crides concurrents en lots i d'enviaments en flux del servidor
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: temps de la cadena RPC completa amb el middleware `CookieI` muntat i una cookie de dispositiu vàlida
+@README.md/ckb/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg کۆمەڵە تاقیکردنەوەی مایکرۆبێنچمارک و کارایی ڕێکخستنی کۆتایی‌بەکۆتایی بۆ فڕیم‌وێرکی RPCـی `hix`، کە کۆدکردن و کۆدشکاندنی پرۆتۆکۆڵی وایەر، کۆدکردنی Cookie و دابەشکردنی داواکارییە هاوکاتەکانی لای سێرڤەر لەخۆ دەگرێت، هەروەها بەراوردی لەگەڵ جێبەجێکردنی سەرچاوەی ڕەسەنی `hix`ـی Rust دەکات.
+n3KDnl__280-WlS1M-kvcg پێکهاتە سەرەکییەکان لە [hix/core](https://github.com/anydb-run/api/tree/main/hix/core)، [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) و [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie) دەدرێن.
+ApWoN7zEQ8LUiQJViX-Ssg # شێوازی جێبەجێکردن
+mKg2DoYdbJEL2EiE4HT01Q جێبەجێکردنی بێنچمارکی release لە ژێر Native یان Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw جێبەجێکردنی کۆمەڵە تەواوی بێنچمارکەکانی Native، Wasm-GC و گرووپی بەراوردی Rust و دەرچوونی پوختە:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # بابەتەکانی هەڵسەنگاندن
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`：کۆدکردنی سەربەخۆی چوارچێوەی وەڵامی کۆمەڵەیی و کۆدکردن بە دووبارە بەکارهێنانی بوفەر
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`：کۆدشکاندنی تەواوی چوارچێوەی وەڵامی کۆمەڵەیی و پێوانەکردنی بینینی بێ‌کۆپیکردن
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`：کۆدکردن و کۆدشکاندنی `icode`ـی داواکارییە کۆمەڵەییەکانی `CallLi` و گەڕاندنی دوولایەنەی پشتڕاستکردنەوەی پارامەتەرەکان
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`：ڕەوتی کۆدکردن و کۆدشکاندنی base64url بۆ Cookieـی ئامێر
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`：ڕێکخستنی کۆتایی‌بەکۆتایی بۆ بانگکردنی تەکی، بانگکردنە کۆمەڵەییە هاوکاتەکان و ناردنی ڕەوتی لای سێرڤەر
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`：ماوەی تەواوی پەیوەندیی RPC بۆ بارکردنی میدلوەیری `CookieI` و هەڵگرتنی Cookieـی ڕەوای ئامێر
+@README.md/cs/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg `hix` – mikrobenchmarkový a end-to-end testovací soubor pro výkon plánování RPC frameworku, zahrnující kódování/dekódování linkového protokolu, kódování Cookie a distribuci souběžných požadavků na serveru; porovnává se s nativní referenční implementací `hix` v Rustu.
+n3KDnl__280-WlS1M-kvcg Hlavní komponenty najdete v [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) a [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie).
+ApWoN7zEQ8LUiQJViX-Ssg # Spuštění
+mKg2DoYdbJEL2EiE4HT01Q Spuštění release benchmarků v Native nebo Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Spuštění kompletní sady benchmarků pro Native, Wasm-GC a kontrolní skupinu Rust s výpisem souhrnu:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Testované položky
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: nezávislé kódování souboru odpovědí a kódování s opětovným použitím bufferu
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: úplné dekódování souboru odpovědí a procházení zobrazení bez kopírování
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: obousměrné kódování a dekódování `icode` pro hromadné požadavky `CallLi` a ověření parametrů
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: propustnost kódování a dekódování base64url pro Cookie zařízení
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: end-to-end plánování jednorázové unární výzvy, souběžných hromadných výzev a streamového odesílání na serveru
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: celková doba trvání RPC linky s namontovaným middlewarem `CookieI` a platným Cookie zařízení
+@README.md/cy/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg Pecyn profion perfformiad profion micro a dosbarthu pen i ben ar gyfer fframwaith RPC `hix`, sy'n cwmpasu cyfaddawdu a dadgyfaddawdu protocol llinell, cyfaddawdu Cwci a dosbarthu gofynion cyfochrog ar y gweinydd, ynghyd â chymhariaeth â'r gweithrediad cyfeirio `hix` brodorol Rust.
+n3KDnl__280-WlS1M-kvcg Gweler [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) a [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie) am y prif gydrannau.
+ApWoN7zEQ8LUiQJViX-Ssg # Sut i redeg
+mKg2DoYdbJEL2EiE4HT01Q Rhedeg y profion arferion rhyddhau dan Native neu Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Rhedeg y set gyflawn o brofion arferion Native, Wasm-GC a'r grŵp rheoli Rust, a chynhyrchu crynodeb:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Eitemau gwerthuso
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: cyfaddawdu fframiau ymateb swmpol yn annibynnol a chyfaddawdu gan aildefnyddio byffer
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: dadgyfaddawdu holl fframiau ymateb swmpol a thrin golwg heb gopïo
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: cyfaddawdu a dadgyfaddawdu `icode` gofynion swmpol `CallLi` a chroesbrawf dilysu paramedrau
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: trawsnewid base64url a thrafnidiaeth Cwci dyfais
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: dosbarthu pen i ben ar gyfer galwad unigol unigol, galwadau swmpol cyfochrog a thrawsgludo llif ar y gweinydd
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: amser cyfan y llwybr RPC gyda'r meddalwedd canol `CookieI` wedi'i fowntio a Cwci dyfais dilys
+@README.md/da/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg Mikrobenchmark- og end-to-end-schedulingsperformance-testsuite for `hix`-RPC-rammeverket, der dækker wire-protokol kodning/afkodning, Cookie-kodning samt server-side distribution af samtidige anmodninger, og sammenligner med Rusts native `hix`-referenceimplementering.
+n3KDnl__280-WlS1M-kvcg Kernekomponenter findes i [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) og [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie).
+ApWoN7zEQ8LUiQJViX-Ssg # Sådan køres det
+mKg2DoYdbJEL2EiE4HT01Q Kør release-benchmarken under Native eller Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Kør hele benchmark-suiten for Native, Wasm-GC og Rust-kontrolgruppen og udskriv en sammenfatning:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Evaluerede emner
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: uafhængig kodning af batch-responsrammer og kodning med genbrug af buffer
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: fuld afkodning af batch-responsrammer og traversal via zero-copy-visninger
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: `CallLi`-batchanmodningers `icode`-kodning/afkodning og parametervalidering roundtrip
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: gennemløb for base64url-kodning/afkodning af enheds-Cookie
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: end-to-end-scheduling af enkelt unary-anrop, samtidige batch-anrop og server-side streaming-push
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: total tid for en komplet RPC-kæde med monteret `CookieI`-middleware og en gyldig enheds-Cookie
+@README.md/de/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg Mikro-Benchmarks und End-to-End-Scheduling-Performance-Testsuite für das `hix`-RPC-Framework, mit Abdeckung der Line-Protokoll-Kodierung/-Dekodierung, der Cookie-Kodierung und der serverseitigen Verteilung gleichzeitiger Anfragen; Vergleich mit der nativen Rust-`hix`-Referenzimplementierung.
+n3KDnl__280-WlS1M-kvcg Die Kernkomponenten finden Sie unter [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) und [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie).
+ApWoN7zEQ8LUiQJViX-Ssg # Ausführung
+mKg2DoYdbJEL2EiE4HT01Q Release-Benchmarks unter Native oder Wasm-GC ausführen:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Vollständige Benchmark-Suite für Native, Wasm-GC und die Rust-Kontrollgruppe ausführen und eine Zusammenfassung ausgeben:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Bewertete Tests
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: Unabhängige Kodierung von Antwort-Frames in Chargen und Kodierung unter Pufferwiederverwendung
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: Vollständige Dekodierung von Antwort-Frames in Chargen und Zero-Copy-View-Iteration
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: Roundtrip für `icode`-Kodierung/Dekodierung und Parameterprüfung bei `CallLi`-Batch-Anfragen
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: Durchsatz der base64url-Kodierung und -Dekodierung von Geräte-Cookies
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: End-to-End-Scheduling für einzelne Unary-Aufrufe, gleichzeitige Batch-Aufrufe und serverseitiges Streaming-Push
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: Gesamtdauer einer vollständigen RPC-Verbindung mit aktiviertem `CookieI`-Middleware und gültigem Geräte-Cookie
+@README.md/el/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg Σύνολο μικροβεντσίνκ και δοκιμών απόδοσης διαχείρισης από άκρο σε άκρο για το πλαίσιο RPC `hix`, που καλύπτει τη κωδικοποίηση/αποκωδικοποίηση πρωτοκόλλου γραμμής, την κωδικοποίηση Cookie και τη διανομή ταυτόχρονων αιτημάτων στον διακομιστή, σε σύγκριση με την εγγενή υλοποίηση αναφοράς `hix` στη Rust.
+n3KDnl__280-WlS1M-kvcg Βασικά στοιχεία: δείτε [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) και [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie).
+ApWoN7zEQ8LUiQJViX-Ssg # Τρόπος εκτέλεσης
+mKg2DoYdbJEL2EiE4HT01Q Εκτελέστε βεντσίνκ release σε Native ή Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Εκτελέστε το πλήρες σύνολο βεντσίνκ για Native, Wasm-GC και τη συγκριτική ομάδα Rust και εμφανίστε σύνοψη:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Στοιχεία αξιολόγησης
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: ανεξάρτητη κωδικοποίηση πακέτων απάντησης σε παρτίδα και κωδικοποίηση με επαναχρησιμοποίηση buffer
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: πλήρης αποκωδικοποίηση πακέτων απάντησης σε παρτίδα και διέλευση προβολής χωρίς αντιγραφή
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: κύκλος κωδικοποίησης/αποκωδικοποίησης `icode` και έλεγχος παραμέτρων για παρτίδα αιτημάτων `CallLi`
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: παραγωγικότητα κωδικοποίησης/αποκωδικοποίησης base64url για Cookie συσκευής
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: διαχείριση από άκρο σε άκρο για μοναδική κλήση, ταυτόχρονες κλήσεις σε παρτίδα και ροή δεδομένων από τον διακομιστή
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: συνολικός χρόνος της αλυσίδας RPC με το μεσαίο πρόγραμμα `CookieI` εγκατεστημένο και έγκυρο Cookie συσκευής
+@README.md/en/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg Microbenchmark and end-to-end scheduling performance test suite for the `hix` RPC framework, covering wire protocol encoding/decoding, cookie encoding, and server-side concurrent request dispatch, with comparisons against the native Rust `hix` reference implementation.
+n3KDnl__280-WlS1M-kvcg See [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire), and [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie) for core components.
+ApWoN7zEQ8LUiQJViX-Ssg # How to Run
+mKg2DoYdbJEL2EiE4HT01Q Run release benchmarks under Native or Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Run the full benchmark suite for Native, Wasm-GC, and the Rust control group, and print a summary:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Benchmark Items
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: standalone encoding of batch response frames vs. buffer-reuse encoding
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: full decoding of batch response frames vs. zero-copy view iteration
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: round-trip `icode` encoding/decoding and parameter validation for `CallLi` batch requests
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: base64url encode/decode throughput for device cookies
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: end-to-end scheduling for single unary calls, concurrent batch calls, and server-side streaming pushes
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: full RPC round-trip latency with the `CookieI` middleware mounted and a valid device cookie attached
+@README.md/eo/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg `hix` RPC-rama mikro-benchmarka kaj fino-fina disparta rendimenttestaro, kovranta liniprotokolan kodadon kaj malkodadon, Cookie-kodon kaj samtempan servilan petdispartadon, komparate kun la Rusta nacia `hix`-referenca realigo.
+n3KDnl__280-WlS1M-kvcg La kernaj komponantoj troviĝas en [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) kaj [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie).
+ApWoN7zEQ8LUiQJViX-Ssg # Funkciiga maniero
+mKg2DoYdbJEL2EiE4HT01Q Funkciigu la release-benchmarkon sub Native aŭ Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Funkciigu la tutan benchmarkaron por Native, Wasm-GC kaj la Rusta kontrolgrupo, kaj eligu resumon:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Taksindikoj
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: sendependa kodado de amasaj respondaj kadroj kaj kodado per buferreuzo
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: plena malkodado de amasaj respondaj kadroj kaj traversado per senkopieaj rigardoj
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: `CallLi`-amasa peto — `icode`-kodado/malkodado kaj parametropa kontrolo en revenvoja ciklo
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: base64url-koda/malkoda trapasokapablo de aparato-Cookies
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: fino-fina disparto de unuopa unuvala voko, samtempa amasa voko kaj servila flu-puŝado
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: daŭro de la plena RPC-ligo kun montita `CookieI`-mezprogramo kaj valida aparato-Cookie
+@README.md/es/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg Suite de microbenchmarks y pruebas de rendimiento de programación de extremo a extremo para el framework RPC `hix`, que abarca la codificación/decodificación del protocolo de línea, la codificación de Cookies y la distribución de solicitudes concurrentes en el servidor, y se compara con la implementación de referencia nativa en Rust de `hix`.
+n3KDnl__280-WlS1M-kvcg Los componentes principales se encuentran en [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) y [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie).
+ApWoN7zEQ8LUiQJViX-Ssg # Modo de ejecución
+mKg2DoYdbJEL2EiE4HT01Q Ejecutar los benchmarks de release en entornos Native o Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Ejecutar el conjunto completo de benchmarks en entornos Native, Wasm-GC y el grupo de control de Rust, y generar un resumen:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Métricas evaluadas
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: codificación independiente de tramas de respuesta por lotes y codificación reutilizando búferes
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: decodificación completa de tramas de respuesta por lotes y recorrido mediante vistas sin copia de datos
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: codificación/decodificación de `icode` para solicitudes por lotes de `CallLi` y validación de parámetros en ida y vuelta
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: rendimiento de codificación/decodificación base64url para Cookies de dispositivo
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: programación de extremo a extremo para una única llamada unaria, llamadas concurrentes por lotes y envío de flujos en el servidor
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: tiempo total del enlace RPC completo al montar el middleware `CookieI` y transportar una Cookie de dispositivo válida
+@README.md/et/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg `hix` RPC-raamistiku mikrobenchmarking- ja otsast-otsani planeerimise jõudluse testkomplekt, mis hõlmab liiniprotokollide kodeerimist ja dekodeerimist, küpsiste kodeerimist ning serveri poolset paralleelset päringute jaotamist, ning võrdleb neid Rusti kohaliku `hix`-referentsimplementatsiooniga.
+n3KDnl__280-WlS1M-kvcg Põhikomponendid asuvad [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) ja [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie).
+ApWoN7zEQ8LUiQJViX-Ssg # Käivitamine
+mKg2DoYdbJEL2EiE4HT01Q Käivitage release-benchmark Native’i või Wasm-GC all:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Käivitage Native’i, Wasm-GC ja Rusti kontrollrühma täielik benchmark ning väljastage kokkuvõte:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Hinnatavad projektid
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: vastusekaadrite hulgi kodeerimine eraldi ning puhvri taaskasutusega kodeerimine
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: vastusekaadrite hulgi täielik dekodeerimine ja nullkopeerimisvaadete läbikäimine
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: `CallLi` hulgi päringute `icode` kodeerimine ja dekodeerimine ning parameetrite kontrolli edasi-tagasi protsess
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: seadme küpsise base64url-kodeerimise ja -dekodeerimise läbilaskevõime
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: üksik üheargumendiline kõne, paralleelne hulgi kõne ning serveri poolne voogedastuse otsast-otsani planeerimine
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: `CookieI` vahetarkvara kinnitamine ja seadme kehtiva küpsisega täieliku RPC-ahela kulu
+@README.md/eu/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg `hix` RPC markoaren mikro-erreferentzia eta muturretik muturrerako programazioaren errendimendu-proba-sorta; protokolo linealaren kodetzea eta dekodetzea, Cookieen kodetzea eta zerbitzariaren eskaera konkurrenteen banaketa barne hartzen ditu, Rusteko jatorrizko `hix` erreferentzia-inplementazioarekin alderatuta.
+n3KDnl__280-WlS1M-kvcg Osagai nagusiak [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) eta [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie) ikus daitezke.
+ApWoN7zEQ8LUiQJViX-Ssg # Exekuzio-modua
+mKg2DoYdbJEL2EiE4HT01Q Exekutatu kaleratze-benchmarkak Native edo Wasm-GC pean:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Exekutatu Native, Wasm-GC eta Rusteko kontrol-taldearen benchmark multzo osoa eta atera laburpena:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Ebaluazio-eremuak
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: erantzun-multzoko frameen kodetze independentea eta bufer-berrerabilera bidezko kodetzea
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: erantzun-multzoko frameen dekodetze osoa eta zero-kopiako ikuspegen iragaitzea
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: `CallLi` eskaera-multzoen `icode` kodetzea eta dekodetzea, baita parametroen egiaztapeneko joan-etorria ere
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: gailu-Cookiearen base64url kodetzearen eta dekodetzearen zama-eraginkortasuna
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: deialdi unario bakarra, deialdi konkurrente multzoak eta zerbitzariaren fluxu-bidezko bidalketaren muturretik muturrerako programazioa
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: `CookieI` bitartekaria muntatuta eta gailu-Cookie baliozkoa eramanda egindako RPC kate osoaren gaindenbora
+@README.md/fa/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg مجموعهٔ آزمون‌های میکروبنچمارک و عملکرد زمان‌بندی سرتاسری فریم‌ورک RPC `hix`، شامل رمزگذاری و رمزگشایی پروتکل سیمی، رمزگذاری کوکی و توزیع درخواست‌های هم‌زمان سمت سرور، همراه با مقایسه با پیاده‌سازی مرجع بومی Rust به نام `hix`.
+n3KDnl__280-WlS1M-kvcg مؤلفه‌های اصلی را در [hix/core](https://github.com/anydb-run/api/tree/main/hix/core)، [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) و [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie) ببینید.
+ApWoN7zEQ8LUiQJViX-Ssg # نحوهٔ اجرا
+mKg2DoYdbJEL2EiE4HT01Q اجرای بنچمارک نسخهٔ release در محیط Native یا Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw اجرای مجموعهٔ کامل بنچمارک‌ها در محیط‌های Native، Wasm-GC و گروه مقایسهٔ Rust و نمایش خروجی خلاصه:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # موارد ارزیابی
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: رمزگذاری مستقل فریم‌های پاسخ دسته‌ای و رمزگذاری با استفادهٔ مجدد از بافر
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: رمزگشایی کامل فریم‌های پاسخ دسته‌ای و پیمایش نمای بدون کپی‌برداری
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: رمزگذاری و رمزگشایی `icode` درخواست‌های دسته‌ای `CallLi` و بازگشت برای اعتبارسنجی پارامترها
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: توان عملیاتی رمزگذاری و رمزگشایی base64url برای کوکی دستگاه
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: زمان‌بندی سرتاسری برای یک فراخوانی تک‌تایی، فراخوانی‌های دسته‌ای هم‌زمان و ارسال جریان‌ای سمت سرور
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: زمان کل مسیر RPC با اتصال واسط‌افزار `CookieI` و همراه داشتن کوکی معتبر دستگاه
+@README.md/fi/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg `hix`-RPC-kehyksen mikro-vertailutestit ja päästä päähän ajoituksen suorituskykytestisarja, jotka kattavat linjaprotokollan koodauksen ja dekoodauksen, Cookie-koodauksen sekä palvelimen rinnakkaispyyntöjen jakelun; vertailu tehdään Rustin natiivia `hix`-referenssiimplementaatiota vasten.
+n3KDnl__280-WlS1M-kvcg Keskeiset komponentit löytyvät osoitteista [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) ja [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie).
+ApWoN7zEQ8LUiQJViX-Ssg # Käynnistäminen
+mKg2DoYdbJEL2EiE4HT01Q Suorita julkaisutason vertailutestit Native- tai Wasm-GC-ympäristössä:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Suorita Native-, Wasm-GC- ja Rustin verrokkiryhmän koko vertailutestisarja ja tulosta yhteenveto:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Arviointikohteet
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: vastausruiden erillinen eräkohtainen koodaus ja puskurin uudelleenkäyttöön perustuva koodaus
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: vastausruiden täysi eräkohtainen dekoodaus ja nollakopiointinäkymän läpikäynti
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: `CallLi`-eräpyyntöjen `icode`-koodaus ja -dekoodaus sekä parametrien tarkistuksen meno-paluu
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: laitteen Cookie-tietojen base64url-koodauksen ja -dekoodauksen läpäisykyky
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: yhden yksittäisen RPC-kutsun, rinnakkaisen eräkutsun sekä palvelimen suoratoistolähetyksen päästä päähän ajoitus
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: `CookieI`-välitysohjelmiston liittäminen ja voimassa olevan laitteen Cookie-tietojen mukana kulkevan täydellisen RPC-yhteyksen kesto
+@README.md/fr/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg Kit de micro-benchmarks et de tests de performance de bout en bout pour l'ordonnancement du framework RPC `hix`, couvrant le codage/décodage du protocole de ligne, l'encodage des cookies et la distribution des requêtes concurrentes côté serveur, avec comparaison à l'implémentation de référence Rust native `hix`.
+n3KDnl__280-WlS1M-kvcg Les composants principaux se trouvent dans [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) et [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie).
+ApWoN7zEQ8LUiQJViX-Ssg # Mode d'exécution
+mKg2DoYdbJEL2EiE4HT01Q Exécuter les benchmarks en mode release sous Native ou Wasm-GC :
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Exécuter l'ensemble des benchmarks sous Native, Wasm-GC et le groupe témoin Rust, puis afficher le résumé :
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Éléments évalués
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16` : encodage indépendant des trames de réponse en lot et encodage avec réutilisation du tampon
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16` : décodage complet des trames de réponse en lot et parcours par vue sans copie
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8` : aller-retour de codage/décodage de l'`icode` des requêtes groupées `CallLi` et validation des paramètres
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64` : débit de codage/décodage base64url des cookies d'appareil
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16` : ordonnancement de bout en bout pour un appel unaire unique, des appels groupés concurrents et des flux poussés côté serveur
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing` : temps de chaîne RPC complète avec le middleware `CookieI` monté et un cookie d'appareil valide
+@README.md/ga/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg Tabhairt tástála mionbhunlíne agus feidhmíochta seolta ceann go ceann do fhráma RPC `hix`, lena n-áirítear códú/déchódú prótacail líne, códú Chóicí agus dáileadh iarratais chomhuaineacha ar an bhfreastalaí, agus comparáid leis an gcur i bhfeidhm tagartha dúchasach Rust `hix`.
+n3KDnl__280-WlS1M-kvcg Féach na príomh-chomhpháirteanna i [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) agus [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie).
+ApWoN7zEQ8LUiQJViX-Ssg # Conas é a rith
+mKg2DoYdbJEL2EiE4HT01Q Reáchtáil an mionbhunlíne release faoi Native nó Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Reáchtáil an tsraith iomlán mionbhunlíne Native, Wasm-GC agus an ghrúpa comhfhreagrach Rust, agus cuir achoimre amach:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Táscairí meastóireachta
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: códú neamhspleách frámaí freagartha i mbaitsc agus códú trí bhufar a athúsáid
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: déchódú iomlán frámaí freagartha i mbaitsc agus trasnú radharc gan chóipeáil
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: códú/déchódú `icode` iarratais bhaisc `CallLi` agus dul ar ais chun bailíochtú na bparaiméadar a dhéanamh
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: toradh códú/déchódú base64url do Chóicí gléine
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: seoladh ceann go ceann d'ghaol amháin aonair, d'iarramh bhaisc chomhuaineacha agus d'íosclúdach sruthaithe ón bhfreastalaí
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: an t-am a thógann líne RPC iomlán le meánchúrsóir `CookieI` suite agus Cóicí gléine bailí á iompar
+@README.md/gd/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg Seata deuchainn micro-benchmark is rèiteachaidh bho cheann gu ceann airson crèatadair RPC `hix`, a' còmhdach còdachadh is de-chòdachadh protacail loidhne, còdachadh Cookie agus sgaoileadh iarrtasan co-shìnte an t-solaraiche, le coimeas ris an dearbh-riochdachadh tùsail `hix` ann an Rust.
+n3KDnl__280-WlS1M-kvcg Faicear na prìomh cho-phàirtean ann an [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) agus [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie).
+ApWoN7zEQ8LUiQJViX-Ssg # Dòigh obrachaidh
+mKg2DoYdbJEL2EiE4HT01Q Ruit benchmark release fo Native no Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Ruit an seata iomlan de benchmarkan airson Native, Wasm-GC agus a' bhuidheann-smachd Rust, agus cuir a-mach geàrr-chunntas:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Mheasaidhean
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`：còdachadh fa leth fhrèaman freagairt buidhne agus còdachadh le ath-chleachdadh bufer
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`：làn-dhe-chòdachadh fhrèaman freagairt buidhne agus siubhal tro sheallaidhean gun chòipeadh
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`：de-chòdachadh is còdachadh `icode` airson iarrtasan buidhne `CallLi` agus turas-air-ais dearbhaidh paramadairean
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`：tomhas troimhe còdachaidh is de-chòdachaidh base64url airson Cookie inneil
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`：gairm aon-riochd aon-ùine, gairmean buidhne co-shìnte agus puist sruthaiche an t-solaraiche – rèiteachadh bho cheann gu ceann
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`：ùine iomlan slighe RPC le `CookieI` middleware air a chur an gnìomh agus Cookie inneil dligheach ga ghiùlan
+@README.md/gl/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg `hix` Conxunto de microbenchmarks e probas de rendemento de axenciamento de extremo a extremo para o framework RPC, que abrangue a codificación/decodificación do protocolo de liña, a codificación de cookies e a distribución de solicitudes concurrentes no servidor, e compárase coa implementación de referencia nativa en Rust `hix`.
+n3KDnl__280-WlS1M-kvcg Os compoñentes principais pódense ver en [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) e [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie).
+ApWoN7zEQ8LUiQJViX-Ssg # Modo de execución
+mKg2DoYdbJEL2EiE4HT01Q Executar os benchmarks de release en Native ou Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Executar o conxunto completo de benchmarks en Native, Wasm-GC e o grupo de control de Rust, e xerar un resumo:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Proxectos avaliados
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: codificación independente de fotogramas de resposta en lote e codificación reutilizando búfer
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: decodificación completa de fotogramas de resposta en lote e percorrido mediante vistas sen copia
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: codificación/decodificación de `icode` para solicitudes en lote mediante `CallLi` e validación de parámetros de ida e volta
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: rendemento de codificación/decodificación base64url de cookies de dispositivo
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: axenciamento de extremo a extremo dunha chamada unaria, chamadas concurrentes en lote e envío por fluxos no servidor
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: tempo total do enlace RPC completo ao montar o middleware `CookieI` e incluír unha cookie de dispositivo válida
+@README.md/gu/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg `hix` RPC ફ્રેમવર્ક માઇક્રો-બેન્ચમાર્ક અને એન્ડ-ટુ-એન્ડ શેડ્યુલિંગ પરફોર્મન્સ ટેસ્ટ સૂટ, જે વાયર પ્રોટોકોલ એન્કોડિંગ-ડિકોડિંગ, Cookie એન્કોડિંગ અને સર્વર-સાઇડ કન્કરન્ટ રિક્વેસ્ટ ડિસ્ટ્રિબ્યુશનને આવરી લે છે, તથા Rust નેટિવ `hix` રેફરન્સ ઇમ્પ્લિમેન્ટેશન સાથે તુલના કરે છે.
+n3KDnl__280-WlS1M-kvcg મુખ્ય ઘટકો માટે [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) અને [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie) જુઓ.
+ApWoN7zEQ8LUiQJViX-Ssg # ચલાવવાની રીત
+mKg2DoYdbJEL2EiE4HT01Q Native અથવા Wasm-GC હેઠળ release બેન્ચમાર્ક ચલાવો:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Native, Wasm-GC અને Rust કન્ટ્રોલ ગ્રુપનાં સંપૂર્ણ બેન્ચમાર્ક ચલાવીને સારાંશ આઉટપુટ કરો:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # મૂલ્યાંકન માપદંડો
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: બેચ રિસ્પોન્સ ફ્રેમ્સનું સ્વતંત્ર એન્કોડિંગ અને બફર-રિયુઝ એન્કોડિંગ
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: બેચ રિસ્પોન્સ ફ્રેમ્સનું સંપૂર્ણ ડિકોડિંગ અને ઝીરો-કોપી વ્યૂ ટ્રાવર્સલ
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: `CallLi` બેચ રિક્વેસ્ટ `icode` એન્કોડિંગ-ડિકોડિંગ અને પેરામીટર વેરિફિકેશન રાઉન્ડટ્રિપ
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: ડિવાઇસ Cookie ના base64url એન્કોડિંગ-ડિકોડિંગ થ્રુપુટ
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: એકલ યુનરી કૉલ, કન્કરન્ટ બેચ કૉલ અને સર્વર-સાઇડ સ્ટ્રીમિંગ પુશનું એન્ડ-ટુ-એન્ડ શેડ્યુલિંગ
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: `CookieI` મિડલવેર માઉન્ટ કરીને માન્ય ડિવાઇસ Cookie સાથે પૂર્ણ RPC લિંકનો સમય-વપરાશ
+@README.md/he/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg סוּיט בדיקות למיקרו-בנצ'מרק ולביצועי תזמון מקצה לקצה של מסגרת RPC של `hix`, הכולל קידוד ופירוק של פרוטוקול החוט, קידוד Cookie ופיזור בקשות מקבילות בשרת, בהשוואה למימוש ההתייחסות המקורי של `hix` ב-Rust.
+n3KDnl__280-WlS1M-kvcg הרכיבים המרכזיים מופיעים ב-[hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) ו-[hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie).
+ApWoN7zEQ8LUiQJViX-Ssg # אופן ההפעלה
+mKg2DoYdbJEL2EiE4HT01Q הפעלת בנצ'מרק גרסת release במצב Native או Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw הפעלת כלל הבנצ'מרקים במצבי Native, Wasm-GC וקבוצת הבקרה של Rust ויצירת סיכום:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # פריטי ההערכה
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: קידוד עצמאי של מסגרות תגובה בכמות גדולה וקידוד באמצעות שימוש חוזר בבייפר
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: פירוק מלא של מסגרות תגובה בכמות גדולה וסיור בתצוגה ללא העתקה
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: קידוד ופירוק של `icode` לבקשות בכמות גדולה מסוג `CallLi`, כולל אימות פרמטרים במסלול הלוך-חזור
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: יבולת קידוד ופירוק base64url של Cookie של התקן
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: תזמון מקצה לקצה של קריאה יחידה מסוג unary, קריאות מקבילות בכמות גדולה ודחיפת זרם בשרת
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: זמן ההפעלה של מסלול RPC מלא עם הרכבת מידלוור `CookieI` ושימוש ב-Cookie תקין של התקן
+@README.md/hi/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg `hix` RPC फ्रेमवर्क के माइक्रो-बेंचमार्क और एंड-टू-एंड शेड्यूलिंग परफॉर्मेंस टेस्ट सुइट, जिसमें वायर प्रोटोकॉल एन्कोडिंग-डिकोडिंग, कुकी एन्कोडिंग और सर्वर-साइड कंकरेंट रिक्वेस्ट डिस्ट्रिब्यूशन शामिल हैं, साथ ही Rust के नेटिव `hix` रेफरेंस इम्प्लीमेंटेशन से तुलना भी की गई है।
+n3KDnl__280-WlS1M-kvcg मुख्य कंपोनेंट्स [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) और [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie) में देखे जा सकते हैं।
+ApWoN7zEQ8LUiQJViX-Ssg # चलाने का तरीका
+mKg2DoYdbJEL2EiE4HT01Q Native या Wasm-GC के तहत रिलीज़ बेंचमार्क चलाएँ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Native, Wasm-GC और Rust कंट्रोल ग्रुप के सभी बेंचमार्क चलाकर सारांश आउटपुट करें:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # मूल्यांकन प्रोजेक्ट्स
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: बैच रिस्पॉन्स फ्रेम की इंडिपेंडेंट एन्कोडिंग और बफर रीयूज़ एन्कोडिंग
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: बैच रिस्पॉन्स फ्रेम की पूर्ण डिकोडिंग और ज़ीरो-कॉपी व्यू ट्रैवर्सल
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: `CallLi` बैच रिक्वेस्ट के `icode` एन्कोडिंग-डिकोडिंग और पैरामीटर वैलिडेशन का राउंडट्रिप
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: डिवाइस कुकी के base64url एन्कोडिंग-डिकोडिंग थ्रूपुट
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: सिंगल यूनरी कॉल, कंकरेंट बैच कॉल और सर्वर-साइड स्ट्रीमिंग पुश का एंड-टू-एंड शेड्यूलिंग
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: `CookieI` मिडलवेयर को माउंट करके वैध डिवाइस कुकी के साथ पूर्ण RPC लिंक का समय
+@README.md/hr/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg `hix` okvir za RPC mikrobencmarkove i komplet testova performansi end-to-end zakazivanja, koji obuhvaća kodiranje i dekodiranje linijskog protokola, kodiranje Cookieja te distribuciju istodobnih zahtjeva na poslužitelju, uz usporedbu s izvornom referentnom implementacijom `hix` u Rustu.
+n3KDnl__280-WlS1M-kvcg Glavne komponente potražite u [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) i [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie).
+ApWoN7zEQ8LUiQJViX-Ssg # Način pokretanja
+mKg2DoYdbJEL2EiE4HT01Q Pokretanje release bencmarkova u Native ili Wasm-GC okruženju:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Pokretanje kompletnog skupa bencmarkova za Native, Wasm-GC i kontrolnu skupinu u Rustu te izlazak sažetka:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Testirani projekti
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: zasebno kodiranje serije okvira odgovora i kodiranje uz ponovnu uporabu predmemorije
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: potpuno dekodiranje serije okvira odgovora i pregled prikaza bez kopiranja podataka
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: kodiranje/dekodiranje `icode` za seriju zahtjeva `CallLi` te povratni test provjere parametara
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: propusnost kodiranja/dekodiranja uređajnog Cookieja u formatu base64url
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: end-to-end zakazivanje pojedinačnog unary poziva, istodobnih grupnih poziva i poslužiteljskog strujnog slanja
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: ukupno vrijeme izvršavanja cijelog RPC lanca uz montirani `CookieI` middleware i valjani uređajni Cookie
+@README.md/hu/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg A `hix` RPC keretrendszer mikrobenchmark- és végponttól végpontig terjedő ütemezési teljesítmény-tesztkészlete, amely magában foglalja a vonalprotokoll kódolását és dekódolását, a Cookie-kódolást, valamint a szerveroldali párhuzamos kérések elosztását, és összehasonlítja a Rust natív `hix` referenciaimplementációjával.
+n3KDnl__280-WlS1M-kvcg A fő komponensek: [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) és [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie).
+ApWoN7zEQ8LUiQJViX-Ssg # Futtatás
+mKg2DoYdbJEL2EiE4HT01Q Release benchmark futtatása Native vagy Wasm-GC környezetben:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw A Native, Wasm-GC és Rust kontrollcsoport teljes benchmarkcsomagjának futtatása, valamint az összesített eredmények kiírása:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Értékelt tesztek
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: tömeges válaszkeretek külön-külön kódolása és puffert újrahasználó kódolása
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: tömeges válaszkeretek teljes dekódolása és nullakopírozásos nézeteken keresztüli végigjárása
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: a `CallLi` tömeges kérések `icode`-kódolása és -dekódolása, valamint a paraméter-ellenőrzés teljes körmenete
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: az eszközcookie base64url-kódolásának és -dekódolásának áteresztőképessége
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: egyetlen egyszervű hívás, párhuzamos tömeges hívás és szerveroldali streames küldés végponttól végpontig terjedő ütemezése
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: a `CookieI` middleware csatolásával és érvényes eszközcookie-val végrehajtott teljes RPC-láncidő
+@README.md/hy/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg `hix` RPC շրջանակի միկրոբենչմարքային և ծայրից ծայր կարգավորման արդյունավետության թեստերի հավաքածու, որը ներառում է գծային արձանագրության կոդավորում-վերծանում, Cookie-ի կոդավորում և սերվերի կողմից համատեղ հարցումների բաշխում, ինչպես նաև համեմատություն Rust-ի բնիկ `hix` հղման իրականացման հետ։
+n3KDnl__280-WlS1M-kvcg Հիմնական բաղադրիչները տեղակայված են [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) և [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie) հասցեներում։
+ApWoN7zEQ8LUiQJViX-Ssg # Գործարկման եղանակ
+mKg2DoYdbJEL2EiE4HT01Q Գործարկել release բենչմարքը Native կամ Wasm-GC միջավայրում՝
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Գործարկել Native, Wasm-GC և Rust հղման խմբերի բոլոր բենչմարքերը և արտածել ամփոփագիրը՝
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Գնահատման ցուցանիշներ
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`․ արձագանքի կադրերի խմբային անկախ կոդավորում և բուֆերի վերօգտագործմամբ կոդավորում
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`․ արձագանքի կադրերի խմբային ամբողջական վերծանում և զրոյական պատճենմամբ տեսքերով շրջանցում
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`․ `CallLi` խմբային հարցումների `icode` կոդավորում-վերծանում և պարամետրերի ստուգման ուղի-վերադարձ
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`․ սարքի Cookie-ի base64url կոդավորման-վերծանման անցունակություն
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`․ մեկ միարժեք կանչի, համատեղ խմբային կանչերի և սերվերի հոսքային հրապարակման ծայրից ծայր կարգավորում
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`․ `CookieI` միջնորդի կցման և օրինական սարքի Cookie-ով ամբողջական RPC կապի իրականացման տևողություն
+@README.md/id/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg Rangkaian pengujian benchmark mikro dan kinerja penjadwalan ujung ke ujung untuk kerangka kerja RPC `hix`, mencakup pengekodan/penyahkodean protokol wire, pengekodan Cookie, dan distribusi permintaan konkuren di sisi server, yang dibandingkan dengan implementasi referensi `hix` asli Rust.
+n3KDnl__280-WlS1M-kvcg Komponen inti dapat dilihat di [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire), dan [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie).
+ApWoN7zEQ8LUiQJViX-Ssg # Cara Menjalankan
+mKg2DoYdbJEL2EiE4HT01Q Jalankan benchmark rilis di bawah Native atau Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Jalankan seluruh rangkaian benchmark untuk Native, Wasm-GC, dan grup kontrol Rust, lalu tampilkan ringkasan:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Item Evaluasi
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: pengekodan independen untuk bingkai respons massal dan pengekodan dengan penggunaan ulang buffer
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: penyahkodean lengkap untuk bingkai respons massal dan penelusuran view tanpa penyalinan
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: pengekodan/penyahkodean `icode` untuk permintaan massal `CallLi` serta verifikasi parameter bolak-balik
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: daya hasil pengekodan/penyahkodean base64url untuk Cookie perangkat
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: penjadwalan ujung ke ujung untuk satu panggilan unary, panggilan massal konkuren, dan pengiriman streaming di sisi server
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: waktu tempuh tautan RPC lengkap dengan middleware `CookieI` dipasang dan Cookie perangkat yang sah dibawa
+@README.md/is/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg `hix` RPC-kerfisviðmiðun og heildarflutningsprófanir fyrir skedskil og streymi, þar á meðal kóðun og afkóðun línuviðmóts, Cookie-kóðun og samhliða viðförun á þjóni, samanburður við upprunalega `hix`-útfærsluna í Rust.
+n3KDnl__280-WlS1M-kvcg Helstu íhlutirnar eru í [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) og [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie).
+ApWoN7zEQ8LUiQJViX-Ssg # Hvernig á að keyra
+mKg2DoYdbJEL2EiE4HT01Q Keyrðu release-viðmiðunina í Native eða Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Keyrðu allar viðmiðanirnar fyrir Native, Wasm-GC og Rust-bekkjarhópinn og sýndu samantekt:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Prófanir
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: sjálfstæð kóðun svara-ramma í hópum og kóðun með endurnýjun buffertækis
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: full afkóðun svara-ramma í hópum og yfirferð með núllafritunarsýnum
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: `CallLi`-fyrirspurnir í hópum, `icode`-kóðun og afkóðun ásamt gildisvörun viðförunar
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: gegnumtími base64url-kóðunar og afkóðunar fyrir Cookie tækisins
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: heildarflutningstími fyrir eina einingakall, samhliða hópaköll og streymingar frá þjóni
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: heildartími RPC-tengils þegar `CookieI`-millivera er tengd og lögmætt Cookie tækisins er sent með
+@README.md/it/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg Suite di microbenchmark e test delle prestazioni di scheduling end-to-end per il framework RPC `hix`, che copre la codifica/decodifica del protocollo wire, la codifica dei cookie e la distribuzione delle richieste concorrenti lato server, con confronto rispetto all'implementazione di riferimento nativa in Rust `hix`.
+n3KDnl__280-WlS1M-kvcg Per i componenti principali, fare riferimento a [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) e [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie).
+ApWoN7zEQ8LUiQJViX-Ssg # Modalità di esecuzione
+mKg2DoYdbJEL2EiE4HT01Q Eseguire i benchmark in release su Native o Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Eseguire l'intera suite di benchmark su Native, Wasm-GC e gruppo di controllo Rust, generando un riepilogo:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Progetti di valutazione
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: codifica indipendente dei frame di risposta in batch e codifica con riutilizzo del buffer
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: decodifica completa dei frame di risposta in batch e iterazione tramite view senza copia
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: codifica/decodifica `icode` per richieste batch `CallLi` e validazione dei parametri in andata e ritorno
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: throughput di codifica/decodifica base64url per i cookie del dispositivo
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: scheduling end-to-end per una singola chiamata unaria, chiamate batch concorrenti e push in streaming lato server
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: latenza dell'intero percorso RPC con middleware `CookieI` montato e cookie del dispositivo valido
+@README.md/ja/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg `hix` RPCフレームワークのマイクロベンチマークおよびエンドツーエンドスケジューリング性能テストスイート。ワイヤープロトコルのエンコード/デコード、Cookieエンコード、サーバー側の並列リクエストディスパッチを網羅し、Rustネイティブの`hix`参照実装と比較する。
+n3KDnl__280-WlS1M-kvcg 主要コンポーネントは [hix/core](https://github.com/anydb-run/api/tree/main/hix/core)、[hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire)、[hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie) を参照してください。
+ApWoN7zEQ8LUiQJViX-Ssg # 実行方法
+mKg2DoYdbJEL2EiE4HT01Q Native または Wasm-GC 環境でリリース版ベンチマークを実行：
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Native、Wasm-GC、Rust 対照グループの全ベンチマークを実行し、集計結果を出力：
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # 評価項目
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`：バッチレスポンスフレームの独立エンコードとバッファ再利用エンコード
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`：バッチレスポンスフレームの全量デコードとゼロコピービュー走査
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`：`CallLi` バッチリクエストの `icode` エンコード/デコードとパラメータ検証の往復
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`：デバイス Cookie の base64url エンコード/デコードスループット
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`：単発ユニャリコール、並列バッチコール、サーバー側ストリームプッシュのエンドツーエンドスケジューリング
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`：`CookieI` ミドルウェアをマウントし、有効なデバイス Cookie を付帯させた RPC チェーン全体の処理時間
+@README.md/ka/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg `hix` RPC ჩარჩოს მიკრობენჩმარკისა და ბოლოდან-ბოლომდე დისპეტჩინგიის წარმადობის სატესტო ნაკრები, რომელიც მოიცავს ხაზოვანი პროტოკოლის კოდირება-დეკოდირებას, Cookie-ის კოდირებასა და სერვერული კონკურენტული მოთხოვნების განაწილებას და შედარებას Rust-ის ნატურალურ `hix` საცნობარო განხორციელებასთან.
+n3KDnl__280-WlS1M-kvcg მთავარი კომპონენტები ნახეთ [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) და [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie).
+ApWoN7zEQ8LUiQJViX-Ssg # გაშვების წესი
+mKg2DoYdbJEL2EiE4HT01Q Native ან Wasm-GC რეჟიმში გაუშვით release ბენჩმარკი:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw გაუშვით Native, Wasm-GC და Rust-ის საკონტროლო ჯგუფის სრული ბენჩმარკი და გამოაქვეყნეთ შეჯამება:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # შეფასების პარამეტრები
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: პასუხის ჩარჩოების პაკეტური დამოუკიდებელი კოდირება და ბუფერის ხელახლა გამოყენებით კოდირება
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: პასუხის ჩარჩოების პაკეტური სრული დეკოდირება და ნულოვანი გადამტვირთის ხედვის დასროლვა
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: `CallLi` პაკეტური მოთხოვნების `icode` კოდირება-დეკოდირებისა და პარამეტრების შემოწმების წასვლა-დაბრუნება
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: მოწყობილობის Cookie-ის base64url კოდირება-დეკოდირების გამტარუნარიანობა
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: ერთჯერადი უნარული გამოძახება, კონკურენტული პაკეტური გამოძახება და სერვერული ნაკადური მიწოდების ბოლოდან-ბოლომდე დისპეტჩინგი
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: `CookieI` შუამავალის მიბმისა და კანონიერი მოწყობილობის Cookie-ის მქონე სრული RPC ჯაჭვის შესრულების დრო
+@README.md/kk/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg `hix` RPC фреймворкінің микро-бәсеке және ұштан-ұшқа кезекке қою өнімділігін сынақ жиынтығы; желілік протоколды кодтау-кодтан шығару, Cookie кодтау және сервердегі параллель сұрауларды тарату қамтылған, сондай-ақ Rust-тың нативті `hix` эталондық іске асырылымымен салыстырылады.
+n3KDnl__280-WlS1M-kvcg Негізгі компоненттерді [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) және [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie) бөлімдерінен көріңіз.
+ApWoN7zEQ8LUiQJViX-Ssg # Іске қосу тәсілі
+mKg2DoYdbJEL2EiE4HT01Q Native немесе Wasm-GC ортасында release бәсеке сынақтарын іске қосу:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Native, Wasm-GC және Rust бақылау тобының толық бәсеке сынақтарын іске қосып, қорытындыны шығару:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Бағалау баптары
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: жауап кадрларын топтап дербес кодтау және буферді қайта пайдаланып кодтау
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: жауап кадрларын топтап толық кодтан шығару және нөлдік көшіру арқылы көріністерді аралау
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: `CallLi` топтап сұрауларының `icode` кодтау-кодтан шығаруы және параметрлерді тексеру арқылы тура-кері айналымы
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: құрылғы Cookie-ін base64url арқылы кодтау-кодтан шығару өнімділігі
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: бір реттік unary шақыру, параллель топтап шақырулар және сервердің ағындық ілгерілетуін ұштан-ұшқа кезекке қою
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: `CookieI` ортаңғы модулін жалғап, жарамды құрылғы Cookie-ін алып жүретін толық RPC байланысының орындалу уақыты
+@README.md/km/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg ឈុតតេស្តប្រៀបធៀបប្រសិទ្ធភាពមីក្រូ និងការកំណត់កាលវិភាគពីចុងមួយទៅចុងមួយសម្រាប់ក្របខណ្ឌ RPC `hix` ដែលគ្របដណ្ដប់លើការកូដ និងដេកូដព្រូតូកូលខ្សែ ការកូដ Cookie និងការចែកចាយសំណើពីភាគីម៉ាស៊ីនដោយស្របគ្នា ព្រមទាំងប្រៀបធៀបជាមួយការអនុវត្តយោង `hix` ដើមរបស់ Rust។
+n3KDnl__280-WlS1M-kvcg សមាសភាគស្នូលមាននៅក្នុង [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) និង [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie)។
+ApWoN7zEQ8LUiQJViX-Ssg # វិធីដំណើរការ
+mKg2DoYdbJEL2EiE4HT01Q ដំណើរការបន្ទះស្តង់ដារ release ក្រោម Native ឬ Wasm-GC៖
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw ដំណើរការបន្ទះស្តង់ដារពេញលេញសម្រាប់ Native, Wasm-GC និងក្រុមប្រៀបធៀប Rust ហើយបង្ហាញសេចក្ដីសង្ខេប៖
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # ប្រភេទតេស្ត
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`៖ ការកូដផ្ទាំងឆ្លើយតបជាកញ្ចប់ដោយឯករាជ្យ និងការកូដដោយប្រើប៊ូហ្វ័រដដែល
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`៖ ការដេកូដផ្ទាំងឆ្លើយតបជាកញ្ចប់ទាំងអស់ និងការធ្វើដំណើរតាមទស្សនៈដែលមិនប្រើការចម្លងទិន្នន័យ
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`៖ ការកូដ និងដេកូដ `icode` សំណើជាកញ្ចប់របស់ `CallLi` ព្រមទាំងការផ្ទៀងផ្ទាត់ប៉ារ៉ាម៉ែត្រទៅមក
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`៖ បរិមាណការកូដ និងដេកូដ base64url សម្រាប់ Cookie ឧបករណ៍
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`៖ ការកំណត់កាលវិភាគពីចុងមួយទៅចុងមួយសម្រាប់ការហៅមួយលើក ការហៅជាកញ្ចប់ដោយស្របគ្នា និងការផ្ញើលំហូរពីភាគីម៉ាស៊ីន
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`៖ រយៈពេលនៃខ្សែសង្វាក់ RPC ពេញលេញដោយភ្ជាប់ middleware `CookieI` ហើយផ្ទុក Cookie ឧបករណ៍ស្របច្បាប់
+@README.md/kn/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg `hix` RPC ಫ್ರೇಮ್‌ವರ್ಕ್ ಮೈಕ್ರೋಬೆಂಚ್‌ಮಾರ್ಕ್ ಮತ್ತು ಎಂಡ್-ಟು-ಎಂಡ್ ಶೆಡ್ಯೂಲಿಂಗ್ ಪರ್ಫಾರ್ಮೆನ್ಸ್ ಪರೀಕ್ಷಾ ಸೆಟ್, ವೈರ್ ಪ್ರೋಟೋಕಾಲ್ ಎನ್‌ಕೋಡಿಂಗ್/ಡಿಕೋಡಿಂಗ್, Cookie ಎನ್‌ಕೋಡಿಂಗ್ ಮತ್ತು ಸರ್ವರ್ ಸಮಕಾಲಿಕ ಅನುರೋಧ ವಿತರಣೆಯನ್ನು ಒಳಗೊಂಡಿದೆ; Rust ನೇಟಿವ್ `hix` ಉಲ್ಲೇಖ ಅನುಷ್ಠಾನದೊಂದಿಗೆ ಹೋಲಿಕೆ ಮಾಡಲಾಗಿದೆ.
+n3KDnl__280-WlS1M-kvcg ಮುಖ್ಯ ಘಟಕಗಳನ್ನು [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) ಮತ್ತು [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie) ನಲ್ಲಿ ನೋಡಿ.
+ApWoN7zEQ8LUiQJViX-Ssg # ನಡೆಸುವ ವಿಧಾನ
+mKg2DoYdbJEL2EiE4HT01Q Native ಅಥವಾ Wasm-GC ಅಡಿಯಲ್ಲಿ release ಬೆಂಚ್‌ಮಾರ್ಕ್ ಅನ್ನು ನಡೆಸಿ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Native, Wasm-GC ಮತ್ತು Rust ನಿಯಂತ್ರಣ ಗುಂಪಿನ ಸಂಪೂರ್ಣ ಬೆಂಚ್‌ಮಾರ್ಕ್‌ಗಳನ್ನು ನಡೆಸಿ ಸಾರಾಂಶವನ್ನು ಹೊರತೆಗೆಯಿರಿ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # ಮೌಲ್ಯಮಾಪನ ವಿಷಯಗಳು
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: ಸಮೂಹ ಪ್ರತಿಕ್ರಿಯಾ ಫ್ರೇಮ್‌ಗಳ ಸ್ವತಂತ್ರ ಎನ್‌ಕೋಡಿಂಗ್ ಮತ್ತು ಬಫರ್ ಮರುಬಳಕೆ ಎನ್‌ಕೋಡಿಂಗ್
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: ಸಮೂಹ ಪ್ರತಿಕ್ರಿಯಾ ಫ್ರೇಮ್‌ಗಳ ಸಂಪೂರ್ಣ ಡಿಕೋಡಿಂಗ್ ಮತ್ತು ಶೂನ್ಯ-ಕಾಪಿ ವೀಕ್ಷಣೆ ಟ್ರಾವರ್ಸಲ್
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: `CallLi` ಸಮೂಹ ಅನುರೋಧಗಳ `icode` ಎನ್‌ಕೋಡಿಂಗ್/ಡಿಕೋಡಿಂಗ್ ಮತ್ತು ಪ್ಯಾರಾಮೀಟರ್ ಪರಿಶೀಲನೆಯ ರೌಂಡ್‌ಟ್ರಿಪ್
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: ಡಿವೈಸ್ Cookie ಯ base64url ಎನ್‌ಕೋಡಿಂಗ್/ಡಿಕೋಡಿಂಗ್ ಥ್ರೂಪುಟ್
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: ಏಕ-ಅನುರೋಧ ಕರೆ, ಸಮಕಾಲಿಕ ಸಮೂಹ ಕರೆಗಳು ಮತ್ತು ಸರ್ವರ್ ಸ್ಟ್ರೀಮ್‌ ಪುಷ್‌ಗಳ ಎಂಡ್-ಟು-ಎಂಡ್ ಶೆಡ್ಯೂಲಿಂಗ್
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: `CookieI` ಮಿಡ್‌ವೇರ್ ಅನ್ನು ಅಳವಡಿಸಿ ಸರಿಯಾದ ಡಿವೈಸ್ Cookie ಅನ್ನು ಹೊತ್ತು ಸಂಪೂರ್ಣ RPC ಲಿಂಕ್‌ನ ಸಮಯ
+@README.md/ko/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg `hix` RPC 프레임워크 마이크로 벤치마크 및 엔드투엔드 스케줄링 성능 테스트 스위트. 라인 프로토콜 인코딩/디코딩, 쿠키 인코딩 및 서버 측 동시 요청 분산을 다루며, Rust 네이티브 `hix` 참조 구현과 비교합니다.
+n3KDnl__280-WlS1M-kvcg 핵심 구성 요소는 [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire), [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie)에서 확인할 수 있습니다.
+ApWoN7zEQ8LUiQJViX-Ssg # 실행 방법
+mKg2DoYdbJEL2EiE4HT01Q Native 또는 Wasm-GC 환경에서 release 벤치마크 실행:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Native, Wasm-GC 및 Rust 대조군 전체 벤치마크를 실행하고 요약 결과 출력:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # 평가 항목
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: 배치 응답 프레임 독립 인코딩 및 버퍼 재사용 인코딩
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: 배치 응답 프레임 전체 디코딩 및 제로 카피 뷰 순회
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: `CallLi` 배치 요청 `icode` 인코딩/디코딩 및 파라미터 검증 왕복
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: 장치 쿠키의 base64url 인코딩/디코딩 처리량
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: 단일 유니러리 호출, 동시 배치 호출 및 서버 측 스트리밍 푸시 엔드투엔드 스케줄링
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: `CookieI` 미들웨어 마운트 및 유효한 장치 쿠키 포함 전체 RPC 링크 소요 시간
+@README.md/ku/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg Kîtê benchmarkên mîkro û ceribandina performansa veavakirina dawiya-dawiya ji bo çarçoveya RPC ya `hix`, kodkirin û vekodina protokola xêzî, kodkirina Cookie û belavkirina daxwazên hevdem ên aliyê serverê dihewîne, û bi pêkanîna referansê ya xwemalî ya Rustê `hix` re tê berawirdkirin.
+n3KDnl__280-WlS1M-kvcg Pêkhateyên sereke li [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) û [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie) ne.
+ApWoN7zEQ8LUiQJViX-Ssg # Awayê xebitandinê
+mKg2DoYdbJEL2EiE4HT01Q Di bin Native an Wasm-GC de benchmarkên release bixebitînin:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Hemû benchmarkên komên Native, Wasm-GC û komê kontrola Rustê bixebitînin û berhevkirinê derxin:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Projeyên nirxandinê
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`：kodkirina serbixwe ya çarçoveyên bersivê yên komî û kodkirina bi dubare bikaranîna bufferê
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`：vekodina temam a çarçoveyên bersivê yên komî û gerîna bi dîtinên sifir-kopiyê
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`：kodkirin û vekodina `icode` ya daxwazên komî yên `CallLi` û vegerandina kontrola parametreyan
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`：leza kodkirin û vekodina base64url a Cookie-a amûrê
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`：yek bangkirina yekane, bangkirinên komî yên hevdem û şandina herikbar a aliyê serverê bi veavakirina dawiya-dawiya
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`：dema lînkayeke RPC ya temam bi navgîniya `CookieI` ya girêdayî û bi Cookie-a amûrê ya derbasbûyî
+@README.md/ky/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg `hix` RPC фреймворкунун микро-бенчмарк жана учтан-учка жөнөтүүнү тестирлөө топтомун камтыйт; ага линиялык протоколду коддоо-чечүү, Cookie коддоо жана сервердеги параллелдүү суроолорду бөлүштүрүү кирет, ошондой эле Rust'тун нативдүү `hix` шилтеме ишке ашырылышы менен салыштырылат.
+n3KDnl__280-WlS1M-kvcg Негизги компоненттерди [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) жана [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie) каталогдорунан көрөсүз.
+ApWoN7zEQ8LUiQJViX-Ssg # Иштетүү ыкмасы
+mKg2DoYdbJEL2EiE4HT01Q Native же Wasm-GC шартында release режиминдеги бенчмаркты иштетүү:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Native, Wasm-GC жана Rust контролдук тобунун толук бенчмарк топтомун иштетип, жыйынтыкты чыгаруу:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Баалоо көрсөткүчтөрү
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: жооп кадрларын топтомдук түрдө өз-өзүнчө коддоо жана буферди кайра колдонуу аркылуу коддоо
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: жооп кадрларын толук көлөмдө чечүү жана нөл көчүрүүчү көрүнүштү аралап чыгуу
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: `CallLi` топтомдук суроолорунун `icode` коддоо-чечүүсү жана параметрлерди текшерүүнүн барып-келүү процесси
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: түзмөк Cookie'синин base64url коддоо-чечүү өткөрүмдүүлүгү
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: бир жолку unary чакыруу, параллелдүү топтомдук чакыруу жана серверден агымдык жөнөтүүнү учтан-учка бөлүштүрүү
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: `CookieI` орточо катмарын орнотуп, жарактуу түзмөк Cookie'син алып жүргөн RPC байланышынын толук аткаруу убактысы
+@README.md/lo/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg ຊຸດທົດສອບມິຄໂຣເບັນຈ໌ມາກ ແລະ ຜົນປະສິດທິພາບການຈັດສັນແບບຕົ້ນທາງ-ປາຍທາງ ສຳລັບຟ ເວີກ RPC `hix`, ກວມເອົາການເອັນໂຄດ-ດີໂຄດໂປຣໂຕຄອລແບບໄຊເລີນ, ການເອັນໂຄດ Cookie ແລະ ການຈັດສັນຄຳຮ້ອງຂໍຂ້າມສາຍໃນຝັ່ງເຊີບເວີ, ພ້ອມທັງປຽບທຽບກັບການຈັດການອ້າງອີງ `hix` ດັ້ງເດີມຂອງ Rust.
+n3KDnl__280-WlS1M-kvcg ສ່ວນປະກອບຫຼັກເບິ່ງໄດ້ທີ່ [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) ແລະ [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie).
+ApWoN7zEQ8LUiQJViX-Ssg # ວິທີການເຮັດວຽກ
+mKg2DoYdbJEL2EiE4HT01Q ເຮັດວຽກຊຸດທົດສອບແບບ release ພາຍໃຕ້ Native ຫຼື Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw ເຮັດວຽກຊຸດທົດສອບຄົບຊຸດທັງ Native, Wasm-GC ແລະ ກຸ່ມປຽບທຽບ Rust ແລ້ວສະແດງຜົນສະຫຼຸບ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # ຫົວຂໍ້ການປະເມີນ
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: ການເອັນໂຄດໄຟຣມການຕອບກັບແບບກຸ່ມໂດຍສ່ວນຕົວ ແລະ ການເອັນໂຄດໂດຍນຳໃຊ້ບັບເຟີຮ່ວມ
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: ການດີໂຄດໄຟຣມການຕອບກັບແບບກຸ່ມທັງໝົດ ແລະ ການທ່
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`：ການຮ້ອງຂໍແບບກຸ່ມດ້ວຍ `CallLi` ເພື່ອເຂົ້າລະຫັດ-ອອກລະຫັດ `icode` ແລະ ກວດສອບພາລາມິເຕີແບບໄປ-ກັບ
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`：ປະສິດທິພາບການເຂົ້າລະຫັດ-ອອກລະຫັດ base64url ຂອງ Cookie ເຄື່ອງມື
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`：ການຈັດສັນແບບຕົ້ນທາງ-ປາຍທາງສຳລັບການເອີ້ນແບບດຽວ, ການເອີ້ນແບບກຸ່ມພ້ອມກັນ ແລະ ການສົ່ງຂໍ້ມູນແບບສະຕຣີມຈາກຝັ່ງເຊີບເວີ
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`：ເວລາໃນຂະບວນການ RPC ເຕັມຮູບແບບ ເມື່ອຕິດຕັ້ງມິດເດວເວີ `CookieI` ແລະ ສົ່ງ Cookie ເຄື່ອງມືທີ່ຖືກຕ້ອງໄປນຳ
+@README.md/lt/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg `hix` RPC karkaso mikrotestavimo ir galas į galą tvarkymo našumo testavimo rinkinys, apimantis linijinio protokolo kodavimą ir dekodavimą, slapukų kodavimą bei serverio konkurencinių užklausų paskirstymą; palygintas su natyviu Rust `hix` etaloniniu įgyvendinimu。
+n3KDnl__280-WlS1M-kvcg Pagrindinius komponentus žr. [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) ir [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie)。
+ApWoN7zEQ8LUiQJViX-Ssg # Paleidimas
+mKg2DoYdbJEL2EiE4HT01Q Paleiskite `release` testavimo rinkinį Native arba Wasm-GC aplinkoje：
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Paleiskite visą Native, Wasm-GC ir Rust kontrolinės grupės testavimo rinkinį ir išspausdinkite suvestinę：
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Vertinimo testai
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`：masinių atsakymo kadrų atskiras kodavimas ir buferio pakartotinio naudojimo kodavimas
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`：masinių atsakymo kadrų pilnas dekodavimas ir nulinio kopijavimo vaizdo apžiūra
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`：`CallLi` masinių užklausų `icode` kodavimas ir dekodavimas bei parametrų validacijos ciklas
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`：įrenginio slapuko base64url kodavimo ir dekodavimo našumas
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`：vienkartinis unarinis kvietimas, konkurencinis masinis kvietimas ir serverio srautinis pranešimas – galas į galą tvarkymas
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`：pilos RPC grandinės trukmė prijungus `CookieI` tarpinę programą ir nusiunčiant teisėtą įrenginio slapuką
+@README.md/lv/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg `hix` RPC ietvara mikrobāzliņu un gala-gala plānošanas veiktspējas testu komplekts, kas aptver vadu protokola kodēšanu un dekodēšanu, sīkdatņu kodēšanu un servera puses konkurento pieprasījumu izplatīšanu, kā arī salīdzinājumu ar Rusta natīvo `hix` paraugimplementāciju.
+n3KDnl__280-WlS1M-kvcg Galvenie komponenti ir [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) un [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie).
+ApWoN7zEQ8LUiQJViX-Ssg # Kā palaist
+mKg2DoYdbJEL2EiE4HT01Q Palaist release bāzliņus Native vai Wasm-GC režīmā:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Palaist pilno bāzliņu komplektu Native, Wasm-GC un Rusta kontrolgrupā un izvest kopsavilkumu:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Testējamie rādītāji
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: atbildes kadru masveida neatkarīga kodēšana un bufera atkārtota izmantošana
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: atbildes kadru masveida pilnīga dekodēšana un nullas kopēšanas skatījuma iterācija
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: `CallLi` masveida pieprasījumu `icode` kodēšana un dekodēšana ar parametru validācijas atgriezenisko ceļu
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: ierīces sīkdatnes base64url kodēšanas un dekodēšanas caurlaides spēja
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: vienkāršs vienas izsaukums, konkurenti masveida izsaukumi un servera puses straumes gala-gala plānošana
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: pilna RPC saites darbības laiks ar pievienotu `CookieI` starpslāni un derīgu ierīces sīkdatni
+@README.md/mk/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg Микробенчмарк-комплет за перформанси на распоредување крај-до-крај за RPC-рамката `hix`, кој опфаќа кодирање/декодирање на жичаниот протокол, кодирање на Cookie и распределба на истовремени барања на серверот, со споредба со референтната Rust-нативна `hix` имплементација.
+n3KDnl__280-WlS1M-kvcg Главните компоненти се наоѓаат во [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) и [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie).
+ApWoN7zEQ8LUiQJViX-Ssg # Начин на извршување
+mKg2DoYdbJEL2EiE4HT01Q Извршување на release-бенчмаркот во Native или Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Извршување на целиот комплет бенчмаркови во Native, Wasm-GC и Rust контролна група и исписување на своден извештај:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Предмети на оценување
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: независно кодирање на пакетни рамки за одговор и кодирање со повторна употреба на бафер
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: целосно декодирање на пакетни рамки за одговор и прегледување преку поглед без копирање
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: двонасочно кодирање/декодирање на `icode` за пакетни барања `CallLi` и проверка на параметри
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: проток при кодирање и декодирање на base64url за Cookie на уредот
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: крај-до-крај распоредување на единечен унарен повик, истовремени пакетни повици и стримско испраќање од серверот
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: вкупно време за целосна RPC-врска со монтиран посредник `CookieI` и валиден Cookie на уредот
+@README.md/ml/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg `hix` RPC ഫ്രെയിംവർക്കിന്റെ മൈക്രോ-ബെഞ്ച്മാർക്കും എൻഡ്-ടു-എൻഡ് ഷെഡ്യൂളിങ് പ്രകടന പരിശോധനാ സെറ്റുമാണിത്; ലൈൻ പ്രോട്ടോക്കോൾ എൻകോഡിങ്-ഡീകോഡിങ്, Cookie എൻകോഡിങ്, സെർവർ-സൈഡ് കൺകറന്റ് റിക്വസ്റ്റ് വിതരണം എന്നിവ ഇതിൽ ഉൾപ്പെടുന്നു. Rust-ന്റെ നേറ്റീവ് `hix` റഫറൻസ് ഇംപ്ലിമെന്റേഷനുമായി താരതമ്യം ചെയ്യുന്നു.
+n3KDnl__280-WlS1M-kvcg പ്രധാന ഘടകങ്ങൾ [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire), [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie) എന്നിവയിൽ കാണാം.
+ApWoN7zEQ8LUiQJViX-Ssg # പ്രവർത്തിപ്പിക്കുന്ന രീതി
+mKg2DoYdbJEL2EiE4HT01Q Native അല്ലെങ്കിൽ Wasm-GC പശ്ചാത്തലത്തിൽ release ബെഞ്ച്മാർക്ക് പ്രവർത്തിപ്പിക്കുക:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Native, Wasm-GC, Rust കൺട്രോൾ ഗ്രൂപ്പ് എന്നിവയിലെ മുഴുവൻ ബെഞ്ച്മാർക്കുകളും പ്രവർത്തിപ്പിച്ച് സംഗ്രഹഫലം പുറത്തെടുക്കുക:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # മൂല്യനിർണയ ഘടകങ്ങൾ
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: ബാച്ച് റെസ്പോൺസ് ഫ്രെയിമുകളുടെ സ്വതന്ത്ര എൻകോഡിങ്, ബഫർ പുനഃഉപയോഗ എൻകോഡിങ്
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: ബാച്ച് റെസ്പോൺസ് ഫ്രെയിമുകളുടെ പൂർണ ഡീകോഡിങ്, സീറോ-കോപ്പി വ്യൂ ട്രാവർസൽ
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: `CallLi` ബാച്ച് റിക്വസ്റ്റുകളുടെ `icode` എൻകോഡിങ്-ഡീകോഡിങ്, പാരാമീറ്റർ വാലിഡേഷൻ എന്നിവയുടെ റൗണ്ട്ട്രിപ്പ്
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: ഉപകരണ Cookie-യുടെ base64url എൻകോഡിങ്-ഡീകോഡിങ് ത്രൂപ്പുട്ട്
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: ഒറ്റ യൂണറി കോൾ, കൺകറന്റ് ബാച്ച് കോളുകൾ, സെർവർ-സൈഡ് സ്ട്രീമിങ് പുഷ് എന്നിവയുടെ എൻഡ്-ടു-എൻഡ് ഷെഡ്യൂളിങ്
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: `CookieI` മിഡിൽവെയർ മൗണ്ട് ചെയ്ത് സാധുവായ ഉപകരണ Cookie ഉൾപ്പെടുത്തിയുള്ള പൂർണ RPC ലിങ്കിന്റെ സമയവ്യയം
+@README.md/mn/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg `hix` RPC фреймворкийн микро-бенчмарк болон төгсгөлөөс төгсгөлд хандах хуваарилалтын гүйцэтгэлийн тестийн багц бөгөөд шугаман протоколын кодчлол, декодчлол, Cookie кодчлол, сервер талын зэрэгцээ хүсэлт тархах аргыг хамарна. Мөн Rust-ын угаас `hix` лавлагаа хэрэгжүүлэлттэй харьцуулна.
+n3KDnl__280-WlS1M-kvcg Гол бүрэлдэхүүн хэсгүүдийг [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) болон [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie) дээрээс үзнэ үү.
+ApWoN7zEQ8LUiQJViX-Ssg # Ажиллуулах арга
+mKg2DoYdbJEL2EiE4HT01Q Native эсвэл Wasm-GC дор release бенчмаркийг ажиллуулах:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Native, Wasm-GC болон Rust-ын хяналтын бүлгийн бүх бенчмаркийг ажиллуулж, нэгтгэсэн дүнг гаргах:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Үнэлгээний заалтууд
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: олон хариуны фреймийг бие даан кодчлох болон буферийг дахин ашиглан кодчлох
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: олон хариуны фреймийг бүрэн декодлох болон тэг копировалттай үзэгдлээр давтах
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: `CallLi` олон хүсэлтийн `icode` кодчлол, декодчлол болон параметрийн шалгалтын бүрэн эргэлт
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: төхөөрөмжийн Cookie-ийн base64url кодчлол, декодчлолын дамжуулах чадвар
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: нэг удаагийн нэг параметртэй дуудлага, зэрэгцээ олон дуудлага болон сервер талын урсгал дамжуулалтын төгсгөлөөс төгсгөлд хандах хуваарилалт
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: `CookieI` дунд зэргийн хэрэгслийг холбож, хууль ёсны төхөөрөмжийн Cookie-ийг агуулсан бүрэн RPC зам чанарын зарцуулах хугацаа
+@README.md/mr/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg `hix` RPC फ्रेमवर्कचे मायक्रो-बेंचमार्क आणि एंड-टू-एंड शेड्युलिंग कार्यक्षमता चाचणीसंच; ज्यामध्ये वायर प्रोटोकॉल एन्कोडिंग-डिकोडिंग, Cookie एन्कोडिंग आणि सर्व्हरकडील समकालिक विनंती वितरण समाविष्ट असून, Rust मधील मूळ `hix` संदर्भ अंमलबजावणीशी तुलना केली आहे.
+n3KDnl__280-WlS1M-kvcg मुख्य घटक पाहण्यासाठी [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) आणि [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie) वापरा.
+ApWoN7zEQ8LUiQJViX-Ssg # चालवण्याची पद्धत
+mKg2DoYdbJEL2EiE4HT01Q Native किंवा Wasm-GC अंतर्गत release बेंचमार्क चालवा:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Native, Wasm-GC आणि Rust नियंत्रण गटांचे संपूर्ण बेंचमार्क चालवून सारांश निर्गमित करा:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # मूल्यमापन प्रकल्प
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: बॅच प्रतिसाद फ्रेम्सचे स्वतंत्र एन्कोडिंग आणि बफर पुनर्वापर एन्कोडिंग
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: बॅच प्रतिसाद फ्रेम्सचे संपूर्ण डिकोडिंग आणि शून्य-कॉपी व्ह्यू ट्रॅव्हर्सल
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: `CallLi` बॅच विनंत्यांच्या `icode` कोडिंग-डिकोडिंग आणि पॅरामीटर सत्यापन राउंडट्रिप
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: डिव्हाइस Cookie चे base64url कोडिंग-डिकोडिंग थ्रूपुट
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: एकल युनरी कॉल, समकालिक बॅच कॉल आणि सर्व्हर-साइड स्ट्रीमिंग पुशचे एंड-टू-एंड शेड्युलिंग
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: `CookieI` मिडलवेअर माउंट करून वैध डिव्हाइस Cookie सह पूर्ण RPC लिंकचा विलंब
+@README.md/ms/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg Kit ujian penanda aras mikro rangka kerja RPC `hix` dan penjadualan hujung ke hujung, merangkumi pengekodan/nyahkodan protokol wayar, pengekodan Cookie dan pengagihan permintaan serentak di bahagian pelayan, serta perbandingan dengan pelaksanaan rujukan `hix` asli Rust.
+n3KDnl__280-WlS1M-kvcg Komponen teras boleh didapati di [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) dan [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie).
+ApWoN7zEQ8LUiQJViX-Ssg # Cara menjalankan
+mKg2DoYdbJEL2EiE4HT01Q Jalankan penanda aras mod `release` dalam persekitaran Native atau Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Jalankan keseluruhan set penanda aras untuk Native, Wasm-GC dan kumpulan kawalan Rust, kemudian paparkan ringkasan:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Item penilaian
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: pengekodan bebas bingkai respons secara berkelompok dan pengekodan guna semula penimbal
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: nyahkodan penuh bingkai respons secara berkelompok dan penelusuran paparan tanpa salinan
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: pengekodan/nyahkodan `icode` permintaan berkelompok `CallLi` serta pengesahan parameter hujung ke hujung
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: daya pemprosesan pengekodan/nyahkodan base64url untuk Cookie peranti
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: penjadualan hujung ke hujung untuk panggilan tunggal, panggilan berkelompok serentak dan penstriman keluar dari pelayan
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: jumlah masa yang diambil untuk pautan RPC lengkap dengan memasang middleware `CookieI` dan membawa Cookie peranti yang sah
+@README.md/my/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg `hix` RPC ဖရိမ်းဝါး၏ micro-benchmark နှင့် end-to-end scheduling performance test suite ဖြစ်ပြီး wire protocol encode/decode၊ Cookie encoding နှင့် server-side concurrent request dispatching တို့ကို အကျုံးဝင်ကာ Rust native `hix` reference implementation နှင့် နှိုင်းယှဉ်ပါသည်။
+n3KDnl__280-WlS1M-kvcg အဓိကအစိတ်အပိုင်းများကို [hix/core](https://github.com/anydb-run/api/tree/main/hix/core)၊ [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) နှင့် [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie) တို့တွင် ကြည့်ရှုနိုင်ပါသည်။
+ApWoN7zEQ8LUiQJViX-Ssg # လည်ပတ်နည်း
+mKg2DoYdbJEL2EiE4HT01Q Native သို့မဟုတ် Wasm-GC အောက်တွင် release benchmark ကို လည်ပတ်ပါ။
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Native၊ Wasm-GC နှင့် Rust control group benchmark အားလုံးကို လည်ပတ်ပြီး summary ထုတ်ပါ။
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # အကဲဖြတ်မည့်ပရောဂျက်များ
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`：batch response frame များ၏ independent encoding နှင့် buffer reuse encoding
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`：batch response frame များ၏ full decoding နှင့် zero-copy view traversal
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`：`CallLi` batch request များ၏ `icode` encode/decode နှင့် parameter validation roundtrip
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`：စက်ပစ္စည်း Cookie ၏ base64url ကုဒ်ပြောင်းခြင်းနှင့် ဖြေရှင်းခြင်း throughput
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`：single unary call၊ concurrent batch call နှင့် server-side streaming push ၏ end-to-end scheduling
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`：`CookieI` middleware ကို mount လုပ်ပြီး valid device Cookie ပါသော complete RPC chain ၏ latency
+@README.md/ne/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg `hix` RPC फ्रेमवर्कको माइक्रो-बेन्चमार्क र एन्ड-टु-एन्ड स्किड्युलिङ प्रदर्शन परीक्षण सुट, जसमा वायर प्रोटोकल एन्कोडिङ-डिकोडिङ, कुकी एन्कोडिङ र सर्भर-साइड समवर्ती अनुरोध वितरण समावेश छ, र Rust को नेटिभ `hix` सन्दर्भ कार्यान्वयनसँग तुलना गरिएको छ।
+n3KDnl__280-WlS1M-kvcg मुख्य घटकहरू [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) र [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie) मा हेर्नुहोस्।
+ApWoN7zEQ8LUiQJViX-Ssg # चलाउने तरिका
+mKg2DoYdbJEL2EiE4HT01Q Native वा Wasm-GC मा release बेन्चमार्क चलाउनुहोस्:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Native, Wasm-GC र Rust नियन्त्रण समूहका सबै बेन्चमार्क चलाएर सारांश निर्यात गर्नुहोस्:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # मूल्याङ्कन परीक्षणहरू
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: समूहगत प्रतिक्रिया फ्रेमहरूको स्वतन्त्र एन्कोडिङ र बफर पुनःप्रयोग एन्कोडिङ
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: समूहगत प्रतिक्रिया फ्रेमहरूको पूर्ण डिकोडिङ र जीरो-कपी भ्यु ट्राभर्सल
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: `CallLi` समूहगत अनुरोधको `icode` एन्कोडिङ-डिकोडिङ र प्यारामिटर सत्यापनको राउन्ड-ट्रिप
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: डिभाइस कुकीको base64url एन्कोडिङ-डिकोडिङ थ्रुपुट
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: एकल युनरी कल, समवर्ती ब्याच कल र सर्भर-साइड स्ट्रिमिङ पुशको एन्ड-टु-एन्ड स्किड्युलिङ
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: `CookieI` मिडलवेयर माउन्ट गरेर वैध डिभाइस कुकीसहितको पूर्ण RPC लिङ्कको समय
+@README.md/nl/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg Microbenchmark- en end-to-end scheduling-prestatietestkit voor het `hix` RPC-framework, met wireprotocol-encodering/-decodering, cookie-encodering en distributie van gelijktijdige serveraanvragen, vergeleken met de native Rust `hix`-referentieimplementatie.
+n3KDnl__280-WlS1M-kvcg Zie voor de kerncomponenten [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) en [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie).
+ApWoN7zEQ8LUiQJViX-Ssg # Uitvoeringswijze
+mKg2DoYdbJEL2EiE4HT01Q Voer de release-benchmarks uit onder Native of Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Voer de volledige benchmarkset uit voor Native, Wasm-GC en de Rust-controlegroep en genereer een samenvatting:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Beoordeelde onderwerpen
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: onafhankelijke codering van responsframes in batches en codering met bufferhergebruik
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: volledige decodering van responsframes in batches en zero-copy-weergave-iteratie
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: `CallLi`-batchaanvragen met `icode`-encodering/-decodering en roundtrip-parametercontrole
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: doorvoer van base64url-encodering/-decodering voor apparaatcookies
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: end-to-end scheduling van een enkele unary-aanroep, gelijktijdige batchaanroepen en gestreamde serverpushes
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: totale doorlooptijd van een volledige RPC-verbinding met gemounte `CookieI`-middleware en een geldige apparaatcookie
+@README.md/nn/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg Mikrobenchmark og testpakke for ende-til-ende-schedulering av `hix` RPC-rammeverket, som omfattar koding og avkoding av linjeprotokoll, Cookie-koding og distribusjon av samtidige førespurnader på tenarsida, samanlikna med den opphavlege `hix`-referanseimplementasjonen i Rust.
+n3KDnl__280-WlS1M-kvcg Hovudkomponentane finn du i [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) og [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie).
+ApWoN7zEQ8LUiQJViX-Ssg # Korleis å køyre
+mKg2DoYdbJEL2EiE4HT01Q Køyre release-benchmarken under Native eller Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Køyre heile benchmarksettet for Native, Wasm-GC og Rust-kontrollgruppa, og skriv ut ei samanlikning:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Evalueringspunkt
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: uavhengig koding av svarrammer i batch og koding med gjenbruk av bufferar
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: fullstendig avkoding av svarrammer i batch og traversering med null-kopierande visingar
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: koding og avkoding av `icode` for `CallLi`-batch-førespurnader og rundtur med validering av parametrar
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: gjennomstrøyming ved base64url-koding og -avkoding av enheits-Cookie
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: ende-til-ende-schedulering av éin enkelt unary-kall, samtidige batch-kall og strøyming frå tenarsida
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: total køyretid for heile RPC-kjeda når `CookieI`-middlewareen er montert og ein gyldig enheits-Cookie blir send med
+@README.md/no/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg `hix` RPC-rammeverk: testsett for mikrobenchmarking og end-to-end-planleggingsprestande, som dekker koding/avkoding av trådprotokollen, Cookie-koding og server-basert distribusjon av samtidige forespørsler, med sammenligning mot den native Rust `hix`-referanseimplementasjonen.
+n3KDnl__280-WlS1M-kvcg Hovedkomponentene finnes i [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) og [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie).
+ApWoN7zEQ8LUiQJViX-Ssg # Kjøringsmåte
+mKg2DoYdbJEL2EiE4HT01Q Kjør release-benchmarken under Native eller Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Kjør hele benchmarksettet for Native, Wasm-GC og Rust-kontrollgruppen, og vis oppsummeringen:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Evalueringspunkter
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: Uavhengig koding av responsrammer i batch og koding med gjenbruk av buffer
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: Full avkoding av responsrammer i batch og nullkopi-gjennomgang med visninger
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: Koding/avkoding av `icode` for `CallLi`-batchforespørsler samt rundtur med parametervalidering
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: Gjennomstrømning ved base64url-koding og -avkoding av enhets-Cookies
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: End-to-end-planlegging av enkelt anrop, samtidige batchanrop og strømmede pusher fra serveren
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: Full RPC-kjedetid når `CookieI`-middleware er montert og en gyldig enhets-Cookie sendes med
+@README.md/or/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg `hix` RPC ଫ୍ରେମୱାର୍କର ମାଇକ୍ରୋବେଞ୍ଚମାର୍କ ଏବଂ ଏଣ୍ଡ-ଟୁ-ଏଣ୍ଡ ସ୍କେଡ୍ୟୁଲିଂ ପ୍ରଦର୍ଶନ ପରୀକ୍ଷଣ ସୁଟ୍, ଯେଉଁଥିରେ ଲାଇନ୍ ପ୍ରୋଟୋକୋଲ୍ ଏନକୋଡିଂ/ଡିକୋଡିଂ, Cookie ଏନକୋଡିଂ ଏବଂ ସର୍ଭର-ସାଇଡ୍ ସମାନାନ୍ତର ଆବେଦନ ବିତରଣ ଅନ୍ତର୍ଭୁକ୍ତ, ଏବଂ Rust ନେଟିଭ୍ `hix` ରେଫରାନ୍ସ କାର୍ଯ୍ୟାବହନ ସହ ତୁଳନା କରାଯାଇଛି।
+n3KDnl__280-WlS1M-kvcg ମୁଖ୍ୟ ଘଟକଗୁଡ଼ିକ [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) ଓ [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie) ରେ ଦେଖନ୍ତୁ।
+ApWoN7zEQ8LUiQJViX-Ssg # ଚାଲାଇବାର ପଦ୍ଧତି
+mKg2DoYdbJEL2EiE4HT01Q Native କିମ୍ବା Wasm-GC ଅଧୀନରେ release ବେଞ୍ଚମାର୍କ ଚାଲାନ୍ତୁ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Native, Wasm-GC ଓ Rust ନିୟନ୍ତ୍ରଣ ଗୋଷ୍ଠୀର ସମ୍ପୂର୍ଣ୍ଣ ବେଞ୍ଚମାର୍କ ଚାଲାାଇ ସାରାଂଶ ପ୍ରଦାନ କରନ୍ତୁ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # ମୂଲ୍ୟାୟନ ପ୍ରକଳ୍ପ
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: ବ୍ୟାଚ୍ ପ୍ରତିକ୍ରିୟା ଫ୍ରେମ୍‌ର ସ୍ୱାଧୀନ ଏନକୋଡିଂ ଏବଂ ବଫର ପୁନଃବ୍ୟବହାର ଏନକୋଡିଂ
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: ବ୍ୟାଚ୍ ପ୍ରତିକ୍ରିୟା ଫ୍ରେମ୍‌ର ସମ୍ପୂର୍ଣ୍ଣ ଡିକୋଡିଂ ଏବଂ ଜିରୋ-କପି ଭ୍ୟୁ ଟ୍ରାଭର୍ସାଲ୍
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: `CallLi` ବ୍ୟାଚ୍ ଆବେଦନର `icode` ଏନକୋଡିଂ/ଡିକୋଡିଂ ଓ ପାରାମିଟର ପ୍ରମାଣିକରଣ ରାଉଣ୍ଡ-ଟ୍ରିପ୍
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: ଡିଭାଇସ୍ Cookie ର base64url ଏନକୋଡିଂ/ଡିକୋଡିଂ ଥ୍ରୁପୁଟ୍
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: ଏକକ ଯୁନାରି କଲ୍, ସମାନାନ୍ତର ବ୍ୟାଚ୍ କଲ୍ ଏବଂ ସର୍ଭର-ସାଇଡ୍ ସ୍ଟ୍ରୀମିଂ ପୁଷ୍‌ର ଏଣ୍ଡ-ଟୁ-ଏଣ୍ଡ ସ୍କେଡ୍ୟୁଲିଂ
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: `CookieI` ମିଡଲୱେୟାର୍ ମାଉଣ୍ଟ କରି ବୈଧ ଡିଭାଇସ୍ Cookie ସହ ସମ୍ପୂର୍ଣ୍ଣ RPC ଲିଙ୍କ୍‌ର ସମୟ ବ୍ୟୟ
+@README.md/pa/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg `hix` RPC ਫਰੇਮਵਰਕ ਮਾਈਕਰੋ-ਬੈਂਚਮਾਰਕ ਅਤੇ ਐਂਡ-ਟੂ-ਐਂਡ ਸ਼ਿਡਿਊਲਿੰਗ ਪ੍ਰਦਰਸ਼ਨ ਟੈਸਟ ਸੂਟ, ਜਿਸ ਵਿੱਚ ਲਾਈਨ ਪ੍ਰੋਟੋਕੋਲ ਐਨਕੋਡਿੰਗ/ਡੀਕੋਡਿੰਗ, Cookie ਐਨਕੋਡਿੰਗ ਅਤੇ ਸਰਵਰ-ਸਾਈਡ ਸਮਕਾਲੀ ਅਨੁਰੋਧ ਵੰਡ ਸ਼ਾਮਲ ਹੈ, ਅਤੇ Rust ਦੇ ਨੇਟਿਵ `hix` ਰੈਫਰੈਂਸ ਇੰਪਲੀਮੈਂਟੇਸ਼ਨ ਨਾਲ ਤੁਲਨਾ ਕੀਤੀ ਜਾਂਦੀ ਹੈ।
+n3KDnl__280-WlS1M-kvcg ਮੁੱਖ ਕੰਪੋਨੈਂਟ [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) ਅਤੇ [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie) ਵਿੱਚ ਦੇਖੋ।
+ApWoN7zEQ8LUiQJViX-Ssg # ਚਲਾਉਣ ਦਾ ਢੰਗ
+mKg2DoYdbJEL2EiE4HT01Q Native ਜਾਂ Wasm-GC ਹੇਠ release ਬੈਂਚਮਾਰਕ ਚਲਾਓ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Native, Wasm-GC ਅਤੇ Rust ਕੰਟਰੋਲ ਗਰੁੱਪ ਦੇ ਸਾਰੇ ਬੈਂਚਮਾਰਕ ਚਲਾਓ ਅਤੇ ਸੰਖੇਪ ਆਉਟਪੁੱਟ ਪ੍ਰਾਪਤ ਕਰੋ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # ਮੁਲਾਂਕਣ ਪ੍ਰੋਜੈਕਟ
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: ਬੈਚ ਪ੍ਰਤਿਕਿਰਿਆ ਫਰੇਮਾਂ ਦੀ ਸੁਤੰਤਰ ਐਨਕੋਡਿੰਗ ਅਤੇ ਬਫ਼ਰ ਮੁੜ-ਉਪਯੋਗ ਐਨਕੋਡਿੰਗ
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: ਬੈਚ ਪ੍ਰਤਿਕਿਰਿਆ ਫਰੇਮਾਂ ਦੀ ਪੂਰੀ ਡੀਕੋਡਿੰਗ ਅਤੇ ਜ਼ੀਰੋ-ਕਾਪੀ ਵਿਊ ਟ੍ਰੈਵਰਸਲ
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: `CallLi` ਬੈਚ ਅਨੁਰੋਧਾਂ ਦੀ `icode` ਐਨਕੋਡਿੰਗ/ਡੀਕੋਡਿੰਗ ਅਤੇ ਪੈਰਾਮੀਟਰ ਜਾਂਚ ਰਾਊਂਡਟ੍ਰਿਪ
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: ਡਿਵਾਈਸ Cookie ਦੀ base64url ਐਨਕੋਡਿੰਗ/ਡੀਕੋਡਿੰਗ ਥਰੁਪੁੱਟ
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: ਇੱਕ ਵਾਰੀ ਯੂਨਰੀ ਕਾਲ, ਸਮਕਾਲੀ ਬੈਚ ਕਾਲ ਅਤੇ ਸਰਵਰ-ਸਾਈਡ ਸਟ੍ਰੀਮਿੰਗ ਪੁਸ਼ ਦੀ ਐਂਡ-ਟੂ-ਐਂਡ ਸ਼ਿਡਿਊਲਿੰਗ
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: `CookieI` ਮਿਡਲਵੇਅਰ ਨੂੰ ਮਾਊਂਟ ਕਰਕੇ ਵੈਧ ਡਿਵਾਈਸ Cookie ਨਾਲ ਪੂਰੇ RPC ਲਿੰਕ ਦਾ ਸਮਾਂ-ਖਪਤ
+@README.md/pl/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg Zestaw mikrobenchmarków i testów wydajności planowania end-to-end dla frameworka RPC `hix`, obejmujący kodowanie i dekodowanie protokołu liniowego, kodowanie plików cookie oraz dystrybucję równoległych żądań po stronie serwera, wraz z porównaniem z natywną implementacją referencyjną `hix` w Rust.
+n3KDnl__280-WlS1M-kvcg Główne komponenty znajdują się w [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) oraz [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie).
+ApWoN7zEQ8LUiQJViX-Ssg # Sposób uruchamiania
+mKg2DoYdbJEL2EiE4HT01Q Uruchom benchmarki w trybie release w środowisku Native lub Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Uruchom pełny zestaw benchmarków dla środowisk Native, Wasm-GC oraz grupy kontrolnej w Rust i wygeneruj podsumowanie:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Testowane metryki
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: niezależne kodowanie pakietu ramek odpowiedzi oraz kodowanie z ponownym wykorzystaniem bufora
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: pełne dekodowanie pakietu ramek odpowiedzi oraz iteracja po widoku bez kopiowania danych
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: dwukierunkowy przepływ kodowania i dekodowania `icode` dla żądań zbiorczych `CallLi` wraz z walidacją parametrów
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: przepustowość kodowania i dekodowania plików cookie urządzeń w formacie base64url
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: planowanie end-to-end pojedynczego wywołania unary, równoległych wywołań zbiorczych oraz strumieniowych pushy po stronie serwera
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: całkowity czas trwania pełnej ścieżki RPC z zamontowanym middleware `CookieI` i prawidłowym plikiem cookie urządzenia
+@README.md/pt/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg Kit de microbenchmarks e testes de desempenho de agendamento ponta a ponta para o framework RPC `hix`, abrangendo codificação/decodificação do protocolo de linha, codificação de cookies e distribuição de requisições concorrentes no servidor, com comparação contra a implementação de referência nativa em Rust `hix`.
+n3KDnl__280-WlS1M-kvcg Os componentes principais estão em [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) e [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie).
+ApWoN7zEQ8LUiQJViX-Ssg # Como executar
+mKg2DoYdbJEL2EiE4HT01Q Executar os benchmarks de release em Native ou Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Executar a suíte completa de benchmarks em Native, Wasm-GC e no grupo de controle Rust, gerando um resumo:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Itens avaliados
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: codificação independente de quadros de resposta em lote e codificação com reutilização de buffer
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: decodificação completa de quadros de resposta em lote e travessia por visualização sem cópia
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: codificação/decodificação de `icode` para requisições em lote `CallLi` e verificação de parâmetros em ida e volta
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: vazão de codificação/decodificação base64url para cookies de dispositivo
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: agendamento ponta a ponta para uma única chamada unária, chamadas em lote concorrentes e envio de fluxos no servidor
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: tempo total do link RPC com middleware `CookieI` montado e cookie de dispositivo válido transportado
+@README.md/ro/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg Suită de micro-benchmark-uri pentru framework-ul RPC `hix` și de planificare end-to-end, care acoperă codificarea/decodificarea protocolului de linie, codificarea Cookie-urilor și distribuirea cererilor concurente pe partea de server, comparativ cu implementarea de referință `hix` nativă în Rust.
+n3KDnl__280-WlS1M-kvcg Componentele principale se găsesc în [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) și [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie).
+ApWoN7zEQ8LUiQJViX-Ssg # Mod de rulare
+mKg2DoYdbJEL2EiE4HT01Q Rulați benchmark-urile de release în Native sau Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Rulați setul complet de benchmark-uri pentru Native, Wasm-GC și grupul de control Rust și afișați un rezumat:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Proiecte evaluate
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: codificarea independentă a cadrelor de răspuns în lot și codificarea prin reutilizarea buffer-ului
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: decodificarea completă a cadrelor de răspuns în lot și parcurgerea prin vizualizări fără copiere
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: codificarea/decodificarea `icode` pentru cereri în lot `CallLi` și verificarea parametrilor în ambele sensuri
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: debitul de codificare/decodificare base64url pentru Cookie-urile de dispozitiv
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: planificarea end-to-end pentru o singură apelare unară, apeluri în lot concurente și push-uri de flux pe partea de server
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: timpul total al lanțului RPC complet cu middleware-ul `CookieI` montat și un Cookie de dispozitiv valid atașat
+@README.md/ru/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg Набор микробенчмарков и тестов производительности сквозного управления для RPC-фреймворка `hix`, охватывающий кодирование/декодирование линейного протокола, кодирование Cookie и распределение конкурентных запросов на стороне сервера, с сравнением с нативной эталонной реализацией `hix` на Rust.
+n3KDnl__280-WlS1M-kvcg Основные компоненты: [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) и [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie).
+ApWoN7zEQ8LUiQJViX-Ssg # Запуск
+mKg2DoYdbJEL2EiE4HT01Q Запуск релизных бенчмарков в среде Native или Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Запуск полного набора бенчмарков для Native, Wasm-GC и контрольной группы на Rust с выводом сводки:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Тестируемые показатели
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: независимое кодирование пакетов ответов и кодирование с повторным использованием буфера
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: полное декодирование пакетов ответов и обход представлений без копирования
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: двусторонний обмен для кодирования/декодирования `icode` пакетных запросов `CallLi` и проверки параметров
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: пропускная способность кодирования/декодирования base64url для Device Cookie
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: сквозное управление одиночным унарным вызовом, параллельными пакетными вызовами и потоковой передачей на стороне сервера
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: время полного RPC-цикла с подключённым middleware `CookieI` и валидным Device Cookie
+@README.md/si/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg `hix` RPC ෆ්‍රේම්වර්ක් මයික්‍රෝ බෙන්ච්මාර්ක් සහ අන්තයෙන් අන්තයට සැකසුම් කාර්යසාධන පරීක්ෂණ කට්ටලයක්; ලයින් ප්‍රොටෝකෝල කේතනය/විකේතනය, Cookie කේතනය සහ සර්වරයාගේ සමකාලීන ඉල්ලීම් ව්‍යාප්තය ආවරණය කරන අතර, Rust මුල් `hix` යොදාගැනීම සමඟ සංසන්දනය කෙරේ
+n3KDnl__280-WlS1M-kvcg ප්‍රධාන සංරචක [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) සහ [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie) හි දැක්වේ
+ApWoN7zEQ8LUiQJViX-Ssg # ක්‍රියාත්මක කිරීමේ ක්‍රමය
+mKg2DoYdbJEL2EiE4HT01Q Native හෝ Wasm-GC යටතේ release බෙන්ච්මාර්ක් ක්‍රියාත්මක කරන්න:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Native, Wasm-GC සහ Rust පාදක කණ්ඩායම සඳහා සම්පූර්ණ බෙන්ච්මාර්ක් කට්ටලය ක්‍රියාත්මක කර සාරාංශය නිකුත් කරන්න:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # ඇගයීමේ ව්‍යාපෘති
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`：ප්‍රතිචාර ෆ්‍රේම් සමූහය ස්වායත්තව කේතනය කිරීම සහ බෆර් ප්‍රයෝජන ගැනීමෙන් කේතනය කිරීම
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`：ප්‍රතිචාර ෆ්‍රේම් සමූහය සම්පූර්ණ විකේතනය සහ ශූන්‍ය-පිටපත් ද
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`：`CallLi` සමූහ ඉල්ලීම්වල `icode` කේතනය/විකේතනය සහ පරාමිති පරීක්ෂාවේ ආපසු-යාම
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`：උපාංග Cookie හි base64url කේතනය/විකේතනයේ ප්‍රවාහ-පරිමාව
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`：එක් වර එක්-අංග කැඳවීම, සමකාලීන සමූහ කැඳවීම් සහ සේවාදායක ප්‍රවාහ-ප්‍රේෂණයේ අන්ත-අන්ත කාලසූචීකරණය
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`：`CookieI` මැදිස්ථාපිතය දාමනය කර නීත්‍යනුකූල උපාංග Cookie එකක් දැරූ සම්පූර්ණ RPC සබැඳියේ කාල-වියදම
+@README.md/sk/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg Mikrobezmarková a end-to-end testovacia súprava výkonnosti plánovania RPC rámca `hix`, zahŕňajúca kódovanie a dekódovanie lineárneho protokolu, kódovanie Cookie a distribúciu súbežných požiadaviek na strane servera, porovnávaná s natívnou referenčnou implementáciou `hix` v Ruste.
+n3KDnl__280-WlS1M-kvcg Hlavné komponenty nájdete v [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) a [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie).
+ApWoN7zEQ8LUiQJViX-Ssg # Spôsob spustenia
+mKg2DoYdbJEL2EiE4HT01Q Spustite release benchmark v prostredí Native alebo Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Spustite kompletnú sadu benchmarkov pre Native, Wasm-GC a Rustovú kontrolnú skupinu a zobrazte súhrn:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Testované položky
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: nezávislé kódovanie hromadných odozvových rámikov a kódovanie so znovupoužitím vyrovnávacej pamäte
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: úplné dekódovanie hromadných odozvových rámikov a prechádzanie zobrazením bez kopírovania
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: obojsmerné kódovanie a dekódovanie `icode` hromadných požiadaviek `CallLi` a overovanie parametrov
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: priepustnosť kódovania a dekódovania base64url cookie zariadenia
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: end-to-end plánovanie jednorazovej unárnej výzvy, súbežných hromadných výziev a streamového odosielania na strane servera
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: čas potrebný na úplnú RPC linku so namontovaným middleware `CookieI` a platným cookie zariadenia
+@README.md/sl/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg `hix` – nabor testov za mikro-merila in usklajevanje od začetka do konca za okvir RPC, ki zajema kodiranje in dekodiranje žičnega protokola, kodiranje piškotkov ter distribucijo sočasnih zahtevkov na strežniku, z primerjavo z izvirno referenčno implementacijo `hix` v Rustu.
+n3KDnl__280-WlS1M-kvcg Glavne komponente so v [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) in [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie).
+ApWoN7zEQ8LUiQJViX-Ssg # Način izvajanja
+mKg2DoYdbJEL2EiE4HT01Q Izvedite merilne teste v različici release v okolju Native ali Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Izvedite celoten nabor merilnih testov za okolja Native, Wasm-GC in kontrolno skupino v Rustu ter prikažite povzetek:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Testirani projekti
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: neodvisno kodiranje serij odzivnih okvirjev in kodiranje z ponovno uporabo predpomnilnika
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: popolno dekodiranje serij odzivnih okvirjev in pregled pogleda brez kopiranja
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: dvostranski prenos kodiranja in dekodiranja `icode` za serijske zahtevke `CallLi` ter preverjanje parametrov
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: pretočnost kodiranja in dekodiranja piškotkov naprav v formatu base64url
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: usklajevanje od začetka do konca za enojni klic, sočasne serije klicev in pretočno pošiljanje s strežnika
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: celotna časovna poraba verige RPC z nameščenim vmesnim programom `CookieI` in veljavnim piškom naprave
+@README.md/sq/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg Suita e testeve të mikro-benchmark-ut dhe e performancës së skedimit end-to-end për framework-un `hix` RPC, që mbulon kodimin/dekodimin e protokollit të linjës, kodimin e Cookie-ve dhe shpërndarjen konkurrente të kërkesave nga serveri, në krahasim me implementimin referues nativ të `hix` në Rust.
+n3KDnl__280-WlS1M-kvcg Për komponentët kryesorë, shihni [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) dhe [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie).
+ApWoN7zEQ8LUiQJViX-Ssg # Mënyra e ekzekutimit
+mKg2DoYdbJEL2EiE4HT01Q Ekzekutoni benchmark-in e release-ut në Native ose Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Ekzekutoni të gjitha benchmark-et për grupet Native, Wasm-GC dhe Rust, pastaj nxirrni përmbledhjen:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Projektet e vlerësimit
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: kodimi i pavarur i kuadrove të përgjigjeve në grupe dhe kodimi me ripërdorim të buffer-it
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: dekodimi i plotë i kuadrove të përgjigjeve në grupe dhe shfletimi me pamje zero-copy
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: kodimi/dekodimi i `icode`-së së kërkesave në grupe me `CallLi` dhe verifikimi i parametrave në rrugën e ardhjes dhe të kthimit
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: prodhueshmëria e kodimit/dekodimit base64url të Cookie-ve të pajisjes
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: skedimi end-to-end i një thirrjeje të vetme unare, thirrjeve në grupe konkurrente dhe shtysave me rrjedhë nga serveri
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: koha e përdorimit për një lidhje të plotë RPC me middleware-n `CookieI` të montuar dhe me një Cookie të ligjshme të pajisjes
+@README.md/sr/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg Микробенчмарк и комплет тестова за перформансе енд-то-енд распоређивања `hix` RPC оквира, који обухвата кодирање и декодирање жичаног протокола, кодирање колачића и расподелу истовремених захтева на серверу, уз поређење са изворном Rust `hix` референтном реализацијом.
+n3KDnl__280-WlS1M-kvcg Основне компоненте погледајте у [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) и [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie).
+ApWoN7zEQ8LUiQJViX-Ssg # Начин покретања
+mKg2DoYdbJEL2EiE4HT01Q Покрените release бенчмарк у Native или Wasm-GC окружењу:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Покрените комплет бенчмаркова за Native, Wasm-GC и Rust контролну групу и прикажите сажетак:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Предмети оцењивања
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: независно кодирање пакета одговорних фремова и кодирање уз поновну употребу бафера
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: потпуно декодирање пакета одговорних фремова и прелазак преко zero-copy приказа
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: одлазак-повратак кодирања/декодирања `icode` и провера параметара за пакетне `CallLi` захтеве
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: пропусни опсег base64url кодирања/декодирања колачића уређаја
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: енд-то-енд распоређивање једнократног унарног позива, истовремених пакетних позива и серверског стриминг слања
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: укупно време комплетног RPC ланца са монтираним `CookieI` middleware и важећим колачићем уређаја
+@README.md/sv/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg `hix` RPC-ramverkets mikrobenchmark- och end-to-end-schemaläggningsprestandatestkit, som omfattar kodning/avkodning av linjeprotokoll, cookie-kodning och distribution av samtidiga anrop på serversidan, samt jämförelse med Rusts inbyggda referensimplementation `hix`.
+n3KDnl__280-WlS1M-kvcg Huvudkomponenterna finns i [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) och [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie).
+ApWoN7zEQ8LUiQJViX-Ssg # Körning
+mKg2DoYdbJEL2EiE4HT01Q Kör release-benchmarken under Native eller Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Kör hela benchmarksviten för Native, Wasm-GC och Rust-kontrollgruppen och skriv ut en sammanfattning:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Utvärderingsmoment
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: kodning av batchvisa svarsramar, dels separat kodning, dels kodning med återanvänd buffert
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: fullständig avkodning av batchvisa svarsramar samt nollkopierad vyiteration
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: kodning/avkodning av `icode` för `CallLi`-batchanrop samt rundturst med parametervalidering
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: genomströmning för base64url-kodning/avkodning av enhetscookies
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: end-to-end-schemaläggning för enskilda unära anrop, samtidiga batchanrop och strömmande push från servern
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: total tid för hela RPC-kedjan med monterad `CookieI`-middleware och giltig enhetscookie
+@README.md/sw/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg Mfumo wa microbenchmarks na seti ya majaribio ya utendaji wa upangaji mwanzo-hadi-mwisho kwa mfumo wa `hix` RPC, inayojumuisha uwekaji na utenganishaji wa protokoli ya waya, uwekaji wa Cookie na usambazaji wa maombi ya wakati-mwendo kwenye seva, pamoja na ulinganishaji na utekelezaji rejea wa asili wa Rust `hix`.
+n3KDnl__280-WlS1M-kvcg Vipengele vya msingi viko katika [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) na [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie).
+ApWoN7zEQ8LUiQJViX-Ssg # Jinsi ya Kuendesha
+mKg2DoYdbJEL2EiE4HT01Q Endesha majaribio ya utendaji ya toleo la release chini ya Native au Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Endesha seti kamili ya majaribio ya Native, Wasm-GC na kundi la kulinganisha la Rust, kisha utoe muhtasari:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Vipimo vya Utendaji
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: uwekaji wa fremu za majibu kwa wingi kwa kujitegemea na uwekaji kwa kutumia tena buferi
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: utenganishaji kamili wa fremu za majibu kwa wingi na kuzungusha kwa mtazamo usionakili nakala
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: uwekaji na utenganishaji wa `icode` ya maombi ya `CallLi` kwa wingi pamoja na ukaguzi wa vigezo katika safari ya kwenda na kurudi
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: kasi ya uwekaji na utenganishaji wa base64url ya Cookie ya kifaa
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: upangaji mwanzo-hadi-mwisho wa ombi moja la unary, maombi ya wingi ya wakati-mwendo na utoaji wa mtiririko kutoka kwenye seva
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: muda wa mnyororo kamili wa RPC ukiongeza middleware ya `CookieI` na kutumia Cookie halali ya kifaa
+@README.md/ta/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg `hix` RPC ஃபிரேம்வொர்க்கின் மைக்ரோ-பெஞ்ச்மார்க் மற்றும் எண்ட்-டு-எண்ட் ஷெட்யூலிங் செயல்திறன் சோதனைத் தொகுப்பு; இது லைன் புரோட்டோகால் என்கோடிங்/டிகோடிங், Cookie என்கோடிங் மற்றும் சர்வர் பக்க நிகழ்த்தப்படும் கோரிக்கைகளின் விநியோகத்தை உள்ளடக்குகிறது. மேலும், Rust-இன் அசல் `hix` குறிப்பு செயலாக்கத்துடன் ஒப்பிடப்படுகிறது.
+n3KDnl__280-WlS1M-kvcg முக்கிய கூறுகளை [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) மற்றும் [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie) ஆகியவற்றில் பார்க்கவும்.
+ApWoN7zEQ8LUiQJViX-Ssg # இயக்கும் முறை
+mKg2DoYdbJEL2EiE4HT01Q Native அல்லது Wasm-GC கீழ் release பெஞ்ச்மார்க்கை இயக்கவும்:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Native, Wasm-GC மற்றும் Rust குறிப்புக் குழு ஆகிய அனைத்து பெஞ்ச்மார்க்குகளையும் இயக்கி, சுருக்கத்தை வெளியிடவும்:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # மதிப்பீட்டுப் பிரிவுகள்
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: தொகுதி பதில் ஃபிரேம்களைத் தனித்தனியாக என்கோட் செய்தல் மற்றும் பஃபரை மறுபயன்படுத்தி என்கோட் செய்தல்
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: தொகுதி பதில் ஃபிரேம்களை முழுமையாக டிகோட் செய்தல் மற்றும் zero-copy பார்வையைப் பயன்படுத்தி சுற்றிப் பார்த்தல்
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: `CallLi` தொகுதி கோரிக்கைகளின் `icode` என்கோடிங்/டிகோடிங் மற்றும் அளவுருச் சரிபார்ப்பு சுற்றுப்பயணம்
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: சாதன Cookie-வின் base64url என்கோடிங்/டிகோடிங் திறன்
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: ஒற்றை ஒருதலை RPC அழைப்பு, ஒரே நேரத்தில் தொகுதி அழைப்புகள் மற்றும் சர்வர் பக்க ஸ்ட்ரீம் புஷ் ஆகியவற்றின் எண்ட்-டு-எண்ட் ஷெட்யூலிங்
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: `CookieI` மிடில்வேரை இணைத்து, செல்லுபடியாகும் சாதன Cookie-வுடன் முழு RPC இணைப்பு நேரத்தை அளவிடுதல்
+@README.md/te/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg `hix` RPC ఫ్రేమ్‌వర్క్ మైక్రో బెంచ్‌మార్క్ మరియు ఎండ్-టు-ఎండ్ షెడ్యూలింగ్ పనితీరు పరీక్ష సెట్; లైన్ ప్రోటోకాల్ ఎన్‌కోడింగ్/డీఎన్‌కోడింగ్, Cookie ఎన్‌కోడింగ్ మరియు సర్వర్‌సైడ్ సమకాలిక అభ్యర్థనల పంపిణీని కలిగి ఉంది, Rust మూల `hix` ప్రమేయ అమలుతో పోల్చబడుతుంది.
+n3KDnl__280-WlS1M-kvcg ప్రధాన భాగాలు [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) మరియు [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie) లో ఉన్నాయి.
+ApWoN7zEQ8LUiQJViX-Ssg # నడపడం
+mKg2DoYdbJEL2EiE4HT01Q Native లేదా Wasm-GC కింద release బెంచ్‌మార్క్‌ను నడపండి:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Native, Wasm-GC మరియు Rust నియంత్రణ సమూహాల పూర్తి బెంచ్‌మార్క్‌లను నడపి సారాంశాన్ని అవుట్‌పుట్ చేయండి:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # మూల్యాంకన వస్తువులు
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: బ్యాచ్ ప్రతిస్పందన ఫ్రేమ్‌ల స్వతంత్ర ఎన్‌కోడింగ్ మరియు బఫర్ పునఃఉపయోగ ఎన్‌కోడింగ్
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: బ్యాచ్ ప్రతిస్పందన ఫ్రేమ్‌ల పూర్తి డీఎన్‌కోడింగ్ మరియు జీరో-కాపీ వ్యూ ట్రావర్సల్
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: `CallLi` బ్యాచ్ అభ్యర్థనల `icode` ఎన్‌కోడింగ్/డీఎన్‌కోడింగ్ మరియు పారామీటర్ ధృవీకరణ రౌండ్‌ట్రిప్
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: డివైస్ Cookie యొక్క base64url ఎన్‌కోడింగ్/డీఎన్‌కోడింగ్ థ్రూపుట్
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: ఒకే ఒక యూనరీ కాల్, సమకాలిక బ్యాచ్ కాల్‌లు మరియు సర్వర్‌సైడ్ స్ట్రీమింగ్ పుష్‌ల ఎండ్-టు-ఎండ్ షెడ్యూలింగ్
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: `CookieI` మిడిల్‌వేర్‌ను మౌంట్ చేసి, చట్టబద్ధమైన డివైస్ Cookieని మోసుకెళ్లే పూర్తి RPC లింక్‌లో సమయం వినియోగం
+@README.md/tg/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg Маҷмӯи санҷишҳои микро-бенчмарки фреймворки RPC ва иҷрои энд-то-энд барои `hix`, ки декодировка/кодировкаи протоколи хаттӣ, кодировкаи Cookie ва тақсимоти дархостҳои ҳамзамони сервериро фаро мегирад ва бо иҷрои намунавии аслии Rust-и `hix` муқоиса мешавад.
+n3KDnl__280-WlS1M-kvcg Компонентҳои асосӣ дар [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) ва [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie) ҷойгиранд.
+ApWoN7zEQ8LUiQJViX-Ssg # Тарзи иҷро
+mKg2DoYdbJEL2EiE4HT01Q Иҷрои бенчмарки release дар муҳити Native ё Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Иҷрои маҷмӯи пурраи бенчмаркҳо барои Native, Wasm-GC ва гурӯҳи муқоисавии Rust бо баровардани ҷамъбасти натиҷаҳо:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Бандҳои арзёбӣ
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: кодировкаи мустақилона ва кодировка бо истифодаи такрории буфер барои фреймҳои ҷавоби дастаҷамъшуда
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: декодировкаи пурра ва гузариш аз дидгоҳи нул-кӯпӣ барои фреймҳои ҷавоби дастаҷамъшуда
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: декодировка/кодировкаи `icode` ва санҷиши параметрҳо дар роҳи рафтуомад барои дархостҳои дастаҷамъшудаи `CallLi`
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: ҳаҷми коркарди декодировка/кодировкаи base64url-и Cookie-и дастгоҳ
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: иҷрои энд-то-энд барои даъвати якгонаи unary, даъватҳои дастаҷамъшудаи ҳамзамон ва пахши ҷараёнии серверӣ
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: вақти сарфшуда барои пайванди пурраи RPC бо насби middleware-и `CookieI` ва дастрасии Cookie-и қонунии дастгоҳ
+@README.md/th/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg ชุดทดสอบประสิทธิภาพไมโครเบนช์มาร์กและการจัดตาราง end-to-end ของเฟรมเวิร์ก RPC `hix` ครอบคลุมการเข้ารหัส-ถอดรหัสโปรโตคอลสาย การเข้ารหัส Cookie และการกระจายคำขอพร้อมกันฝั่งเซิร์ฟเวอร์ พร้อมเปรียบเทียบกับการใช้งานอ้างอิง `hix` แบบ native ของ Rust
+n3KDnl__280-WlS1M-kvcg ดูส่วนประกอบหลักได้ที่ [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) และ [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie)
+ApWoN7zEQ8LUiQJViX-Ssg # วิธีการรัน
+mKg2DoYdbJEL2EiE4HT01Q รัน benchmark แบบ release ภายใต้ Native หรือ Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw รันชุด benchmark ทั้งหมดสำหรับ Native, Wasm-GC และกลุ่มควบคุม Rust พร้อมแสดงสรุป:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # รายการที่ประเมิน
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: การเข้ารหัสเฟรมการตอบสนองแบบ batch แยกอิสระ และการเข้ารหัสแบบใช้บัฟเฟอร์ร่วม
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: การถอดรหัสเฟรมการตอบสนองแบบ batch ทั้งหมด และการวนซ้ำผ่าน view แบบ zero-copy
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: การเข้ารหัส-ถอดรหัส `icode` ของคำขอ batch `CallLi` พร้อมการตรวจสอบพารามิเตอร์แบบไป-กลับ
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: throughput ของการเข้ารหัส-ถอดรหัส base64url สำหรับ Cookie อุปกรณ์
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: การจัดตาราง end-to-end สำหรับการเรียกใช้แบบ unary เดียวครั้งเดียว การเรียกใช้ batch พร้อมกัน และการส่งข้อมูลแบบสตรีมฝั่งเซิร์ฟเวอร์
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: เวลาครบวงจรของ RPC chain เมื่อติดตั้ง middleware `CookieI` และส่ง Cookie อุปกรณ์ที่ถูกต้องไปด้วย
+@README.md/tl/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg Microbenchmark at end-to-end scheduling performance test suite para sa `hix` RPC framework, na sumasaklaw sa line protocol encoding/decoding, Cookie encoding, at server-side concurrent request dispatch, at ikinukumpara sa Rust native `hix` reference implementation。
+n3KDnl__280-WlS1M-kvcg Makikita ang mga core component sa [hix/core](https://github.com/anydb-run/api/tree/main/hix/core)、[hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) at [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie)。
+ApWoN7zEQ8LUiQJViX-Ssg # Paraan ng Pagpapatupad
+mKg2DoYdbJEL2EiE4HT01Q Patakbuhin ang release benchmark sa ilalim ng Native o Wasm-GC：
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Patakbuhin ang kumpletong benchmark set para sa Native, Wasm-GC, at Rust control group, at i-output ang summary：
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Mga Sinusuring Item
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`：independent encoding ng batch response frames at buffer-reuse encoding
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`：full decoding ng batch response frames at zero-copy view traversal
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`：`CallLi` batch request `icode` encoding/decoding at parameter validation round trip
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`：base64url encoding/decoding throughput para sa device Cookie
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`：end-to-end scheduling para sa single unary call, concurrent batch calls, at server-side streaming push
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`：end-to-end latency ng kumpletong RPC chain na may nakakabit na `CookieI` middleware at valid na device Cookie
+@README.md/tr/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg `hix` RPC çerçevesi için mikro referans ve uçtan uca zamanlama performans test paketi; hat protokolü kodlama/çözme, Cookie kodlama ve sunucu tarafı eşzamanlı istek dağıtımını kapsar; Rust'un yerel `hix` referans uygulamasıyla karşılaştırma içerir.
+n3KDnl__280-WlS1M-kvcg Temel bileşenler [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) ve [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie) dizinlerinde yer almaktadır.
+ApWoN7zEQ8LUiQJViX-Ssg # Çalıştırma Yöntemleri
+mKg2DoYdbJEL2EiE4HT01Q Native veya Wasm-GC altında release referans testlerini çalıştırın:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Native, Wasm-GC ve Rust kontrol grubu için tüm referans testlerini çalıştırıp özet çıktısını alın:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Değerlendirme Kalemleri
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: Toplu yanıt çerçevelerinin bağımsız kodlanması ve arabellek yeniden kullanımıyla kodlama
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: Toplu yanıt çerçevelerinin tam çözme işlemi ve sıfır kopyalamalı görünüm gezintisi
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: `CallLi` toplu isteklerinin `icode` kodlama/çözme ve parametre doğrulama gidiş-dönüşü
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: Cihaz Cookie'lerinin base64url kodlama/çözme iş hacmi
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: Tekil çağrı, eşzamanlı toplu çağrılar ve sunucu tarafı akışlı gönderimlerin uçtan uca zamanlaması
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: `CookieI` ara katmanını bağlayarak geçerli bir cihaz Cookie'si ile tam RPC bağlantı süresi
+@README.md/tt/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg `hix` RPC фреймворкы микро-бенчмарклары һәм очтан-очка диспетчеризация җитезлеген сынау җыелмасы; линия протоколын кодлау-кодтан чыгаруны, Cookie кодлауын һәм сервердагы параллель сорауларны бүлүне үз эченә ала, шулай ук Rust-ның туган `hix` референс-имплементациясе белән чагыштырыла.
+n3KDnl__280-WlS1M-kvcg Төп компонентларны [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) һәм [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie) катлауларында табарсыз.
+ApWoN7zEQ8LUiQJViX-Ssg # Эшләтү ысулы
+mKg2DoYdbJEL2EiE4HT01Q Native яки Wasm-GC шартларында release-бенчмаркны эшләтегез:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Native, Wasm-GC һәм Rust контрол төркеме өчен тулы бенчмарк җыелмасын эшләтеп, гомуми нәтиҗәне чыгарыгыз:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Бәяләү проектлары
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: җавап кадрларын күпләп аерым кодлау һәм буферны кабат кулланып кодлау
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: җавап кадрларын күпләп тулысынча кодтан чыгару һәм нуль-күчерүле күренешләр буенча йөрү
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: `CallLi` күпләп сораулары өчен `icode` кодлау-кодтан чыгару һәм параметрларны тикшерү буенча барып-кайту сынавы
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: җайланма Cookie-сы өчен base64url кодлау-кодтан чыгару үткәрүчәнлеге
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: бер тапкырлы берәрле чакыру, параллель күпләп чакырулар һәм сервердан агымлы этәрүләрне очтан-очка диспетчеризация
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: `CookieI` middleware-ын тоташтырып, законлы җайланма Cookie-сы белән тулы RPC сызыгы узу вакыты
+@README.md/ug/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg `hix` RPC رامكىسىنىڭ مىكرو ئۆلچەملىك سېلىشتۇرما ۋە ئۇچتىن-ئۇچقا تەڭشەش ئۈنۈم سىناق توپلىمى؛ بۇ توپلام سىملىق پروتوكول كودلاش-كودىنى ئېچىش، Cookie كودلاش ۋە مۇلازىمەتچى تەرەپتىكى قوشۇمچە سوراق تارقىتىشنى ئۆز ئىچىگە ئالىدۇ ھەمدە Rust ئەسلى `hix` پايدىلىنىش ئەمەلىيلىتىشى بىلەن سېلىشتۇرۇلىدۇ.
+n3KDnl__280-WlS1M-kvcg ئاساسىي تەركىبلىرىنى [hix/core](https://github.com/anydb-run/api/tree/main/hix/core)، [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) ۋە [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie) دىن كۆرۈڭ.
+ApWoN7zEQ8LUiQJViX-Ssg # ئىجرا قىلىش ئۇسۇلى
+mKg2DoYdbJEL2EiE4HT01Q Native ياكى Wasm-GC ئاستىدا release ئۆلچەملىك سېلىشتۇرمىسىنى ئىجرا قىلىڭ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Native، Wasm-GC ۋە Rust سېلىشتۇرۇش گۇرۇپپىسىنىڭ پۈتكۈل ئۆلچەملىك سېلىشتۇرمىلىرىنى ئىجرا قىلىپ خۇلاسە چىقىرىڭ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # باھالاش تۈرلىرى
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: توپلاملىق ئىنكاس رامكىلىرىنى ئايرىم كودلاش ۋە بوفېرنى قايتا ئىشلىتىپ كودلاش
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: توپلاملىق ئىنكاس رامكىلىرىنى پۈتۈنلەي كودىنى ئېچىش ۋە نۆل كۆچۈرۈش كۆرۈنۈشى ئارقىلىق ئايلىنىپ چىقىش
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: `CallLi` توپلاملىق سوراقلىرىنىڭ `icode` كودلاش-كودىنى ئېچىش ۋە پارامېتىر تەكشۈرۈش ئالما-ئۆزى مۇساپىسى
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: ئۈسكۈنە Cookie سىنىڭ base64url كودلاش-كودىنى ئېچىش ئۆتكۈزۈش ئىقتىدارى
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: بىر قېتىملىق بىرلىك چاقىرىش، قوشۇمچە توپلاملىق چاقىرىش ۋە مۇلازىمەتچى تەرەپتىكى ئېقىملىق يوللاشنىڭ ئۇچتىن-ئۇچقا تەڭشەش ئىقتىدارى
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: `CookieI` ئوتتۇرا يازمىسىنى ئورنىتىپ، قانۇنلۇق ئۈسكۈنە Cookie سىنى ئېلىپ يۈرگەن پۈتكۈل RPC زەنجىرىنىڭ ۋاقىت سەرپىياتى
+@README.md/uk/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg Комплекс мікробенчмарків та тестів продуктивності end-to-end-планування для RPC-фреймворку `hix`, що охоплює кодування/декодування провідникового протоколу, кодування Cookie та розподіл одночасних запитів на сервері, із порівнянням із нативною референсною реалізацією `hix` на Rust.
+n3KDnl__280-WlS1M-kvcg Основні компоненти див. у [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) та [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie).
+ApWoN7zEQ8LUiQJViX-Ssg # Спосіб запуску
+mKg2DoYdbJEL2EiE4HT01Q Запустити релізні бенчмарки в режимі Native або Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Запустити повний набір бенчмарків для Native, Wasm-GC і контрольної групи на Rust та вивести зведені результати:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Тестові показники
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: незалежне кодування пакетів відповідей у пакетному режимі та кодування з повторним використанням буфера
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: повне декодування пакетів відповідей у пакетному режимі та обхід переглядів без копіювання даних
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: двосторонній обмін із кодуванням/декодуванням `icode` пакетних запитів `CallLi` та перевіркою параметрів
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: пропускна здатність кодування/декодування base64url для пристроєвих Cookie
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: end-to-end-планування одиночного унарного виклику, одночасних пакетних викликів та потокової передачі на сервері
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: час повного RPC-ланцюга з підключеним мідлвером `CookieI` та дійсним пристроєвим Cookie
+@README.md/ur/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg `hix` RPC فریم ورک کے مائیکرو بینچ مارک اور اینڈ ٹو اینڈ شیڈولنگ کارکردگی کے ٹیسٹ سوٹ، جس میں لائن پروٹوکول کی انکوڈنگ/ڈیکوڈنگ، کوکی انکوڈنگ اور سرور سائیڈ متوازی درخواستوں کی تقسیم شامل ہے، اور اس کا موازنہ Rust کی مقامی `hix` حوالہ عملدرآمد سے کیا گیا ہے۔
+n3KDnl__280-WlS1M-kvcg مرکزی اجزا [hix/core](https://github.com/anydb-run/api/tree/main/hix/core)، [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) اور [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie) میں موجود ہیں۔
+ApWoN7zEQ8LUiQJViX-Ssg # چلانے کا طریقہ
+mKg2DoYdbJEL2EiE4HT01Q Native یا Wasm-GC کے تحت release بینچ مارک چلائیں:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Native، Wasm-GC اور Rust کے کنٹرول گروپ کے مکمل بینچ مارک چلا کر خلاصہ آؤٹ پٹ کریں:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # جائزے کے پیمانے
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: بچے ہوئے جوابی فریموں کی الگ انکوڈنگ اور بفر کے دوبارہ استعمال سے انکوڈنگ
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: بچے ہوئے جوابی فریموں کی مکمل ڈیکوڈنگ اور زیرو کاپی ویو کے ذریعے ٹریول
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: `CallLi` بچے ہوئے درخواستوں کا `icode` انکوڈنگ/ڈیکوڈنگ اور پیرامیٹر کی جانچ کا مکمل دورہ
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: ڈیوائس کوکی کی base64url انکوڈنگ/ڈیکوڈنگ کی تھروپٹ
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: ایک بار یونری کال، متوازی بچے ہوئے کالز اور سرور سائیڈ اسٹریمنگ پش کا اینڈ ٹو اینڈ شیڈولنگ
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: `CookieI` مڈل ویئر منسلک کرکے جائز ڈیوائس کوکی کے ساتھ مکمل RPC لنک کا وقت
+@README.md/uz/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg `hix` RPC frameworki uchun mikro-benchmark va ucdan-uchga (end-to-end) ishga tushirish unumdorligi sinovlar toʻplami; chiziq protokolini kodlash-dekodlash, Cookie kodlashi hamda server tomonidan parallel soʻrovlarni taqsimlashni qamrab oladi, shuningdek Rustʼning asl `hix` referens-ijrosi bilan taqqoslanadi.
+n3KDnl__280-WlS1M-kvcg Asosiy komponentlar [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) va [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie) boʻlimlarida joylashgan.
+ApWoN7zEQ8LUiQJViX-Ssg # Ishga tushirish usuli
+mKg2DoYdbJEL2EiE4HT01Q Native yoki Wasm-GC muhitida release benchmarkini ishga tushiring:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Native, Wasm-GC va Rust nazorat guruhi uchun toʻliq benchmarklarni ishga tushirib, umumlashtirilgan natijalarni chiqaring:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Baholash koʻrsatkichlari
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: javob kadrlarini ommaviy mustaqil kodlash va buferdan qayta foydalanib kodlash
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: javob kadrlarini toʻliq ommaviy dekodlash va nol nusxalashli koʻrinishlar boʻylab yurish
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: `CallLi` soʻrovlari toʻplamining `icode` kodlash-dekodlashi hamda parametrlarni tekshirishdan iborat toʻliq aylanish
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: qurilma Cookieʻsini base64url orqali kodlash-dekodlash oʻtkazish qobiliyati
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: bitta unary chaqiruvi, parallel ommaviy chaqiruvlar hamda server tomonidan oqimli uzatmalarni ucdan-uchga ishga tushirish
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: `CookieI` middlewareʻini ulab, yaroqli qurilma Cookieʻsini olib yuruvchi toʻliq RPC zanjirining bajarilish vaqti
+@README.md/vi/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg Bộ công cụ kiểm thử vi chuẩn khung RPC `hix` và hiệu năng điều phối đầu-cuối, bao gồm mã hóa/giải mã giao thức wire, mã hóa Cookie và phân phối yêu cầu đồng thời phía máy chủ, đồng thời so sánh với bản tham chiếu `hix` native Rust.
+n3KDnl__280-WlS1M-kvcg Các thành phần cốt lõi xem tại [hix/core](https://github.com/anydb-run/api/tree/main/hix/core), [hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) và [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie).
+ApWoN7zEQ8LUiQJViX-Ssg # Cách chạy
+mKg2DoYdbJEL2EiE4HT01Q Chạy benchmark release dưới Native hoặc Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw Chạy toàn bộ benchmark cho Native, Wasm-GC và nhóm đối chứng Rust, sau đó xuất kết quả tổng hợp:
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Hạng mục đánh giá
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`: Mã hóa độc lập và mã hóa tái sử dụng buffer cho khung phản hồi theo lô
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`: Giải mã toàn bộ và duyệt view không sao chép cho khung phản hồi theo lô
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`: Mã hóa/giải mã `icode` và kiểm tra tham số hai chiều cho yêu cầu theo lô `CallLi`
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`: Thông lượng mã hóa/giải mã base64url cho Cookie thiết bị
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`: Điều phối đầu-cuối cho một lần gọi đơn, gọi theo lô đồng thời và đẩy luồng phía máy chủ
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`: Thời gian hoàn tất chuỗi RPC đầy đủ khi gắn middleware `CookieI` và mang theo Cookie thiết bị hợp lệ
+@README.md/zh-TW/RoH8jzQjRoYZ7XbyPPV_qg
+Ty3DFDlAE-rFQtlrXDvc5A # hix/bench
+39qa-opPv5GZJzyBy4EmFg `hix` RPC 框架微基準與端到端排程效能測試套件，涵蓋線協定編解碼、Cookie 編碼與伺服器端並行請求分派，並與 Rust 原生 `hix` 參考實作對比。
+n3KDnl__280-WlS1M-kvcg 核心元件見 [hix/core](https://github.com/anydb-run/api/tree/main/hix/core)、[hix/wire](https://github.com/anydb-run/api/tree/main/hix/wire) 與 [hix/cookie](https://github.com/anydb-run/api/tree/main/hix/cookie)。
+ApWoN7zEQ8LUiQJViX-Ssg # 執行方式
+mKg2DoYdbJEL2EiE4HT01Q 在 Native 或 Wasm-GC 環境下執行 release 基準：
+84MNbPqybBXcVFq6tDEmOA ```bash
+0Nce3tBnnC9rJ34-b9frzg moon run --release --target native hix/bench
+m-JUTesycC1XM62_0pPyAw moon run --release --target wasm-gc hix/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+iAYx2bBEGtKYnIKlBK-thw 執行 Native、Wasm-GC 與 Rust 對照組全套基準並輸出彙總：
+84MNbPqybBXcVFq6tDEmOA ```bash
+60HvPyJfpMTZZH0oamriEg bun ./hix/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # 評測項目
+KjO47mmT4K1S3M-26irbPg `frame_encode_16` / `frame_encode_into_16`：批次回應框架獨立編碼與緩衝區複用編碼
+c_hA_lDlqWNgq2oi8B3PmA `frame_decode_16` / `frame_decode_view_16`：批次回應框架全量解碼與零拷貝檢視遍歷
+Asc3PS3JsHcPtjXII-v7bg `call_li_roundtrip_8`：`CallLi` 批次請求 `icode` 編解碼與參數驗證往返
+BGKlcho4aGWwxtqF-I_i4w `b64url_roundtrip_64`：裝置 Cookie 的 base64url 編解碼吞吐量
+Azj-3_v1wtVy-Rt4BaTV2w `rpc_unary_1` / `rpc_batch_8` / `rpc_stream_16`：單次一元呼叫、並行批次呼叫與伺服器端串流推送端到端排程
+u0JJPYl1FPc5q4iW98FWMA `cookie_i_existing`：掛載 `CookieI` 中介層並攜帶合法裝置 Cookie 的完整 RPC 鏈路耗時

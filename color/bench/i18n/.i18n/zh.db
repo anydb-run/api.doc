@@ -1,0 +1,1992 @@
+$xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ RGB/RGBA 与 YUV420 色彩空间转换性能基准套件，测量 [color](https://github.com/anydb-run/api/tree/main/color) 的编码与解码吞吐量，并与 `libwebp` C 原生参考实现对比。
+ApWoN7zEQ8LUiQJViX-Ssg # 运行方式
+6pQ7C7jkJdZVmIoeQLVn-w 在 Native 或 Wasm-GC 下运行 MoonBit 基准：
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg 编译运行 `libwebp` C 参考程序并执行 MoonBit 对比基准：
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA 预览或生成对比 SVG 图表，以及运行性能剖析：
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # 评测项目
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`：中等分辨率（512×384）RGB24 转 YUV420 平面编码
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`：全高清（1920×1080）RGBA32 转 YUV420 平面编码
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`：中等分辨率（512×384）YUV420 转 RGB24 还原
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`：全高清（1920×1080）YUV420 转 RGBA32 还原
+@README.md/af/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ RGB/RGBA- en YUV420-kleurruimte-omsettingprestasie-benchmarkpakket, wat die kodeer- en dekodeer-deurset van [color](https://github.com/anydb-run/api/tree/main/color) meet en dit met die `libwebp`-C-inheemse verwysingsimplementasie vergelyk.
+ApWoN7zEQ8LUiQJViX-Ssg # Bedieningsmetode
+6pQ7C7jkJdZVmIoeQLVn-w Voer die MoonBit-benchmark onder Native of Wasm-GC uit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg Kompileer en voer die `libwebp`-C-verwysingsprogram uit, en voer dan die MoonBit-vergelykingsbenchmark uit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Bekyk of genereer die vergelykende SVG-grafiek, en voer ook prestasie-ontleding uit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Evaluatoritems
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: RGB24-na-YUV420-vlakkodeer by medium resolusie (512×384)
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: RGBA32-na-YUV420-vlakkodeer by volle HD (1920×1080)
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: YUV420-na-RGB24-herstel by medium resolusie (512×384)
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: YUV420-na-RGBA32-herstel by volle HD (1920×1080)
+@README.md/am/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ የRGB/RGBA እና YUV420 የቀለም ቦታዎችን መለዋዋጫ አፈጻጸም መደበኛ ሙከራ፤ የ[color](https://github.com/anydb-run/api/tree/main/color)ን የማስተካከልና የማግለጥ ፍጥነት የሚለካ ሲሆን፣ ከ`libwebp` C ተፈጥሯዊ ማጣቀሻ አፈጻጸም ጋር ይነጻጸራል።
+ApWoN7zEQ8LUiQJViX-Ssg # የሥራ ዘዴ
+6pQ7C7jkJdZVmIoeQLVn-w በNative ወይም Wasm-GC ሥር የMoonBitን መደበኛ ሙከራ ያስኬዱ፦
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg `libwebp` C የማጣቀሻ ፕሮግራምን አዘጋጅተው አስኬድ፣ እንዲሁም የMoonBitን የማነጻጸሪያ መደበኛ ሙከራ አካሂድ፦
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA የማነጻጸሪያ SVG ስእሎችን ይመልከቱ ወይም ይፈጥሩ፣ እንዲሁም የአፈጻጸም ትንተና ያካሂዱ፦
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # የግምገማ ፕሮጀክቶች
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`፦ በመካከለኛ ጥራት (512×384) RGB24 ወደ YUV420 ፕሌን ማስተካከያ
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`፦ ሙሉ HD (1920×1080) RGBA32 ወደ YUV420 ፕሌን ማስተካከያ
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`፦ በመካከለኛ ጥራት (512×384) YUV420 ወደ RGB24 ማስመለስ
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`፦ ሙሉ HD (1920×1080) YUV420 ወደ RGBA32 ማስመለስ
+@README.md/ar/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ مجموعة اختبارات مرجعية لأداء تحويل فضاءات الألوان RGB/RGBA وYUV420، تقيس إنتاجية ترميز وفك ترميز [color](https://github.com/anydb-run/api/tree/main/color)، وتقارنها بالتنفيذ المرجعي الأصلي بلغة C لمكتبة `libwebp`.
+ApWoN7zEQ8LUiQJViX-Ssg # طريقة التشغيل
+6pQ7C7jkJdZVmIoeQLVn-w تشغيل اختبارات MoonBit المرجعية في بيئة Native أو Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg ترجمة وتشغيل البرنامج المرجعي `libwebp` بلغة C، ثم تنفيذ الاختبار المقارن لـ MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA معاينة أو إنشاء مخططات SVG المقارنة، بالإضافة إلى تشغيل تحليل الأداء:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # بنود التقييم
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: ترميز RGB24 إلى YUV420 مسطّح بدقة متوسطة (512×384)
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: ترميز RGBA32 إلى YUV420 مسطّح بدقة Full HD (1920×1080)
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: استعادة RGB24 من YUV420 بدقة متوسطة (512×384)
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: استعادة RGBA32 من YUV420 بدقة Full HD (1920×1080)
+@README.md/as/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ RGB/RGBA আৰু YUV420 ৰং-স্থান ৰূপান্তৰৰ কাৰ্যক্ষমতা মানদণ্ড সংকলন, যিয়ে [color](https://github.com/anydb-run/api/tree/main/color)-ৰ এনকোডিং আৰু ডিকোডিং থ্ৰুপুট জুখি `libwebp`-ৰ C নেটিভ তুলনামূলক কাৰ্যান্বয়নৰ সৈতে তুলনা কৰে।
+ApWoN7zEQ8LUiQJViX-Ssg # চলোৱাৰ পদ্ধতি
+6pQ7C7jkJdZVmIoeQLVn-w Native বা Wasm-GC-ত MoonBit মানদণ্ড চলাওক:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg `libwebp`-ৰ C তুলনামূলক প্ৰগ্ৰামটো কম্পাইল কৰি চলাওক আৰু MoonBit তুলনামূলক মানদণ্ডটো কাৰ্যকৰী কৰাওক:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA তুলনামূলক SVG চাৰ্ট পূৰ্বদৰ্শন কৰাওক বা সৃষ্টি কৰাওক, লগতে কাৰ্যক্ষমতা বিশ্লেষণো চলাওক:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # মূল্যায়নৰ বিষয়সমূহ
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: মধ্যমীয়া ৰিজ'লিউচনৰ (512×384) RGB24-ৰ পৰা YUV420 প্লেনাৰ এনকোডিং
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: ফুল HD (1920×1080) RGBA32-ৰ পৰা YUV420 প্লেনাৰ এনকোডিং
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: মধ্যমীয়া ৰিজ'লিউচনৰ (512×384) YUV420-ৰ পৰা RGB24-লৈ পুনৰুদ্ধাৰ
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: ফুল HD (1920×1080) YUV420-ৰ পৰা RGBA32-লৈ পুনৰুদ্ধাৰ
+@README.md/az/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ RGB/RGBA və YUV420 rəng fəzaları arasında çevirmə performansının etalon dəsti; [color](https://github.com/anydb-run/api/tree/main/color) modulunun kodlaşdırma və dekodlaşdırma məhsuldarlığını ölçür, həmçinin `libwebp` C nativ istinad tətbiqi ilə müqayisə aparır.
+ApWoN7zEQ8LUiQJViX-Ssg # İşəsalma qaydası
+6pQ7C7jkJdZVmIoeQLVn-w Native və ya Wasm-GC rejimində MoonBit etalon testini işlədin:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg `libwebp` C istinad proqramını kompilyasiya edib işlədin və MoonBit müqayisə etalon testini həyata keçirin:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Müqayisə SVG diaqramına nəzər salın və ya onu yaradın, həmçinin performans profilləndirməsini işlədin:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Qiymətləndirmə layihələri
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: orta ayırdetməli (512×384) RGB24-dən YUV420 planar kodlaşdırma
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: tam yüksək ayırdetməli (1920×1080) RGBA32-dən YUV420 planar kodlaşdırma
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: orta ayırdetməli (512×384) YUV420-dən RGB24-ə bərpa
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: tam yüksək ayırdetməli (1920×1080) YUV420-dən RGBA32-ə bərpa
+@README.md/be/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ Набор эталонных тэстаў прадукцыйнасці пераўтварэння каляровых прастор RGB/RGBA і YUV420, які вымярае прапускную здольнасць кадавання і дэкадавання [color](https://github.com/anydb-run/api/tree/main/color) і параўноўвае яе з натывным C-рэферэнсам `libwebp`.
+ApWoN7zEQ8LUiQJViX-Ssg # Спосаб запуску
+6pQ7C7jkJdZVmIoeQLVn-w Запусціце эталонныя тэсты MoonBit у асяроддзі Native або Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg Скампілюйце і запусціце C-рэферэнсную праграму `libwebp` і выканайце параўнальныя эталонныя тэсты MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Паглядзіце або згенеравайце параўнальныя SVG-дыяграмы, а таксама запусціце аналіз прадукцыйнасці:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Правераныя аперацыі
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: кадаванне RGB24 у плоскім прадстаўленні YUV420 (сярэдняе разрозненне, 512×384)
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: кадаванне RGBA32 у плоскім прадстаўленні YUV420 (поўнае высокае разрозненне, 1920×1080)
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: аднаўленне RGB24 з плоскага прадстаўлення YUV420 (сярэдняе разрозненне, 512×384)
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: аднаўленне RGBA32 з плоскага прадстаўлення YUV420 (поўнае высокае разрозненне, 1920×1080)
+@README.md/bg/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ Комплект за бенчмарк на производителността при преобразуване между цветовите пространства RGB/RGBA и YUV420, който измерва пропускателната способност при кодиране и декодиране на [color](https://github.com/anydb-run/api/tree/main/color) и я сравнява с нативната C реализация на `libwebp`.
+ApWoN7zEQ8LUiQJViX-Ssg # Начин на изпълнение
+6pQ7C7jkJdZVmIoeQLVn-w Изпълнете бенчмарка на MoonBit в среда Native или Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg Компилирайте и изпълнете референтната C програма на `libwebp`, след което стартирайте сравнителния бенчмарк на MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Прегледайте или генерирайте сравнителна SVG диаграма и изпълнете профилиране на производителността:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Тествани сценарии
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: кодиране на RGB24 с умерена резолюция (512×384) в планарно YUV420
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: кодиране на RGBA32 с пълна висока дефиниция (1920×1080) в планарно YUV420
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: възстановяване на RGB24 от YUV420 с умерена резолюция (512×384)
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: възстановяване на RGBA32 от YUV420 с пълна висока дефиниция (1920×1080)
+@README.md/bn/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ RGB/RGBA ও YUV420 কালার স্পেস কনভার্সনের পারফরম্যান্স বেঞ্চমার্ক স্যুট, যা [color](https://github.com/anydb-run/api/tree/main/color)-এর এনকোডিং ও ডিকোডিং থ্রুপুট পরিমাপ করে এবং `libwebp` C নেটিভ রেফারেন্স ইমপ্লিমেন্টেশনের সাথে তুলনা করে।
+ApWoN7zEQ8LUiQJViX-Ssg # চালানোর পদ্ধতি
+6pQ7C7jkJdZVmIoeQLVn-w Native বা Wasm-GC-এ MoonBit বেঞ্চমার্ক চালানো:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg `libwebp` C রেফারেন্স প্রোগ্রাম কম্পাইল করে চালানো এবং MoonBit তুলনামূলক বেঞ্চমার্ক নির্বাহ করা:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA তুলনামূলক SVG চার্ট প্রিভিউ বা জেনারেট করা, এবং পারফরম্যান্স প্রোফাইলিং চালানো:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # মূল্যায়নের আইটেম
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`：মাঝারি রেজোলিউশন (512×384) RGB24 থেকে YUV420 প্লেনার এনকোডিং
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`：ফুল এইচডি (1920×1080) RGBA32 থেকে YUV420 প্লেনার এনকোডিং
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`：মাঝারি রেজোলিউশন (512×384) YUV420 থেকে RGB24-এ পুনরুদ্ধার
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`：ফুল এইচডি (1920×1080) YUV420 থেকে RGBA32-এ পুনরুদ্ধার
+@README.md/ca/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ Kit de proves de rendiment per a la conversió entre espais de color RGB/RGBA i YUV420, que mesura el rendiment d’encodificació i decodificació de [color](https://github.com/anydb-run/api/tree/main/color) i el compara amb la implementació de referència nativa en C de `libwebp`.
+ApWoN7zEQ8LUiQJViX-Ssg # Com executar-lo
+6pQ7C7jkJdZVmIoeQLVn-w Executeu les proves de referència de MoonBit en entorn Native o Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg Compileu i executeu el programa de referència en C de `libwebp` i executeu les proves comparatives de MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Visualitzeu o genereu els gràfics SVG comparatius i executeu l’anàlisi de rendiment:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Proves incloses
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: codificació de RGB24 a YUV420 en pla amb resolució mitjana (512×384)
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: codificació de RGBA32 a YUV420 en pla amb resolució Full HD (1920×1080)
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: reconversió de YUV420 a RGB24 amb resolució mitjana (512×384)
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: reconversió de YUV420 a RGBA32 amb resolució Full HD (1920×1080)
+@README.md/ckb/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ کۆمەڵەی پێوەری ئەنجامی گۆڕینی بۆشایی ڕەنگی RGB/RGBA بۆ YUV420، کە هەڵمژینی کۆدکردن و کۆدشکاندنی [color](https://github.com/anydb-run/api/tree/main/color) پێوانە دەکات و بە جێبەجێکردنی سەرەتایی Cی `libwebp` بەراورد دەکرێت.
+ApWoN7zEQ8LUiQJViX-Ssg # شێوازی جێبەجێکردن
+6pQ7C7jkJdZVmIoeQLVn-w پێوەری MoonBit لە ژێر Native یان Wasm-GC جێبەجێ بکە:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg بەرنامەی سەرەتایی Cی `libwebp` کۆد و جێبەجێ بکە و پێوەری بەراوردی MoonBit بەڕێوە ببە:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA پێشبینین یان دروستکردنی هێڵکاری SVGی بەراوردی، هەروەها جێبەجێکردنی شیکاریی کارایی:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # بابەتەکانی هەڵسەنگاندن
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`：کۆدکردنی ڕووتی گۆڕینی RGB24 بۆ YUV420 لە ڕوونیی مامناوەند (512×384)
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`：کۆدکردنی ڕووتی گۆڕینی RGBA32 بۆ YUV420 لە ڕوونیی Full HD (1920×1080)
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`：گەڕاندنەوەی گۆڕینی YUV420 بۆ RGB24 لە ڕوونیی مامناوەند (512×384)
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`：گەڕاندنەوەی گۆڕینی YUV420 بۆ RGBA32 لە ڕوونیی Full HD (1920×1080)
+@README.md/cs/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ Sada výkonových benchmarků pro převod barevných prostorů RGB/RGBA a YUV420, která měří propustnost kódování a dekódování [color](https://github.com/anydb-run/api/tree/main/color) a srovnává ji s nativní referenční implementací `libwebp` v jazyce C.
+ApWoN7zEQ8LUiQJViX-Ssg # Spuštění
+6pQ7C7jkJdZVmIoeQLVn-w Spusťte benchmark MoonBit v režimu Native nebo Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg Přeložte a spusťte referenční program `libwebp` v jazyce C a provedte srovnávací benchmark MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Zobrazení náhledu nebo generování srovnávacího grafu SVG a spuštění profilování výkonu:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Testované položky
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: Kódování RGB24 do YUV420 rovin při středním rozlišení (512×384)
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: Kódování RGBA32 do YUV420 rovin v plném HD (1920×1080)
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: Dekódování YUV420 do RGB24 při středním rozlišení (512×384)
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: Dekódování YUV420 do RGBA32 v plném HD (1920×1080)
+@README.md/cy/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ Set o fesul-droeon perfformiad ar gyfer trosglwyddo gofod lliw RGB/RGBA a YUV420, sy'n mesur trwythiant codio a dadgodio [color](https://github.com/anydb-run/api/tree/main/color), ac yn ei gymharu â gweithrediad cyfeiriadol C brodorol `libwebp`.
+ApWoN7zEQ8LUiQJViX-Ssg # Ffwd i redeg
+6pQ7C7jkJdZVmIoeQLVn-w Rhedeg fesul-droeon MoonBit dan Native neu Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg Codi a rhedeg y rhaglen gyfeiriadol C `libwebp` ac yna gweithredu'r fesul-droon gymharol MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Rhagolwg neu gynhyrchu diagramau SVG cymharol, a rhedeg dadansoddiad perfformiad:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Eitemau asesu
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: codio i fflat YUV420 o RGB24 ar gydraniad canolig (512×384)
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: codio i fflat YUV420 o RGBA32 ar gydraniad HD llawn (1920×1080)
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: adfer i RGB24 o YUV420 ar gydraniad canolig (512×384)
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: adfer i RGBA32 o YUV420 ar gydraniad HD llawn (1920×1080)
+@README.md/da/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ Benchmark-sæt til konvertering mellem farverummene RGB/RGBA og YUV420, der måler kodnings- og afkodningsgennemstrømningen for [color](https://github.com/anydb-run/api/tree/main/color) og sammenligner med `libwebp`'s native C-referenceimplementering.
+ApWoN7zEQ8LUiQJViX-Ssg # Sådan køres det
+6pQ7C7jkJdZVmIoeQLVn-w Kør MoonBit-benchmarken under Native eller Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg Kompilér og kør `libwebp`-referenceprogrammet i C, og udfør MoonBit-sammenligningsbenchmarken:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Forhåndsgig eller generér sammenlignende SVG-diagrammer, samt kør en performanceprofilering:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Evaluerede projekter
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: Kodning af RGB24 til YUV420-plan ved mellemhøj opløsning (512×384)
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: Kodning af RGBA32 til YUV420-plan i fuld HD (1920×1080)
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: Gengivelse af YUV420 til RGB24 ved mellemhøj opløsning (512×384)
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: Gengivelse af YUV420 til RGBA32 i fuld HD (1920×1080)
+@README.md/de/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ Benchmark-Suite für die Leistungsfähigkeit der Farbraumumwandlung zwischen RGB/RGBA und YUV420; misst den Kodierungs- und Dekodierungsdurchsatz von [color](https://github.com/anydb-run/api/tree/main/color) und vergleicht ihn mit der nativen C-Referenzimplementierung von `libwebp`.
+ApWoN7zEQ8LUiQJViX-Ssg # Ausführung
+6pQ7C7jkJdZVmIoeQLVn-w MoonBit-Benchmark unter Native oder Wasm-GC ausführen:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg `libwebp`-C-Referenzprogramm kompilieren und ausführen sowie den MoonBit-Vergleichsbenchmark starten:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Vergleichendes SVG-Diagramm anzeigen oder generieren sowie Leistungsanalyse durchführen:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Bewertete Tests
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: Kodierung von RGB24 in YUV420-Planarebene bei mittlerer Auflösung (512×384)
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: Kodierung von RGBA32 in YUV420-Planarebene in Full HD (1920×1080)
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: Umwandlung von YUV420 zurück in RGB24 bei mittlerer Auflösung (512×384)
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: Umwandlung von YUV420 zurück in RGBA32 in Full HD (1920×1080)
+@README.md/el/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ Σετ δοκιμών επιδόσεων για τη μετατροπή χρωματικών χώρων RGB/RGBA και YUV420, που μετρά την απόδοση κωδικοποίησης και αποκωδικοποίησης του [color](https://github.com/anydb-run/api/tree/main/color) και τη συγκρίνει με την εγγενή υλοποίηση αναφοράς σε C του `libwebp`.
+ApWoN7zEQ8LUiQJViX-Ssg # Τρόπος εκτέλεσης
+6pQ7C7jkJdZVmIoeQLVn-w Εκτέλεση των δοκιμαστικών προγραμμάτων MoonBit σε περιβάλλον Native ή Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg Μεταγλώττιση και εκτέλεση του προγράμματος αναφοράς `libwebp` σε C, καθώς και εκτέλεση των δοκιμαστικών προγραμμάτων σύγκρισης MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Προεπισκόπηση ή δημιουργία διαγραμμάτων SVG σύγκρισης, καθώς και εκτέλεση ανάλυσης επιδόσεων:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Στοιχεία αξιολόγησης
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: κωδικοποίηση RGB24 σε επίπεδο YUV420 με μέτρια ανάλυση (512×384)
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: κωδικοποίηση RGBA32 σε επίπεδο YUV420 με πλήρη ανάλυση HD (1920×1080)
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: ανάκτηση RGB24 από επίπεδο YUV420 με μέτρια ανάλυση (512×384)
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: ανάκτηση RGBA32 από επίπεδο YUV420 με πλήρη ανάλυση HD (1920×1080)
+@README.md/en/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ Performance benchmark suite for RGB/RGBA to YUV420 color space conversion, measuring encoding and decoding throughput of [color](https://github.com/anydb-run/api/tree/main/color) and comparing against the `libwebp` C native reference implementation.
+ApWoN7zEQ8LUiQJViX-Ssg # How to Run
+6pQ7C7jkJdZVmIoeQLVn-w Run MoonBit benchmarks under Native or Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg Compile and run the `libwebp` C reference program and execute the MoonBit comparison benchmark:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Preview or generate comparison SVG charts, and run performance profiling:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Benchmarks
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: Medium-resolution (512×384) RGB24 to YUV420 planar encoding
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: Full HD (1920×1080) RGBA32 to YUV420 planar encoding
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: Medium-resolution (512×384) YUV420 to RGB24 decoding
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: Full HD (1920×1080) YUV420 to RGBA32 decoding
+@README.md/eo/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ Benchmarkaĵo por la rendimento de kolorspaca konvertado inter RGB/RGBA kaj YUV420, mezurante la kodan kaj malkodan trapasecon de [color](https://github.com/anydb-run/api/tree/main/color) kaj komparante ĝin kun la natura C-referenca efektivigo de `libwebp`.
+ApWoN7zEQ8LUiQJViX-Ssg # Maniero de ekzekuto
+6pQ7C7jkJdZVmIoeQLVn-w Ekzekutu la MoonBit-benchmarkon sub Native aŭ Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg Kompilu kaj ekzekutu la C-referencan programon de `libwebp`, kaj plenumu la komparan MoonBit-benchmarkon:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Antaŭrigardu aŭ generu komparajn SVG-grafojn, kaj ekzekutu rendimentan analizadon:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Taksataj elementoj
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: konvertado de RGB24 al YUV420-plana kodado je meza rezolucio (512×384)
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: konvertado de RGBA32 al YUV420-plana kodado je plena alta difino (1920×1080)
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: restarigo de YUV420 al RGB24 je meza rezolucio (512×384)
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: restarigo de YUV420 al RGBA32 je plena alta difino (1920×1080)
+@README.md/es/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ Suite de referencia de rendimiento para la conversión entre espacios de color RGB/RGBA y YUV420, que mide el caudal de codificación y decodificación de [color](https://github.com/anydb-run/api/tree/main/color) y lo compara con la implementación de referencia nativa en C de `libwebp`.
+ApWoN7zEQ8LUiQJViX-Ssg # Modo de ejecución
+6pQ7C7jkJdZVmIoeQLVn-w Ejecutar las pruebas de referencia de MoonBit en modo Native o Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg Compilar y ejecutar el programa de referencia en C de `libwebp` y ejecutar las pruebas de referencia comparativas de MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Vista previa o generación de gráficos SVG comparativos, así como ejecución del análisis de rendimiento:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Elementos evaluados
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: codificación de RGB24 a YUV420 en plano a resolución media (512×384)
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: codificación de RGBA32 a YUV420 en plano a resolución Full HD (1920×1080)
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: reconversión de YUV420 a RGB24 a resolución media (512×384)
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: reconversión de YUV420 a RGBA32 a resolución Full HD (1920×1080)
+@README.md/et/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ RGB/RGBA ja YUV420 värviruumide teisendamise jõudluse võrdluskomplekt, mis mõõdab [color](https://github.com/anydb-run/api/tree/main/color) kodeerimise ja dekodeerimise läbilaskevõimet ning võrdleb seda `libwebp` C loomuliku võrdlusimplementatsiooniga.
+ApWoN7zEQ8LUiQJViX-Ssg # Käivitamine
+6pQ7C7jkJdZVmIoeQLVn-w MoonBiti võrdluskatse käivitamine Native’i või Wasm-GC keskkonnas:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg Kompileerige ja käivitage `libwebp` C võrdlusprogramm ning käivitage MoonBiti võrdluskatse:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Võrdleva SVG-diagrammi eelvaade või genereerimine ning jõudlusprofiilimise käivitamine:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Hindamisüksused
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: keskmise eraldusvõimega (512×384) RGB24 teisendamine YUV420 tasapinnaliseks kodeerimiseks
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: täis-HD (1920×1080) RGBA32 teisendamine YUV420 tasapinnaliseks kodeerimiseks
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: keskmise eraldusvõimega (512×384) YUV420 taastamine RGB24-ks
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: täis-HD (1920×1080) YUV420 taastamine RGBA32-ks
+@README.md/eu/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ RGB/RGBA eta YUV420 kolore-espazioen arteko bihurketen errendimendu-neurgailu multzoa; [color](https://github.com/anydb-run/api/tree/main/color) ataleko kodetze- eta deskodetze-zabalkuntza neurtzen du, `libwebp` C jatorrizko erreferentzia-inplementazioarekin alderatuz.
+ApWoN7zEQ8LUiQJViX-Ssg # Nola exekutatu
+6pQ7C7jkJdZVmIoeQLVn-w Exekutatu MoonBit neurgailuak Native edo Wasm-GC ingurunean:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg Konpilatu eta exekutatu `libwebp` C erreferentzia-programa, eta abiarazi MoonBit alderaketa-neurgailua:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Aurrebista edo sortu alderaketa-SVG grafikoa, eta abiarazi errendimendu-analisia:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Neurtzeko errutinak
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: erresoluzio ertainean (512×384) RGB24 formatutik YUV420 plano-kodetzea
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: Full HD (1920×1080) RGBA32 formatutik YUV420 plano-kodetzea
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: erresoluzio ertainean (512×384) YUV420 formatutik RGB24 formatura berreskuratzea
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: Full HD (1920×1080) YUV420 formatutik RGBA32 formatura berreskuratzea
+@README.md/fa/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ مجموعهٔ معیارهای عملکردی تبدیل فضای رنگی RGB/RGBA به YUV420؛ اندازه‌گیری توان رمزگذاری و رمزگشایی [color](https://github.com/anydb-run/api/tree/main/color) و مقایسه با پیاده‌سازی مرجع بومی C در `libwebp`.
+ApWoN7zEQ8LUiQJViX-Ssg # نحوهٔ اجرا
+6pQ7C7jkJdZVmIoeQLVn-w اجرای معیارهای MoonBit در محیط Native یا Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg کامپایل و اجرای برنامهٔ مرجع Cِ `libwebp` و سپس اجرای معیار مقایسه‌ای MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA پیش‌نمایش یا تولید نمودارهای مقایسه‌ای SVG و همچنین اجرای تحلیل عملکرد:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # موارد ارزیابی
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: رمزگذاری تبدیل RGB24 به YUV420 پلنار با رزولوشن متوسط (512×384)
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: رمزگذاری تبدیل RGBA32 به YUV420 پلنار با رزولوشن فول‌اچ‌دی (1920×1080)
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: بازسازی RGB24 از YUV420 پلنار با رزولوشن متوسط (512×384)
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: بازسازی RGBA32 از YUV420 پلنار با رزولوشن فول‌اچ‌دی (1920×1080)
+@README.md/fi/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ RGB/RGBA- ja YUV420-väriavaruuksien muunnosten suorituskykytestisarja, joka mittaa [color](https://github.com/anydb-run/api/tree/main/color) -kirjaston koodaus- ja dekoodaustehokkuutta ja vertaa sitä `libwebp`-natiivireferenssiimplementaatioon.
+ApWoN7zEQ8LUiQJViX-Ssg # Käyttötapa
+6pQ7C7jkJdZVmIoeQLVn-w Suorita MoonBit-testisarja Native- tai Wasm-GC-ympäristössä:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg Käännä ja aja `libwebp` C-referenssiohjelma sekä suorita MoonBit-vertailutesti:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Esikatsele tai luo vertailu-SVG-kaavio sekä suorita suorituskykyanalyysi:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Testikohteet
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: keskitarkkuuden (512×384) RGB24:n muuntaminen YUV420-planar-koodaukseksi
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: täystarkkuuden (1920×1080) RGBA32:n muuntaminen YUV420-planar-koodaukseksi
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: keskitarkkuuden (512×384) YUV420:n palauttaminen RGB24-muotoon
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: täystarkkuuden (1920×1080) YUV420:n palauttaminen RGBA32-muotoon
+@README.md/fr/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ Suite de référence pour les performances de conversion entre les espaces colorimétriques RGB/RGBA et YUV420, mesurant le débit d'encodage et de décodage de [color](https://github.com/anydb-run/api/tree/main/color) et le comparant à l'implémentation de référence native en C `libwebp`.
+ApWoN7zEQ8LUiQJViX-Ssg # Mode d'exécution
+6pQ7C7jkJdZVmIoeQLVn-w Exécuter les benchmarks MoonBit en mode Native ou Wasm-GC :
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg Compiler et exécuter le programme de référence C `libwebp`, puis lancer le benchmark comparatif MoonBit :
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Apercevoir ou générer les diagrammes SVG comparatifs, ainsi que lancer l'analyse des performances :
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Projets évalués
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512` : encodage de RGB24 en plan YUV420 à résolution moyenne (512×384)
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p` : encodage de RGBA32 en plan YUV420 en Full HD (1920×1080)
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512` : restitution de YUV420 en RGB24 à résolution moyenne (512×384)
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p` : restitution de YUV420 en RGBA32 en Full HD (1920×1080)
+@README.md/ga/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ Sraith bhunlíne d'éifeachtúlacht aistrithe spásanna datha RGB/RGBA agus YUV420, a thomhaiseann táirgiúlacht chódúcháin agus dhíchódúcháin [color](https://github.com/anydb-run/api/tree/main/color), i gcomparáid leis an gcur i bhfeidhm tagartha dúchasach C `libwebp`.
+ApWoN7zEQ8LUiQJViX-Ssg # Modhanna rite
+6pQ7C7jkJdZVmIoeQLVn-w Rith bunlíne MoonBit faoi Native nó Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg Códáil agus rith an clár tagartha C `libwebp`, ansin rith an bhunlíne chomparáide MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Réamhamharc nó gineadh cairt SVG chomparáide, agus rith anailís ar fheidhmíocht:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Táscairí measúnaithe
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: códú plána YUV420 ó RGB24 ag taifeach meánach (512×384)
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: códú plána YUV420 ó RGBA32 ag taifeach iomlán-HD (1920×1080)
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: athchóiriú ó YUV420 go RGB24 ag taifeach meánach (512×384)
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: athchóiriú ó YUV420 go RGBA32 ag taifeach iomlán-HD (1920×1080)
+@README.md/gd/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ Kit benchmark coileanaidh airson tionndadh eadar spàsan-datha RGB/RGBA agus YUV420, a' tomhas reata còdachaidh is dì-chòdachaidh [color](https://github.com/anydb-run/api/tree/main/color), agus ga choimeas ri dearbhadh tùsail C `libwebp`.
+ApWoN7zEQ8LUiQJViX-Ssg # Dòigh obrachaidh
+6pQ7C7jkJdZVmIoeQLVn-w Ruithibh am benchmark MoonBit fo Native no Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg Còdaichibh is ruithibh prògram dearbhaidh C `libwebp`, agus ruithibh benchmark coimeas MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Ro-shealladh no gineadh grafaichean SVG coimeas, agus ruithibh mion-sgrùdadh coileanaidh:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Pròiseactan measaidh
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: còdachadh RGB24 gu YUV420 plèana aig rùn meadhanach (512×384)
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: còdachadh RGBA32 gu YUV420 plèana aig làn-rùn (1920×1080)
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: ath-nuadhachadh YUV420 gu RGB24 aig rùn meadhanach (512×384)
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: ath-nuadhachadh YUV420 gu RGBA32 aig làn-rùn (1920×1080)
+@README.md/gl/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ Conxunto de probas de rendemento para a conversión entre espazos de cor RGB/RGBA e YUV420, que mide o rendemento de codificación e descodificación de [color](https://github.com/anydb-run/api/tree/main/color) e o compara coa implementación de referencia nativa en C de `libwebp`.
+ApWoN7zEQ8LUiQJViX-Ssg # Modo de execución
+6pQ7C7jkJdZVmIoeQLVn-w Executa as probas de MoonBit en Native ou Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg Compila e executa o programa de referencia en C de `libwebp` e executa as probas comparativas de MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Previsualiza ou xera gráficos SVG comparativos, así como executa o perfilado de rendemento:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Probas realizadas
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: codificación de RGB24 a YUV420 planar a resolución media (512×384)
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: codificación de RGBA32 a YUV420 planar a Full HD (1920×1080)
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: reconstrución de YUV420 a RGB24 a resolución media (512×384)
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: reconstrución de YUV420 a RGBA32 a Full HD (1920×1080)
+@README.md/gu/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ RGB/RGBA અને YUV420 કલર સ્પેસ રૂપાંતરણ માટેનું પ્રદર્શન બેન્ચમાર્ક સુિતટ, જે [color](https://github.com/anydb-run/api/tree/main/color) ના એન્કોડિંગ અને ડિકોડિંગ થ્રુપુટ માપે છે, અને `libwebp` C નેટિવ રેફરન્સ અમલીકરણ સાથે તુલના કરે છે.
+ApWoN7zEQ8LUiQJViX-Ssg # ચલાવવાની રીત
+6pQ7C7jkJdZVmIoeQLVn-w Native અથવા Wasm-GC હેઠળ MoonBit બેન્ચમાર્ક ચલાવો:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg `libwebp` C રેફરન્સ પ્રોગ્રામ કંપાઇલ કરી ચલાવો અને MoonBit તુલનાત્મક બેન્ચમાર્ક અમલમાં મૂકો:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA તુલનાત્મક SVG ચાર્ટનું પૂર્વાવલોકન કરો અથવા બનાવો, અને પ્રદર્શન પ્રોફાઇલિંગ ચલાવો:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # મૂલ્યાંકન પ્રોજેક્ટ્સ
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: મધ્યમ રિઝોલ્યુશન (512×384) RGB24 થી YUV420 પ્લેનર એન્કોડિંગ
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: ફુલ HD (1920×1080) RGBA32 થી YUV420 પ્લેનર એન્કોડિંગ
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: મધ્યમ રિઝોલ્યુશન (512×384) YUV420 થી RGB24 પુનઃસ્થાપિત
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: ફુલ HD (1920×1080) YUV420 થી RGBA32 પુનઃસ્થાપિત
+@README.md/he/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ מערכת מבחני ביצועים להמרת מרחבי צבע RGB/RGBA ל-YUV420, המודדת את קצב עיבוד הקידוד והפיענוח של [color](https://github.com/anydb-run/api/tree/main/color), ומשווה אותו למימוש הייחוס הנייטיבי ב-C של `libwebp`.
+ApWoN7zEQ8LUiQJViX-Ssg # אופן ההפעלה
+6pQ7C7jkJdZVmIoeQLVn-w הרצת מבחני הביצועים של MoonBit בסביבת Native או Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg תרגול והרצת תוכנית הייחוס ב-C של `libwebp` וביצוע מבחן ההשוואה של MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA תצוגה מקדימה או יצירת תרשימי SVG להשוואה, וכן הרצת ניתוח ביצועים:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # פריטי המדידה
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: קידוד מ-RGB24 ל-YUV420 פלנרי ברזולוציה בינונית (512×384)
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: קידוד מ-RGBA32 ל-YUV420 פלנרי ברזולוציית Full HD (1920×1080)
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: שחזור מ-YUV420 ל-RGB24 ברזולוציה בינונית (512×384)
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: שחזור מ-YUV420 ל-RGBA32 ברזולוציית Full HD (1920×1080)
+@README.md/hi/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ RGB/RGBA और YUV420 कलर स्पेस रूपांतरण प्रदर्शन बेंचमार्क सूट, जो [color](https://github.com/anydb-run/api/tree/main/color) की एन्कोडिंग और डिकोडिंग थ्रूपुट मापता है, और `libwebp` C नेटिव रेफरेंस इम्प्लीमेंटेशन से तुलना करता है।
+ApWoN7zEQ8LUiQJViX-Ssg # चलाने का तरीका
+6pQ7C7jkJdZVmIoeQLVn-w Native या Wasm-GC में MoonBit बेंचमार्क चलाएँ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg `libwebp` C रेफरेंस प्रोग्राम को कंपाइल करके चलाएँ और MoonBit तुलनात्मक बेंचमार्क निष्पादित करें:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA तुलनात्मक SVG चार्ट का पूर्वावलोकन करें या जनरेट करें, और प्रदर्शन प्रोफाइलिंग चलाएँ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # मूल्यांकन परियोजनाएँ
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: मध्यम रिज़ॉल्यूशन (512×384) में RGB24 से YUV420 प्लेनर एन्कोडिंग
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: फुल एचडी (1920×1080) में RGBA32 से YUV420 प्लेनर एन्कोडिंग
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: मध्यम रिज़ॉल्यूशन (512×384) में YUV420 से RGB24 रिस्टोरेशन
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: फुल एचडी (1920×1080) में YUV420 से RGBA32 रिस्टोरेशन
+@README.md/hr/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ Testni komplet za usporedbu performansi pretvorbe između kolornih prostora RGB/RGBA i YUV420, koji mjeri propusnost kodiranja i dekodiranja [color](https://github.com/anydb-run/api/tree/main/color) te je uspoređuje s izvornom implementacijom `libwebp` napisanom u C-u.
+ApWoN7zEQ8LUiQJViX-Ssg # Način pokretanja
+6pQ7C7jkJdZVmIoeQLVn-w Pokretanje MoonBit benchmarka u Native ili Wasm-GC okruženju:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg Kompilacija i pokretanje referentnog programa `libwebp` u C-u te izvršavanje usporednih benchmark testova za MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Pregled ili generiranje usporednih SVG grafikona te pokretanje analize performansi:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Testirani elementi
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: Kodiranje RGB24 u YUV420 ravninu, srednja rezolucija (512×384)
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: Kodiranje RGBA32 u YUV420 ravninu, Full HD (1920×1080)
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: Obnova RGB24 iz YUV420, srednja rezolucija (512×384)
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: Obnova RGBA32 iz YUV420, Full HD (1920×1080)
+@README.md/hu/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ RGB/RGBA és YUV420 színtér-átalakítási teljesítménybenchmark-csomag, amely a [color](https://github.com/anydb-run/api/tree/main/color) kódolási és dekódolási áteresztőképességét méri, majd összehasonlítja a `libwebp` natív C-es referenciamegvalósításával.
+ApWoN7zEQ8LUiQJViX-Ssg # Használat
+6pQ7C7jkJdZVmIoeQLVn-w Indítsa el a MoonBit-benchmarkot natív vagy Wasm-GC módban:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg Fordítsa le és futtassa a `libwebp` C-es referenciaprogramot, majd hajtsa végre a MoonBit-összehasonlító benchmarkot:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Tekintse meg vagy generálja az összehasonlító SVG-diagramot, valamint futtassa a teljesítményprofilozást:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Értékelt tesztek
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`：közepes felbontású (512×384) RGB24 → YUV420 síkbeli kódolás
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`：teljes HD-s (1920×1080) RGBA32 → YUV420 síkbeli kódolás
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`：közepes felbontású (512×384) YUV420 → RGB24 visszaalakítás
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`：teljes HD-s (1920×1080) YUV420 → RGBA32 visszaalakítás
+@README.md/hy/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ RGB/RGBA և YUV420 գունային տարածությունների փոխակերպման կատարողականության չափման հավաքածու․ չափում է [color](https://github.com/anydb-run/api/tree/main/color)-ի կոդավորման և ապակոդավորման անցունակությունը, համեմատում `libwebp` C լեզվի բնիկ հղման իրականացման հետ։
+ApWoN7zEQ8LUiQJViX-Ssg # Գործարկման եղանակ
+6pQ7C7jkJdZVmIoeQLVn-w Գործարկեք MoonBit-ի չափման թեստերը Native կամ Wasm-GC միջավայրում․
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg Կոմպիլեք և գործարկեք `libwebp` C լեզվի հղման ծրագիրը, ապա կատարեք MoonBit-ի համեմատական չափման թեստերը․
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Դիտեք կամ ստեղծեք համեմատական SVG գծապատկերներ, ինչպես նաև գործարկեք կատարողականության վերլուծություն․
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Գնահատման նախագծեր
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`․ միջին լուծաչափով (512×384) RGB24-ից դեպի YUV420 հարթ կոդավորում
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`․ լրիվ սահուն պատկերի (1920×1080) RGBA32-ից դեպի YUV420 հարթ կոդավորում
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`․ միջին լուծաչափով (512×384) YUV420-ից դեպի RGB24 վերականգնում
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`․ լրիվ սահուն պատկերի (1920×1080) YUV420-ից դեպի RGBA32 վերականգնում
+@README.md/id/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ Rangkaian benchmark kinerja konversi ruang warna RGB/RGBA dan YUV420, mengukur throughput pengodean dan penguraian [color](https://github.com/anydb-run/api/tree/main/color), lalu membandingkannya dengan implementasi referensi asli C `libwebp`.
+ApWoN7zEQ8LUiQJViX-Ssg # Cara menjalankan
+6pQ7C7jkJdZVmIoeQLVn-w Jalankan benchmark MoonBit di lingkungan Native atau Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg Kompilasi dan jalankan program referensi C `libwebp`, lalu jalankan benchmark perbandingan MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Lihat pratinjau atau hasilkan diagram SVG perbandingan, serta jalankan profiling kinerja:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Item evaluasi
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: pengodean planar RGB24 ke YUV420 pada resolusi menengah (512×384)
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: pengodean planar RGBA32 ke YUV420 pada resolusi full HD (1920×1080)
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: dekoding YUV420 ke RGB24 pada resolusi menengah (512×384)
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: dekoding YUV420 ke RGBA32 pada resolusi full HD (1920×1080)
+@README.md/is/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ RGB/RGBA- og YUV420-litrarúmsbreytinga-árangursmælikvarðasuite; mælir kóðunar- og afkóðunargetu [color](https://github.com/anydb-run/api/tree/main/color) og ber saman við C-frumútgáfu `libwebp`.
+ApWoN7zEQ8LUiQJViX-Ssg # Hvernig er keyrt
+6pQ7C7jkJdZVmIoeQLVn-w Keyrðu MoonBit-árangursmælikvarðann undir Native eða Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg Smíðaðu og keyrðu C-frumforrit `libwebp` og keyrðu MoonBit-samanburðarmælikvarðann:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Forskoðaðu eða búðu til SVG-samanburðargraf og keyrðu afköstagreiningu:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Matsefni
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: Miðlungsupplausn (512×384) RGB24 í YUV420-flötukóðun
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: Full HD (1920×1080) RGBA32 í YUV420-flötukóðun
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: Miðlungsupplausn (512×384) YUV420 aftur í RGB24
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: Full HD (1920×1080) YUV420 aftur í RGBA32
+@README.md/it/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ Kit di benchmark per le prestazioni di conversione tra gli spazi colore RGB/RGBA e YUV420, che misura il throughput di codifica e decodifica di [color](https://github.com/anydb-run/api/tree/main/color) e lo confronta con l'implementazione di riferimento nativa in C di `libwebp`.
+ApWoN7zEQ8LUiQJViX-Ssg # Modalità di esecuzione
+6pQ7C7jkJdZVmIoeQLVn-w Eseguire i benchmark di MoonBit in ambiente Native o Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg Compilare ed eseguire il programma di riferimento in C di `libwebp` e avviare il benchmark comparativo di MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Anteprima o generazione dei grafici SVG di confronto, nonché esecuzione dell'analisi delle prestazioni:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Progetti valutati
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: codifica da RGB24 a piano YUV420 a risoluzione media (512×384)
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: codifica da RGBA32 a piano YUV420 in Full HD (1920×1080)
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: ricostruzione da YUV420 a RGB24 a risoluzione media (512×384)
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: ricostruzione da YUV420 a RGBA32 in Full HD (1920×1080)
+@README.md/ja/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ RGB/RGBA と YUV420 のカラー空間変換性能ベンチマークスイート。[color](https://github.com/anydb-run/api/tree/main/color) のエンコード・デコードスループットを測定し、`libwebp` の C ネイティブ参照実装と比較します。
+ApWoN7zEQ8LUiQJViX-Ssg # 実行方法
+6pQ7C7jkJdZVmIoeQLVn-w Native または Wasm-GC 環境で MoonBit ベンチマークを実行：
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg `libwebp` の C 参照プログラムをコンパイル・実行し、MoonBit の比較ベンチマークを実行：
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA 比較 SVG チャートのプレビューまたは生成、および性能プロファイリングの実行：
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # 評価項目
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`：中解像度（512×384）の RGB24 から YUV420 プレーンへのエンコード
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`：フル HD（1920×1080）の RGBA32 から YUV420 プレーンへのエンコード
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`：中解像度（512×384）の YUV420 から RGB24 への復元
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`：フル HD（1920×1080）の YUV420 から RGBA32 への復元
+@README.md/ka/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ RGB/RGBA და YUV420 ფერთა სივრცეების გარდაქმნის წარმადობის საბაზისო ტესტების ნაკრები; ზომავს [color](https://github.com/anydb-run/api/tree/main/color)-ის კოდირებისა და დეკოდირების გამტარუნარიანობას და ადარებს `libwebp`-ის C-ში დაწერილ ნატურალურ საცნობარო განხორციელებასთან.
+ApWoN7zEQ8LUiQJViX-Ssg # გაშვების წესი
+6pQ7C7jkJdZVmIoeQLVn-w გაუშვით MoonBit-ის საბაზისო ტესტები Native ან Wasm-GC რეჟიმში:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg კომპილირებით და გაუშვით `libwebp`-ის C-ში დაწერილი საცნობარო პროგრამა და ჩართეთ MoonBit-ის სადარაჯო საბაზისო ტესტი:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA წინასწარი ნახვა ან შედარებითი SVG დიაგრამების გენერირება, აგრეთვე წარმადობის პროფილირების გაშვება:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # შეფასების პროექტები
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: საშუალო გარჩევადობის (512×384) RGB24-ის YUV420 პლანარულ კოდირებად გარდაქმნა
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: სრული HD (1920×1080) RGBA32-ის YUV420 პლანარულ კოდირებად გარდაქმნა
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: საშუალო გარჩევადობის (512×384) YUV420-ის RGB24-ად აღდგენა
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: სრული HD (1920×1080) YUV420-ის RGBA32-ად აღდგენა
+@README.md/kk/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ RGB/RGBA және YUV420 түс кеңістіктерін өзгерту өнімділігінің базалық сынақ жиынтығы, [color](https://github.com/anydb-run/api/tree/main/color) модулінің кодтау және декодтау өткізу қабілетін өлшеп, `libwebp` C нативті эталондық нұсқасымен салыстырады.
+ApWoN7zEQ8LUiQJViX-Ssg # Іске қосу тәсілі
+6pQ7C7jkJdZVmIoeQLVn-w MoonBit базалық сынақтарын Native немесе Wasm-GC режимінде іске қосу:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg `libwebp` C эталондық бағдарламасын компиляциялап іске қосу және MoonBit салыстырмалы базалық сынағын орындау:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Салыстырмалы SVG диаграмманы алдын ала қарау немесе жасау, сондай-ақ өнімділікті талдауды іске қосу:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Бағалау элементтері
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: орташа ажыратымдылықтағы (512×384) RGB24 → YUV420 жазықтық кодтау
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: толық HD (1920×1080) RGBA32 → YUV420 жазықтық кодтау
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: орташа ажыратымдылықтағы (512×384) YUV420 → RGB24 қалпына келтіру
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: толық HD (1920×1080) YUV420 → RGBA32 қалпына келтіру
+@README.md/km/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ ឈុតតេស្តស្តង់ដារសម្រាប់ប្រសិទ្ធភាពបម្លែងលំហពណ៌ RGB/RGBA និង YUV420 វាស់ស្ទង់បរិមាណការងារកូដ និងដកកូដរបស់ [color](https://github.com/anydb-run/api/tree/main/color) ហើយប្រៀបធៀបជាមួយការអនុវត្តយោងដើមជាភាសា C របស់ `libwebp`។
+ApWoN7zEQ8LUiQJViX-Ssg # របៀបដំណើរការ
+6pQ7C7jkJdZVmIoeQLVn-w ដំណើរការឈុតតេស្តស្តង់ដារ MoonBit ក្រោម Native ឬ Wasm-GC៖
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg កុំប៊ីល និងដំណើរការកម្មវិធីយោងជាភាសា C របស់ `libwebp` រួចបង្កើតឈុតតេស្តប្រៀបធៀប MoonBit៖
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA មើលជាមុន ឬបង្កើតគំនូរតាង SVG ប្រៀបធៀប ព្រមទាំងដំណើរការការវិភាគប្រសិទ្ធភាព៖
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # ប្រធានបទវាយតម្លៃ
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`៖ ការកូដបម្លែង RGB24 ទៅ YUV420 ទម្រង់ប្លង់ នៅកម្រិតជំហានមធ្យម (512×384)
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`៖ ការកូដបម្លែង RGBA32 ទៅ YUV420 ទម្រង់ប្លង់ នៅកម្រិត Full HD (1920×1080)
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`៖ ការស្តារ YUV420 ទៅ RGB24 នៅកម្រិតជំហានមធ្យម (512×384)
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`៖ ការស្តារ YUV420 ទៅ RGBA32 នៅកម្រិត Full HD (1920×1080)
+@README.md/kn/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ RGB/RGBA ಮತ್ತು YUV420 ವರ್ಣಪ್ರದೇಶ ರೂಪಾಂತರ ಕಾರ್ಯಕ್ಷಮತೆ ಮಾನದಂಡ ಸಂಗ್ರಹ; [color](https://github.com/anydb-run/api/tree/main/color) ನ ಎನ್‌ಕೋಡಿಂಗ್ ಮತ್ತು ಡಿಕೋಡಿಂಗ್ ಥ್ರೂಪುಟ್ ಅನ್ನು ಅಳೆಯುವುದು ಹಾಗೂ `libwebp` C ನೇಟಿವ್ ಉಲ್ಲೇಖ ಅನುಷ್ಠಾನದೊಂದಿಗೆ ಹೋಲಿಕೆ
+ApWoN7zEQ8LUiQJViX-Ssg # ನಡೆಸುವ ವಿಧಾನ
+6pQ7C7jkJdZVmIoeQLVn-w Native ಅಥವಾ Wasm-GC ಅಡಿಯಲ್ಲಿ MoonBit ಮಾನದಂಡವನ್ನು ನಡೆಸಿ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg `libwebp` C ಉಲ್ಲೇಖ ಪ್ರೋಗ್ರಾಂ ಅನ್ನು ಕಂಪೈಲ್ ಮಾಡಿ ನಡೆಸಿ, ನಂತರ MoonBit ಹೋಲಿಕೆ ಮಾನದಂಡವನ್ನು ಕಾರ್ಯಗತಗೊಳಿಸಿ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA ಹೋಲಿಕೆ SVG ಚಾರ್ಟ್‌ಗಳನ್ನು ಪೂರ್ವದರ್ಶನ ಮಾಡಿ ಅಥವಾ ರಚಿಸಿ, ಹಾಗೂ ಕಾರ್ಯಕ್ಷಮತಾ ವಿಶ್ಲೇಷಣೆಯನ್ನು ನಡೆಸಿ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # ಮೌಲ್ಯಮಾಪನ ಐಟಂಗಳು
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: ಮಧ್ಯಮ ರೆಸಲ್ಯೂಷನ್ (512×384) RGB24 ಅನ್ನು YUV420 ಪ್ಲೇನ್ ಎನ್‌ಕೋಡಿಂಗ್‌ಗೆ ಪರಿವರ್ತಿಸುವುದು
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: ಪೂರ್ಣ HD (1920×1080) RGBA32 ಅನ್ನು YUV420 ಪ್ಲೇನ್ ಎನ್‌ಕೋಡಿಂಗ್‌ಗೆ ಪರಿವರ್ತಿಸುವುದು
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: ಮಧ್ಯಮ ರೆಸಲ್ಯೂಷನ್ (512×384) YUV420 ಅನ್ನು RGB24 ಆಗಿ ಮರುಪರಿವರ್ತಿಸುವುದು
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: ಪೂರ್ಣ HD (1920×1080) YUV420 ಅನ್ನು RGBA32 ಆಗಿ ಮರುಪರಿವರ್ತಿಸುವುದು
+@README.md/ko/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ RGB/RGBA 및 YUV420 색 공간 변환 성능 벤치마크 툴킷으로, [color](https://github.com/anydb-run/api/tree/main/color)의 인코딩 및 디코딩 처리량을 측정하고 `libwebp` C 네이티브 참조 구현과 비교합니다.
+ApWoN7zEQ8LUiQJViX-Ssg # 실행 방법
+6pQ7C7jkJdZVmIoeQLVn-w Native 또는 Wasm-GC 환경에서 MoonBit 벤치마크 실행：
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg `libwebp` C 참조 프로그램 컴파일 후 실행 및 MoonBit 비교 벤치마크 수행：
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA 비교 SVG 차트 미리보기 또는 생성 및 성능 프로파일링 실행：
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # 평가 항목
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`：중간 해상도(512×384) RGB24 → YUV420 플레인 인코딩
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`：풀 HD(1920×1080) RGBA32 → YUV420 플레인 인코딩
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`：중간 해상도(512×384) YUV420 → RGB24 복원
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`：풀 HD(1920×1080) YUV420 → RGBA32 복원
+@README.md/ku/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ Kîtê benchmarkê performansa veguherandina valahiya rengê RGB/RGBA û YUV420, ku kapasîteya kodkirin û vekodkirina [color](https://github.com/anydb-run/api/tree/main/color) dipîve û bi referansa xwerû ya C `libwebp` re berawird dike.
+ApWoN7zEQ8LUiQJViX-Ssg # Awayê xebitandinê
+6pQ7C7jkJdZVmIoeQLVn-w Di bin Native an Wasm-GC de benchmarka MoonBit bixebitînin:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg Bernameya referansê ya C `libwebp` kompile bikin û bixebitînin, paşê benchmarka berawirdkirinê ya MoonBit pêk bînin:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Grafîka berawirdkirinê ya SVG pêşdîtin an çêkin, û profîlkirina performansê bixebitînin:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Pêwendiyên nirxandinê
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: Kodkirina rasterast a RGB24 bo rûyê YUV420 di rezolûsyona navîn (512×384) de
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: Kodkirina rasterast a RGBA32 bo rûyê YUV420 di rezolûsyona Full HD (1920×1080) de
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: Vegerandina rûyê YUV420 bo RGB24 di rezolûsyona navîn (512×384) de
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: Vegerandina rûyê YUV420 bo RGBA32 di rezolûsyona Full HD (1920×1080) de
+@README.md/ky/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ RGB/RGBA жана YUV420 түс мейкиндиктерин өз ара которуунун өндүрүмдүүлүгүн баалоочу тесттик топтом; [color](https://github.com/anydb-run/api/tree/main/color) модулунун коддоо жана декоддоо өткөрүмдүүлүгүн өлчөп, аны `libwebp` C тилиндеги нативдик салыштырмалуу ишке ашыруу менен салыштырат.
+ApWoN7zEQ8LUiQJViX-Ssg # Иштетүү ыкмасы
+6pQ7C7jkJdZVmIoeQLVn-w Native же Wasm-GC режиминде MoonBit тесттерин иштетүү:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg `libwebp` C тилиндеги салыштырмалуу программаны компиляциялап иштетүү жана MoonBit салыштырмалуу тесттерин жүргүзүү:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Салыштырмалуу SVG диаграммаларын алдын ала көрүү же түзүү, ошондой эле өндүрүмдүүлүктү талдоо:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Баалоо долбоорлору
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: орточо чечилиш (512×384)теги RGB24 форматын YUV420 тегиздик форматына коддоо
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: толук жогорку чечилиш (1920×1080)теги RGBA32 форматын YUV420 тегиздик форматына коддоо
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: орточо чечилиш (512×384)теги YUV420 форматын RGB24 форматына калыбына келтирүү
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: толук жогорку чечилиш (1920×1080)теги YUV420 форматын RGBA32 форматына калыбына келтирүү
+@README.md/lo/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ ຊຸດທົດສອບປະສິດທິພາບການປ່ຽນພື້ນທີ່ສີ RGB/RGBA ແລະ YUV420, ວັດແທກປະລິມານການເຂົ້າລະຫັດ ແລະ ການຖອດລະຫັດຂອງ [color](https://github.com/anydb-run/api/tree/main/color), ແລະ ທຽບທຽບກັບການຈັດການອ້າງອີງພາສາ C ດັ້ງເດີມຂອງ `libwebp`.
+ApWoN7zEQ8LUiQJViX-Ssg # ວິທີການດຳເນີນງານ
+6pQ7C7jkJdZVmIoeQLVn-w ດຳເນີນການທົດສອບປະສິດທິພາບຂອງ MoonBit ພາຍໃຕ້ Native ຫຼື Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg ສ້າງແລະດຳເນີນໂປຣແກຣມອ້າງອີງພາສາ C `libwebp` ແລະ ດຳເນີນການທົດສອບປະສິດທິພາບທຽບທຽບຂອງ MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA ສະແດງຕົວຢ່າງ ຫຼື ສ້າງແຜນພາບ SVG ສຳລັບການທຽບທຽບ, ແລະ ດຳເນີນການວິເຄາະປະສິດທິພາບ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # ຂໍ້ມູນທີ່ປະເມີນ
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: ການເຂົ້າລະຫັດແບບພື້ນຜິວ YUV420 ຈາກ RGB24 ທີ່ມີຄວາມລະອຽດລະດັບກາງ (512×384)
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: ການເຂົ້າລະຫັດແບບພື້ນຜິວ YUV420 ຈາກ RGBA32 ທີ່ມີຄວາມລະອຽດ Full HD (1920×1080)
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: ການຟື້ນຟູ RGB24 ຈາກ YUV420 ທີ່ມີຄວາມລະອຽດລະດັບກາງ (512×384)
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: ການຟື້ນຟູ RGBA32 ຈາກ YUV420 ທີ່ມີຄວາມລະອຽດ Full HD (1920×1080)
+@README.md/lt/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ RGB/RGBA ir YUV420 spalvų erdvių konvertavimo našumo testavimo rinkinys, matuojantis [color](https://github.com/anydb-run/api/tree/main/color) kodavimo ir dekodavimo pralaidumą bei lyginantis su `libwebp` natyviu C etaloniniu įgyvendinimu.
+ApWoN7zEQ8LUiQJViX-Ssg # Paleidimo būdas
+6pQ7C7jkJdZVmIoeQLVn-w Paleiskite „MoonBit" našumo testus Native arba Wasm-GC aplinkoje:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg Sukompiliuokite ir paleiskite `libwebp` C etaloninę programą bei atlikite „MoonBit" palyginamąjį našumo testą:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Peržiūrėkite arba sugeneruokite palyginamąją SVG diagramą ir paleiskite našumo analizę:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Vertinami testai
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`： vidutinės raiškos (512×384) RGB24 konvertavimas į YUV420 plokštuminį kodavimą
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`： visos HD raiškos (1920×1080) RGBA32 konvertavimas į YUV420 plokštuminį kodavimą
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`： vidutinės raiškos (512×384) YUV420 atkūrimas į RGB24
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`： visos HD raiškos (1920×1080) YUV420 atkūrimas į RGBA32
+@README.md/lv/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ RGB/RGBA un YUV420 krāsu telpu pārveidošanas veiktspējas salīdzinājuma komplekts, kas mēra [color](https://github.com/anydb-run/api/tree/main/color) kodēšanas un atkodēšanas caurlaidi un salīdzina to ar `libwebp` C vietējo etalona implementāciju.
+ApWoN7zEQ8LUiQJViX-Ssg # Darbināšanas veids
+6pQ7C7jkJdZVmIoeQLVn-w Palaidiet MoonBit veiktspējas testus Native vai Wasm-GC režīmā:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg Kompilējiet un palaidiet `libwebp` C etalona programmu, pēc tam izpildiet MoonBit salīdzinājuma testus:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Apskatiet vai ģenerējiet salīdzinājuma SVG diagrammas, kā arī palaidiet veiktspējas profilēšanu:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Novērtējamie testi
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: RGB24 pārveidošana YUV420 plaknē vidējā izšķirtspējā (512×384)
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: RGBA32 pārveidošana YUV420 plaknē pilnajā HD izšķirtspējā (1920×1080)
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: YUV420 atjaunošana RGB24 formātā vidējā izšķirtspējā (512×384)
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: YUV420 atjaunošana RGBA32 formātā pilnajā HD izšķirtspējā (1920×1080)
+@README.md/mk/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ Сет за перформанс-тестирање на претворање меѓу RGB/RGBA и YUV420 цветови простори, што го мери протокот на кодирање и декодирање на [color](https://github.com/anydb-run/api/tree/main/color) и го споредува со нативната C-реализација на `libwebp`.
+ApWoN7zEQ8LUiQJViX-Ssg # Начин на извршување
+6pQ7C7jkJdZVmIoeQLVn-w Извршете ги MoonBit перформанс-тестовите во Native или Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg Компилирајте и извршете ја референтната C-програма на `libwebp`, а потоа извршете ги споредбените MoonBit перформанс-тестови:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Прегледајте или генерирајте споредбена SVG-графика, како и извршете перформанс-профилерирање:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Тестирани ставки
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: кодирање RGB24 во YUV420 рамнина со средна резолуција (512×384)
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: кодирање RGBA32 во YUV420 рамнина со Full HD резолуција (1920×1080)
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: враќање од YUV420 во RGB24 со средна резолуција (512×384)
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: враќање од YUV420 во RGBA32 со Full HD резолуција (1920×1080)
+@README.md/ml/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ RGB/RGBA, YUV420 എന്നീ കളർ സ്പേസുകൾ തമ്മിലുള്ള പരിവർത്തന പ്രകടന ബെഞ്ച്മാർക്ക് സ്യൂട്ട്; [color](https://github.com/anydb-run/api/tree/main/color)-ന്റെ എൻകോഡിങ്, ഡീകോഡിങ് ത്രൂപ്പുട്ട് അളക്കുകയും `libwebp`-ന്റെ C നേറ്റീവ് റഫറൻസ് ഇംപ്ലിമെന്റേഷനുമായി താരതമ്യം ചെയ്യുകയും ചെയ്യുന്നു.
+ApWoN7zEQ8LUiQJViX-Ssg # പ്രവർത്തിപ്പിക്കുന്ന രീതി
+6pQ7C7jkJdZVmIoeQLVn-w Native അല്ലെങ്കിൽ Wasm-GC പരിസ്ഥിതിയിൽ MoonBit ബെഞ്ച്മാർക്ക് പ്രവർത്തിപ്പിക്കുക:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg `libwebp` C റഫറൻസ് പ്രോഗ്രാം കമ്പൈൽ ചെയ്ത് പ്രവർത്തിപ്പിക്കുകയും MoonBit താരതമ്യ ബെഞ്ച്മാർക്ക് നിർവഹിക്കുകയും ചെയ്യുക:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA താരതമ്യ SVG ചാർട്ടുകൾ പ്രിവ്യൂ ചെയ്യുകയോ സൃഷ്ടിക്കുകയോ ചെയ്യുക; പ്രകടന പ്രൊഫൈലിങ്ങും പ്രവർത്തിപ്പിക്കുക:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # മൂല്യനിർണയ ഘടകങ്ങൾ
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: മധ്യമ റെസല്യൂഷനിലുള്ള (512×384) RGB24-നെ YUV420 പ്ലെയിൻ എൻകോഡിംഗ്
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: ഫുൾ HD (1920×1080) RGBA32-നെ YUV420 പ്ലെയിൻ എൻകോഡിംഗ്
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: മധ്യമ റെസല്യൂഷനിലുള്ള (512×384) YUV420-നെ RGB24 ആയി റീസ്റ്റോർ ചെയ്യൽ
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: ഫുൾ HD (1920×1080) YUV420-നെ RGBA32 ആയി റീസ്റ്റോർ ചെയ്യൽ
+@README.md/mn/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ RGB/RGBA болон YUV420 өнгөний огторгуйн хувиргалтын гүйцэтгэлийн стандарт багц бөгөөд [color](https://github.com/anydb-run/api/tree/main/color)-ын кодчлол, тайлбарчлалын дамжуулах чадварыг хэмжиж, `libwebp`-ийн C хэл дээрх уугуул жишиг хэрэгжүүлэлттэй харьцуулна.
+ApWoN7zEQ8LUiQJViX-Ssg # Ажиллуулах арга
+6pQ7C7jkJdZVmIoeQLVn-w Native эсвэл Wasm-GC орчинд MoonBit гүйцэтгэлийн стандартаар хэмжих:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg `libwebp`-ийн C хэл дээрх жишиг программыг компиляцилан ажиллуулж, MoonBit-ийн харьцуулалтын стандартаар хэмжих:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Харьцуулалтын SVG диаграммыг урьдчилан харах эсвэл үүсгэх, мөн гүйцэтгэлийн шинжилгээ хийх:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Үнэлгээний төслүүд
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`：Дунд нягтралтай (512×384) RGB24-ээс YUV420 хавтгай кодчлох
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`：Бүрэн өндөр тод (1920×1080) RGBA32-аас YUV420 хавтгай кодчлох
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`：Дунд нягтралтай (512×384) YUV420-аас RGB24 тайлбарчлал
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`：Бүрэн өндөр тод (1920×1080) YUV420-аас RGBA32 тайлбарчлал
+@README.md/mr/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ RGB/RGBA आणि YUV420 रंग अवकाश रूपांतरणाची कार्यक्षमता मापन संच, [color](https://github.com/anydb-run/api/tree/main/color) च्या एन्कोडिंग आणि डिकोडिंग थ्रूपुटचे मापन करतो तसेच `libwebp` C नेटिव्ह संदर्भ अंमलबजावणीशी तुलना करतो.
+ApWoN7zEQ8LUiQJViX-Ssg # चालवण्याची पद्धत
+6pQ7C7jkJdZVmIoeQLVn-w Native किंवा Wasm-GC अंतर्गत MoonBit मापन चालवा:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg `libwebp` C संदर्भ प्रोग्राम कंपाइल करून चालवा आणि MoonBit तुलनात्मक मापन प्रयोग करा:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA तुलनात्मक SVG आलेख पूर्वावलोकन करा किंवा तयार करा, तसेच कार्यक्षमता विश्लेषण चालवा:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # मूल्यमापन प्रकल्प
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: मध्यम रिझोल्यूशन (512×384) RGB24 पासून YUV420 प्लेन एन्कोडिंग
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: फुल HD (1920×1080) RGBA32 पासून YUV420 प्लेन एन्कोडिंग
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: मध्यम रिझोल्यूशन (512×384) YUV420 पासून RGB24 पुनर्स्थापन
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: फुल HD (1920×1080) YUV420 पासून RGBA32 पुनर्स्थापन
+@README.md/ms/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ Kit penanda aras prestasi penukaran ruang warna RGB/RGBA dan YUV420, mengukur daya pemprosesan pengekodan dan penyahkodan [color](https://github.com/anydb-run/api/tree/main/color), serta membandingkannya dengan pelaksanaan rujukan asli C `libwebp`.
+ApWoN7zEQ8LUiQJViX-Ssg # Cara menjalankan
+6pQ7C7jkJdZVmIoeQLVn-w Jalankan penanda aras MoonBit dalam mod Native atau Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg Kompil dan jalankan program rujukan C `libwebp`, kemudian laksanakan penanda aras perbandingan MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Pratonton atau jana carta SVG perbandingan, serta jalankan analisis prestasi:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Item penilaian
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: Pengekodan planar RGB24 ke YUV420 pada resolusi sederhana (512×384)
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: Pengekodan planar RGBA32 ke YUV420 pada resolusi definisi penuh (1920×1080)
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: Pemulihan YUV420 ke RGB24 pada resolusi sederhana (512×384)
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: Pemulihan YUV420 ke RGBA32 pada resolusi definisi penuh (1920×1080)
+@README.md/my/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ RGB/RGBA နှင့် YUV420 အရောင်စပေ့စ်ပြောင်းလဲမှု စွမ်းဆောင်ရည်စံချိန်အစု၊ [color](https://github.com/anydb-run/api/tree/main/color) ၏ ကုဒ်ရေးခြင်းနှင့် ကုဒ်ဖျက်ခြင်း အမြန်နှုန်းကို တိုင်းတာပြီး `libwebp` C မူရင်းအခြေခံကိရိယာနှင့် နှိုင်းယှဉ်ထားသည်။
+ApWoN7zEQ8LUiQJViX-Ssg # လည်ပတ်နည်း
+6pQ7C7jkJdZVmIoeQLVn-w Native သို့မဟုတ် Wasm-GC အောက်တွင် MoonBit စံချိန်ကို လည်ပတ်ပါ။
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg `libwebp` C မူရင်းအစီအမေးကို ဘီလ်ဒ်လုပ်ပြီး လည်ပတ်ကာ MoonBit နှိုင်းယှဉ်စံချိန်ကို အကောင်အထည်ဖော်ပါ။
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA နှိုင်းယှဉ် SVG ဂရပ်ဖကို ကြိုတင်ကြည့်ရှုခြင်း သို့မဟုတ် ဖန်တီးခြင်း၊ စွမ်းဆောင်ရည်ခွဲခြမ်းစိတ်ဖြာမှုကို လည်ပတ်ပါ။
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # စမ်းသပ်မှုပရောဂျက်များ
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`：အလယ်အလတ်အပေါင်းအဆ（512×384）RGB24 မှ YUV420 ပြင်ညီကုဒ်ရေးခြင်း
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`：Full HD（1920×1080）RGBA32 မှ YUV420 ပြင်ညီကုဒ်ရေးခြင်း
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`：အလယ်အလတ်အပေါင်းအဆ（512×384）YUV420 မှ RGB24 ပြန်လည်ဖော်ထုတ်ခြင်း
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`：Full HD（1920×1080）YUV420 မှ RGBA32 ပြန်လည်ဖော်ထုတ်ခြင်း
+@README.md/ne/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ RGB/RGBA र YUV420 रङ-अवकाश रूपान्तरण प्रदर्शन बेन्चमार्क सुट, जुन [color](https://github.com/anydb-run/api/tree/main/color) को एन्कोडिङ र डिकोडिङ थ्रुपुट मापन गर्छ र `libwebp` को C नेटिभ सन्दर्भ कार्यान्वयनसँग तुलना गर्छ।
+ApWoN7zEQ8LUiQJViX-Ssg # सञ्चालन विधि
+6pQ7C7jkJdZVmIoeQLVn-w Native वा Wasm-GC मा MoonBit बेन्चमार्क सञ्चालन गर्नुहोस्:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg `libwebp` C सन्दर्भ प्रोग्राम कम्पाइल गरी सञ्चालन गर्नुहोस् र MoonBit तुलनात्मक बेन्चमार्क चलाउनुहोस्:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA तुलनात्मक SVG चार्ट पूर्वावलोकन वा उत्पन्न गर्नुहोस्, साथै प्रदर्शन प्रोफाइलिङ सञ्चालन गर्नुहोस्:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # मूल्याङ्कन परियोजनाहरू
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: मध्यम रिजोल्युसन (512×384) को RGB24 लाई YUV420 प्लेनमा एन्कोड गर्ने
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: फुल HD (1920×1080) को RGBA32 लाई YUV420 प्लेनमा एन्कोड गर्ने
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: मध्यम रिजोल्युसन (512×384) को YUV420 लाई RGB24 मा पुनर्स्थापन गर्ने
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: फुल HD (1920×1080) को YUV420 लाई RGBA32 मा पुनर्स्थापन गर्ने
+@README.md/nl/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ Prestatiebenchmark-suite voor conversie tussen RGB/RGBA- en YUV420-kleurruimtes, die de coderings- en decoderingstoevoer van [color](https://github.com/anydb-run/api/tree/main/color) meet en vergelijkt met de native C-referentieimplementatie `libwebp`.
+ApWoN7zEQ8LUiQJViX-Ssg # Uitvoeringswijze
+6pQ7C7jkJdZVmIoeQLVn-w Voer de MoonBit-benchmark uit onder Native of Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg Compileer en voer het C-referentieprogramma `libwebp` uit en voer de MoonBit-vergelijkingsbenchmark uit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Bekijk of genereer de vergelijkende SVG-grafiek en voer een prestatieanalyse uit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Beoordeelde onderdelen
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: Codering van RGB24 naar YUV420-vlakken bij gemiddelde resolutie (512×384)
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: Codering van RGBA32 naar YUV420-vlakken bij full HD (1920×1080)
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: Terugconversie van YUV420 naar RGB24 bij gemiddelde resolutie (512×384)
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: Terugconversie van YUV420 naar RGBA32 bij full HD (1920×1080)
+@README.md/nn/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ Benchmarkpakke for ytse ved konvertering mellom fargeromma RGB/RGBA og YUV420, som måler koderings- og dekodegjennomsetjing for [color](https://github.com/anydb-run/api/tree/main/color) og samanliknar med den native C-referanseimplementasjonen `libwebp`.
+ApWoN7zEQ8LUiQJViX-Ssg # Korleis å køyre
+6pQ7C7jkJdZVmIoeQLVn-w Køyre MoonBit-benchmarken i Native eller Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg Kompilere og køyre referanseprogrammet `libwebp` i C og køyre MoonBit-samanlikningsbenchmarken:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Førehandsvise eller generere SVG-diagram for samanlikninga, og køyre ytelsesprofilering:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Evalueringspunkt
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: Kodering av RGB24 til YUV420-planar ved middels oppløysing (512×384)
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: Kodering av RGBA32 til YUV420-planar ved full HD (1920×1080)
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: Gjenoppretting av YUV420 til RGB24 ved middels oppløysing (512×384)
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: Gjenoppretting av YUV420 til RGBA32 ved full HD (1920×1080)
+@README.md/no/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ Ytelsesbenchmark-pakke for fargeromskonvertering mellom RGB/RGBA og YUV420, som måler kodings- og avkodningsgjennomstrømningen til [color](https://github.com/anydb-run/api/tree/main/color) og sammenligner den med den native C-referanseimplementasjonen `libwebp`.
+ApWoN7zEQ8LUiQJViX-Ssg # Slik kjører du den
+6pQ7C7jkJdZVmIoeQLVn-w Kjør MoonBit-benchmarken i Native eller Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg Kompiler og kjør referanseprogrammet `libwebp` i C, og utfør MoonBit-sammenligningsbenchmarken:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Forhåndsvis eller generer SVG-diagrammer for sammenligningen, og kjør en ytelsesprofilering:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Evalueringspunkter
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: Planar RGB24-til-YUV420-koding, middels oppløsning (512×384)
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: Planar RGBA32-til-YUV420-koding, full HD (1920×1080)
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: Gjenoppretting av planar YUV420 til RGB24, middels oppløsning (512×384)
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: Gjenoppretting av planar YUV420 til RGBA32, full HD (1920×1080)
+@README.md/or/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ RGB/RGBA ଓ YUV420 ରଙ୍ଗ ସ୍ଥାନ ରୂପାନ୍ତରଣ ପ୍ରଦର୍ଶନ ବେଞ୍ଚମାର୍କ ସୁଟ୍, [color](https://github.com/anydb-run/api/tree/main/color) ର ଏନ୍‌କୋଡିଂ ଓ ଡିକୋଡିଂ ଥ୍ରୁପୁଟ୍ ମାପେ ଏବଂ `libwebp` C ନେଟିଭ୍ ରେଫରେନ୍ସ କାର୍ଯ୍ୟାନ୍ୱୟନ ସହ ତୁଳନା କରେ।
+ApWoN7zEQ8LUiQJViX-Ssg # ଚାଲାଇବା ପଦ୍ଧତି
+6pQ7C7jkJdZVmIoeQLVn-w Native କିମ୍ବା Wasm-GC ଅଧୀନରେ MoonBit ବେଞ୍ଚମାର୍କ ଚାଲାନ୍ତୁ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg `libwebp` C ରେଫରେନ୍ସ ପ୍ରୋଗ୍ରାମ୍‌କୁ କମ୍ପାଇଲ୍ କରି ଚାଲାନ୍ତୁ ଏବଂ MoonBit ତୁଳନାତ୍ମକ ବେଞ୍ଚମାର୍କ ଚାଲାନ୍ତୁ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA ତୁଳନାତ୍ମକ SVG ଚାର୍ଟ ପୂର୍ବଦର୍ଶନ କିମ୍ବା ସୃଷ୍ଟି କରନ୍ତୁ, ଏବଂ ପ୍ରଦର୍ଶନ ପ୍ରୋଫାଇଲିଂ ଚାଲାନ୍ତୁ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # ମୂଲ୍ୟାୟନ ପ୍ରକଳ୍ପ
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: ମଧ୍ୟମ ରିଜଲ୍ୟୁସନ୍ (512×384) RGB24 ରୁ YUV420 ପ୍ଲେନ୍ ଏନ୍‌କୋଡିଂ
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: ଫୁଲ୍ HD (1920×1080) RGBA32 ରୁ YUV420 ପ୍ଲେନ୍ ଏନ୍‌କୋଡିଂ
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: ମଧ୍ୟମ ରିଜଲ୍ୟୁସନ୍ (512×384) YUV420 ରୁ RGB24 ପୁନରୁଦ୍ଧାର
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: ଫୁଲ୍ HD (1920×1080) YUV420 ରୁ RGBA32 ପୁନରୁଦ୍ଧାର
+@README.md/pa/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ RGB/RGBA ਅਤੇ YUV420 ਰੰਗ-ਸਪੇਸ ਰੂਪਾਂਤਰਣ ਪ੍ਰਦਰਸ਼ਨ ਬੈਂਚਮਾਰਕ ਸੂਟ, ਜੋ [color](https://github.com/anydb-run/api/tree/main/color) ਦੀ ਐਨਕੋਡਿੰਗ ਅਤੇ ਡੀਕੋਡਿੰਗ ਥਰੋਪੁੱਟ ਨੂੰ ਮਾਪਦਾ ਹੈ ਅਤੇ `libwebp` C ਨੇਟਿਵ ਰੈਫਰੈਂਸ ਇਮਪਲੀਮੈਂਟੇਸ਼ਨ ਨਾਲ ਤੁਲਨਾ ਕਰਦਾ ਹੈ।
+ApWoN7zEQ8LUiQJViX-Ssg # ਚਲਾਉਣ ਦਾ ਤਰੀਕਾ
+6pQ7C7jkJdZVmIoeQLVn-w Native ਜਾਂ Wasm-GC ਹੇਠ MoonBit ਬੈਂਚਮਾਰਕ ਚਲਾਓ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg `libwebp` C ਰੈਫਰੈਂਸ ਪ੍ਰੋਗਰਾਮ ਨੂੰ ਕੰਪਾਈਲ ਕਰਕੇ ਚਲਾਓ ਅਤੇ MoonBit ਤੁਲਨਾਤਮਕ ਬੈਂਚਮਾਰਕ ਨਿਭਾਓ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA ਤੁਲਨਾਤਮਕ SVG ਚਾਰਟ ਦਾ ਪੂਰਵ-ਅਵਲੋਕਨ ਕਰੋ ਜਾਂ ਉਸਨੂੰ ਜਨਰੇਟ ਕਰੋ, ਅਤੇ ਪ੍ਰਦਰਸ਼ਨ ਪ੍ਰੋਫਾਈਲਿੰਗ ਚਲਾਓ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # ਮੁਲਾਂਕਣ ਪ੍ਰੋਜੈਕਟ
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`：ਮੱਧਮ ਰੈਜ਼ੋਲਿਊਸ਼ਨ (512×384) RGB24 ਤੋਂ YUV420 ਪਲੇਨ ਐਨਕੋਡਿੰਗ
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`：ਫੁੱਲ HD (1920×1080) RGBA32 ਤੋਂ YUV420 ਪਲੇਨ ਐਨਕੋਡਿੰਗ
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`：ਮੱਧਮ ਰੈਜ਼ੋਲਿਊਸ਼ਨ (512×384) YUV420 ਤੋਂ RGB24 ਵਿੱਚ ਮੁੜ-ਬਣਾਉਣਾ
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`：ਫੁੱਲ HD (1920×1080) YUV420 ਤੋਂ RGBA32 ਵਿੱਚ ਮੁੜ-ਬਣਾਉਣਾ
+@README.md/pl/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ Zestaw testów wydajności konwersji przestrzeni barw RGB/RGBA i YUV420, mierzący przepustowość kodowania i dekodowania [color](https://github.com/anydb-run/api/tree/main/color) oraz porównujący ją z natywną implementacją referencyjną `libwebp` w języku C.
+ApWoN7zEQ8LUiQJViX-Ssg # Sposób uruchamiania
+6pQ7C7jkJdZVmIoeQLVn-w Uruchom benchmarki MoonBit w środowisku Native lub Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg Skompiluj i uruchom referencyjny program C `libwebp`, a następnie wykonaj porównawczy benchmark MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Podgląd lub generowanie porównawczych wykresów SVG oraz uruchomienie analizy wydajności:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Testowane zadania
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: kodowanie RGB24 na płaszczyznę YUV420 przy średniej rozdzielczości (512×384)
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: kodowanie RGBA32 na płaszczyznę YUV420 w rozdzielczości Full HD (1920×1080)
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: odtwarzanie YUV420 do RGB24 przy średniej rozdzielczości (512×384)
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: odtwarzanie YUV420 do RGBA32 w rozdzielczości Full HD (1920×1080)
+@README.md/pt/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ Kit de benchmark de desempenho para conversão entre espaços de cor RGB/RGBA e YUV420, que mede a taxa de transferência de codificação e decodificação do [color](https://github.com/anydb-run/api/tree/main/color) e a compara com a implementação de referência nativa em C `libwebp`.
+ApWoN7zEQ8LUiQJViX-Ssg # Como executar
+6pQ7C7jkJdZVmIoeQLVn-w Execute o benchmark do MoonBit em modo Native ou Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg Compile e execute o programa de referência em C `libwebp` e realize o benchmark comparativo do MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Visualize ou gere o gráfico SVG comparativo e execute a análise de desempenho:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Itens avaliados
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: codificação de RGB24 para o plano YUV420 em resolução média (512×384)
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: codificação de RGBA32 para o plano YUV420 em Full HD (1920×1080)
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: reconversão de YUV420 para RGB24 em resolução média (512×384)
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: reconversão de YUV420 para RGBA32 em Full HD (1920×1080)
+@README.md/ro/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ Set de teste de referință pentru performanța conversiei spațiilor de culoare RGB/RGBA și YUV420, care măsoară debitul de codare și decodare al [color](https://github.com/anydb-run/api/tree/main/color) și îl compară cu implementarea de referință nativă în C `libwebp`.
+ApWoN7zEQ8LUiQJViX-Ssg # Mod de rulare
+6pQ7C7jkJdZVmIoeQLVn-w Rulați testele de referință MoonBit în mediu Native sau Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg Compilați și rulați programul de referință C `libwebp`, apoi executați testul comparativ MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Previzualizați sau generați diagrame SVG comparative și rulați analiza performanței:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Proiecte evaluate
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: codare planară de la RGB24 la YUV420 la rezoluție medie (512×384)
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: codare planară de la RGBA32 la YUV420 la rezoluție Full HD (1920×1080)
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: reconstrucție de la YUV420 la RGB24 la rezoluție medie (512×384)
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: reconstrucție de la YUV420 la RGBA32 la rezoluție Full HD (1920×1080)
+@README.md/ru/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ Набор бенчмарков производительности для преобразования между цветовыми пространствами RGB/RGBA и YUV420. Измеряет пропускную способность кодирования и декодирования [color](https://github.com/anydb-run/api/tree/main/color) и сравнивает результаты с нативной эталонной реализацией `libwebp` на C.
+ApWoN7zEQ8LUiQJViX-Ssg # Способ запуска
+6pQ7C7jkJdZVmIoeQLVn-w Запуск бенчмарков MoonBit в среде Native или Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg Компиляция и запуск эталонной программы `libwebp` на C, а также выполнение сравнительного бенчмарка MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Предпросмотр или генерация сравнительных SVG-диаграмм, а также запуск профилирования производительности:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Объекты тестирования
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: кодирование RGB24 в плоское представление YUV420 при среднем разрешении (512×384)
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: кодирование RGBA32 в плоское представление YUV420 в формате Full HD (1920×1080)
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: восстановление RGB24 из YUV420 при среднем разрешении (512×384)
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: восстановление RGBA32 из YUV420 в формате Full HD (1920×1080)
+@README.md/si/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ RGB/RGBA සහ YUV420 වර්ණ අවකාශ පරිවර්තනය සඳහා කාර්යසාධන මිනුම් කට්ටලයක්, [color](https://github.com/anydb-run/api/tree/main/color) හි කේතන සහ විකේතන ප්‍රමාණාත්මකතාව මැන බලා `libwebp` C මුල් ආශ්‍රිත ඉදිරිපත් කිරීම සමඟ සංසන්දනය කරයි.
+ApWoN7zEQ8LUiQJViX-Ssg # ක්‍රියාත්මක කිරීමේ ක්‍රම
+6pQ7C7jkJdZVmIoeQLVn-w Native හෝ Wasm-GC යටතේ MoonBit මිනුම් ක්‍රියාත්මක කරන්න:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg `libwebp` C ආශ්‍රිත වැඩසටහන සංකේතනය කර ක්‍රියාත්මක කර, MoonBit සංසන්දන මිනුම් ක්‍රියාත්මක කරන්න:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA සංසන්දන SVG ප්‍රස්තාර පූර්වාපේක්ෂා හෝ ජනනය කර, කාර්යසාධන විශ්ලේෂණය ක්‍රියාත්මක කරන්න:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # ඇගයීමේ ව්‍යාපෘති
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: මධ්‍යම විභේදනය (512×384) RGB24 සිට YUV420 තලීය කේතනයට පරිවර්තනය
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: පූර්ණ HD (1920×1080) RGBA32 සිට YUV420 තලීය කේතනයට පරිවර්තනය
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: මධ්‍යම විභේදනය (512×384) YUV420 සිට RGB24 වෙත ප්‍රතිස්ථාපනය
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: පූර්ණ HD (1920×1080) YUV420 සිට RGBA32 වෙත ප්‍රතිස්ථාපනය
+@README.md/sk/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ Sada benchmarkov výkonu konverzie farebných priestorov RGB/RGBA a YUV420, ktorá meria priepustnosť kódovania a dekódovania [color](https://github.com/anydb-run/api/tree/main/color) a porovnáva ju s natívnou referenčnou implementáciou `libwebp` v jazyku C.
+ApWoN7zEQ8LUiQJViX-Ssg # Spustenie
+6pQ7C7jkJdZVmIoeQLVn-w Spustite benchmark MoonBit v prostredí Native alebo Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg Kompilujte a spustite referenčný program `libwebp` v jazyku C a následne spustite porovnávací benchmark MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Zobrazte si alebo vygenerujte porovnávací diagram SVG a spustite profilovanie výkonu:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Hodnotené projekty
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: Kódovanie RGB24 na YUV420 v strednom rozlíšení (512×384)
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: Kódovanie RGBA32 na YUV420 v plnom rozlíšení HD (1920×1080)
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: Rekonštrukcia YUV420 na RGB24 v strednom rozlíšení (512×384)
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: Rekonštrukcia YUV420 na RGBA32 v plnom rozlíšení HD (1920×1080)
+@README.md/sl/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ Referenčni komplet za merjenje zmogljivosti pretvorbe barvnih prostorov RGB/RGBA in YUV420, ki meri pretok kodiranja in dekodiranja [color](https://github.com/anydb-run/api/tree/main/color) ter ga primerja z izvorno implementacijo `libwebp` v C.
+ApWoN7zEQ8LUiQJViX-Ssg # Način izvajanja
+6pQ7C7jkJdZVmIoeQLVn-w Zaženite MoonBitov referenčni test v okolju Native ali Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg Prevedite in zaženite referenčni program `libwebp` v C ter izvedite MoonBitov primerjalni referenčni test:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Predogledajte ali ustvarite primerjalni diagram SVG ter izvedite profiliranje zmogljivosti:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Merjeni projekti
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: kodiranje RGB24 v YUV420 v ravnini pri srednji ločljivosti (512×384)
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: kodiranje RGBA32 v YUV420 v ravnini pri polni visoki ločljivosti (1920×1080)
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: obnovitev RGB24 iz YUV420 pri srednji ločljivosti (512×384)
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: obnovitev RGBA32 iz YUV420 pri polni visoki ločljivosti (1920×1080)
+@README.md/sq/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ Suitë testimesh për performancën e konvertimit të hapësirave ngjyrash RGB/RGBA dhe YUV420, që mat përpjerrshmërinë e kodimit dhe dekodimit të [color](https://github.com/anydb-run/api/tree/main/color) dhe e krahason me implementimin referues nativ C `libwebp`.
+ApWoN7zEQ8LUiQJViX-Ssg # Mënyrat e ekzekutimit
+6pQ7C7jkJdZVmIoeQLVn-w Ekzekutoni benchmark-un e MoonBit në Native ose Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg Kompiloni dhe ekzekutoni programin referues C `libwebp` dhe kryeni benchmark-un krahasues të MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Shikoni përpara ose gjeneroni grafikun krahasues SVG, si dhe ekzekutoni analizën e performancës:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Vendet e testimit
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: Kodim i planit YUV420 nga RGB24 me rezolucion mesatar (512×384)
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: Kodim i planit YUV420 nga RGBA32 me rezolucion Full HD (1920×1080)
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: Rikthim në RGB24 nga YUV420 me rezolucion mesatar (512×384)
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: Rikthim në RGBA32 nga YUV420 me rezolucion Full HD (1920×1080)
+@README.md/sr/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ Сет за мерење перформанси при конверзији између RGB/RGBA и YUV420 простора боја, који мери пропусни опсег кодирања и декодирања [color](https://github.com/anydb-run/api/tree/main/color) и упоређује их са изворном C реализацијом `libwebp`.
+ApWoN7zEQ8LUiQJViX-Ssg # Начин покретања
+6pQ7C7jkJdZVmIoeQLVn-w Покрените MoonBit бенчмарк у окружењу Native или Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg Компилирајте и покрените референтни C програм `libwebp`, а затим извршите MoonBit упоредни бенчмарк:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Погледајте или генеришите SVG графикон упоређења, као и профил перформанси:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Процењене ставке
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: кодирање RGB24 у YUV420 планарни формат средње резолуције (512×384)
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: кодирање RGBA32 у YUV420 планарни формат у потпуној високој резолуцији (1920×1080)
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: реконструкција YUV420 у RGB24 средње резолуције (512×384)
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: реконструкција YUV420 у RGBA32 у потпуној високој резолуцији (1920×1080)
+@README.md/sv/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ Prestandabenchmarkskit för konvertering mellan färgrymderna RGB/RGBA och YUV420, som mäter genomsättningshastigheten för kodning och avkodning av [color](https://github.com/anydb-run/api/tree/main/color) och jämför med den nativa `libwebp` C-referensimplementationen.
+ApWoN7zEQ8LUiQJViX-Ssg # Körning
+6pQ7C7jkJdZVmIoeQLVn-w Kör MoonBit-benchmarken i Native eller Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg Kompilera och kör `libwebp` C-referensprogrammet samt utför MoonBit-jämförelsebenchmarken:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Förhandsgranska eller generera jämförande SVG-diagram samt kör prestandaprofilering:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Testobjekt
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: Kodning av RGB24 till YUV420-plan vid medelupplösning (512×384)
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: Kodning av RGBA32 till YUV420-plan i Full HD (1920×1080)
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: Återställning av YUV420 till RGB24 vid medelupplösning (512×384)
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: Återställning av YUV420 till RGBA32 i Full HD (1920×1080)
+@README.md/sw/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ Seti ya majaribio ya utendaji kwa kubadilisha nafasi za rangi RGB/RGBA na YUV420, inayopima kiwango cha uwekaji na uondoaji wa msimbo wa [color](https://github.com/anydb-run/api/tree/main/color), na kulinganisha na utekelezaji wa marejeo wa asili wa C wa `libwebp`.
+ApWoN7zEQ8LUiQJViX-Ssg # Jinsi ya kuendesha
+6pQ7C7jkJdZVmIoeQLVn-w Endesha majaribio ya MoonBit chini ya Native au Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg Unda kisha uendeshe programu ya marejeo ya C ya `libwebp` na utekezeze majaribio ya kulinganisha ya MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Tazama mapema au unda mchoro wa SVG wa kulinganisha, na pia uendeshe uchanganuzi wa utendaji:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Vipimo vya tathmini
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: Uwekaji wa msimbo wa kubadilisha RGB24 kuwa YUV420 katika tambarare kwa mwonekano wa wastani (512×384)
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: Uwekaji wa msimbo wa kubadilisha RGBA32 kuwa YUV420 katika tambarare kwa mwonekano wa HD kamili (1920×1080)
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: Urejeshaji wa kubadilisha YUV420 kuwa RGB24 kwa mwonekano wa wastani (512×384)
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: Urejeshaji wa kubadilisha YUV420 kuwa RGBA32 kwa mwonekano wa HD kamili (1920×1080)
+@README.md/ta/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ RGB/RGBA மற்றும் YUV420 நிறவெளி மாற்றச் செயல்திறன் அளவீட்டுத் தொகுப்பு; [color](https://github.com/anydb-run/api/tree/main/color)-இன் குறியாக்கம் மற்றும் விலக்குதல் வீச்சை அளவிட்டு, `libwebp` C அசல் குறிப்புச் செயலாக்கத்துடன் ஒப்பிடுகிறது.
+ApWoN7zEQ8LUiQJViX-Ssg # இயக்கும் முறை
+6pQ7C7jkJdZVmIoeQLVn-w Native அல்லது Wasm-GC கீழ் MoonBit அளவீட்டை இயக்கவும்:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg `libwebp` C குறிப்பு நிரலைத் தொகுத்து இயக்கி, MoonBit ஒப்பீட்டு அளவீட்டை நடத்தவும்:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA ஒப்பீட்டு SVG வரைபடத்தை முன்னோட்டமாகப் பார்க்கவும் அல்லது உருவாக்கவும்; மேலும் செயல்திறன் பகுப்பாய்வையும் இயக்கவும்:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # மதிப்பீட்டுப் பிரிவுகள்
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: நடுத்தர தீர்மானம் (512×384) RGB24-ஐ YUV420 தளக் குறியாக்கமாக மாற்றுதல்
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: முழு HD (1920×1080) RGBA32-ஐ YUV420 தளக் குறியாக்கமாக மாற்றுதல்
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: நடுத்தர தீர்மானம் (512×384) YUV420-ஐ RGB24-ஆக மீட்டமைத்தல்
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: முழு HD (1920×1080) YUV420-ஐ RGBA32-ஆக மீட்டமைத்தல்
+@README.md/te/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ RGB/RGBA మరియు YUV420 కలర్ స్పేస్ మార్పిడి పనితీరు బెంచ్‌మార్క్ సెట్, [color](https://github.com/anydb-run/api/tree/main/color) ఎన్‌కోడింగ్ మరియు డీకోడింగ్ థ్రూపుట్‌ను కొలుస్తుంది, అలాగే `libwebp` C నేటివ్ రిఫరెన్స్ అమలుతో పోలుస్తుంది.
+ApWoN7zEQ8LUiQJViX-Ssg # నడపడం
+6pQ7C7jkJdZVmIoeQLVn-w Native లేదా Wasm-GC కింద MoonBit బెంచ్‌మార్క్‌ను నడపండి:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg `libwebp` C రిఫరెన్స్ ప్రోగ్రామ్‌ను కంపైల్ చేసి నడిపి, MoonBit పోలిక బెంచ్‌మార్క్‌ను నిర్వహించండి:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA పోలిక SVG చార్ట్‌ను ముందుగా చూడండి లేదా రూపొందించండి, అలాగే పనితీరు ప్రొఫైలింగ్‌ను నడపండి:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # మూల్యాంకన ప్రాజెక్టులు
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: మధ్యస్థ రిజల్యూషన్ (512×384) RGB24 నుండి YUV420 ప్లేన్ ఎన్‌కోడింగ్
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: ఫుల్ HD (1920×1080) RGBA32 నుండి YUV420 ప్లేన్ ఎన్‌కోడింగ్
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: మధ్యస్థ రిజల్యూషన్ (512×384) YUV420 నుండి RGB24 పునరుద్ధరణ
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: ఫుల్ HD (1920×1080) YUV420 నుండి RGBA32 పునరుద్ధరణ
+@README.md/tg/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ Маҷмӯи санҷишии иҷрои табдили фазои рангаи RGB/RGBA ва YUV420, ки ҳаҷми коркарди рамзгузорӣ ва рамзкушоии [color](https://github.com/anydb-run/api/tree/main/color)-ро чен карда, онро бо иҷрои аслии C-и `libwebp` муқоиса мекунад.
+ApWoN7zEQ8LUiQJViX-Ssg # Тарзи иҷро
+6pQ7C7jkJdZVmIoeQLVn-w Иҷрои санҷиши MoonBit дар муҳити Native ё Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg Рамзгузорӣ ва иҷрои барномаи намунавии C-и `libwebp`, инчунин иҷрои санҷиши муқоисавии MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Пешнамоиш ё тавлиди диаграммаи SVG-и муқоисавӣ ва иҷрои таҳлили иҷро:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Бандҳои арзёбӣ
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: рамзгузории табдили RGB24 ба YUV420-и ҳамвор дар тафкифи миёна (512×384)
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: рамзгузории табдили RGBA32 ба YUV420-и ҳамвор дар тафкифи Full HD (1920×1080)
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: барқарорсозии табдили YUV420 ба RGB24 дар тафкифи миёна (512×384)
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: барқарорсозии табдили YUV420 ба RGBA32 дар тафкифи Full HD (1920×1080)
+@README.md/th/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ ชุดทดสอบประสิทธิภาพการแปลงพื้นที่สี RGB/RGBA และ YUV420 วัด throughput การเข้ารหัสและถอดรหัสของ [color](https://github.com/anydb-run/api/tree/main/color) และเปรียบเทียบกับ implementation อ้างอิงแบบ native C ของ `libwebp`。
+ApWoN7zEQ8LUiQJViX-Ssg # วิธีใช้งาน
+6pQ7C7jkJdZVmIoeQLVn-w รัน benchmark MoonBit บน Native หรือ Wasm-GC：
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg คอมไพล์และรันโปรแกรมอ้างอิง `libwebp` C พร้อมรัน benchmark เปรียบเทียบของ MoonBit：
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA ดูตัวอย่างหรือสร้างกราฟ SVG เปรียบเทียบ รวมถึงรัน performance profiling：
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # รายการที่ประเมิน
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`：การเข้ารหัสแปลง RGB24 เป็น YUV420 planar ที่ความละเอียดปานกลาง (512×384)
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`：การเข้ารหัสแปลง RGBA32 เป็น YUV420 planar ที่ความละเอียด Full HD (1920×1080)
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`：การถอดรหัสแปลง YUV420 กลับเป็น RGB24 ที่ความละเอียดปานกลาง (512×384)
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`：การถอดรหัสแปลง YUV420 กลับเป็น RGBA32 ที่ความละเอียด Full HD (1920×1080)
+@README.md/tl/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ Performance benchmark suite para sa color space conversion ng RGB/RGBA at YUV420, sinusukat ang encoding at decoding throughput ng [color](https://github.com/anydb-run/api/tree/main/color), at ikinukumpara sa `libwebp` C native reference implementation.
+ApWoN7zEQ8LUiQJViX-Ssg # Paraan ng Pagpapatakbo
+6pQ7C7jkJdZVmIoeQLVn-w Patakbuhin ang MoonBit benchmark sa ilalim ng Native o Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg I-compile at patakbuhin ang `libwebp` C reference program, at isagawa ang MoonBit comparison benchmark:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Pakitingan o buuin ang comparison SVG chart, at patakbuhin ang performance profiling:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Mga Item na Sinusuri
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: Medium resolution (512×384) na pag-encode mula sa RGB24 patungong YUV420 plane
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: Full HD (1920×1080) na pag-encode mula sa RGBA32 patungong YUV420 plane
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: Medium resolution (512×384) na pag-decode mula sa YUV420 patungong RGB24
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: Full HD (1920×1080) na pag-decode mula sa YUV420 patungong RGBA32
+@README.md/tr/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ RGB/RGBA ve YUV420 renk uzayı dönüşüm performansını kıyaslayan test paketi; [color](https://github.com/anydb-run/api/tree/main/color) modülünün kodlama ve kod çözme iş hacmini ölçer ve `libwebp` C yerel referans uygulamasıyla karşılaştırır.
+ApWoN7zEQ8LUiQJViX-Ssg # Çalıştırma
+6pQ7C7jkJdZVmIoeQLVn-w Native veya Wasm-GC altında MoonBit kıyaslamalarını çalıştırın:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg `libwebp` C referans programını derleyip çalıştırın ve MoonBit karşılaştırma testini yürütün:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Karşılaştırmalı SVG grafiklerini önizleyin veya oluşturun, ayrıca performans analizini çalıştırın:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Değerlendirme Kalemleri
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: Orta çözünürlükte (512×384) RGB24'ten YUV420 düzlemsel kodlamaya dönüşüm
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: Tam HD'de (1920×1080) RGBA32'den YUV420 düzlemsel kodlamaya dönüşüm
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: Orta çözünürlükte (512×384) YUV420'den RGB24'e geri dönüşüm
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: Tam HD'de (1920×1080) YUV420'den RGBA32'ye geri dönüşüm
+@README.md/tt/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ RGB/RGBA һәм YUV420 төс киңлекләрен үзара әверелдерү җитештерүчәнлек эталон тикшерү комплекты; ул [color](https://github.com/anydb-run/api/tree/main/color) модуленең кодлау һәм декодлау үткәрүчәнлеген үлчи һәм аны `libwebp`-ның C телендәге оригиналь референс реализациясе белән чагыштыра.
+ApWoN7zEQ8LUiQJViX-Ssg # Эшләтү ысулы
+6pQ7C7jkJdZVmIoeQLVn-w MoonBit эталон тикшерүен Native яки Wasm-GC шартларында эшләтегез:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg `libwebp` C референс программасын компиляцияләп эшләтегез һәм MoonBit чагыштыру эталон тикшерүен үткәрегез:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Чагыштыру SVG диаграммасын алдан карагыз яки булдырыгыз, шулай ук җитештерүчәнлек профилләүсен үткәрегез:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Бәяләү проектлары
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: уртача ачыклыктагы (512×384) RGB24 форматын YUV420 яссылык форматына кодлау
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: тулы югары ачыклыктагы (1920×1080) RGBA32 форматын YUV420 яссылык форматына кодлау
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: уртача ачыклыктагы (512×384) YUV420 форматын RGB24 форматына торгызу
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: тулы югары ачыклыктагы (1920×1080) YUV420 форматын RGBA32 форматына торгызу
+@README.md/ug/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ RGB/RGBA بىلەن YUV420 رەڭ بوشلۇقى ئۆزئارا ئايلاندۇرۇش ئىقتىدارىنى سېلىشتۈرۈش ئۆلچەملىك توپلىمى؛ [color](https://github.com/anydb-run/api/tree/main/color) نىڭ كودلاش ۋە كوددىن چىقىرىش سىرپىياتىنى ئۆلچەپ، `libwebp` نىڭ C تىلىدىكى ئەسلى مەلۇمات نۇسخىسى بىلەن سېلىشتۇرىدۇ.
+ApWoN7zEQ8LUiQJViX-Ssg # ئىجرا قىلىش ئۇسۇلى
+6pQ7C7jkJdZVmIoeQLVn-w Native ياكى Wasm-GC مۇھىتىدا MoonBit ئۆلچەملىك سىناقلىرىنى ئىجرا قىلىش:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg `libwebp` نىڭ C تىلىدىكى مەلۇمات پروگراممىسىنى كومپىلياتسىيە قىلىپ ئىجرا قىلىش ۋە MoonBit سېلىشتۇرۇش ئۆلچەملىك سىنىقىنى يۈرگۈزۈش:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA سېلىشتۇرۇش SVG گرافىكىنى ئالدىن كۆرۈش ياكى ھاسىل قىلىش، شۇنداقلا ئىقتىدار تەھلىلىنى يۈرگۈزۈش:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # باھالاش تۈرلىرى
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: ئوتتۇرا ھالەتلىك ئېنىقلىقتىكى (512×384) RGB24 نى YUV420 تەكشىلىك كودىغا ئايلاندۇرۇش
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: تولۇق يۇقىرى ئېنىقلىقتىكى (1920×1080) RGBA32 نى YUV420 تەكشىلىك كودىغا ئايلاندۇرۇش
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: ئوتتۇرا ھالەتلىك ئېنىقلىقتىكى (512×384) YUV420 نى RGB24 كە قايتۇرۇپ ئايلاندۇرۇش
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: تولۇق يۇقىرى ئېنىقلىقتىكى (1920×1080) YUV420 نى RGBA32 كە قايتۇرۇپ ئايلاندۇرۇش
+@README.md/uk/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ Набір бенчмарків продуктивності перетворення між колірними просторами RGB/RGBA та YUV420, що вимірює пропускну здатність кодування та декодування [color](https://github.com/anydb-run/api/tree/main/color) і порівнює її з нативною реалізацією на C `libwebp`.
+ApWoN7zEQ8LUiQJViX-Ssg # Як запустити
+6pQ7C7jkJdZVmIoeQLVn-w Запустіть бенчмарк MoonBit у середовищі Native або Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg Скомпілюйте й запустіть референтну C-програму `libwebp`, а потім виконайте порівняльний бенчмарк MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Перегляньте або згенеруйте порівняльну SVG-діаграму, а також запустіть аналіз продуктивності:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Тестові сценарії
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: кодування RGB24 у YUV420 для середньої роздільної здатності (512×384)
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: кодування RGBA32 у YUV420 для повної високої роздільної здатності (1920×1080)
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: відновлення RGB24 із YUV420 для середньої роздільної здатності (512×384)
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: відновлення RGBA32 із YUV420 для повної високої роздільної здатності (1920×1080)
+@README.md/ur/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ RGB/RGBA اور YUV420 کلر اسپیسز کے درمیان تبدیلی کی کارکردگی کا معیاری مجموعہ، جو [color](https://github.com/anydb-run/api/tree/main/color) کی انکوڈنگ اور ڈیکوڈنگ ٹھروٹ پٹ کے پیمائش کرتا ہے، اور `libwebp` کے C نیتیو حوالہ جاتی نفاذ سے موازنہ کرتا ہے۔
+ApWoN7zEQ8LUiQJViX-Ssg # چلانے کا طریقہ
+6pQ7C7jkJdZVmIoeQLVn-w MoonBit بینچ مارک کو Native یا Wasm-GC کے تحت چلائیں:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg `libwebp` کے C حوالہ جاتی پروگرام کو کمپائل کرکے چلائیں اور MoonBit کے تقابلی بینچ مارک کو انجام دیں:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA تقابلی SVG چارٹ کا پیش منظر دیکھیں یا تیار کریں، نیز کارکردگی کا تجزیہ چلائیں:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # جائزے کے پروجیکٹس
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: درمیانے ریزولیوشن (512×384) کا RGB24 کو YUV420 پلینر انکوڈنگ میں تبدیل کرنا
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: فل ایچ ڈی (1920×1080) کا RGBA32 کو YUV420 پلینر انکوڈنگ میں تبدیل کرنا
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: درمیانے ریزولیوشن (512×384) کا YUV420 کو RGB24 میں بحال کرنا
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: فل ایچ ڈی (1920×1080) کا YUV420 کو RGBA32 میں بحال کرنا
+@README.md/uz/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ RGB/RGBA va YUV420 rang fazolarini o‘zaro aylantirish unumdorligi mezon to‘plami, [color](https://github.com/anydb-run/api/tree/main/color) modulining kodlash va dekodlash o‘tkazish qobiliyatini o‘lchaydi hamda `libwebp` C tili asosidagi asl implementatsiya bilan taqqoslaydi.
+ApWoN7zEQ8LUiQJViX-Ssg # Ishga tushirish tartibi
+6pQ7C7jkJdZVmIoeQLVn-w MoonBit mezon testlarini Native yoki Wasm-GC muhitida ishga tushiring:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg `libwebp` C tili asosidagi namuna dasturni kompilyatsiya qilib ishga tushiring va MoonBit taqqoslovchi mezon testlarini bajaring:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Taqqoslovchi SVG diagrammalarni oldindan ko‘ring yoki yarating, shuningdek unumdorlik profillashini bajaring:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Baholash turlari
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: o‘rtacha aniqlikdagi (512×384) RGB24 ni YUV420 tekislik kodiga o‘tkazish
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: to‘liq yuqori aniqlikdagi (1920×1080) RGBA32 ni YUV420 tekislik kodiga o‘tkazish
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: o‘rtacha aniqlikdagi (512×384) YUV420 ni RGB24 ga qaytarish
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: to‘liq yuqori aniqlikdagi (1920×1080) YUV420 ni RGBA32 ga qaytarish
+@README.md/vi/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ Bộ công cụ đo hiệu năng chuyển đổi không gian màu RGB/RGBA và YUV420, đo thông lượng mã hóa và giải mã của [color](https://github.com/anydb-run/api/tree/main/color), đồng thời so sánh với bản tham chiếu C gốc của `libwebp`.
+ApWoN7zEQ8LUiQJViX-Ssg # Cách chạy
+6pQ7C7jkJdZVmIoeQLVn-w Chạy bộ đo hiệu năng MoonBit ở chế độ Native hoặc Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg Biên dịch và chạy chương trình tham chiếu C của `libwebp`, sau đó thực hiện bộ đo so sánh MoonBit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA Xem trước hoặc tạo biểu đồ SVG so sánh, cũng như chạy phân tích hiệu năng:
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Các hạng mục đánh giá
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`: Mã hóa chuyển đổi RGB24 sang YUV420 phẳng ở độ phân giải trung bình (512×384)
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`: Mã hóa chuyển đổi RGBA32 sang YUV420 phẳng ở độ phân giải Full HD (1920×1080)
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`: Khôi phục chuyển đổi YUV420 sang RGB24 ở độ phân giải trung bình (512×384)
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`: Khôi phục chuyển đổi YUV420 sang RGBA32 ở độ phân giải Full HD (1920×1080)
+@README.md/zh-TW/xyACyj1lN7hpcZ7zEtptDQ
+VJEgY8OEdRawkFgUFpq47w # color/bench
+m_taZa6r_NDYpx1G8drgVQ RGB/RGBA 與 YUV420 色彩空間轉換效能基準套件，量測 [color](https://github.com/anydb-run/api/tree/main/color) 的編碼與解碼吞吐量，並與 `libwebp` C 原生參考實作對比。
+ApWoN7zEQ8LUiQJViX-Ssg # 執行方式
+6pQ7C7jkJdZVmIoeQLVn-w 在 Native 或 Wasm-GC 環境下執行 MoonBit 基準測試：
+84MNbPqybBXcVFq6tDEmOA ```bash
+45zPYdWs_sTSP_clwQDCFg moon run --release --target native color/bench
+UzOf1ojJ7r0qsg0VAGSogg moon run --release --target wasm-gc color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+i7nplOj2mrG7CAddS9lRkg 編譯並執行 `libwebp` C 參考程式，再執行 MoonBit 對比基準測試：
+84MNbPqybBXcVFq6tDEmOA ```bash
+PR1-81OEdD165hd7upcF-g bun ./color/bench/script/run.js
+j9puHgaNvpb1sY_XsgqlVw ```
+JXpWRQHvkqWnMrkqpH-JKA 預覽或產生對比 SVG 圖表，以及執行效能剖析：
+84MNbPqybBXcVFq6tDEmOA ```bash
+8eoFLw_veOr-mFEasNFa8A bun ./color/bench/script/render.js --preview /tmp/svg_preview
+GBKKJMafhoMG4nL5tNGlgw ./tool/prof.js color/bench
+WWAfArqKYhDSxp1Nsf3eIg ./tool/wat.js color/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # 評測項目
+WDNC_IPrj5oaAtCFbyrksw `rgb_to_yuv_512`：中等解析度（512×384）RGB24 轉 YUV420 平面編碼
+v_u19LlJ7LuuiTn3w_KuXg `rgba_to_yuv_1080p`：全高清（1920×1080）RGBA32 轉 YUV420 平面編碼
+MqIBMnh1QIoUC0T_vByc-A `yuv_to_rgb_512`：中等解析度（512×384）YUV420 轉 RGB24 還原
+1tQV6IuRQpjPZ4iaZIBJnw `yuv_to_rgba_1080p`：全高清（1920×1080）YUV420 轉 RGBA32 還原

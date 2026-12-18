@@ -1,0 +1,1826 @@
+$mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug 高性能字节缓冲区与零拷贝扫描基准套件，将 [buf](https://github.com/anydb-run/api/tree/main/buf)（`ByteBuf` 与 `ReadBuf`）与标准库 `@buffer.Buffer`、`BytesView` 及标量解析实现进行对比。
+ApWoN7zEQ8LUiQJViX-Ssg # 运行方式
+mKg2DoYdbJEL2EiE4HT01Q 在 Native 或 Wasm-GC 下运行 release 基准：
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg 通过基准脚本运行并输出对比图表或剖析热点：
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # 评测项目
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`：批量写入小端序 32 位与 64 位无符号整数
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`：大块字节切片追加与 ASCII/UTF-8 字符串编码写入
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`：带长度回填（`patch_uint32_le`）的多帧二进制封包复用写入
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`：`ReadBuf` 单字节（`\n`）与换行符（`\r\n`）高速扫描
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`：`ReadBuf::parse_ascii_int64` 批量解析 ASCII 十进制整数
+@README.md/af/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Hoëprestasie-baie-buffer- en nul-kopie-skandeer-benchmarkpakket wat [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` en `ReadBuf`) vergelyk met die standaardbiblioteek se `@buffer.Buffer`, `BytesView` en skalêre parsingsimplementasies.
+ApWoN7zEQ8LUiQJViX-Ssg # Uitvoering
+mKg2DoYdbJEL2EiE4HT01Q Voer die vrystelling-benchmark onder Native of Wasm-GC uit:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Voer dit met die benchmarkskrip uit en lewer vergelykingsgrafieke of ontleed die warmplekke:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Evaluatoritems
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: Grootskaalse skryf van klein-einde-geordende 32-bit en 64-bit ongetekende heelgetalle
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: Byvoeging van groot bytesnitte en skryf van ASCII/UTF-8-tekensketrings
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: Multi-raam binêre pakketmuksepskryf met lengte-terugvulling (`patch_uint32_le`)
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: Hoëspoed-skandering van 'n enkele teken (`\n`) en regeleinde (`\r\n`) met `ReadBuf`
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: Grootskaalse parsing van ASCII-desimale heelgetalle met `ReadBuf::parse_ascii_int64`
+@README.md/am/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug የከፍተኛ አፈጻጸም ባይት ቡፈርና ዜሮ-ኮፒ ማጥራት መደበኛ ሙከራ ስብስብ፤ [buf](https://github.com/anydb-run/api/tree/main/buf)ን (`ByteBuf` እና `ReadBuf`) ከመደበኛ ላይብረሪ `@buffer.Buffer`፣ `BytesView` እና ከስካላር ትንተና አሰራርቶች ጋር ያነጻጸረ ሲሆን።
+ApWoN7zEQ8LUiQJViX-Ssg # የሥራ ዘዴ
+mKg2DoYdbJEL2EiE4HT01Q በ Native ወይም Wasm-GC ሥር የ release መደበኛ ሙከራን አስኬዱ፦
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg በመደበኛ ሙከራ ስክሪፕት አማካይነት አስኬደው የማነጻጸሪያ ግራፎችን ወይም የማጣሪያ ውጤቶችን አውጡ፦
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # የግምገማ ፕሮጀክቶች
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`፦ የሌተር-ንድፍ 32-ቢት እና 64-ቢት ያልተገደቡ ኢንቲጀሮችን በጥብብ መጻፍ
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`፦ ትልቅ የባይት ቁራጭ መጨመር እና ASCII/UTF-8 ግሮፎችን በኮድ ማስገባት
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`፦ ርዝመትን በኋላ ለመሙላት (`patch_uint32_le`) የሚያስችል ብዙ-ፍሬም የባይነሪ ፓኬጅ ማቀናበሪያ መጻፍ
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`፦ በ `ReadBuf` ውስጥ የአንድ ባይት (`\n`) እና የመስመር መለያ (`\r\n`) ፈጣን ማጥራት
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`፦ `ReadBuf::parse_ascii_int64` በጥብብ ASCII ዲሲማል ኢንቲጀሮችን መተንተን
+@README.md/ar/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug مجموعة اختبارات معيارية عالية الأداء لمخازن البايت المؤقتة والمسح بدون نسخ، تقارن بين [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` و`ReadBuf`) والمكتبة القياسية `@buffer.Buffer` و`BytesView` وتطبيقات التحليل العددي.
+ApWoN7zEQ8LUiQJViX-Ssg # طريقة التشغيل
+mKg2DoYdbJEL2EiE4HT01Q تشغيل الاختبارات المعيارية في وضع الإصدار (release) على بيئة Native أو Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg التشغيل عبر سكربت الاختبارات المعيارية لإنتاج رسوم بيانية مقارنة أو تحليل نقاط الأداء الساخنة:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # بنود التقييم
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: كتابة دفعات من الأعداد الصحيحة غير الموقعة بحجم 32 و64 بت بنظام الترتيب little-endian
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: إلحاق شرائح بايت كبيرة وكتابة سلاسل نصية مشفرة بـ ASCII/UTF-8
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: كتابة حزم ثنائية متعددة الإطارات مع إعادة ملء حقل الطول (باستخدام `patch_uint32_le`)
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: مسح سريع باستخدام `ReadBuf` للعثور على بايت واحد (`\n`) أو رمز سطر جديد (`\r\n`)
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: تحليل دفعات من الأعداد الصحيحة العشرية الممثلة بـ ASCII باستخدام `ReadBuf::parse_ascii_int64`
+@README.md/as/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug উচ্চ-কাৰ্যক্ষম বাইট বাফাৰ আৰু জীৰো-কপি স্কেনিং বেঞ্চমাৰ্ক সুট, যি [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` আৰু `ReadBuf`) ক মানক লাইব্ৰেৰীৰ `@buffer.Buffer`, `BytesView` আৰু স্কেলাৰ পাৰ্সিং কাৰ্যন্তৰণসমূহৰ সৈতে তুলনা কৰে।
+ApWoN7zEQ8LUiQJViX-Ssg # চলোৱাৰ পদ্ধতি
+mKg2DoYdbJEL2EiE4HT01Q Native বা Wasm-GC ত release বেঞ্চমাৰ্ক চলাওক:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg বেঞ্চমাৰ্ক স্ক্ৰিপ্টৰে চলাই তুলনামূলক চাৰ্ট বা হটছ্পট প্ৰফাইল আউটপুট কৰাওক:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # পৰীক্ষাৰ বিষয়সমূহ
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: লিটল-এণ্ডিয়ান ক্ৰমত 32-বিট আৰু 64-বিট অনচিহ্নিত পূৰ্ণসংখ্যাৰ গোটালী লেখা
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: ডাঙৰ বাইট স্লাইচ সংযোজন আৰু ASCII/UTF-8 ষ্ট্ৰিং এনকোডিং লেখা
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: দৈৰ্ঘ্য পূৰণ (`patch_uint32_le`) সহ বহু-ফ্ৰেম বাইনাৰী পেকেট মাল্টিপ্লেক্স লেখা
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: `ReadBuf` ৰ একক বাইট (`\n`) আৰু নিউলাইন চৰ্চ (`\r\n`) দ্ৰুত স্কেন
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: `ReadBuf::parse_ascii_int64` ৰে ASCII দশমিক পূৰ্ণসংখ্যা গোটালী পাৰ্সিং
+@README.md/az/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Yüksək performanslı bayt buferləri və sıfır kopyalama skanlama benchmark dəsti; [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` və `ReadBuf`) standart kitabxananın `@buffer.Buffer`, `BytesView` və skalyar ayırma implementasiyaları ilə müqayisə olunur.
+ApWoN7zEQ8LUiQJViX-Ssg # İşəsalma qaydası
+mKg2DoYdbJEL2EiE4HT01Q Native və ya Wasm-GC rejimində release benchmarkını işlədin：
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Benchmark skripti vasitəsilə işlədib müqayisə diaqramı və ya hotspot təhlili çıxarın：
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Qiymətləndirmə maddələri
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`：little-endian ardıcıllıqlı 32 bit və 64 bit işarəsiz tam ədədlərin toplu yazılması
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`：böyük bayt dilimlərinin əlavə edilməsi və ASCII/UTF-8 simvol sıralarının kodlaşdırılaraq yazılması
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`：uzunluğun sonradan doldurulduğu (`patch_uint32_le`) çoxçərçivəli ikili paketlərin multipleks yazılması
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`：`ReadBuf` vasitəsilə tək baytın (`\n`) və sətirsonu işarəsinin (`\r\n`) yüksək sürətlə skanlanması
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`：`ReadBuf::parse_ascii_int64` vasitəsilə ASCII onluq tam ədədlərin toplu ayırılması
+@README.md/be/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Высокапрадукцыйны набор для параўнальнага тэставання байтавых буфераў і сканавання без капіравання, які параўноўвае [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` і `ReadBuf`) са стандартнымі бібліятэкамі `@buffer.Buffer`, `BytesView` і рэалізацыямі скалярнага аналізу.
+ApWoN7zEQ8LUiQJViX-Ssg # Спосаб запуску
+mKg2DoYdbJEL2EiE4HT01Q Запусціце рэлізныя бэнчмаркі ў асяроддзі Native або Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Запусціце бэнчмаркі праз сцэнарый і атрымаеце параўнальныя графікі або аналіз найбольш затрымліваных участкаў:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Правераныя аперацыі
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: партыя запісу 32- і 64-бітных беззнакавых цэлых лікаў у малым эндаўтарадзе
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: дадаванне вялікага зрэзу байтаў і запіс ASCII/UTF-8 радкоў з кадыраваннем
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: запіс шматкадравага бінарнага пакета з паўторным запаўненнем даўжыні (`patch_uint32_le`)
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: хуткае сканаванне ў `ReadBuf` аднаго байта (`\n`) і паслядоўнасці пераходу на новы радок (`\r\n`)
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: партыя аналізу дзесяцічных цэлых лікаў у ASCII з дапамогай `ReadBuf::parse_ascii_int64`
+@README.md/bg/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Комплект от бенчмаркове за високоефективни байтови буфери и сканиране без копиране, сравняващ [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` и `ReadBuf`) със стандартната библиотека `@buffer.Buffer`, `BytesView` и реализации за скаларно разчитане.
+ApWoN7zEQ8LUiQJViX-Ssg # Начин на изпълнение
+mKg2DoYdbJEL2EiE4HT01Q Изпълнете release бенчмарка в среда Native или Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Изпълнете чрез скрипта за бенчмаркове и генерирайте сравнителна диаграма или анализирайте най-натоварените участъци:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Тествани операции
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: масово записване на 32- и 64-битови беззнакови цели числа в малък ендиан
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: добавяне на голям байтов срез и записване чрез кодиране на ASCII/UTF-8 стрингове
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: записване на мултиплексирани бинарни пакети с множество кадри и последващо запълване на дължината (`patch_uint32_le`)
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: бързо сканиране с `ReadBuf` за единичен байт (`\n`) и редови прекъсвач (`\r\n`)
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: масово разчитане на ASCII десетични цели числа чрез `ReadBuf::parse_ascii_int64`
+@README.md/bn/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug উচ্চ-কার্যক্ষমতাসম্পন্ন বাইট বাফার ও জিরো-কপি স্ক্যানিং বেঞ্চমার্ক সুট, এতে [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` ও `ReadBuf`)-কে স্ট্যান্ডার্ড লাইব্রেরির `@buffer.Buffer`, `BytesView` এবং স্কেলার পার্সিং বাস্তবায়নের সঙ্গে তুলনা করা হয়েছে।
+ApWoN7zEQ8LUiQJViX-Ssg # চালানোর পদ্ধতি
+mKg2DoYdbJEL2EiE4HT01Q Native বা Wasm-GC-এর অধীনে release বেঞ্চমার্ক চালান:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg বেঞ্চমার্ক স্ক্রিপ্টের মাধ্যমে চালিয়ে তুলনামূলক চার্ট বা হটস্পট প্রোফাইল আউটপুট করুন:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # মূল্যায়নের বিষয়সমূহ
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: লিটল-এন্ডিয়ান ক্রমের 32-বিট ও 64-বিট অনসাইনড পূর্ণসংখ্যা ব্যাচে লেখা
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: বৃহৎ বাইট স্লাইস সংযোজন এবং ASCII/UTF-8 স্ট্রিং এনকোড করে লেখা
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: দৈর্ঘ্য পুনর্ভর্তিসহ (`patch_uint32_le`) একাধিক ফ্রেমের বাইনারি প্যাকেট মাল্টিপ্লেক্স করে লেখা
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: `ReadBuf`-এ একক বাইট (`\n`) এবং লাইনব্রেক (`\r\n`) দ্রুত স্ক্যান করা
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: `ReadBuf::parse_ascii_int64` দিয়ে ASCII দশমিক পূর্ণসংখ্যা ব্যাচে পার্স করা
+@README.md/ca/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Suite de referenciació d'alt rendiment per a búfers de bytes i escaneig sense còpies, que posa [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` i `ReadBuf`) en comparació amb `@buffer.Buffer`, `BytesView` i les implementacions d'anàlisi escalar de la biblioteca estàndard.
+ApWoN7zEQ8LUiQJViX-Ssg # Com executar-la
+mKg2DoYdbJEL2EiE4HT01Q Executeu els benchmarks de versió de publicació en entorn Native o Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Executeu-los mitjançant l'script de referència per generar gràfics comparatius o perfils dels punts calents:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Proves d'avaluació
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: escriptura en massa d'enters sense signe de 32 i 64 bits en ordre little-endian
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: afegiment de talls grans de bytes i escriptura codificada de cadenes ASCII/UTF-8
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: escriptura multiplexada de paquets binaris amb múltiples trames i reompliment de longitud mitjançant `patch_uint32_le`
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: escaneig ràpid amb `ReadBuf` d'un únic byte (`\n`) i de la seqüència de retorn de carro (`\r\n`)
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: anàlisi en massa d'enters decimals ASCII mitjançant `ReadBuf::parse_ascii_int64`
+@README.md/ckb/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug کۆمەڵەی بنەمای پێوانەکردنی بفرەری بایتی بەرزکارایی و پشکنینی بێ‌کۆپیکردن، کە [buf](https://github.com/anydb-run/api/tree/main/buf) (بۆ `ByteBuf` و `ReadBuf`) لەگەڵ `@buffer.Buffer`ی کتێبخانەی ستاندارد، `BytesView` و جێبەجێکردنی شیکردنەوەی ئاسکالار بەراورد دەکات.
+ApWoN7zEQ8LUiQJViX-Ssg # شێوازی جێبەجێکردن
+mKg2DoYdbJEL2EiE4HT01Q بنەمای پێوانەکردنی release لە ژێر Native یان Wasm-GCدا جێبەجێ بکە:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg بە سکریپتی بنەمای پێوانەکردن جێبەجێ بکە و نەخشەی بەراورد یان وردبینی خاڵە گەرمەکان دەربخە:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # بابەتەکانی هەڵسەنگاندن
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: نووسینی کۆمەڵەیی ژمارە بێ‌نیشانە 32 و 64 بیتییەکان بە ڕیزبەندی little-endian
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: زیادکردنی بڕگەی بایتی گەورە و نووسینی کۆدکردنی زنجیرەی ASCII/UTF-8
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: نووسینی پێکەوەدەربرینی پاکێتی باینریی فرە-فریم بە ڕاپڕاندنی درێژی (`patch_uint32_le`)
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: پشکنینی خێرای یەک بایت (`\n`) و هێڵی نوێ (`\r\n`) بە `ReadBuf`
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: شیکردنەوەی کۆمەڵەیی ژمارە دەهێشتییە ASCIIیەکان بە `ReadBuf::parse_ascii_int64`
+@README.md/cs/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Sada benchmarků pro vysoký výkon bytového bufferu a skenování s nulovou kopií. Porovnává [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` a `ReadBuf`) se standardní knihovnou `@buffer.Buffer`, `BytesView` a implementacemi skalárního rozboru.
+ApWoN7zEQ8LUiQJViX-Ssg # Spuštění
+mKg2DoYdbJEL2EiE4HT01Q Spuštění release benchmarku v prostředí Native nebo Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Spuštění pomocí benchmarkového skriptu s výstupem porovnávacích grafů nebo analýzou výkonnostních vrcholů:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Testované položky
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: hromadný zápis 32bitových a 64bitových bez znaménka celých čísel v little-endian pořadí
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: přidání velkých bytových řezů a zápis kódovaných ASCII/UTF-8 řetězců
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: zápis multiplexovaných binárních paketů s více rámečky a doplněním délky (`patch_uint32_le`)
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: vysokorychlostní skenování pomocí `ReadBuf` pro jeden byte (`\n`) a ukončení řádku (`\r\n`)
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: hromadný rozbor ASCII desetinných celých čísel pomocí `ReadBuf::parse_ascii_int64`
+@README.md/cy/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Set pwythyn byfferiadau baitiau uchel-bwrpas a sganio sero-gopïo, yn cymharu [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` a `ReadBuf`) â'r llyfrgell safonol `@buffer.Buffer`, `BytesView` a gweithrediadau dadansoddi sgalar.
+ApWoN7zEQ8LUiQJViX-Ssg # Sut i redeg
+mKg2DoYdbJEL2EiE4HT01Q Rhedwch y pwythyn cyhoeddiad o dan Native neu Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Rhedwch drwy'r sgript pwythyn a allbynnwch ddiagramau cymharu neu ddadansoddi rhannau dwys:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Eitemau mesur
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: Ysgrifennu mewn cyfresi gyfanau diarwydd 32 a 64 did yn y drefn feibig-leiaf
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: Ychwanegu dyfyniadau mawr o faiau ac ysgrifennu strigniau wedi'u codio mewn ASCII/UTF-8
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: Ysgrifennu ailddefnyddio pecynnau binâraidd lluosog gyda llenwi hyd yn ôl (`patch_uint32_le`)
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: Sganio cyflym gan `ReadBuf` am un bait (`\n`) a chyfnewid llinell (`\r\n`)
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: Dadansoddi mewn cyfresi cyfanau degol ASCII gan ddefnyddio `ReadBuf::parse_ascii_int64`
+@README.md/da/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Benchmark-sæt til højtydende bytebuffere og zero-copy-scanning, der sammenligner [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` og `ReadBuf`) med standardbibliotekets `@buffer.Buffer`, `BytesView` samt skalarparsningsimplementeringer.
+ApWoN7zEQ8LUiQJViX-Ssg # Sådan køres det
+mKg2DoYdbJEL2EiE4HT01Q Kør release-benchmarken under Native eller Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Kør den via benchmark-scriptet og udskriv sammenligningsdiagrammer eller profiler for hotspots:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Evaluerede emner
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: Batchindskrivning af lille-endian 32-bit og 64-bit unsigned heltal
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: Tilføjelse af store byteslices samt indskrivning af kodede ASCII/UTF-8-streng
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: Multiplexet indskrivning af binære pakker med flere frames og efterfølgende udfyldning af længden (`patch_uint32_le`)
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: Højhastighedsscanning i `ReadBuf` af ét enkelt byte (`\n`) samt linjeskift (`\r\n`)
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: Batchparsning af ASCII-tal i decimalformat med `ReadBuf::parse_ascii_int64`
+@README.md/de/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Benchmark-Suite für hochperformante Byte-Puffer und Zero-Copy-Scans, die [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` und `ReadBuf`) mit der Standardbibliothek `@buffer.Buffer`, `BytesView` sowie skalaren Parsing-Implementierungen vergleicht.
+ApWoN7zEQ8LUiQJViX-Ssg # Ausführung
+mKg2DoYdbJEL2EiE4HT01Q Release-Benchmarks unter Native oder Wasm-GC ausführen:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Über das Benchmark-Skript ausführen und Vergleichsdiagramme oder Hotspot-Analysen generieren:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Bewertete Tests
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: Stapelweises Schreiben von Little-Endian-32-Bit- und 64-Bit-unsigned-Integer-Werten
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: Anhängen großer Byte-Slices sowie Schreiben von ASCII/UTF-8-String-Codierungen
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: Multiplex-Schreiben mehrerer Binär-Frames mit nachträglicher Längenrückführung (`patch_uint32_le`)
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: Hochgeschwindigkeits-Scans in `ReadBuf` nach einem einzelnen Byte (`\n`) bzw. einem Zeilenumbruch (`\r\n`)
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: Stapelweises Parsen von ASCII-dezimalen Ganzzahlen mit `ReadBuf::parse_ascii_int64`
+@README.md/el/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Πλαίσιο δοκιμών επιδόσεων για υψηλής απόδοσης αποθηκευτικούς χώρους byte και σάρωση μηδενικής αντιγραφής, που συγκρίνει το [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` και `ReadBuf`) με το `@buffer.Buffer` και το `BytesView` της βασικής βιβλιοθήκης, καθώς και με υλοποιήσεις ανάλυσης τιμών.
+ApWoN7zEQ8LUiQJViX-Ssg # Τρόπος εκτέλεσης
+mKg2DoYdbJEL2EiE4HT01Q Εκτελέστε τις δοκιμές επιδόσεων σε λειτουργία release σε περιβάλλον Native ή Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Εκτελέστε το σενάριο δοκιμών για την παραγωγή διαγραμμάτων σύγκρισης ή για τον εντοπισμό σημείων υψηλού κόστους:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Στοιχεία αξιολόγησης
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: μαζική εγγραφή 32-bit και 64-bit μη προσημασμένων ακεραίων σε little-endian διάταξη
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: προσθήκη μεγάλων τεμαχίων byte και εγγραφή κωδικοποιημένων συμβολοσειρών ASCII/UTF-8
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: μαζική εγγραφή πολλαπλών δυαδικών πακέτων με επαναπλήρωση μήκους (`patch_uint32_le`)
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: γρήγορη σάρωση από το `ReadBuf` για ένα μόνο byte (`\n`) και για το ζεύγος αλλαγής γραμμής (`\r\n`)
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: μαζική ανάλυση δεκαδικών ακεραίων ASCII μέσω του `ReadBuf::parse_ascii_int64`
+@README.md/en/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug A high-performance byte buffer and zero-copy scanning benchmark suite comparing [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` and `ReadBuf`) against the standard library's `@buffer.Buffer`, `BytesView`, and scalar parsing implementations.
+ApWoN7zEQ8LUiQJViX-Ssg # How to Run
+mKg2DoYdbJEL2EiE4HT01Q Run the release benchmark under Native or Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Run via the benchmark script and output comparison charts or profile hotspots:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Benchmark Items
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: batch writing of little-endian 32-bit and 64-bit unsigned integers
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: appending large byte slices and writing ASCII/UTF-8 string encodings
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: multiplexed writing of multi-frame binary packets with length back-patching (`patch_uint32_le`)
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: high-speed scanning in `ReadBuf` for a single byte (`\n`) and for the line break sequence (`\r\n`)
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: batch parsing of ASCII decimal integers with `ReadBuf::parse_ascii_int64`
+@README.md/eo/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Alte rapida bajta bufera kaj nulkopia skana bazpunkta kompleto, kiu komparas [buf](https://github.com/anydb-run/api/tree/main/buf)（`ByteBuf` kaj `ReadBuf`）kun la normbibliotekaj `@buffer.Buffer`, `BytesView` kaj skalaraj analizaj implementoj.
+ApWoN7zEQ8LUiQJViX-Ssg # Maniero ruli
+mKg2DoYdbJEL2EiE4HT01Q Rulu la bazpunktojn en liberiga modulo sub Native aŭ Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Rulu per la bazpunkta skripto kaj eldonu komparajn diagramojn aŭ profilu la varmpunktojn:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Taksindoj
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: amasa skribo de malgrand-endaj 32-bitaj kaj 64-bitaj sensignaj entjeroj
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: aldono de grandaj bajtaj tranĉaĵoj kaj skribo de enkoditaj ASCII/UTF-8-ĉenoj
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: skribo de plurkadraj binaraj pakoj kun longo-remplenigo（`patch_uint32_le`）
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: rapidskano de unuobita signo（`\n`）kaj linifino（`\r\n`）per `ReadBuf`
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: amasa analizo de ASCII-decimalaj entjeroj per `ReadBuf::parse_ascii_int64`
+@README.md/es/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Kit de referencia de búferes de bytes de alto rendimiento y escaneo sin copia, que compara [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` y `ReadBuf`) con `@buffer.Buffer` de la biblioteca estándar, `BytesView` e implementaciones de análisis escalar.
+ApWoN7zEQ8LUiQJViX-Ssg # Modo de ejecución
+mKg2DoYdbJEL2EiE4HT01Q Ejecutar las pruebas de referencia en modo release bajo Native o Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Ejecutar mediante el script de referencia y generar gráficos comparativos o analizar los puntos críticos:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Elementos evaluados
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: escritura por lotes de enteros sin signo de 32 y 64 bits en orden little-endian
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: adición de grandes fragmentos de bytes y escritura codificada de cadenas ASCII/UTF-8
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: escritura multiplexada de paquetes binarios con múltiples tramas y relleno de longitud (`patch_uint32_le`)
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: escaneo rápido en `ReadBuf` de un solo byte (`\n`) y de secuencias de salto de línea (`\r\n`)
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: análisis por lotes de enteros decimales ASCII mediante `ReadBuf::parse_ascii_int64`
+@README.md/et/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Kõrge jõudlusega baifpufver ja nullkoopiaskaneerimise võrdluspakett, mis võrdleb [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` ja `ReadBuf`) standardraamatukogu `@buffer.Buffer`, `BytesView` ning skalaarsete analüüsirakendustega.
+ApWoN7zEQ8LUiQJViX-Ssg # Käivitamine
+mKg2DoYdbJEL2EiE4HT01Q Käivitage release-võrdluskatsed Native või Wasm-GC keskkonnas:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Käivitage võrdluskatete skripti, et genereerida võrdlusgraafikud või analüüsida soojuspunkte:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Hinnatavad testid
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: partii-kirjutamine väikeendiannos 32-bitiste ja 64-bitiste allkirjastamata täisarvude jaoks
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: suurte baifilõigete lisamine ning ASCII/UTF-8 stringide kodeerimine ja kirjutamine
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: mitme raami binaarsete pakettide multipleximine kirjutamisel koos pikkuse tagasisisestamisega (`patch_uint32_le`)
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: `ReadBuf`-i kiire ühe baifi (`\n`) ja rivi lõpumärgi (`\r\n`) skaneerimine
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: `ReadBuf::parse_ascii_int64` abil ASCII kümnendtäisarvude partii-analüüs
+@README.md/eu/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Errendimendu handiko byte-buferrak eta zero-kopia eskaneatzeko benchmark sorta; [buf](https://github.com/anydb-run/api/tree/main/buf)（`ByteBuf` eta `ReadBuf`）liburutegi estandarreko `@buffer.Buffer`, `BytesView` eta eskalarren deskonposaketa-inplementazioekin alderatzen ditu.
+ApWoN7zEQ8LUiQJViX-Ssg # Exekuzio-modua
+mKg2DoYdbJEL2EiE4HT01Q Exekutatu release benchmarka Native edo Wasm-GC moduan:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Exekutatu benchmark scriptaren bidez, eta sortu alderaketa-grafikoak edo hot-spoten profila:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Ebaluazio-probak
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`：little-endian ordenan 32 eta 64 biteko sinaturik gabeko zenbaki osoak multzoka idaztea
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`：byte-zati handiak erantsi eta ASCII/UTF-8 kateak kodekatuta idaztea
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`：luzera atzera betea (`patch_uint32_le`) duen marko anitzeko pakete binarioen multiplexazio-idazketa
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`：`ReadBuf`-en byte bakarreko (`\n`) eta lerro-berriko (`\r\n`) eskaneamendu azkarra
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`：`ReadBuf::parse_ascii_int64` bidez ASCIIko hamartarren zenbaki osoak multzoka deskonposatzea
+@README.md/fa/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug مجموعهٔ معیارهای بافر بایتی پربازده و اسکن بدون کپی که [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` و `ReadBuf`) را با `@buffer.Buffer` کتابخانهٔ استاندارد، `BytesView` و پیاده‌سازی‌های تحلیل مقادیر مقایسه می‌کند.
+ApWoN7zEQ8LUiQJViX-Ssg # نحوهٔ اجرا
+mKg2DoYdbJEL2EiE4HT01Q اجرای معیارهای نسخهٔ release در محیط Native یا Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg اجرای اسکریپت معیار و خروجی نمودار مقایسه‌ای یا تحلیل نقاط داغ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # موارد ارزیابی
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: نوشتن دسته‌ای اعداد صحیح بدون علامت ۳۲ بیتی و ۶۴ بیتی به ترتیب little-endian
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: الحاق برش‌های بایتی بزرگ و نوشتن رشته‌های ASCII/UTF-8 با کدگذاری
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: چندتایی‌نویسی بسته‌های باینری چندفریمی با بازگرداندن طول (`patch_uint32_le`)
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: اسکن پرسرعت یک بایت (`\n`) و کاراکترهای خط‌جدید (`\r\n`) در `ReadBuf`
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: تحلیل دسته‌ای اعداد صحیح اعشاری ASCII با `ReadBuf::parse_ascii_int64`
+@README.md/fi/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Korkean suorituskyvyn bittipuskuri- ja nollakopiointiskannauksen vertailupaketti, jossa [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` ja `ReadBuf`) verrataan standardikirjaston `@buffer.Buffer`-, `BytesView`- ja skalaariparsintatoteutuksiin.
+ApWoN7zEQ8LUiQJViX-Ssg # Käyttötapa
+mKg2DoYdbJEL2EiE4HT01Q Suorita julkaisupainotteiset vertailut Native- tai Wasm-GC-ympäristössä:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Suorita vertailuscrippillä ja tulosta vertailukaavio tai analysoi suoritushuiput:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Arviointikohteet
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: joukkokirjoitus little-endian-järjestyksessä olevia 32- ja 64-bittisiä merkitsemättömiä kokonaislukuja
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: suurten bittivipaleiden lisääminen ja ASCII-/UTF-8-merkkijonojen koodaaminen ja kirjoittaminen
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: usean kehysen binääripakettien multipleksointi kirjoittamisella pituuskenttien jälkitäytöllä (`patch_uint32_le`)
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: `ReadBuf`-toteutuksen nopea yhden merkin (`\n`) ja rivinvaihdon (`\r\n`) skannaus
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: `ReadBuf::parse_ascii_int64` -joukkoparsinta ASCII-kymmenlukujärjestelmän kokonaisluvista
+@README.md/fr/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Suite de référence pour tampons d'octets haute performance et balayage sans copie, comparant [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` et `ReadBuf`) à la bibliothèque standard `@buffer.Buffer`, `BytesView` et les implémentations de parsing scalaire.
+ApWoN7zEQ8LUiQJViX-Ssg # Mode d'exécution
+mKg2DoYdbJEL2EiE4HT01Q Exécuter les benchmarks release sous Native ou Wasm-GC :
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Lancer via le script de benchmark pour générer des graphiques comparatifs ou analyser les points chauds :
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Éléments évalués
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k` : écriture par lots d'entiers non signés 32 et 64 bits en little-endian
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k` : ajout de tranches d'octets volumineuses et écriture de chaînes encodées ASCII/UTF-8
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k` : écriture multiplexée de paquets binaires multi-trames avec retour de longueur (`patch_uint32_le`)
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k` : balayage rapide via `ReadBuf` d'un octet isolé (`\n`) et de la séquence de saut de ligne (`\r\n`)
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18` : analyse par lots d'entiers décimaux ASCII via `ReadBuf::parse_ascii_int64`
+@README.md/ga/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Sraith bhunlíne ardchumasacha do bhafair baití agus do scanaireacht nialas-cóipeála, ag cur [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` agus `ReadBuf`) i gcomparáid le `@buffer.Buffer` agus `BytesView` ón leabharlann chaighdeánach, in éineacht le realtaí parsála tairisigh.
+ApWoN7zEQ8LUiQJViX-Ssg # Conas é a rith
+mKg2DoYdbJEL2EiE4HT01Q Rith bunlíneacha `release` faoi Native nó Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Rith trí script na mbunlíne agus táirg grafanna comparáide nó anailís ar phointí teo:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Táscairí measúnaithe
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: scriobh slánuimhreacha neamhshíntiúsa 32-bite agus 64-bite i bhfoirm little-endian i nbaile
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: cur sleamhnán mór baití leis agus scríobh sreanga ASCII/UTF-8 isteach trí chódú
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: ilscríobh pacáistí binnéireachta ilfhráma le fillte fada (`patch_uint32_le`)
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: scanadh ardluais `ReadBuf` ar bhait aonair (`\n`) agus ar chríochlíne (`\r\n`)
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: `ReadBuf::parse_ascii_int64` chun slánuimhreacha deiciméadacha ASCII a pharsáil i nbaile
+@README.md/gd/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Suite benchmark de bhucar-bhaidse àrd-choileanaidh le sgrùdadh gun leth-bhreac, a' dèanamh coimeas eadar [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` agus `ReadBuf`) agus `@buffer.Buffer`, `BytesView` àbhaisteach is coileanaidhean deasachaidh scalarach.
+ApWoN7zEQ8LUiQJViX-Ssg # Mar a chleachdar e
+mKg2DoYdbJEL2EiE4HT01Q Cuir na benchmarks release an gnìomh fo Native no Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Cuir an sgriobt benchmark an gnìomh gus cairtean coimeis no sgrùdadh air na puingean as doimhne a thoirt a-mach:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Pròiseactan measaidh
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: sgrìobhadh mòr-atharrachaidh de shlàn-àireamhan gun chomharra 32-bit is 64-bit ann an òrdugh little-endian
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: cur sliseagan-baidse mòra ris is sgrìobhadh teacsa ASCII/UTF-8 air a chòdachadh
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: sgrìobhadh ioma-phacaid bhinèir le lìonadh fada air ais (`patch_uint32_le`)
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: sgrùdadh luath le `ReadBuf` airson aon bhaidse (`\n`) is comharra loidhne (`\r\n`)
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: deasachadh mòr-atharrachaidh de shlàn-àireamhan deicimal ASCII le `ReadBuf::parse_ascii_int64`
+@README.md/gl/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Conxunto de probas de referencia para búferes de bytes de alto rendemento e escaneo sen copia, que compara [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` e `ReadBuf`) coa biblioteca estándar `@buffer.Buffer`, `BytesView` e implementacións de análise escalar.
+ApWoN7zEQ8LUiQJViX-Ssg # Modo de execución
+mKg2DoYdbJEL2EiE4HT01Q Executa as probas de referencia en modo release baixo Native ou Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Executa o script de probas para xerar gráficos comparativos ou analizar os puntos críticos:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Elementos avaliados
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: escritura por lotes de enteiros sen signo de 32 e 64 bits en orde little-endian
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: adición de grandes fragmentos de bytes e escritura mediante codificación de cadeas ASCII/UTF-8
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: escritura multiplexada de paquetes binarios con múltiples fotogramas e recheo posterior da lonxitude (`patch_uint32_le`)
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: escaneo de alta velocidade en `ReadBuf` dun único byte (`\n`) e dunha secuencia de nova liña (`\r\n`)
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: análise por lotes de enteiros decimais ASCII mediante `ReadBuf::parse_ascii_int64`
+@README.md/gu/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug ઉચ્ચ-પ્રદર્શન બાઇટ બફર અને ઝીરો-કોપી સ્કેનિંગ બેન્ચમાર્ક સૂટ, જે [buf](https://github.com/anydb-run/api/tree/main/buf)（`ByteBuf` અને `ReadBuf`）ની સ્ટાન્ડર્ડ લાઇબ્રેરી `@buffer.Buffer`, `BytesView` તથા સ્કેલર પાર્સિંગ અમલીકરણો સાથે તુલના કરે છે.
+ApWoN7zEQ8LUiQJViX-Ssg # ચલાવવાની રીત
+mKg2DoYdbJEL2EiE4HT01Q Native અથવા Wasm-GC હેઠળ release બેન્ચમાર્ક ચલાવો:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg બેન્ચમાર્ક સ્ક્રિપ્ટ દ્વારા ચલાવીને તુલનાત્મક ચાર્ટ અથવા પ્રોફાઇલિંગ હોટસ્પોટ આઉટપુટ કરો:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # મૂલ્યાંકન પ્રોજેક્ટ્સ
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: લિટલ-એન્ડિયન ક્રમમાં 32-બિટ અને 64-બિટ અનસાઇન્ડ પૂર્ણાંકોનું સાંદ્ર લેખન
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: મોટા બાઇટ સ્લાઇસનો ઉમેરો તથા ASCII/UTF-8 સ્ટ્રિંગનું એન્કોડિંગ લેખન
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: લંબાઈ પાછી ભરવાની સુવિધા（`patch_uint32_le`）વાળું બહુ-ફ્રેમ બાઇનરી પેકેટ મલ્ટિપ્લેક્સ લેખન
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: `ReadBuf` દ્વારા એક-બાઇટ（`\n`）અને લાઇન-બ્રેક（`\r\n`）નું ઝડપી સ્કેનિંગ
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: `ReadBuf::parse_ascii_int64` દ્વારા ASCII દશાંશ પૂર્ણાંકોનું સાંદ્ર પાર્સિંગ
+@README.md/he/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug ערכת בנצ'מרק לזיכרון מטמון בתים בביצועים גבוהים ולסריקה ללא העתקה, המשווה בין [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` ו-`ReadBuf`) לבין הספרייה הסטנדרטית `@buffer.Buffer`, `BytesView` וכן למימושים של ניתוח סקלרי.
+ApWoN7zEQ8LUiQJViX-Ssg # אופן ההפעלה
+mKg2DoYdbJEL2EiE4HT01Q הרצת בנצ'מרק ה-release תחת Native או Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg הרצה באמצעות סקריפט הבנצ'מרק להפיקת תרשימי השוואה או ניתוח נקודות צוואר:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # פריטי ההערכה
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: כתילה מרוכזת של מספרים שלמים חסרי סימן ב-32 וב-64 סיביות בסדר ביט קטן
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: הצמדת נתחי בתים גדולים וכתילת קידוד מחרוזות ב-ASCII/UTF-8
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: כתילה מרובת מסגרות של חבילות בינאריות עם מילוי לאחור של האורך באמצעות `patch_uint32_le`
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: סריקה מהירה ב-`ReadBuf` של בת יחיד (`\n`) ושל תו שורת החדש (`\r\n`)
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: ניתוח מרוכז של מספרים עשרוניים ב-ASCII באמצעות `ReadBuf::parse_ascii_int64`
+@README.md/hi/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug उच्च-प्रदर्शन बाइट बफ़र और ज़ीरो-कॉपी स्कैनिंग बेंचमार्क सूट, जो [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` और `ReadBuf`) की तुलना मानक लाइब्रेरी के `@buffer.Buffer`, `BytesView` और स्केलर पार्सिंग कार्यान्वयन से करती है।
+ApWoN7zEQ8LUiQJViX-Ssg # चलाने का तरीका
+mKg2DoYdbJEL2EiE4HT01Q Native या Wasm-GC में release बेंचमार्क चलाएँ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg बेंचमार्क स्क्रिप्ट के माध्यम से चलाएँ और तुलनात्मक चार्ट या प्रोफ़ाइलिंग हॉटस्पॉट आउटपुट करें:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # मूल्यांकन आइटम
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: लिटिल-एंडियन क्रम में 32-बिट और 64-बिट अनसाइंड पूर्णांकों का बैच राइट
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: बड़े बाइट स्लाइस का एपेंड और ASCII/UTF-8 स्ट्रिंग एन्कोडिंग राइट
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: लेंथ बैकफिल (`patch_uint32_le`) के साथ मल्टी-फ्रेम बाइनरी पैकेट मल्टीप्लेक्सिंग राइट
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: `ReadBuf` में सिंगल बाइट (`\n`) और लाइन-ब्रेक (`\r\n`) की हाई-स्पीड स्कैनिंग
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: `ReadBuf::parse_ascii_int64` से ASCII दशमलव पूर्णांकों का बैच पार्स
+@README.md/hr/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Visokoučinkovit set za benchmarking bajterskih međuspojnih memorija i skeniranja bez kopiranja, koji uspoređuje [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` i `ReadBuf`) s implementacijama standardne biblioteke `@buffer.Buffer`, `BytesView` te dekodingom skalarne vrijednosti.
+ApWoN7zEQ8LUiQJViX-Ssg # Način pokretanja
+mKg2DoYdbJEL2EiE4HT01Q Pokretanje release benchmarka u Native ili Wasm-GC okruženju:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Pokretanje kroz benchmark skriptu uz izlaz usporednih grafikona ili profiliranje toplotnih točaka:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Mjereni elementi
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: masovno upisivanje 32-bitnih i 64-bitnih bezpredznakovnih cijelih brojeva u little-endian formatu
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: dodavanje velikih presjeka bajtova te upis kodiranih ASCII/UTF-8 nizova
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: višestruki upis binarnih paketa s više okvira uz naknadno popunjavanje duljine (`patch_uint32_le`)
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: brzo skeniranje `ReadBuf`-a za pojedinačni bajt (`\n`) i znak novog retka (`\r\n`)
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: masovno dekodiranje ASCII desetkovnih cijelih brojeva putem `ReadBuf::parse_ascii_int64`
+@README.md/hu/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Magas teljesítményű bájtpuffer- és nullamásolásos szkennelési benchmark-csomag, amely a [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` és `ReadBuf`) könyvtárat hasonlítja össze a standard könyvtár `@buffer.Buffer`, `BytesView` és skaláris feldolgozási megvalósításaival.
+ApWoN7zEQ8LUiQJViX-Ssg # Működtetés
+mKg2DoYdbJEL2EiE4HT01Q Release benchmark futtatása Native vagy Wasm-GC környezetben:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg A benchmark szkripttel történő futtatás, majd az összehasonlító diagramok vagy a forró pontok elemzésének kimenete:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Értékelendő műveletek
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: kisendiánus 32 bites és 64 bites előjel nélküli egész számok tömeges írása
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: nagy bájtszeletek hozzáadása, valamint ASCII/UTF-8 karakterláncok kódolt írása
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: többkeretes bináris csomagok multiplexelt írása hosszúság utólagos kitöltésével (`patch_uint32_le`)
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: gyors szkennelés a `ReadBuf` segítségével egyetlen bájtra (`\n`), illetve sortörésre (`\r\n`)
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: a `ReadBuf::parse_ascii_int64` segítségével ASCII decimális egész számok tömeges feldolgozása
+@README.md/hy/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Բարձր արդյունավետությամբ բայթային բուֆերների և զրոյական պատճենմամբ սկանավորման հենանիշային հավաքածու, որը համեմատում է [buf](https://github.com/anydb-run/api/tree/main/buf)-ը (`ByteBuf` և `ReadBuf`) ստանդարտ գրադարանի `@buffer.Buffer`-ի, `BytesView`-ի և սկալյար վերլուծման իրականացումների հետ։
+ApWoN7zEQ8LUiQJViX-Ssg # Գործարկման եղանակը
+mKg2DoYdbJEL2EiE4HT01Q Գործարկել release հենանիշերը Native-ում կամ Wasm-GC-ում․
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Գործարկել հենանիշային սկրիպտի միջոցով և արտածել համեմատական գծապատկեր կամ վերլուծել ծանրաբեռնված հատվածները․
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Գնահատման ցուցանիշները
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`․ little-endian կարգի 32-բիթ և 64-բիթ աննշան ամբողջ թվերի խմբային գրում
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`․ բայթերի մեծ սլայսերի հավելում և ASCII/UTF-8 տողերի կոդավորմամբ գրում
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`․ երկարության հետագա լրացմամբ (`patch_uint32_le`) բազմաթիվ կադրերի բինար փաթեթների մուլտիպլեքսային գրում
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`․ `ReadBuf`-ի միջոցով մեկ բայթի (`\n`) և տողի անցման (`\r\n`) արագ սկանավորում
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`․ `ReadBuf::parse_ascii_int64`-ի միջոցով ASCII տասնորդական ամբողջ թվերի խմբային վերլուծում
+@README.md/id/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Rangkaian tolok ukur performa tinggi untuk buffer byte dan pemindaian zero-copy, membandingkan [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` dan `ReadBuf`) dengan pustaka standar `@buffer.Buffer`, `BytesView`, serta implementasi parsing skalar.
+ApWoN7zEQ8LUiQJViX-Ssg # Cara Menjalankan
+mKg2DoYdbJEL2EiE4HT01Q Jalankan tolok ukur rilis di lingkungan Native atau Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Jalankan melalui skrip tolok ukur untuk menghasilkan diagram perbandingan atau menganalisis hotspot:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Item Evaluasi
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: Penulisan massal integer tanpa tanda 32-bit dan 64-bit dalam urutan little-endian
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: Penambahan irisan byte berukuran besar serta penulisan pengodean string ASCII/UTF-8
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: Penulisan multipleks paket biner multi-frame dengan pengisian kembali panjang (`patch_uint32_le`)
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: Pemindaian berkecepatan tinggi pada `ReadBuf` untuk satu byte (`\n`) dan baris baru (`\r\n`)
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: Parsing massal integer desimal ASCII menggunakan `ReadBuf::parse_ascii_int64`
+@README.md/is/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Viðmiðunarsafn fyrir háhraða byte-buffur og núllafritunarskönun, sem ber [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` og `ReadBuf`) saman við `@buffer.Buffer` og `BytesView` í staðalbókasafninu, auk skalarútreikningsútfærslna.
+ApWoN7zEQ8LUiQJViX-Ssg # Keyrsluaðferð
+mKg2DoYdbJEL2EiE4HT01Q Keyrðu release-viðmiðun undir Native eða Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Keyrðu með viðmiðunarskriftunni og gefðu út samanburðargraf eða greindi flöskuhálsum:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Matsefni
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: Hópfærsla á 32-bita og 64-bita ómerktum heiltölum í lítill-enduðri röð
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: Viðfæðsla stórra byte-sneiða og skráning með ASCII/UTF-8-strengjamerkingu
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: Fjönotkunarskráning margra binærra ramma með eftirfylgjandi lengdarfyllingu (`patch_uint32_le`)
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: Hráskönun á einum byte (`\n`) og línuskiljum (`\r\n`) með `ReadBuf`
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: Hófgreining á ASCII-tugakerfishéltölum með `ReadBuf::parse_ascii_int64`
+@README.md/it/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Kit di benchmark per buffer di byte ad alte prestazioni e scansione zero-copy, che confronta [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` e `ReadBuf`) con `@buffer.Buffer` della libreria standard, `BytesView` e implementazioni di parsing scalare.
+ApWoN7zEQ8LUiQJViX-Ssg # Modalità di esecuzione
+mKg2DoYdbJEL2EiE4HT01Q Eseguire i benchmark in release in ambiente Native o Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Eseguire tramite lo script di benchmark per generare grafici comparativi o analizzare i punti critici:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Progetti valutati
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: scrittura in batch di interi senza segno a 32 e 64 bit in ordine little-endian
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: aggiunta di grandi slice di byte e scrittura tramite codifica di stringhe ASCII/UTF-8
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: scrittura multiplexata di pacchetti binari multi-frame con riempimento della lunghezza (`patch_uint32_le`)
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: scansione ad alta velocità su `ReadBuf` per un singolo byte (`\n`) e per la coppia di fine riga (`\r\n`)
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: parsing in batch di interi decimali ASCII tramite `ReadBuf::parse_ascii_int64`
+@README.md/ja/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug 高性能バイトバッファとゼロコピー・スキャンのベンチマークスイート。[buf](https://github.com/anydb-run/api/tree/main/buf)（`ByteBuf` と `ReadBuf`）を、標準ライブラリの `@buffer.Buffer`、`BytesView`、およびスカラー解析実装と比較します。
+ApWoN7zEQ8LUiQJViX-Ssg # 実行方法
+mKg2DoYdbJEL2EiE4HT01Q Native または Wasm-GC 環境で release ベンチマークを実行します：
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg ベンチマークスクリプトを実行し、比較チャートやホットスポットの分析結果を出力します：
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # 評価項目
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`：リトルエンディアンの32ビットおよび64ビット符号なし整数をバッチ書き込み
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`：大規模バイトスライスの追加と ASCII/UTF-8 文字列のエンコード書き込み
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`：長さの書き戻し（`patch_uint32_le`）を伴う複数フレームのバイナリパケット多重化書き込み
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`：`ReadBuf` による単一バイト（`\n`）および改行コード（`\r\n`）の高速スキャン
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`：`ReadBuf::parse_ascii_int64` による ASCII 10進整数のバッチ解析
+@README.md/ka/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug მაღალი წარმადობის ბაიტების ბუფერებისა და ნულოვანი კოპირების სკანირების ბენჩმარკის ნაკრები, რომელიც შეადარებს [buf](https://github.com/anydb-run/api/tree/main/buf)-ს (`ByteBuf` და `ReadBuf`) სტანდარტული ბიბლიოთეკის `@buffer.Buffer`-ს, `BytesView`-სა და სკალარული მნიშვნელობების პარსინგის რეალიზაციებს.
+ApWoN7zEQ8LUiQJViX-Ssg # გაშვების მეთოდი
+mKg2DoYdbJEL2EiE4HT01Q გაუშვით release ბენჩმარკები Native ან Wasm-GC გარემოში:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg გაუშვით ბენჩმარკის სკრიპტით და გამოსცემთ შედარებით გრაფიკებს ან პროფილირების ცხელი წერტილებს:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # შეფასების პუნქტები
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: ლიტლ-ენდიანი 32- და 64-ბიტიანი უნიშნლო მთელი რიცხვების პარტიული ჩაწერა
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: დიდი ბაიტების ნაჭრების დამატება და ASCII/UTF-8 სტრიქონების კოდირებით ჩაწერა
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: სიგრძის შემდგომი შევსებით (`patch_uint32_le`) მრავალჩარჩოიანი ბინარული პაკეტების მულტიპლექსური ჩაწერა
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: `ReadBuf`-ის ერთი ბაიტის (`\n`) და სტრიქონის გადასვლის (`\r\n`) მაღალსიჩქარიანი სკანირება
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: `ReadBuf::parse_ascii_int64`-ის საშუალებით ASCII ათობითი მთელი რიცხვების პარტიული პარსინგი
+@README.md/kk/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Жоғары өнімді байттық буферлер мен нөлдік көшіру сканерлеуінің салыстырмалы сынақ жиынтығы: [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` және `ReadBuf`) стандартты кітапхананың `@buffer.Buffer`, `BytesView` және скалярлық талдау іске асырылымдарымен салыстырылады.
+ApWoN7zEQ8LUiQJViX-Ssg # Іске қосу тәсілі
+mKg2DoYdbJEL2EiE4HT01Q Native немесе Wasm-GC режимінде release нұсқасындағы салыстырмалы сынақты іске қосу:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Салыстырмалы сынақ скрипті арқылы іске қосып, салыстыру диаграммасын немесе ең көп уақыт алатын бөліктердің талдауын шығару:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Бағалау баптары
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: кіші эндіанды 32 биттік және 64 биттік таңбасыз бүтін сандарды топтап жазу
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: байттардың ірі кесіндісін қосу және ASCII/UTF-8 жолдарын кодтап жазу
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: ұзындығын кейіннен толтырумен (`patch_uint32_le`) бірнеше кадрлы бинарлық пакеттерді мультиплекстеп жазу
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: `ReadBuf` арқылы бір байтты (`\n`) және жол ауыстыру белгісін (`\r\n`) жоғары жылдамдықпен сканерлеу
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: `ReadBuf::parse_ascii_int64` арқылы ASCII ондық бүтін сандарын топтап талдау
+@README.md/km/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug ឈុតតេស្តប្រៀបធៀបប្រសិទ្ធភាពខ្ពស់សម្រាប់ប៊ូហ្វើរប៊ីត និងការស្កេនគ្មានការចម្លងទិន្នន័យ ដោយប្រៀបធៀប [buf](https://github.com/anydb-run/api/tree/main/buf)（`ByteBuf` ជាមួយ `ReadBuf`）ជាមួយសៀវភៅស្តង់ដារ `@buffer.Buffer`, `BytesView` និងការអនុវត្តការវិភាគតម្លៃស្កាលែរ។
+ApWoN7zEQ8LUiQJViX-Ssg # របៀបដំណើរការ
+mKg2DoYdbJEL2EiE4HT01Q ដំណើរការតេស្តប្រៀបធៀបកម្រិត release ក្រោម Native ឬ Wasm-GC៖
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg ដំណើរការតាមរយៈស្គ្រីបតេស្តប្រៀបធៀប ហើយបង្ហាញតារាងប្រៀបធៀប ឬវិភាគចំណុចកកស្ទះ៖
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # ប្រធានបទវាយតម្លៃ
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`៖ ការសរសេរជាសំណុំនៃចំនួនគត់គ្មានសញ្ញា 32 ប៊ីត និង 64 ប៊ីត តាមលំដាប់ little-endian
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`៖ ការបន្ថែមស្លាយប៊ីត់ទំហំធំ និងការសរសេរខ្សែអក្សរ ASCII/UTF-8 ដែលបានកូដ
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`៖ ការសរសេរជាសំណុំនៃផាត់ប៊ីនេរីច្រើនស៊ុម ដោយមានការបំពេញតម្លៃប្រវែងវិញ（`patch_uint32_le`）
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`៖ ការស្កេនល្បឿនលឿនដោយ `ReadBuf` សម្រាប់ប៊ីត់តែមួយ（`\n`）និងសញ្ញាបញ្ចូលបន្ទាត់（`\r\n`）
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`៖ ការវិភាគជាសំណុំនៃចំនួនគត់ទសភាគ ASCII ដោយ `ReadBuf::parse_ascii_int64`
+@README.md/kn/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug ಉನ್ನತ ಕಾರ್ಯಕ್ಷಮತೆಯ ಬೈಟ್ ಬಫರ್ ಮತ್ತು ಶೂನ್ಯ-ಕಾಪಿ ಸ್ಕ್ಯಾನಿಂಗ್ ಬೆನ್ಚ್‌ಮಾರ್ಕ್ ಸೂಟ್, [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` ಮತ್ತು `ReadBuf`) ಅನ್ನು ಸ್ಟ್ಯಾಂಡರ್ಡ್ ಲೈಬ್ರರಿಯ `@buffer.Buffer`, `BytesView` ಮತ್ತು ಸ್ಕೇಲರ್ ಪಾರ್ಸಿಂಗ್ ಐಮ್‌ಪ್ಲಮೆಂಟೇಶನ್‌ಗಳೊಂದಿಗೆ ಹೋಲಿಸುತ್ತದೆ.
+ApWoN7zEQ8LUiQJViX-Ssg # ಚಾಲನಾ ವಿಧಾನ
+mKg2DoYdbJEL2EiE4HT01Q Native ಅಥವಾ Wasm-GC ಅಡಿಯಲ್ಲಿ release ಬೆನ್ಚ್‌ಮಾರ್ಕ್ ಅನ್ನು ಚಾಲನೆ ಮಾಡಿ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg ಬೆನ್ಚ್‌ಮಾರ್ಕ್ ಸ್ಕ್ರಿಪ್ಟ್‌ನ ಮೂಲಕ ಚಾಲನೆ ಮಾಡಿ ಹೋಲಿಕೆ ಗ್ರಾಫ್‌ಗಳನ್ನು ಅಥವಾ ಪ್ರೊಫೈಲಿಂಗ್ ಹಾಟ್‌ಸ್ಪಾಟ್‌ಗಳನ್ನು ಔಟ್‌ಪುಟ್ ಮಾಡಿ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # ಮೌಲ್ಯಮಾಪನ ಯೋಜನೆಗಳು
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: ಲಿಟಲ್-ಎಂಡಿಯನ್ 32-ಬಿಟ್ ಮತ್ತು 64-ಬಿಟ್ ಅನ್‌ಸೈನ್ಡ್ ಪೂರ್ಣಾಂಕಗಳ ಬ್ಯಾಚ್ ಬರಹ
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: ದೊಡ್ಡ ಬೈಟ್ ಸ್ಲೈಸ್‌ಗಳ ಸೇರಿಕೆ ಮತ್ತು ASCII/UTF-8 ಸ್ಟ್ರಿಂಗ್ ಎನ್‌ಕೋಡಿಂಗ್ ಬರಹ
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: ಲೆಂಗ್ತ್ ಬ್ಯಾಕ್‌ಫಿಲ್ (`patch_uint32_le`) ಇರುವ ಮಲ್ಟಿ-ಫ್ರೇಮ್ ಬೈನರಿ ಪ್ಯಾಕೆಟ್ ಮಲ್ಟಿಪ್ಲೆಕ್ಸಿಂಗ್ ಬರಹ
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: `ReadBuf` ಏಕ-ಬೈಟ್ (`\n`) ಮತ್ತು ನವ್-ಲೈನ್ (`\r\n`) ಹೆಚ್ಚು-ವೇಗದ ಸ್ಕ್ಯಾನಿಂಗ್
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: `ReadBuf::parse_ascii_int64` ಮೂಲಕ ASCII ದಶಮಲ ಪೂರ್ಣಾಂಕಗಳ ಬ್ಯಾಚ್ ವಿಶ್ಲೇಷಣೆ
+@README.md/ko/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug 고성능 바이트 버퍼 및 제로 카피 스캔 벤치마크 스위트. [buf](https://github.com/anydb-run/api/tree/main/buf)의 `ByteBuf` 및 `ReadBuf`를 표준 라이브러리 `@buffer.Buffer`, `BytesView` 및 스칼라 파싱 구현과 비교합니다.
+ApWoN7zEQ8LUiQJViX-Ssg # 실행 방법
+mKg2DoYdbJEL2EiE4HT01Q Native 또는 Wasm-GC 환경에서 release 벤치마크를 실행합니다:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg 벤치마크 스크립트로 실행하여 비교 차트 또는 프로파일링 핫스팟을 출력합니다:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # 평가 항목
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: 리틀엔디언 32비트 및 64비트 무부호 정수 대량 기록
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: 대용량 바이트 슬라이스 추가 및 ASCII/UTF-8 문자열 인코딩 기록
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: 길이 패치(`patch_uint32_le`)가 포함된 다중 프레임 바이너리 패킷 멀티플렉싱 기록
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: `ReadBuf` 단일 바이트(`\n`) 및 줄바꿈 문자(`\r\n`) 고속 스캔
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: `ReadBuf::parse_ascii_int64`로 ASCII 10진 정수 대량 파싱
+@README.md/ku/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Kîtê benchmarkê ya bufferên byteyan ên performansa bilind û skanîna bê-koopî, ku [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` û `ReadBuf`) bi pirtûkxaneya standard `@buffer.Buffer`, `BytesView` û pêkanînên parskirina skaler re berawird dike.
+ApWoN7zEQ8LUiQJViX-Ssg # Awayê xebitandinê
+mKg2DoYdbJEL2EiE4HT01Q Di bin Native an Wasm-GC de benchmarka releaseê bixebitînin:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Bi skripta benchmarkê bixebitînin û nexşeyên berawirdkirinê an xalên germ ên analîzê derxin:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Projeyên nirxandinê
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: Bi komî nivîsandina jimareyên tam ên bêîşaret ên 32-bit û 64-bit bi rêza little-endian
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: Zêdekirina parçeyên byteyan ên mezin û nivîsandina kodkirina rêzikan a ASCII/UTF-8
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: Nivîsandina pir-çarçoveyî ya pakêtên binary bi paşvekirina dirêjahiyê (`patch_uint32_le`)
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: Skanîna bilez a `ReadBuf` ya byteyek (`\n`) û nîşana rêza nû (`\r\n`)
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: Bi `ReadBuf::parse_ascii_int64` komî parskirina jimareyên tam ên dehanî yên ASCII
+@README.md/ky/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Жогорку өндүрүмдүү байттык буферлер жана нөл көчүрүү менен сканерлөө эталондук тест топтому, [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` жана `ReadBuf`) стандарттык китепканадагы `@buffer.Buffer`, `BytesView` жана скалярдык талдоо ишке ашыруулары менен салыштырылат.
+ApWoN7zEQ8LUiQJViX-Ssg # Иштетүү ыкмасы
+mKg2DoYdbJEL2EiE4HT01Q Native же Wasm-GC шартында release режиминдеги эталондук тестти иштетүү:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Эталондук тест скрипти аркылуу иштетип, салыштыруучу диаграмманы же эң көп убакыт сарпталган жерлердин талдоосун чыгаруу:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Баалоо көрсөткүчтөрү
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: кичи эндирээктик тартиптеги 32 биттик жана 64 биттик белгисиз бүтүн сандарды топтом түрүндө жазуу
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: байттардын чоң үзүндүсүн кошумчалоо жана ASCII/UTF-8 саптарын коддоп жазуу
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: узундугун кийин толтуруу (`patch_uint32_le`) менен бир нече кадрдан турган бинардык пакеттерди мультиплекстеп жазуу
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: `ReadBuf` аркылуу бир байт (`\n`) жана сап алмашуу белгиси (`\r\n`) менен жогорку ылдамдыкта издөө
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: `ReadBuf::parse_ascii_int64` аркылуу ASCII ондук бүтүн сандарын топтом түрүндө талдоо
+@README.md/lo/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug ຊຸດ benchmark ວັດແທກປະສິດທິພາບສູງຂອງ buffer ໄບເຕີ ແລະ ການສະແກນແບບ zero-copy, ປຽບທຽບ [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` ແລະ `ReadBuf`) ກັບ `@buffer.Buffer`, `BytesView` ແລະ ການປະຕິບັດການແຍກຄ່າ scalar ຂອງຫໍສະໝັກມາດຕະຖານ.
+ApWoN7zEQ8LUiQJViX-Ssg # ວິທີການປະຕິບັດ:
+mKg2DoYdbJEL2EiE4HT01Q ເຮັດວຽກ release benchmark ພາຍໃຕ້ Native ຫຼື Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg ປະຕິບັດຜ່ານ script benchmark ແລະ ອອກຮູບປຽບທຽບ ຫຼື ວິເຄາະຈຸດ hot:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # ລາຍການປະເມີນ:
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: ຂຽນ batch ຈຳນວນບໍ່ມີເຄື່ອງໝາຍ 32 ແລະ 64 ບິດ ແບບ little-endian
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: ເພີ່ມ slice ໄບເຕີຂະໜາດໃຫຍ່ ແລະ ຂຽນ encode string ASCII/UTF-8
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: ຂຽນ multiplex packet ໄບເນີຫຼາຍ frame ດ້ວຍການກັບຄືນຄ່າຄວາມຍາວ (`patch_uint32_le`)
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: ສະແກນໄວສູງໃນ `ReadBuf` ຕາມ byte ໜຶ່ງ (`\n`) ແລະ newline (`\r\n`)
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: ແຍກ batch ຈຳນວນເລກທົດສະນິຍົມ ASCII ດ້ວຍ `ReadBuf::parse_ascii_int64`
+@README.md/lt/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Aukšto našumo baitų buferių ir nulinio kopijavimo nuskaitymo etaloninių testų rinkinys, kuriame [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` ir `ReadBuf`) lyginami su standartinės bibliotekos `@buffer.Buffer`, `BytesView` bei skaliarinių reikšmių analizės implementacijomis.
+ApWoN7zEQ8LUiQJViX-Ssg # Paleidimo būdai
+mKg2DoYdbJEL2EiE4HT01Q Paleiskite „release" etaloninius testus naudodami „Native" arba „Wasm-GC":
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Paleiskite etaloninių testų scenarijų ir išspausdinkite palyginimo diagramą arba išanalizuokite našumo smailes:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Vertinami testai
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: masinis mažojo endijano 32 ir 64 bitų neneigiamų sveikųjų skaičių įrašymas
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: didelio baitų pjūvio pridėjimas ir ASCII/UTF-8 eilučių kodavimo įrašymas
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: kelių kadrų binarinių paketų daugkartinis įrašymas su ilgio užpildymu (`patch_uint32_le`)
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: spartus vieno baito (`\n`) ir eilutės žymos (`\r\n`) nuskaitymas naudojant `ReadBuf`
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: masinis ASCII dešimtainių sveikųjų skaičių analizavimas naudojant `ReadBuf::parse_ascii_int64`
+@README.md/lv/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Augstas veiktspējas baitu buferu un nulles kopēšanas skenēšanas salīdzinājuma komplekts, kurā [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` un `ReadBuf`) tiek salīdzināts ar standarta bibliotēku `@buffer.Buffer`, `BytesView` un skāļo vērtību parsēšanas implementācijām.
+ApWoN7zEQ8LUiQJViX-Ssg # Palaišanas veids
+mKg2DoYdbJEL2EiE4HT01Q Native vai Wasm-GC režīmā palaidiet izlaidības (release) salīdzinājumus:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Palaidiet ar salīdzinājuma skriptu, lai izvestu salīdzinājuma diagrammas vai identificētu noslogojumus:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Testējamie rādītāji
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: masveida mazā endiana 32 bitu un 64 bitu bezzīmju veselu skaitļu ierakstīšana
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: liela baitu šķēluma pievienošana un ASCII/UTF-8 virkņu kodēšanas ierakstīšana
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: vairāku kadru bināro paketu ierakstīšana ar garuma aizpildīšanu (`patch_uint32_le`)
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: `ReadBuf` ātra viena baita (`\n`) un rindas zīmes (`\r\n`) skenēšana
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: `ReadBuf::parse_ascii_int64` masveida ASCII desmitnieka veselu skaitļu parsēšana
+@README.md/mk/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Висок перформансен бајтерски бафер и комплет за реперни тестирања на скенирање без копирање, кој ги споредува [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` и `ReadBuf`) со стандардните `@buffer.Buffer`, `BytesView` и имплементациите за скаларно парсирање.
+ApWoN7zEQ8LUiQJViX-Ssg # Начин на извршување
+mKg2DoYdbJEL2EiE4HT01Q Извршете реперно тестирање во release режим под Native или Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Извршете го преку реперната скрипта и испечатете ги споредбените дијаграми или анализирајте ги жешките точки:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Предмети на евалуација
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: групно запишување малоендијански 32-битни и 64-битни беззнакни цели броеви
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: додавање на големи бајтерски сечки и запишување со кодирање на ASCII/UTF-8 стрингови
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: мултиплексно запишување на повеќе бинарни рамки со пополнување на должината (`patch_uint32_le`)
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: брзо скенирање со `ReadBuf` на еден бајт (`\n`) и на прекин на ред (`\r\n`)
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: групно парсирање на ASCII-децимални цели броеви преку `ReadBuf::parse_ascii_int64`
+@README.md/ml/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug ഉയർന്ന പ്രകടനമുള്ള ബൈറ്റ് ബഫറുകളും സീറോ-കോപ്പി സ്കാനിങ്ങിനുള്ള ബെഞ്ച്മാർക്ക് സ്യൂട്ടും; [buf](https://github.com/anydb-run/api/tree/main/buf)ലെ `ByteBuf`-ഉം `ReadBuf`-ഉം സ്റ്റാൻഡേർഡ് ലൈബ്രറിയായ `@buffer.Buffer`, `BytesView`, സ്കെയേലർ പാഴിംഗ് നടപ്പാക്കൽ എന്നിവയുമായി താരതമ്യം ചെയ്യുന്നു.
+ApWoN7zEQ8LUiQJViX-Ssg # പ്രവർത്തന രീതി
+mKg2DoYdbJEL2EiE4HT01Q Native അല്ലെങ്കിൽ Wasm-GC പരിസ്ഥിതിയിൽ release ബെഞ്ച്മാർക്ക് റൺ ചെയ്യുക:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg ബെഞ്ച്മാർക്ക് സ്ക്രിപ്റ്റ് വഴി റൺ ചെയ്ത് താരതമ്യ ചാർട്ടുകൾ അല്ലെങ്കിൽ ഹോട്ട്‌സ്പോട്ട് പ്രൊഫൈലിംഗ് ഫലങ്ങൾ പുറപ്പെടുവിക്കുക:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # മൂല്യനിർണയ വിഭാഗങ്ങൾ
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: ലിറ്റിൽ-എൻഡിയൻ ക്രമത്തിലുള്ള 32-ബിറ്റ്, 64-ബിറ്റ് അൺസൈൻഡ് ഇന്റീജറുകൾ ബാച്ചായി എഴുതുന്നത്
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: വലിയ ബൈറ്റ് സ്ലൈസുകൾ അനുബന്ധിക്കുന്നതും ASCII/UTF-8 സ്ട്രിംഗുകൾ എൻകോഡ് ചെയ്ത് എഴുതുന്നതും
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: ദൈർഘ്യം പിന്നീട് നിറയ്ക്കൽ (`patch_uint32_le`) ഉള്ള മൾട്ടി-ഫ്രെയിം ബൈനറി പാക്കറ്റ് മൾട്ടിപ്ലക്സ് എഴുത്ത്
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: `ReadBuf` ഉപയോഗിച്ച് ഓൺ-ബൈറ്റ് (`\n`) ന്യൂലൈൻ (`\r\n`) അതിവേഗ സ്കാനിംഗ്
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: `ReadBuf::parse_ascii_int64` ഉപയോഗിച്ച് ASCII ദശാംശ ഇന്റീജറുകൾ ബാച്ചായി പാഴ്സ് ചെയ്യുന്നത്
+@README.md/mn/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Өндөр гүйцэтгэлтэй байтын буфер болон тэг хуулалтгүй сканлалтын үндсэн хэмжилтийн багц бөгөөд [buf](https://github.com/anydb-run/api/tree/main/buf)（`ByteBuf` болон `ReadBuf`）-ийг стандарт сангийн `@buffer.Buffer`, `BytesView` болон скаляр задаргааны хэрэгжүүлэлттэй харьцуулна.
+ApWoN7zEQ8LUiQJViX-Ssg # Ажиллуулах арга
+mKg2DoYdbJEL2EiE4HT01Q Native эсвэл Wasm-GC орчинд release үндсэн хэмжилтийг ажиллуулах:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Үндсэн хэмжилтийн скриптээр ажиллуулж, харьцуулалтын диаграмм эсвэл халуун цэгийн шинжилгээг гаргах:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Үнэлгээний зүйлс
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: Багцаар бага эрэмбэтэй 32 болон 64 битийн тэмдэггүй бүхэл тоог бичих
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: Том хэмжээтэй байтын хэсгийг нэмж, ASCII/UTF-8 мөрнийг кодчилж бичих
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: Урт буцаан бөглөх（`patch_uint32_le`）орж, олон фреймийн хоёртын багцыг дахин ашиглаж бичих
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: `ReadBuf`-ээр нэг байт（`\n`）болон мөр солих тэмдэгт（`\r\n`）-ийг хурдан сканлалт
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: `ReadBuf::parse_ascii_int64`-аар ASCII арван настай бүхэл тоог багцаар задлах
+@README.md/mr/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug उच्च-कार्यक्षमता बाइट बफर आणि झिरो-कॉपी स्कॅनिंग बेंचमार्क संच, ज्यात [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` आणि `ReadBuf`) ची तुलना मानक लायब्ररीतील `@buffer.Buffer`, `BytesView` तसेच स्केलर विश्लेषणाच्या अंमलबजावण्यांशी केली जाते.
+ApWoN7zEQ8LUiQJViX-Ssg # चालवण्याची पद्धत
+mKg2DoYdbJEL2EiE4HT01Q Native किंवा Wasm-GC अंतर्गत रिलीज बेंचमार्क चालवा:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg बेंचमार्क स्क्रिप्टद्वारे चालवून तुलनात्मक आलेख किंवा हॉटस्पॉट विश्लेषण आउटपुट करा:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # मूल्यमापन प्रकल्प
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: लिटल-एंडियन क्रमातील 32-बिट आणि 64-बिट अनसाइन्ड पूर्णांकांचे बॅच लेखन
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: मोठ्या बाइट स्लाइस जोडणे आणि ASCII/UTF-8 स्ट्रिंग एन्कोडिंगद्वारे लेखन
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: लांबीचे पुनर्लेखन (`patch_uint32_le`) असलेल्या अनेक-फ्रेम बाइनरी पॅकेटांचे मल्टिप्लेक्स लेखन
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: `ReadBuf` वर एकल-बाइट (`\n`) आणि न्यूलाइन (`\r\n`) उच्च-वेगाने स्कॅनिंग
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: `ReadBuf::parse_ascii_int64` द्वारे ASCII दशांश पूर्णांकांचे बॅच विश्लेषण
+@README.md/ms/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Kit penanda aras penimbal bait berprestasi tinggi dan imbasan tanpa salinan, yang membandingkan [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` dan `ReadBuf`) dengan `@buffer.Buffer` dan `BytesView` pustaka standard serta pelaksanaan penghuraian skalar.
+ApWoN7zEQ8LUiQJViX-Ssg # Cara menjalankan
+mKg2DoYdbJEL2EiE4HT01Q Jalankan penanda aras release dalam Native atau Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Jalankan skrip penanda aras untuk mengeluarkan carta perbandingan atau memprofilkan titik panas:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Item penilaian
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: Penulisan berkelompok integer tanpa tanda 32 bit dan 64 bit dalam susunan little-endian
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: Penambahan hirisan bait bersaiz besar dan penulisan rentetan dengan pengekodan ASCII/UTF-8
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: Penulisan pemultipleksan pakej binari berbilang bingkai dengan pengisian semula panjang (`patch_uint32_le`)
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: Imbasan berkelajuan tinggi `ReadBuf` bagi satu bait (`\n`) dan penanda baris baharu (`\r\n`)
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: `ReadBuf::parse_ascii_int64` menghurai integer perpuluhan ASCII secara berkelompok
+@README.md/my/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug အမြင့်ဆုံး စွမ်းဆောင်ရည်ရှိသော ဘိုက်ဘာဘာ နှင့် ဇီရို-ကော်ပီ စကင်ဖတ် စံစစ်ဆေးမှု စက်အစုံ၊ [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` နှင့် `ReadBuf`) ကို စံကျမ်း `@buffer.Buffer`၊ `BytesView` နှင့် စကေလာ ဖတ်ရှင်းမှုများနှင့် နှိုင်းယှဉ်သည်။
+ApWoN7zEQ8LUiQJViX-Ssg # လည်ပတ်နည်း
+mKg2DoYdbJEL2EiE4HT01Q Native သို့မဟုတ် Wasm-GC အောက်တွင် release စံစစ်ဆေးမှုကို လည်ပတ်ပါ：
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg စံစစ်ဆေးမှု စာမူမှတစ်ဆင့် လည်ပတ်ကာ နှိုင်းယှဉ်ဇယား သို့မဟုတ် စွမ်းဆောင်ရည် အဓိကအချက်များကို ခွဲခြမ်းစိတ်ဖြာ ထုတ်ပေးပါ：
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # အကဲဖြတ်မည့်အချက်များ
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`：လေးစင်းစနစ် 32 ဘစ် နှင့် 64 ဘစ် အမှတ်မဲ့ ကိန်းများကို အစုလိုက် ရေးသွင်းခြင်း
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`：ဘိုက်ချပ်ကြီးများကို ထပ်တိုးခြင်း နှင့် ASCII/UTF-8 စာတန်းများကို ကုဒ်ပြောင်း ရေးသွင်းခြင်း
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`：အလျားကို နောက်ပြန်ဖြည့်သွင်းခြင်း (`patch_uint32_le`) ပါသော ဖရိမ်များစွာသော ဘိုင်နာရီ ထုပ်များကို ပေါင်းစပ် ရေးသွင်းခြင်း
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`：`ReadBuf` ဖြင့် တစ်ဘိုက်တစ်ခု (`\n`) နှင့် မျဉ်းဖြတ်လက္ခဏာ (`\r\n`) ကို အလျင်မြန်စွာ စကင်ဖတ်ခြင်း
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`：`ReadBuf::parse_ascii_int64` ဖြင့် ASCII ဆယ်ဂဏန်း ကိန်းများကို အစုလိုက် ဖတ်ရှင်းခြင်း
+@README.md/ne/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug उच्च-कार्यक्षमता बाइट बफर र जीरो-कपी स्क्यानिङ बेन्चमार्क सुइट, जसले [buf](https://github.com/anydb-run/api/tree/main/buf)（`ByteBuf` र `ReadBuf`）लाई मानक लाइब्रेरी `@buffer.Buffer`、`BytesView` तथा स्केलर पार्सिङ कार्यान्वयनहरूसँग तुलना गर्छ।
+ApWoN7zEQ8LUiQJViX-Ssg # सञ्चालन विधि
+mKg2DoYdbJEL2EiE4HT01Q Native वा Wasm-GC मा release बेन्चमार्क चलाउनुहोस्:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg बेन्चमार्क स्क्रिप्टमार्फत चलाएर तुलनात्मक चार्ट वा हटस्पट प्रोफाइल आउटपुट गर्नुहोस्:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # मूल्याङ्कन आइटम
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: लिटिल-एन्डियन क्रमका 32-बिट र 64-बिट अनसाइन्ड पूर्णाङ्कहरूको थोक लेखन
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: ठूलो बाइट स्लाइस थप्ने कार्य तथा ASCII/UTF-8 स्ट्रिङ एन्कोडिङ लेखन
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: लम्बाइ पछिबाट भर्ने（`patch_uint32_le`）कार्यसहितका बहु-फ्रेम बाइनरी प्याकेट मल्टिप्लेक्सिङ लेखन
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: `ReadBuf` मा एकल बाइट（`\n`）र लाइन-ब्रेक（`\r\n`）को उच्च-गति स्क्यानिङ
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: `ReadBuf::parse_ascii_int64` मार्फत ASCII दशमलव पूर्णाङ्कहरूको थोक पार्सिङ
+@README.md/nl/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Benchmarkpakket voor high-performance bytebuffers en zero-copy-scans, dat [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` en `ReadBuf`) vergelijkt met de standaardbibliotheek `@buffer.Buffer`, `BytesView` en scalaire parsing-implementaties.
+ApWoN7zEQ8LUiQJViX-Ssg # Uitvoeringswijze
+mKg2DoYdbJEL2EiE4HT01Q Voer de release-benchmark uit onder Native of Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Voer de benchmark uit via het benchmarkscript en genereer een vergelijkingsgrafiek of profileer de hotspots:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Te evalueren onderdelen
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: batchgewijs schrijven van ongetekende gehele getallen van 32 en 64 bit in little-endian
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: toevoegen van grote byteslices en schrijven van ASCII/UTF-8-strings
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: multiplexen en schrijven van meerdere binaire pakketframes met achteraf invullen van de lengte (`patch_uint32_le`)
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: snelle scanning met `ReadBuf` voor één byte (`\n`) en een regeleinde (`\r\n`)
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: batchgewijs ASCII-decimale gehele getallen parsen met `ReadBuf::parse_ascii_int64`
+@README.md/nn/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Benchmarkpakke for høgpresterande bytebuffrar og nullkopi-skanning, som samanliknar [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` og `ReadBuf`) med standardbiblioteka `@buffer.Buffer`, `BytesView` og skalarparsetilhøyringar.
+ApWoN7zEQ8LUiQJViX-Ssg # Korleis køyre
+mKg2DoYdbJEL2EiE4HT01Q Køyre release-benchmarken under Native eller Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Køyre benchmarkskriptet for å generere samanlikningsdiagram eller profilere flaskehalsar:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Evalueringspunkt
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: Massevis skriving av litle-endian 32-bits og 64-bits ulåste heiltal
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: Leggje til store byteblokkar og kodered skrive av ASCII/UTF-8-teiknrekkjer
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: Multiplekse skriving av fleire binære rammepakkar med lengderetthet (`patch_uint32_le`)
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: Høgskundig `ReadBuf`-skanning av eitt byte (`\n`) og radbrytingsteken (`\r\n`)
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: Massevis parset av ASCII-desimale heiltal med `ReadBuf::parse_ascii_int64`
+@README.md/no/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Høytytende bytebuffer- og nullkopi-skannings-benchmark-suitt som sammenligner [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` og `ReadBuf`) med standardbibliotekets `@buffer.Buffer`, `BytesView` og skalarparsingsimplementasjoner.
+ApWoN7zEQ8LUiQJViX-Ssg # Kjøremåte
+mKg2DoYdbJEL2EiE4HT01Q Kjør release-benchmark under Native eller Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Kjør benchmarkskriptet for å produsere sammenligningsdiagrammer eller profilere hot spots:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Evalueringspunkter
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: Batch-skrift av 32-biters og 64-biters ufirmerte heiltal i little-endian
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: Tilføying av store bytesnitt og kodingsskrift av ASCII/UTF-8-strenger
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: Multipleksert skrift av flerbinsære rammepakker med lengdeinnfylling (`patch_uint32_le`)
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: Høychass-skanning i `ReadBuf` etter enkeltbyte (`\n`) og radbryter (`\r\n`)
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: Batch-parsing av ASCII-desimale heiltal via `ReadBuf::parse_ascii_int64`
+@README.md/or/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug ଉଚ୍ଚ-କାର୍ଯ୍ୟଦକ୍ଷତା ବାଇଟ୍ ବଫର୍ ଓ ଜିରୋ-କପି ସ୍କାନିଂ ବେଞ୍ଚମାର୍କ ସୁଟ୍, [buf](https://github.com/anydb-run/api/tree/main/buf)（`ByteBuf` ଓ `ReadBuf`）କୁ ମାନକ ଲାଇବ୍ରେରୀର `@buffer.Buffer`, `BytesView` ଏବଂ ସ୍କାଲାର୍ ପାର୍ସିଂ କାର୍ଯ୍ୟାନ୍ୱୟନ ସହ ତୁଳନା କରେ।
+ApWoN7zEQ8LUiQJViX-Ssg # ଚାଲାଇବା ପଦ୍ଧତି
+mKg2DoYdbJEL2EiE4HT01Q Native କିମ୍ବା Wasm-GC ଅଧୀନରେ release ବେଞ୍ଚମାର୍କ ଚାଲାନ୍ତୁ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg ବେଞ୍ଚମାର୍କ ସ୍କ୍ରିପ୍ଟ ମାଧ୍ୟମରେ ଚାଲାଇ ତୁଳନାତ୍ମକ ଚାର୍ଟ କିମ୍ବା ପ୍ରୋଫାଇଲିଂ ହଟ୍‌ସ୍ପଟ୍ ଆଉଟପୁଟ୍ କରନ୍ତୁ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # ମୂଲ୍ୟାୟନ ପ୍ରକଳ୍ପ
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: ଲିଟିଲ୍-ଏଣ୍ଡିଆନ୍ କ୍ରମରେ 32-ବିଟ୍ ଓ 64-ବିଟ୍ ଅନସାଇନ୍ ପୂର୍ଣ୍ଣାଙ୍କଗୁଡ଼ିକୁ ବ୍ୟାଚ୍‌ରେ ଲେଖନ୍ତୁ
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: ବଡ଼ ବାଇଟ୍ ସ୍ଲାଇସ୍ ଯୋଡ଼ିବା ଏବଂ ASCII/UTF-8 ଷ୍ଟ୍ରିଙ୍ଗ୍ ଏନ୍‌କୋଡ୍ କରି ଲେଖିବା
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: ଲମ୍ବ ପୁନଃଭରଣ（`patch_uint32_le`）ସହିତ ବହୁ-ଫ୍ରେମ୍ ବାଇନାରି ପ୍ୟାକେଟ୍ ମଲ୍ଟିପ୍ଲେକ୍ସରେ ଲେଖିବା
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: `ReadBuf`ରେ ଏକକ ବାଇଟ୍（`\n`）ଏବଂ ଲାଇନ୍ ବ୍ରେକ୍（`\r\n`）ର ଦ୍ରୁତ ସ୍କାନିଂ
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: `ReadBuf::parse_ascii_int64` ଦ୍ୱାରା ASCII ଦଶମିକ ପୂର୍ଣ୍ଣାଙ୍କଗୁଡ଼ିକୁ ବ୍ୟାଚ୍‌ରେ ପାର୍ସ କରିବା
+@README.md/pa/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug ਉੱਚ-ਪ੍ਰਦਰਸ਼ਨ ਬਾਈਟ ਬਫ਼ਰ ਅਤੇ ਜ਼ੀਰੋ-ਕੌਪੀ ਸਕੈਨਿੰਗ ਬੈਂਚਮਾਰਕ ਸੂਟ, ਜੋ [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` ਅਤੇ `ReadBuf`) ਦੀ ਤੁਲਨਾ ਮਿਆਰੀ ਲਾਇਬ੍ਰੇਰੀ ਦੇ `@buffer.Buffer`, `BytesView` ਅਤੇ ਸਕੇਲਰ ਪਾਰਸਿੰਗ ਕਾਰਜਾਨਵਿਯਾਂ ਨਾਲ ਕਰਦਾ ਹੈ।
+ApWoN7zEQ8LUiQJViX-Ssg # ਚਲਾਉਣ ਦਾ ਢੰਗ
+mKg2DoYdbJEL2EiE4HT01Q Native ਜਾਂ Wasm-GC ਹੇਠ release ਬੈਂਚਮਾਰਕ ਚਲਾਓ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg ਬੈਂਚਮਾਰਕ ਸਕ੍ਰਿਪਟ ਰਾਹੀਂ ਚਲਾਓ ਅਤੇ ਤੁਲਨਾਤਮਕ ਚਾਰਟ ਜਾਂ ਪ੍ਰੋਫਾਈਲ ਕੀਤੇ ਹਾਟਸਪਾਟ ਆਉਟਪੁੱਟ ਕਰੋ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # ਮੁਲਾਂਕਣ ਪ੍ਰੋਜੈਕਟ
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: ਲਿਟਲ-ਐਂਡੀਅਨ ਕ੍ਰਮ ਵਾਲੇ 32-ਬਿੱਟ ਅਤੇ 64-ਬਿੱਟ ਅਸੰਕੇਤਿਤ ਪੂਰਨ ਅੰਕਾਂ ਨੂੰ ਬੈਚ ਵਿੱਚ ਲਿਖਣਾ
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: ਵੱਡੇ ਬਾਈਟ ਸਲਾਈਸ ਜੋੜਨਾ ਅਤੇ ASCII/UTF-8 ਸਟਰਿੰਗਾਂ ਦਾ ਕੋਡਿੰਗ ਲਿਖਣਾ
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: ਲੰਬਾਈ ਪਿੱਛੋਂ ਭਰਨ (`patch_uint32_le`) ਵਾਲੇ ਬਹੁ-ਫਰੇਮ ਬਾਈਨਰੀ ਪੈਕੇਟ ਮਲਟੀਪਲੈਕਸ ਲਿਖਣਾ
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: `ReadBuf` ਵਿੱਚ ਇੱਕ ਬਾਈਟ (`\n`) ਅਤੇ ਲਾਈਨ-ਬ੍ਰੇਕ (`\r\n`) ਦੀ ਤੇਜ਼ ਸਕੈਨਿੰਗ
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: `ReadBuf::parse_ascii_int64` ਰਾਹੀਂ ASCII ਦਸ਼ਮਲਵੀ ਪੂਰਨ ਅੰਕਾਂ ਨੂੰ ਬੈਚ ਵਿੱਚ ਪਾਰਸ ਕਰਨਾ
+@README.md/pl/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Zestaw benchmarków do skanowania wysokowydajnych buforów bajtowych i kopiowania zerowego, porównujący [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` i `ReadBuf`) ze standardową biblioteką `@buffer.Buffer`, `BytesView` oraz implementacjami parsowania skalarów.
+ApWoN7zEQ8LUiQJViX-Ssg # Sposób uruchamiania
+mKg2DoYdbJEL2EiE4HT01Q Uruchom benchmark w trybie release w środowisku Native lub Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Uruchom za pomocą skryptu benchmarkowego, aby wygenerować wykresy porównawcze lub zidentyfikować hot spoty:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Testowane operacje
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: masowe zapisy 32-bitowych i 64-bitowych liczb całkowitych bez znaku w porządku little-endian
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: dołączanie dużych fragmentów bajtowych oraz zapis kodowania ciągów znaków ASCII/UTF-8
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: wielokrotne zapisy binarnych pakietów z wieloma ramkami, z uzupełnieniem długości za pomocą `patch_uint32_le`
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: szybkie skanowanie w `ReadBuf` pojedynczego bajtu (`\n`) oraz sekwencji nowej linii (`\r\n`)
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: masowe parsowanie dziesiętnych liczb całkowitych ASCII za pomocą `ReadBuf::parse_ascii_int64`
+@README.md/pt/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Kit de benchmark de alto desempenho para buffers de bytes e varredura com zero cópia, comparando [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` e `ReadBuf`) com a biblioteca padrão `@buffer.Buffer`, `BytesView` e implementações de análise escalar.
+ApWoN7zEQ8LUiQJViX-Ssg # Como executar
+mKg2DoYdbJEL2EiE4HT01Q Execute o benchmark de release em Native ou Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Execute através do script de benchmark para gerar gráficos comparativos ou analisar os pontos críticos:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Itens avaliados
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: gravação em lote de inteiros sem sinal de 32 e 64 bits em ordem little-endian
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: anexação de grandes fatias de bytes e gravação de codificação de strings ASCII/UTF-8
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: gravação de multiplexação de pacotes binários com múltiplos frames e preenchimento de comprimento (`patch_uint32_le`)
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: varredura rápida de um único byte (`\n`) e de sequências de nova linha (`\r\n`) em `ReadBuf`
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: análise em lote de inteiros decimais ASCII com `ReadBuf::parse_ascii_int64`
+@README.md/ro/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Set de benchmark-uri pentru buffere de biți de înaltă performanță și scanare fără copiere, care compară [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` și `ReadBuf`) cu `@buffer.Buffer` din biblioteca standard, `BytesView` și implementările de analiză scalară.
+ApWoN7zEQ8LUiQJViX-Ssg # Mod de rulare
+mKg2DoYdbJEL2EiE4HT01Q Rulați benchmark-urile în modul release pe Native sau Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Rulați prin scriptul de benchmark pentru a genera diagrame comparative sau a analiza punctele critice:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Proiecte evaluate
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: scriere în masă a numerelor întregi fără semn de 32 și 64 de biți în ordinea little-endian
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: adăugarea de felii mari de biți și scrierea prin codificare a șirurilor ASCII/UTF-8
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: scriere multiplex a pachetelor binare cu cadre, cu completare ulterioară a lungimii (`patch_uint32_le`)
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: scanare rapidă în `ReadBuf` pentru un singur byte (`\n`) și secvența de linie nouă (`\r\n`)
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: analiză în masă a numerelor întregi zecimale ASCII prin `ReadBuf::parse_ascii_int64`
+@README.md/ru/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Набор бенчмарков для высокопроизводительных байтовых буферов и сканирования с нулевым копированием, сравнивающий [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` и `ReadBuf`) со стандартными `@buffer.Buffer`, `BytesView` и реализациями скалярного парсинга.
+ApWoN7zEQ8LUiQJViX-Ssg # Как запустить
+mKg2DoYdbJEL2EiE4HT01Q Запуск release-бенчмарков в среде Native или Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Запуск через скрипт бенчмарков для вывода сравнительных диаграмм или анализа горячих точек:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Тестовые сценарии
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: пакетная запись беззнаковых целых чисел 32 и 64 бит в порядке младшего байта
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: добавление крупных байтовых срезов и запись закодированных ASCII/UTF-8 строк
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: мультиплексная запись бинарных пакетов с несколькими кадрами и последующей вставкой длины (`patch_uint32_le`)
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: высокоскоростное сканирование в `ReadBuf` по одиночному байту (`\n`) и последовательности перевода строки (`\r\n`)
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: пакетный парсинг ASCII-десятичных целых чисел через `ReadBuf::parse_ascii_int64`
+@README.md/si/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug ඉහළ කාර්යසාධන බයිට් බුෆර් සහ ශූන්‍ය-පිටපත් ස්කෑනින් පදනම් කට්ටලයකි; [buf](https://github.com/anydb-run/api/tree/main/buf)（`ByteBuf` සහ `ReadBuf`）ප්‍රමිත පුස්තකාලයේ `@buffer.Buffer`, `BytesView` සහ ස්කේලර් විශ්ලේෂණ ක්‍රියාන්විත සමඟ සංසන්දනය කරයි。
+ApWoN7zEQ8LUiQJViX-Ssg # ක්‍රියාත්මක කිරීමේ ක්‍රමය
+mKg2DoYdbJEL2EiE4HT01Q Native හෝ Wasm-GC යටතේ release පදනම් පරීක්ෂණය ක්‍රියාත්මක කරන්න:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg පදනම් පරීක්ෂණ ස්ක්‍රිප්ටය මඟින් ක්‍රියාත්මක කර සංසන්දන චිත්‍රලේඛ හෝ උණුසුම්-ලක්ෂ්‍ය විශ්ලේෂණ ප්‍රකාශයට පත් කරන්න:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # ඇගයීම් විෂයයන්
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`：ලිට්ල්-එන්ඩියන් පිළිවෙළින් 32-බිටු සහ 64-බිටු අසලක්ෂිත පූර්ණ සංඛ්‍යා සමූහ වශයෙන් ලිවීම
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`：විශාල බයිට් ස්ලයිස් එක් කිරීම සහ ASCII/UTF-8 පාඨ කේතන-ලිවීම
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`：දිග පිරවීම（`patch_uint32_le`）සහිත බහු-ෆ්‍රේම් ද්විමය පැකට් බහුකරණ ලිවීම
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`：`ReadBuf` මඟින් තනි බයිට්（`\n`）සහ පේළි විභේදක（`\r\n`）ඉහළ වේගයෙන් ස්කෑන් කිරීම
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`：`ReadBuf::parse_ascii_int64` මඟින් ASCII දශම පූර්ණ සංඛ්‍යා සමූහ වශයෙන් විශ්ලේෂණය කිරීම
+@README.md/sk/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Vysokovýkonná sada benchmarkov pre bajtové buffere a skenovanie bez kopírovania, ktorá porovnáva [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` a `ReadBuf`) so štandardnou knižnicou `@buffer.Buffer`, `BytesView` a implementáciami skalárneho parsovania.
+ApWoN7zEQ8LUiQJViX-Ssg # Spustenie
+mKg2DoYdbJEL2EiE4HT01Q Spustite release benchmark v prostredí Native alebo Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Spustite ho prostredníctvom skriptu na benchmarkovanie a zobrazte porovnávací graf alebo analyzujte najnáročnejšie miesta:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Testované položky
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: hromadné zapisovanie 32-bitových a 64-bitových bez znamienka celých čísel v poradí little-endian
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: pripájanie veľkých reťazcov bajtov a zapisovanie kódovaných ASCII/UTF-8 reťazcov
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: hromadné zapisovanie viacerých binárnych rámcov s následným doplnením dĺžky (`patch_uint32_le`)
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: vysokorýchlostné skenovanie jedného bajtu (`\n`) a znakov pre nový riadok (`\r\n`) v `ReadBuf`
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: hromadné parsovanie ASCII desatinných celých čísel pomocou `ReadBuf::parse_ascii_int64`
+@README.md/sl/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Visokozmogljiv komplet za merilne teste skeniranja z bajtnimi predpomnilniki in brezkopirnim prenosom, ki primerjava [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` in `ReadBuf`) s standardno knjižnico `@buffer.Buffer`, `BytesView` ter implementacijami za razčlenjevanje skalarjev.
+ApWoN7zEQ8LUiQJViX-Ssg # Način izvajanja
+mKg2DoYdbJEL2EiE4HT01Q V okolju Native ali Wasm-GC izvedite merilni test v različici release:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Prek skripta za merilne teste izvedite in izpišite primerjalne grafikone ali analizirajte najzahtevnejše dele:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Merilne postavke
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: množično zapisovanje 32-bitnih in 64-bitnih neznakovnih celih števil v little-endian vrstnem redu
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: dodajanje velikih bajtnih rezov ter zapisovanje kodiranih nizov ASCII/UTF-8
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: večkratno zapisovanje večokvirnih binarnih paketov s popravkom dolžine (`patch_uint32_le`)
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: visokohitrostno skeniranje posameznega bajta (`\n`) in znakov za novo vrstico (`\r\n`) z `ReadBuf`
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: množično razčlenjevanje decimalnih celih števil ASCII z `ReadBuf::parse_ascii_int64`
+@README.md/sq/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Kit standard për krahasimin e performancës së buffer-ëve të byte-ave me performancë të lartë dhe skanimin zero-copy, duke krahasuar [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` dhe `ReadBuf`) me `@buffer.Buffer` të bibliotekës standarde, `BytesView` dhe implementimet e analizës skalarë.
+ApWoN7zEQ8LUiQJViX-Ssg # Mënyra e ekzekutimit
+mKg2DoYdbJEL2EiE4HT01Q Ekzekuto benchmark-in e versionit release në Native ose Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Ekzekuto përmes skriptit të benchmark-ut dhe nxirr grafikun krahasues ose analizoj pikat kryesore:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Projektet e vlerësimit
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: Shkrim në grup i numrave të plotë pa shenjë 32-bitësh dhe 64-bitësh në renditje little-endian
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: Shtimi i segmenteve të mëdha të byte-ave dhe shkrimi i kodimit të vargjeve ASCII/UTF-8
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: Shkrimi i multipleksimit të paketave binare me shumë frame, duke mbushur pas gjatësinë (`patch_uint32_le`)
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: Skanimi i shpejtë me `ReadBuf` i byte-it të vetëm (`\n`) dhe i karakterit të rreshtit të ri (`\r\n`)
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: Analiza në grup e numrave të plotë dhjetorë ASCII me `ReadBuf::parse_ascii_int64`
+@README.md/sr/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Реперни скуп за високоперформансне бајт-бафере и скенирање без копирања, који пореди [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` и `ReadBuf`) са стандардном библиотеком `@buffer.Buffer`, `BytesView` и имплементацијама за парсирање скаларних вредности.
+ApWoN7zEQ8LUiQJViX-Ssg # Најн покретања
+mKg2DoYdbJEL2EiE4HT01Q Покрените release реперни тест у Native или Wasm-GC окружењу:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Покрените преко реперне скрипте и изведите упоредне графиконе или анализу најзахтевнијих делова:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Предмети мерења
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: групно уписивање 32-битних и 64-битних беззнакових целих бројева у малоендијанском редоследу
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: додавање великих бајтских сегмената и кодирано уписивање ASCII/UTF-8 низова
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: вишеоквирно уписивање бинарних пакета са накнадним попуњавањем дужине (`patch_uint32_le`)
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: брзо скенирање једног бајта (`\n`) и ознаке новог реда (`\r\n`) у `ReadBuf`
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: групно парсирање ASCII децималних целих бројева помоћу `ReadBuf::parse_ascii_int64`
+@README.md/sv/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Benchmarkssuite för högpresterande bytebuffertar och nollkopierad skanning, som jämför [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` och `ReadBuf`) med standardbibliotekets `@buffer.Buffer`, `BytesView` samt skalärparseringsimplementationer.
+ApWoN7zEQ8LUiQJViX-Ssg # Körning
+mKg2DoYdbJEL2EiE4HT01Q Kör release-benchmarken under Native eller Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Kör med benchmarkskriptet för att generera jämförelsegrafer eller analysera prestandaflaskhalsar:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Testmoment
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: Massinskrivning av little-endian 32-bitars respektive 64-bitars osignerade heltal
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: Tillägg av stora byte-slices samt kodad inskrivning av ASCII/UTF-8-strängar
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: Multiplexad inskrivning av binära paket i flera ramar med efterföljande fyllning av längdfält (`patch_uint32_le`)
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: Högprestandaskanning med `ReadBuf` av enskilda byte (`\n`) respektive radbrytningar (`\r\n`)
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: Massparsning av ASCII-tiotalsheltal med `ReadBuf::parse_ascii_int64`
+@README.md/sw/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Seti ya vipimo vya mbafu ya byte yenye ufanisi mkubwa na ukaguzi wa zero-copy, ikilinganisha [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` na `ReadBuf`) na `@buffer.Buffer` ya maktaba sanifu, `BytesView` pamoja na utekelezaji wa uchanganuzi wa scalar.
+ApWoN7zEQ8LUiQJViX-Ssg # Jinsi ya kuendesha
+mKg2DoYdbJEL2EiE4HT01Q Endesha vipo vya release chini ya Native au Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Endesha kwa kutumia skripti ya vipimo na uchapie mchoro wa kulinganisha au uchanganue sehemu zenye gharama kubwa zaidi:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Vipimo
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: Kuandika kwa wingi namba kamili zisizo na alama za bit 32 na 64 katika mpangilio wa little-endian
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: Kuongeza sehemu kubwa ya byte na kuandika mfuatano ulio-encode kwa ASCII/UTF-8
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: Kuandika kwa multiplexing ya kifurushi cha binary chenye fremu nyingi, huku urefu ukijazwa baadaye (`patch_uint32_le`)
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: `ReadBuf` ukaguzi wa kasi wa byte moja (`\n`) na mstari mpya (`\r\n`)
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: `ReadBuf::parse_ascii_int64` uchanganuzi wa wingi wa namba kamili za ASCII za msingi 10
+@README.md/ta/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug உயர் செயல்திறன் கொண்ட பைட் பஃப்ரு மற்றும் பூஜ்ஜிய-காப்பி ஸ்கேனிங் அளவகற்றல் தொகுப்பு; [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` மற்றும் `ReadBuf`) ஐ நிலையான நூலகத்தின் `@buffer.Buffer`, `BytesView` மற்றும் ஸ்கேலர் பகுப்பாய்வு நடைமுறைகளுடன் ஒப்பிடுகிறது.
+ApWoN7zEQ8LUiQJViX-Ssg # இயக்கும் முறை
+mKg2DoYdbJEL2EiE4HT01Q Native அல்லது Wasm-GC கீழ் release அளவகற்றலை இயக்கவும்:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg அளவகற்றல் ஸ்கிரிப்ட் மூலம் இயக்கி ஒப்பீட்டு வரைபடங்கள் அல்லது சூட்புள்ளி பகுப்பாய்வை வெளியிடவும்:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # மதிப்பீட்டுப் பிரிவுகள்
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: குறை-முனை வரிசை 32-பிட் மற்றும் 64-பிட் அடையாளமற்ற முழு எண்களைத் தொகுதியாக எழுதுதல்
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: பெரிய பைட் சிளைச் சேர்ப்பு மற்றும் ASCII/UTF-8 சரக்கு குறியாக்க எழுதுதல்
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: நீளம் பின்-நிரப்புதல் (`patch_uint32_le`) உடைய பல-கட்டி இருபதிவு பொருள் பலபட எழுதுதல்
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: `ReadBuf` மூலம் ஒற்றைப் பைட் (`\n`) மற்றும் வரிமாற்று குறி (`\r\n`) வேக ஸ்கேனிங்
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: `ReadBuf::parse_ascii_int64` மூலம் ASCII பதின்ம முழு எண்களைத் தொகுதியாகப் பகுப்பாய்வு செய்தல்
+@README.md/te/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug అధిక-పనితీరు బైట్ బఫర్ మరియు జీరో-కాపీ స్కానింగ్ బెంచ్‌మార్క్ సూట్, [buf](https://github.com/anydb-run/api/tree/main/buf)（`ByteBuf` మరియు `ReadBuf`）ను ప్రామాణిక లైబ్రరీ `@buffer.Buffer`, `BytesView` మరియు స్కేలర్ పార్సింగ్ అమలులతో పోల్చుతుంది.
+ApWoN7zEQ8LUiQJViX-Ssg # ఎలా నడపాలి
+mKg2DoYdbJEL2EiE4HT01Q Native లేదా Wasm-GC పరిస్థితిలో release బెంచ్‌మార్క్‌ను నడపండి:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg బెంచ్‌మార్క్ స్క్రిప్ట్ ద్వారా నడిపి పోలిక చార్ట్‌లు లేదా హాట్‌స్పాట్ విశ్లేషణను అవుట్‌పుట్ చేయండి:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # మూల్యాంకన అంశాలు
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`：లిటిల్-ఎండియన్ క్రమంలో 32-బిట్ మరియు 64-బిట్ అన్‌సైన్డ్ పూర్ణాంకాలను బ్యాచ్‌గా రాస్తుంది
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`：పెద్ద బైట్ స్లైస్‌ను అనుబంధించడం మరియు ASCII/UTF-8 స్ట్రింగ్‌లను ఎన్‌కోడ్‌ చేసి రాస్తుంది
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`：పొడవును తిరిగి నింపే（`patch_uint32_le`）బహుళ-ఫ్రేమ్ బైనరీ ప్యాకెట్ మల్టిప్లెక్సింగ్ రైట్
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`：`ReadBuf` ఏక-బైట్（`\n`）మరియు లైన్-బ్రేక్（`\r\n`）వేగవంతమైన స్కానింగ్
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`：`ReadBuf::parse_ascii_int64` ద్వారా ASCII దశాంశ పూర్ణాంకాలను బ్యాచ్‌గా పార్స్ చేస్తుంది
+@README.md/tg/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Маҷмӯи меъёрии баландмаҳсули буфери байтӣ ва сканеркунии бе нусхабардорӣ, ки [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` ва `ReadBuf`)-ро бо `@buffer.Buffer`-и китобхонаи стандартӣ, `BytesView` ва амалсозии таҳлили скалярӣ муқоиса мекунад.
+ApWoN7zEQ8LUiQJViX-Ssg # Тарзи иҷро
+mKg2DoYdbJEL2EiE4HT01Q Меъёри release-ро дар Native ё Wasm-GC иҷро кунед:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Бо истифода аз скрипти меъёрӣ иҷро карда, диаграммаи муқоисавӣ ё таҳлили нуқтаҳои гармро бароварда кунед:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Бандҳои арзёбӣ
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: навиштани дастагии ададҳои беаломати 32-битӣ ва 64-битӣ бо тартиби little-endian
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: илова кардани пораи бузурги байтӣ ва навиштани рамзгузории сатрҳои ASCII/UTF-8
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: навиштани мураккаби бисёрчорчӯбаи бинарӣ бо пур кардани дарозӣ (`patch_uint32_le`)
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: сканеркунии баландсуръати якбайтаи (`\n`) ва рамзи гузариши сатр (`\r\n`) дар `ReadBuf`
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: таҳлили дастагии ададҳои даҳии ASCII бо `ReadBuf::parse_ascii_int64`
+@README.md/th/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug ชุดทดสอบเปรียบเทียบประสิทธิภาพสำหรับบัฟเฟอร์ไบต์ความเร็วสูงและการสแกนแบบ zero-copy โดยเปรียบเทียบ [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` และ `ReadBuf`) กับ `@buffer.Buffer`, `BytesView` และตัวแยกส่วนค่าสเกลาร์ในไลบรารีมาตรฐาน
+ApWoN7zEQ8LUiQJViX-Ssg # วิธีการรัน
+mKg2DoYdbJEL2EiE4HT01Q รันการทดสอบเปรียบเทียบในโหมด release ภายใต้ Native หรือ Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg รันผ่านสคริปต์ทดสอบเพื่อแสดงแผนภูมิเปรียบเทียบหรือวิเคราะห์จุดที่ใช้ทรัพยากรสูง:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # รายการที่ประเมิน
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: การเขียนจำนวนเต็มไม่มีเครื่องหมายขนาด 32 บิตและ 64 บิตแบบ little-endian เป็นชุด
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: การเพิ่มไบต์สไลซ์ขนาดใหญ่และการเขียนสตริง ASCII/UTF-8 ที่เข้ารหัสแล้ว
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: การเขียนแพ็กเก็ตไบนารีหลายเฟรมแบบรวมช่องสัญญาณพร้อมการเติมค่าความยาวกลับ (`patch_uint32_le`)
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: การสแกนความเร็วสูงด้วย `ReadBuf` เพื่อหาไบต์เดี่ยว (`\n`) และตัวขึ้นบรรทัดใหม่ (`\r\n`)
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: การแยกส่วนจำนวนเต็มฐานสิบในรูปแบบ ASCII เป็นชุดด้วย `ReadBuf::parse_ascii_int64`
+@README.md/tl/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Isang high-performance na byte buffer at zero-copy scanning benchmark suite na naghahambing sa [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` at `ReadBuf`) sa standard library na `@buffer.Buffer`, `BytesView`, at mga implementasyon para sa scalar parsing.
+ApWoN7zEQ8LUiQJViX-Ssg # Paraan ng pagpapatakbo
+mKg2DoYdbJEL2EiE4HT01Q Patakbuhin ang release benchmark sa ilalim ng Native o Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Patakbuhin gamit ang benchmark script para mag-output ng comparison chart o i-profile ang mga hot spot:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Mga sinusuring item
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: Maramihang pagsulat ng mga little-endian na 32-bit at 64-bit na unsigned integer
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: Pag-append ng malalaking byte slice at pagsulat ng ASCII/UTF-8 string encoding
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: Maramihang pagsulat ng binary packet na may maraming frame, kasama ang pag-backfill ng haba (`patch_uint32_le`)
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: Mabilis na pag-scan sa `ReadBuf` para sa isang byte (`\n`) at newline (`\r\n`)
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: Maramihang pag-parse ng mga ASCII decimal integer gamit ang `ReadBuf::parse_ascii_int64`
+@README.md/tr/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Yüksek performanslı bayt tamponu ve sıfır kopyalı tarama benchmark paketi; [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` ve `ReadBuf`) ile standart kütüphane `@buffer.Buffer`, `BytesView` ve skaler ayrıştırma uygulamalarını karşılaştırır.
+ApWoN7zEQ8LUiQJViX-Ssg # Çalıştırma Yöntemi
+mKg2DoYdbJEL2EiE4HT01Q Native veya Wasm-GC altında release benchmark çalıştırın:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Benchmark betiğiyle çalıştırıp karşılaştırma grafikleri veya sıcak nokta analizleri üretin:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Değerlendirme Kalemleri
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: Little-endian 32 ve 64 bit işaretsiz tamsayıların toplu yazımı
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: Büyük bayt dilimlerinin eklenmesi ve ASCII/UTF-8 dize kodlamasıyla yazma
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: Uzunluk geri yaması (`patch_uint32_le`) içeren çoklu çerçeve ikili paketlerin çoklama yazımı
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: `ReadBuf` ile tek bayt (`\n`) ve satır sonu (`\r\n`) için yüksek hızlı tarama
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: `ReadBuf::parse_ascii_int64` ile ASCII ondalık tamsayıların toplu ayrıştırılması
+@README.md/tt/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Югары җитештерүчәнлекле байт буферлары һәм нуль күчерүле сканерлау эталон тест җыелмасы: [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` һәм `ReadBuf`) стандарт китапханәнең `@buffer.Buffer`, `BytesView` һәм скаляр аңлату эшкәртмәләре белән чагыштыра.
+ApWoN7zEQ8LUiQJViX-Ssg # Эшләтү ысулы
+mKg2DoYdbJEL2EiE4HT01Q Native яки Wasm-GC шартларында release эталон тестын эшләтегез:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Эталон тест скрипты аша эшләтеп, чагыштыру диаграммасын яки иң күп вакыт алынган урыннарның профилен чыгарыгыз:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Бәяләү проектлары
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: кече тәртипте 32 битле һәм 64 битле тамырсыз бөтен саннарны пакетлап язу
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: байтларның зур кисәкләрен өстәү һәм ASCII/UTF-8 юлларын кодлап язу
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: озынлыкны соңыннан тутыру (`patch_uint32_le`) белән берничә кадрлы бинар пакетларны мультиплекслап язу
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: `ReadBuf` аша бер байт (`\n`) һәм юл алыштыру билгесен (`\r\n`) югары тизлектә эзләү
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: `ReadBuf::parse_ascii_int64` аша ASCII унлы саннарны пакетлап аңлату
+@README.md/ug/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug يۇقىرى ئىقتىدارلىق بايت بوفېرى ۋە نۆل كۆچۈرۈش سىكاننىرلاش ئۆلچەم سىناق توپلىمى؛ [buf](https://github.com/anydb-run/api/tree/main/buf)（`ByteBuf` ۋە `ReadBuf`）نى ئۆلچەملىك كىتابخانا `@buffer.Buffer`، `BytesView` ھەمدە سكالار تەھلىل ئەمەلگە ئاشۇرۇشلىرى بىلەن سېلىشتۇرىدۇ.
+ApWoN7zEQ8LUiQJViX-Ssg # ئىجرا قىلىش ئۇسۇلى
+mKg2DoYdbJEL2EiE4HT01Q Native ياكى Wasm-GC ئاستىدا release ئۆلچەم سىنىقىنى ئىجرا قىلىڭ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg ئۆلچەم سىناق سىنارىيەسى ئارقىلىق ئىجرا قىلىپ، سېلىشتۇرۇش گرافىكى ياكى قىزىق نۇقتا تەھلىلى نەتىجىسىنى چىقىرىڭ:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # باھالاش تۈرلىرى
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: كىچىك ئېندېكسلىق 32 بىت ۋە 64 بىت ئىشارەتسىز پۈتۈن سانلارنى توپ-توپ قىلىپ يېزىش
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: چوڭ ھەجىملىك بايت كەسكىنىنى قوشۇش ۋە ASCII/UTF-8 سىمۋوللار تىزىقىنى كودلاپ يېزىش
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: ئۇزۇنلۇقنى كېيىن تولدۇرۇش（`patch_uint32_le`）ئىقتىدارى بار كۆپ رامكىلىق ئىككىلىك باغلامانى قوشۇپ يېزىش
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: `ReadBuf` ئارقىلىق بىر بايت（`\n`）ۋە سەپ ئالماشتۇرۇش بەلگىسىنى（`\r\n`）يۇقىرى سۈرئەتتە سىكاننىرلاش
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: `ReadBuf::parse_ascii_int64` ئارقىلىق ASCII ئونلۇق پۈتۈن سانلارنى توپ-توپ قىلىپ تەھلىل قىلىش
+@README.md/uk/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Високопродуктивний набір бенчмарків для байтових буферів та сканування з нульовим копіюванням, що порівнює [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` та `ReadBuf`) із стандартними `@buffer.Buffer`, `BytesView` та реалізаціями скалярного розбору.
+ApWoN7zEQ8LUiQJViX-Ssg # Як запустити
+mKg2DoYdbJEL2EiE4HT01Q Запустіть release-бенчмарки в середовищі Native або Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Запустіть бенчмарк-скрипт, щоб вивести порівняльні діаграми або проаналізувати гарячі точки:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Тестові завдання
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: пакетне записування беззнакових 32- та 64-бітових цілих у форматі little-endian
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: додавання великих байтових зрізів та записування кодованих ASCII/UTF-8 рядків
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: пакетне записування кількох бінарних кадрів із заповненням поля довжини (`patch_uint32_le`)
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: швидке сканування `ReadBuf` за окремим байтом (`\n`) та парою символів переводу рядка (`\r\n`)
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: пакетний розбір десяткових цілих чисел ASCII за допомогою `ReadBuf::parse_ascii_int64`
+@README.md/ur/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug اعلیٰ کارکردگی والے بائٹ بفرز اور زیرو کاپی اسکیننگ کا بنچ مارکنگ سوت، جس میں [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` اور `ReadBuf`) کا سٹینڈرڈ لائبریری کے `@buffer.Buffer`، `BytesView` اور اسکیلر پارسنگ امپلیمنٹیشنز کے ساتھ موازنہ کیا جاتا ہے۔
+ApWoN7zEQ8LUiQJViX-Ssg # چلانے کا طریقہ
+mKg2DoYdbJEL2EiE4HT01Q Native یا Wasm-GC کے تحت release بنچ مارک چلائیں:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg بنچ مارک اسکریپٹ کے ذریعے چلا کر موازناتی چارٹ یا ہاٹ اسپاٹ پروفائلنگ آؤٹ پٹ حاصل کریں:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # بنچ مارک ٹیسٹ اشیاء
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: لمٹو اینڈین 32 بٹ اور 64 بٹ بے نشان صحیح اعداد کی بڑی مقدار میں لکھائی
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: بڑے بائٹ اسلائیسز کا الحاق اور ASCII/UTF-8 اسٹرنگز کی انکوڈنگ کے ساتھ لکھائی
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: لمبائی کی بعد از تکمیل ترمیم (`patch_uint32_le`) کے ساتھ متعدد فریمز کے بائنری پیکیٹس کا مشترکہ لکھائی عمل
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: `ReadBuf` میں ایک بائٹ (`\n`) اور لائن بریک (`\r\n`) کی تیز رفتار تلاش
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: `ReadBuf::parse_ascii_int64` کے ذریعے ASCII دسویں بنیاد والے صحیح اعداد کی بڑی مقدار میں پارسنگ
+@README.md/uz/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Yuqori unumdor bayt buferlari va nol nusxalashli skanerlash bo'yicha benchmark to'plami. [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` va `ReadBuf`) standart kutubxonadagi `@buffer.Buffer`, `BytesView` hamda skalyar tahlil implementatsiyalari bilan taqqoslanadi.
+ApWoN7zEQ8LUiQJViX-Ssg # Ishga tushirish tartibi
+mKg2DoYdbJEL2EiE4HT01Q Native yoki Wasm-GC muhitida release benchmarkini ishga tushiring:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Benchmark skripti orqali ishga tushirib, taqqoslash diagrammasi yoki eng ko'p vaqt sarflaydigan qismlar tahlilini chiqaring:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Baholash turlari
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: little-endian tartibdagi 32-bit va 64-bit ishorasiz butun sonlarni to'plam holatida yozish
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: katta hajmdagi bayt kesimlarini qo'shish hamda ASCII/UTF-8 satrlarini kodlab yozish
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: uzunlikni keyinchalik to'ldirish (`patch_uint32_le`) bilan bir nechta ramkali ikkilik paketlarni multiplekslash orqali yozish
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: `ReadBuf` orqali bitta bayt (`\n`) va qator almashinish belgisini (`\r\n`) yuqori tezlikda skanerlash
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: `ReadBuf::parse_ascii_int64` yordamida ASCII o'nlik butun sonlarini to'plam holatida tahlil qilish
+@README.md/vi/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug Bộ công cụ đo chuẩn hiệu năng cao cho bộ đệm byte và quét không sao chép, so sánh [buf](https://github.com/anydb-run/api/tree/main/buf) (`ByteBuf` và `ReadBuf`) với thư viện chuẩn `@buffer.Buffer`, `BytesView` và các triển khai phân tích vô hướng。
+ApWoN7zEQ8LUiQJViX-Ssg # Cách chạy
+mKg2DoYdbJEL2EiE4HT01Q Chạy đo chuẩn release dưới Native hoặc Wasm-GC:
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg Chạy qua script đo chuẩn và xuất biểu đồ so sánh hoặc phân tích điểm nóng:
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # Các hạng mục đánh giá
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`: Ghi hàng loạt số nguyên không dấu 32 bit và 64 bit theo thứ tự little-endian
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`: Nối thêm lát cắt byte khối lớn và ghi mã hóa chuỗi ASCII/UTF-8
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`: Ghi đa hợp gói nhị phân nhiều khung với điền lại độ dài (`patch_uint32_le`)
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`: Quét nhanh một byte (`\n`) và ký tự xuống dòng (`\r\n`) bằng `ReadBuf`
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`: Phân tích hàng loạt số nguyên thập phân ASCII bằng `ReadBuf::parse_ascii_int64`
+@README.md/zh-TW/mE_961A_wL_N8gtHTAU-Dw
+63JJm2Vg40ljkOpO_JN6KQ # buf/bench
+LzMrptljt7oUwjT7nWpPug 高性能位元組緩衝區與零拷貝掃描基準套件，將 [buf](https://github.com/anydb-run/api/tree/main/buf)（`ByteBuf` 與 `ReadBuf`）與標準庫 `@buffer.Buffer`、`BytesView` 及標量解析實現進行對比。
+ApWoN7zEQ8LUiQJViX-Ssg # 運行方式
+mKg2DoYdbJEL2EiE4HT01Q 在 Native 或 Wasm-GC 下運行 release 基準：
+84MNbPqybBXcVFq6tDEmOA ```bash
+Zo6OHwGhV0jwO6JgdfuOoA moon run --release --target native buf/bench
+mX69i1SF0b8yIuCGiqLH0A moon run --release --target wasm-gc buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+kEBNgbb9NfjAGDvzHQB9cg 通過基準腳本運行並輸出對比圖表或剖析熱點：
+84MNbPqybBXcVFq6tDEmOA ```bash
+zATXF4glNwE5guIj6QANEA bun ./buf/bench/script/run.js
+Mc1yWZNwLxnDU0QQvImYIg bun ./buf/bench/script/render.js --preview /tmp/svg_preview
+yHRYP_BqBo15Mt_api0p7g ./tool/prof.js buf/bench
+tzxd5cenwirU98Rm8ATBPw ./tool/wat.js buf/bench
+j9puHgaNvpb1sY_XsgqlVw ```
+PJdvDmU3nGiwWek3i7wOTw # 評測項目
+e3tSDArS1MCRfHCCmKco0w `push_u32_le_4k` / `push_u64_le_4k`：批量寫入小端序 32 位與 64 位無符號整數
+Erum6fxmhWnXMTK5-cWv-w `push_bytes_64k` / `push_utf8_4k`：大塊位元組切片追加與 ASCII/UTF-8 字串編碼寫入
+jasOBSkXr9aBQXxwuneIbQ `frame_mux_4k`：帶長度回填（`patch_uint32_le`）的多幀二進制封包複用寫入
+4YZEdQlr6u8oY5D0YwdFOg `find_byte_4k` / `find_crlf_4k`：`ReadBuf` 單位元組（`\n`）與換行符（`\r\n`）高速掃描
+toqH4K_UtQCzuSDcTvxxhg `parse_i64_64x18`：`ReadBuf::parse_ascii_int64` 批量解析 ASCII 十進制整數

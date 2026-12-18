@@ -1,0 +1,84 @@
+$BEPtmn0AkccosWmzr3NfQw
+A8Bl38pz1ITxY1YQIUHT5w # zstd
+PiMCys6C4foCm0vpiaRnHQ 面向 Native 目标的 Zstandard 压缩与解压库，基于 [zstd/core](https://github.com/anydb-run/api/tree/main/zstd/core) 提供一次性缓冲与增量流式编解码能力。
+IakaS6BTEeINHZHlHy_whg 支持即时同步刷写以适配流式 HTTP 传输，内置解压窗口与输出字节上限防护，并在运行期自动启用硬件 SIMD 指令集加速。
+TavC9qa-0VxLnyqVAHBTug # 使用示例
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+OMdhF5cw3jhv--KSJfn9LQ // 一次性压缩与有界解压
+NeLXD4ORviMbJCeRjCCovg let compressed = @zstd.compress(b"hello zstd!", level=3, checksum=true)
+X9SEaevKXzgVVbRJU__oKQ let plain = @zstd.decompress(
+FuVmP8L40ka26J5v-ATSRQ compressed,
+jeszMMmlzx09ihYb-1hwvw max_window_log=@core.HTTP_ZSTD_MAX_WINDOW_LOG,
+5qYnhPZFr6cmFvanIXYKkQ max_output_bytes=1024 * 1024,
+DWzJom_rN6_ikLStWLYKpw // 复用上下文进行多次压缩与解压，避免重复分配内部哈希表
+xA7v06vw6gm5wt2jB1wUrQ let comp = @zstd.Compressor::new(cfg=@core.ZstdConfig::http_buffered(level=3))
+6pFx3V23joWj5pZyyM6ekA let decomp = @zstd.Decompressor::new()
+H1syp1Q0zOMyc-gJCy-3xQ let wire = comp.compress(payload)
+FG_UCHWUHL5-eu67QxxapA let decoded = decomp.decompress(wire)
+0JC86Vwwf9Sxo39XzqGcaw // 流式压缩与同步刷写，每推入一块数据即可立即输出完整块
+majew9KTOFFRi84qrj2EBQ let sc = @zstd.StreamCompressor::new(cfg=@core.ZstdConfig::http_streaming())
+butmMz3S5OZKSCfZ3IKHfQ let sd = @zstd.StreamDecompressor::new()
+ihSFDrUZzEcgMoK4chvGXQ let chunk_wire = sc.push_flush(part1)
+Gx8_HSoLJy0hfqogZ4YoWg let out1 = sd.push(chunk_wire)
+nCmfSRsZvcBzwk84mYALXQ let tail_wire = sc.finish()
+59XVATVjKgNE2mDZIY3xJQ let out2 = sd.push(tail_wire)
+3-W8o8_DtNp-vfrPWvjeiA sd.finish()
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # 接口说明
+m7svqrIsnTvgKpCKq9Mcug # 快捷函数与硬件探测
+wopmS5p9wBX2WrsNARGcuQ `compress(src, level?, window_log?, checksum?)`：一次性压缩输入切片并返回新分配的 `Bytes`
+7xdbSgQEqAUfZ1QxlzCO5A `decompress(src, max_window_log?, max_output_bytes?)`：在窗口与输出字节上限内解压输入切片，默认窗口上限遵循浏览器 RFC 9659 约束
+PPoTNKtKWMvsToFs7uG56A `cpu_features()`：返回当前生效的原生 SIMD 指令后端标识，如 `x86_64-avx512+bmi2`、`x86_64-avx2+bmi2`、`arm64-neon` 或 `scalar`
+PzM3LAg9Vl3WmA5boOuPTA # 复用压缩与解压上下文
+yr6J_3-U56q5uA_nBFWsWg `Compressor::new(cfg?)` / `Compressor::reset(cfg?)`：创建或重置一次性压缩上下文
+eoHfaFvHXqrWs_zhM5tcUg `Compressor::compress(src)` / `Compressor::compress_into(src, dst, dst_offset?)`：压缩数据到新 `Bytes` 或调用方提供的 `FixedArray[Byte]`
+GDyYPjV4VHUvcCu3v_VDcg `Decompressor::new(max_window_log?, max_output_bytes?)` / `Decompressor::reset(max_window_log?, max_output_bytes?)`：创建或重置有界解压上下文
+gkY1lhO4TNOIilkWq9AtHQ `Decompressor::decompress(src)` / `Decompressor::decompress_into(src, dst, dst_offset?)`：支持单帧、未知长度帧及多帧串联数据的解压
+9UmMMCkR_zw4UHOtI9J7ZQ # 流式压缩与解压
+6kjbRQIertKUGCNtOYqTJg `StreamCompressor::new(cfg?)` / `StreamCompressor::reset(cfg?)`：创建或重置流式压缩器，默认使用 `ZstdConfig::http_streaming()`
+AWeagtFMAwVD1NzsKu3J1Q `StreamCompressor::push(src)` / `StreamCompressor::flush()` / `StreamCompressor::push_flush(src)` / `StreamCompressor::finish()`：增量写入数据、保留窗口历史同步刷出非末尾块，以及写入结束帧尾
+xzaHIQnQbwQHRrIHYGpIvg `StreamDecompressor::new(max_window_log?, max_output_bytes?)` / `StreamDecompressor::reset(max_window_log?, max_output_bytes?)`：创建或重置流式解压器
+PK7BzkIbPL_17UwyKcMOpA `StreamDecompressor::push(chunk)` / `StreamDecompressor::finish()`：增量解压分块并在流结束时校验帧完整性与 XXH64 校验和
+NO-qgHmSzOxPCwssEcR0RA 源码与测试见 [zstd](https://github.com/anydb-run/api/tree/main/zstd)。
+@README.md/en/BEPtmn0AkccosWmzr3NfQw
+A8Bl38pz1ITxY1YQIUHT5w # zstd
+PiMCys6C4foCm0vpiaRnHQ A Zstandard compression and decompression library for Native targets, built on [zstd/core](https://github.com/anydb-run/api/tree/main/zstd/core), providing one-shot buffer and incremental streaming encode/decode capabilities.
+IakaS6BTEeINHZHlHy_whg Supports immediate synchronous flushing for streaming HTTP transport, with built-in decompression window and output byte limit guards, and automatically enables hardware SIMD instruction set acceleration at runtime.
+TavC9qa-0VxLnyqVAHBTug # Usage Examples
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+OMdhF5cw3jhv--KSJfn9LQ // One-shot compression and bounded decompression
+NeLXD4ORviMbJCeRjCCovg let compressed = @zstd.compress(b"hello zstd!", level=3, checksum=true)
+X9SEaevKXzgVVbRJU__oKQ let plain = @zstd.decompress(
+FuVmP8L40ka26J5v-ATSRQ compressed,
+jeszMMmlzx09ihYb-1hwvw max_window_log=@core.HTTP_ZSTD_MAX_WINDOW_LOG,
+5qYnhPZFr6cmFvanIXYKkQ max_output_bytes=1024 * 1024,
+DWzJom_rN6_ikLStWLYKpw // Reuse a context for multiple compressions and decompressions to avoid repeatedly allocating internal hash tables
+xA7v06vw6gm5wt2jB1wUrQ let comp = @zstd.Compressor::new(cfg=@core.ZstdConfig::http_buffered(level=3))
+6pFx3V23joWj5pZyyM6ekA let decomp = @zstd.Decompressor::new()
+H1syp1Q0zOMyc-gJCy-3xQ let wire = comp.compress(payload)
+FG_UCHWUHL5-eu67QxxapA let decoded = decomp.decompress(wire)
+0JC86Vwwf9Sxo39XzqGcaw // Streaming compression with synchronous flush; each pushed data chunk immediately outputs a complete block
+majew9KTOFFRi84qrj2EBQ let sc = @zstd.StreamCompressor::new(cfg=@core.ZstdConfig::http_streaming())
+butmMz3S5OZKSCfZ3IKHfQ let sd = @zstd.StreamDecompressor::new()
+ihSFDrUZzEcgMoK4chvGXQ let chunk_wire = sc.push_flush(part1)
+Gx8_HSoLJy0hfqogZ4YoWg let out1 = sd.push(chunk_wire)
+nCmfSRsZvcBzwk84mYALXQ let tail_wire = sc.finish()
+59XVATVjKgNE2mDZIY3xJQ let out2 = sd.push(tail_wire)
+3-W8o8_DtNp-vfrPWvjeiA sd.finish()
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # API Reference
+m7svqrIsnTvgKpCKq9Mcug # Convenience Functions and Hardware Detection
+wopmS5p9wBX2WrsNARGcuQ `compress(src, level?, window_log?, checksum?)`: Compresses the input slice in one shot and returns a newly allocated `Bytes`
+7xdbSgQEqAUfZ1QxlzCO5A `decompress(src, max_window_log?, max_output_bytes?)`: Decompresses the input slice within the specified window and output byte limits; the default window limit follows browser RFC 9659 constraints
+PPoTNKtKWMvsToFs7uG56A `cpu_features()`: Returns the identifier of the currently active native SIMD instruction backend, e.g., `x86_64-avx512+bmi2`, `x86_64-avx2+bmi2`, `arm64-neon`, or `scalar`
+PzM3LAg9Vl3WmA5boOuPTA # Reusable Compression and Decompression Contexts
+yr6J_3-U56q5uA_nBFWsWg `Compressor::new(cfg?)` / `Compressor::reset(cfg?)`: Creates or resets a one-shot compression context
+eoHfaFvHXqrWs_zhM5tcUg `Compressor::compress(src)` / `Compressor::compress_into(src, dst, dst_offset?)`: Compresses data into a new `Bytes` or a caller-provided `FixedArray[Byte]`
+GDyYPjV4VHUvcCu3v_VDcg `Decompressor::new(max_window_log?, max_output_bytes?)` / `Decompressor::reset(max_window_log?, max_output_bytes?)`: Creates or resets a bounded decompression context
+gkY1lhO4TNOIilkWq9AtHQ `Decompressor::decompress(src)` / `Decompressor::decompress_into(src, dst, dst_offset?)`: Supports decompression of single-frame, unknown-length frames, and concatenated multi-frame data
+9UmMMCkR_zw4UHOtI9J7ZQ # Streaming Compression and Decompression
+6kjbRQIertKUGCNtOYqTJg `StreamCompressor::new(cfg?)` / `StreamCompressor::reset(cfg?)`: Creates or resets a streaming compressor; defaults to `ZstdConfig::http_streaming()`
+AWeagtFMAwVD1NzsKu3J1Q `StreamCompressor::push(src)` / `StreamCompressor::flush()` / `StreamCompressor::push_flush(src)` / `StreamCompressor::finish()`: Incrementally writes data, synchronously flushes non-final blocks while preserving window history, and writes the end-of-frame tail
+xzaHIQnQbwQHRrIHYGpIvg `StreamDecompressor::new(max_window_log?, max_output_bytes?)` / `StreamDecompressor::reset(max_window_log?, max_output_bytes?)`: Creates or resets a streaming decompressor
+PK7BzkIbPL_17UwyKcMOpA `StreamDecompressor::push(chunk)` / `StreamDecompressor::finish()`: Incrementally decompresses chunks and verifies frame integrity and the XXH64 checksum at stream end
+NO-qgHmSzOxPCwssEcR0RA Source code and tests: see [zstd](https://github.com/anydb-run/api/tree/main/zstd).

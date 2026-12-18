@@ -1,0 +1,308 @@
+$rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/af/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/am/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/ar/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/as/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/az/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/be/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/bg/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/bn/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/ca/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/ckb/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/cs/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/cy/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/da/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/de/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/el/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+$H3IT3rYgVJdJbAz13Wp4xw
+HlCF0yOT64CbmcZa7cLSRg # webp
+vHvOD9ZR0WPDeVc5uFXUtA WebP 静态图与动态图编解码库，同时支持 Native、Wasm、Wasm-GC 与 JS 目标。
+zpDKQEngm5CJllQYhKfXKQ 支持 VP8 有损、VP8L 无损、VP8X + ALPH 带透明通道有损以及 VP8X + ANIM + ANMF 动态图封装，并通过系统 `libwebp` 双向解码互通校验。
+TavC9qa-0VxLnyqVAHBTug # 使用示例
+5ShwIt-qYNgEi1LgxqVB8A 在 `moon.pkg` 中引入：
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+2O79-5mmV-h9iV6OWp5Nwg "anydb/api/webp",
+j9puHgaNvpb1sY_XsgqlVw ```
+g4KIrJcmBhgHurW6OU7Yaw 静态图编码与解码：
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+4ekfH2IkNrLr5p9lx4t7CA // 有损编码与无损编码
+wWra3C76Pjf8aWsy22bQLw let lossy = @webp.encode_rgb(rgb_bytes, width, height)
+VJq82p6aSdyUHXJjyjafWw let lossless = @webp.encode_rgba(
+8MsyNA72a4yYA-RuFb69MA rgba_bytes,
+UMush-l-OjyuZEK37Dyh4A width,
+vcgwK2PUMC_u-3gnEqssTA height,
+14j55bvhDHRrdt4DVUpCxw config=@webp.EncodeConfig::lossless(effort=1),
+-funls1f0wFQZplBJvY_ew // 解码静态图或动画首帧，并指定目标像素布局
+AvUuKg7dCrmf-E0HpHMsjg let img = @webp.decode(lossy, layout=Rgb8)
+bsKVUq3WXTyyAZmnu22XBw let rgba_img = @webp.decode_rgba(lossless)
+LRo-0iiTkkD8tznrNsy57g let _ = (img, rgba_img)
+j9puHgaNvpb1sY_XsgqlVw ```
+nOO4zqBojsWa8QQ5lgss0w 动画编码与按帧合成解码：
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Dt-uz1GmK5ck4InSF2CqA // 创建动态图编码器并启用最小差异区域裁剪
+hVk3B7FHn7JMo2NpZuWrOw let enc = @webp.AnimEncoder(
+UMush-l-OjyuZEK37Dyh4A width,
+vcgwK2PUMC_u-3gnEqssTA height,
+PNA7BQNAMJfzLkvn6xlSFQ loop_count=0,
+Akpq2jCPWkrnJUvCHzUBfQ minimize_size=true,
+dsCjVCDXgdnIgyZZ9H_0CQ config=@webp.EncodeConfig::lossy(quality=80, effort=1),
+_MdvNoWY7f7HqwPxKNKgFA enc.add_frame(frame0_rgba, Rgba8, 80)
+z3UPiqD02Dej3DDS9qEd4A enc.add_frame(frame1_rgba, Rgba8, 80)
+0JlJRSj-ZpF2KCYR38olJQ let webp_bytes = enc.finalize()
+9rofwe9uPfSH3UkKIbwq9Q // 按画布尺寸逐帧合成解码并支持重置回放
+oxLMrrESnn8vmq3uVUjLtQ let dec = @webp.AnimDecoder(webp_bytes, layout=Rgba8)
+Et0l21oNbhS1XPhI1nTDSw while dec.next_frame() is Some(frame) {
+GkrRJEJ4TdGSHqvQadbNAw let _ = (frame.duration_ms, frame.pixels)
+XBlSi5AbTzP-3SvXdGbeLA dec.reset()
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # 接口说明
+HesXzQEP6bZmcTSx1CvEIw # 像素布局与编码配置
+zPac7ABkvo2RwTfXouz37w `PixelLayout`：目标像素排布枚举，含 `Rgb8` 与 `Rgba8`
+zIBH9oIu0fK1BYcWfr8Cmg `EncodeConfig::default()` / `EncodeConfig::lossy(quality?, effort?)` / `EncodeConfig::lossless(effort?)`：创建默认、有损或无损编码配置
+tj7lpTkzkM3qCwIqjKn8Yg `DecodedImage`：静态图或单帧解码结果，包含 `width`、`height`、`has_alpha` 与 `pixels`
+hX1u8ydAJWCEVY2yW8bIzw `WebpError`：错误类型，包括 `InvalidHeader`、`InvalidBitstream`、`InvalidDimensions`、`UnsupportedFeature`、`InvalidConfig`、`TruncatedInput`，提供 `message()` 方法
+YkEM-UfAiz5CRdCPyIAegQ # 静态图编解码
+Wh1cfaHbUzOOOkYeTZSZUw `encode_rgb(pixels, width, height, config?)` / `encode_rgb_fixedarray(pixels, width, height, config?)`：将紧密排列的 `RGB8` 数据编码为 WebP
+L0whkMnNgCysw-yOf7MNtQ `encode_rgba(pixels, width, height, config?)` / `encode_rgba_fixedarray(pixels, width, height, config?)`：将 `RGBA8` 数据编码为无损 VP8L 或带 `ALPH` 的有损 VP8X
+lqsNacr7NsCx3dxR01E-_g `decode(data, layout?)` / `decode_rgb(data)` / `decode_rgba(data)`：识别容器并解码静态图或动画首帧
+tMiLODaEf_2Sewb6oPKJCg # 容器解复用与动画编解码
+BQ8I-AvofVkXf0Bayg-1Xw `Demuxer(data)`：解析 RIFF 容器头、帧数、循环次数与画布尺寸，提供 `frame_count()`、`frame_info(index)`（返回 `AnimFrameInfo`）及单帧裸像素解码 `decode_frame_pixels(index, layout)`
+UsYldC6XYKRkC56RfU5KXg `AnimEncoder(width, height, loop_count?, bg_color?, minimize_size?, config?)`：增量写入动画帧（`add_frame` / `add_frame_fixedarray`）并输出容器（`finalize`）
+nEhqO0XB1aSVCA-6wyZhHw `Vp8AnimEncoder(width, height, quality?, effort?, loop_count?, bg_color?)`：面向全画布不透明 RGB8 帧的轻量 VP8 动画编码器，提供 `add_frame_rgb_fixedarray(pixels, duration_ms)` 与 `finalize()`
+op8FIZ-MYjEP8H7bFuVx-w `AnimDecoder(data, layout?)`：按 WebP 动画混合与背景擦除语义逐帧输出 `DecodedFrame`，提供 `next_frame()`、`reset()`、`width()`、`height()`、`frame_count()` 与 `loop_count()`
+y3BqVxVkwVq-Wpc2RD9bEQ # 实现机制
+1qkuPRn94kNy_xaXTcwVGg Native 后端通过 C 桩代码启用 ARM64 NEON 与运行时检测的 x86_64 AVX2 / SSE4.1 SIMD，融合宏块编码、解码、环路滤波、VP8L 预测变换、令牌写出、多组解码及动画差异区域计算
+lxH-AcoaRsU1hBBNREVxcg Wasm 后端启用 SIMD128 `v128` 向量路径；Wasm-GC 与 JS 后端采用标量与 SWAR 路径
+Zhovn24UJ0GkFMJWdVyX3A VP8 熵编码采用 64 位寄存器累加器、SWAR 进位批量冲刷与 `clz` 归一化，低耗档位帧间直接单遍写出系数并复用前帧概率表
+AhH7Z-66-jRp22JoNe4BUg VP8L 编解码结合分块预测变换、调色板颜色索引、2D 对角距匹配与根表 Huffman 快速解码
+hSPAURM6WzjoR7hZLeSyMA # 性能评测
+Gg9tu7ev0fmbvOYk-7djzg ${ ./bench.md }
+-41sltQGDL1iP8BMPfPt2A 基准程序与 `libwebp` 对比脚本见 [webp/bench](https://github.com/anydb-run/api/tree/main/webp/bench)。
+@README.md/en/H3IT3rYgVJdJbAz13Wp4xw
+HlCF0yOT64CbmcZa7cLSRg # webp
+vHvOD9ZR0WPDeVc5uFXUtA A WebP static and animated image codec library supporting Native, Wasm, Wasm-GC, and JS targets.
+zpDKQEngm5CJllQYhKfXKQ Supports VP8 lossy, VP8L lossless, VP8X + ALPH lossy with transparency, and VP8X + ANIM + ANMF animated image packaging, with bidirectional decode interoperability verified against the system `libwebp`.
+TavC9qa-0VxLnyqVAHBTug # Usage Examples
+5ShwIt-qYNgEi1LgxqVB8A Import in `moon.pkg`:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Keb930daVZpIVlmF_thzQ import {
+2O79-5mmV-h9iV6OWp5Nwg "anydb/api/webp",
+j9puHgaNvpb1sY_XsgqlVw ```
+g4KIrJcmBhgHurW6OU7Yaw Static image encoding and decoding:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+4ekfH2IkNrLr5p9lx4t7CA // Lossy encoding and lossless encoding
+wWra3C76Pjf8aWsy22bQLw let lossy = @webp.encode_rgb(rgb_bytes, width, height)
+VJq82p6aSdyUHXJjyjafWw let lossless = @webp.encode_rgba(
+8MsyNA72a4yYA-RuFb69MA rgba_bytes,
+UMush-l-OjyuZEK37Dyh4A width,
+vcgwK2PUMC_u-3gnEqssTA height,
+14j55bvhDHRrdt4DVUpCxw config=@webp.EncodeConfig::lossless(effort=1),
+-funls1f0wFQZplBJvY_ew // Decode a static image or the first frame of an animation, specifying the target pixel layout
+AvUuKg7dCrmf-E0HpHMsjg let img = @webp.decode(lossy, layout=Rgb8)
+bsKVUq3WXTyyAZmnu22XBw let rgba_img = @webp.decode_rgba(lossless)
+LRo-0iiTkkD8tznrNsy57g let _ = (img, rgba_img)
+j9puHgaNvpb1sY_XsgqlVw ```
+nOO4zqBojsWa8QQ5lgss0w Animated image encoding and per-frame composited decoding:
+DO40KSUIjzoXSKp236m4Rg ```moonbit
+9Dt-uz1GmK5ck4InSF2CqA // Create an animated image encoder and enable minimal-difference region cropping
+hVk3B7FHn7JMo2NpZuWrOw let enc = @webp.AnimEncoder(
+UMush-l-OjyuZEK37Dyh4A width,
+vcgwK2PUMC_u-3gnEqssTA height,
+PNA7BQNAMJfzLkvn6xlSFQ loop_count=0,
+Akpq2jCPWkrnJUvCHzUBfQ minimize_size=true,
+dsCjVCDXgdnIgyZZ9H_0CQ config=@webp.EncodeConfig::lossy(quality=80, effort=1),
+_MdvNoWY7f7HqwPxKNKgFA enc.add_frame(frame0_rgba, Rgba8, 80)
+z3UPiqD02Dej3DDS9qEd4A enc.add_frame(frame1_rgba, Rgba8, 80)
+0JlJRSj-ZpF2KCYR38olJQ let webp_bytes = enc.finalize()
+9rofwe9uPfSH3UkKIbwq9Q // Composite and decode frames one by one at canvas size, with playback reset supported
+oxLMrrESnn8vmq3uVUjLtQ let dec = @webp.AnimDecoder(webp_bytes, layout=Rgba8)
+Et0l21oNbhS1XPhI1nTDSw while dec.next_frame() is Some(frame) {
+GkrRJEJ4TdGSHqvQadbNAw let _ = (frame.duration_ms, frame.pixels)
+XBlSi5AbTzP-3SvXdGbeLA dec.reset()
+j9puHgaNvpb1sY_XsgqlVw ```
+W5RoG9RiPq57Km0_NDO9cQ # API Reference
+HesXzQEP6bZmcTSx1CvEIw # Pixel Layout and Encoding Configuration
+zPac7ABkvo2RwTfXouz37w `PixelLayout`: enumeration of target pixel arrangements, including `Rgb8` and `Rgba8`
+zIBH9oIu0fK1BYcWfr8Cmg `EncodeConfig::default()` / `EncodeConfig::lossy(quality?, effort?)` / `EncodeConfig::lossless(effort?)`: Create default, lossy, or lossless encoding configurations
+tj7lpTkzkM3qCwIqjKn8Yg `DecodedImage`: decoding result for a static image or a single frame, containing `width`, `height`, `has_alpha`, and `pixels`
+hX1u8ydAJWCEVY2yW8bIzw `WebpError`: Error type, including `InvalidHeader`, `InvalidBitstream`, `InvalidDimensions`, `UnsupportedFeature`, `InvalidConfig`, and `TruncatedInput`, providing a `message()` method
+YkEM-UfAiz5CRdCPyIAegQ # Static Image Encoding and Decoding
+Wh1cfaHbUzOOOkYeTZSZUw `encode_rgb(pixels, width, height, config?)` / `encode_rgb_fixedarray(pixels, width, height, config?)`：Encodes tightly packed `RGB8` data as WebP
+L0whkMnNgCysw-yOf7MNtQ `encode_rgba(pixels, width, height, config?)` / `encode_rgba_fixedarray(pixels, width, height, config?)`：Encodes `RGBA8` data as lossless VP8L or lossy VP8X with `ALPH`
+lqsNacr7NsCx3dxR01E-_g `decode(data, layout?)` / `decode_rgb(data)` / `decode_rgba(data)`: Identify the container and decode a static image or the first frame of an animation
+tMiLODaEf_2Sewb6oPKJCg # Container Demuxing and Animation Encoding/Decoding
+BQ8I-AvofVkXf0Bayg-1Xw `Demuxer(data)`: Parse the RIFF container header, frame count, loop count, and canvas size; provides `frame_count()`, `frame_info(index)` (returning `AnimFrameInfo`), and single-frame raw pixel decoding via `decode_frame_pixels(index, layout)`
+UsYldC6XYKRkC56RfU5KXg `AnimEncoder(width, height, loop_count?, bg_color?, minimize_size?, config?)`：Incrementally writes animation frames (`add_frame` / `add_frame_fixedarray`) and outputs the container (`finalize`)
+nEhqO0XB1aSVCA-6wyZhHw `Vp8AnimEncoder(width, height, quality?, effort?, loop_count?, bg_color?)`: A lightweight VP8 animation encoder for fully opaque full-canvas RGB8 frames, providing `add_frame_rgb_fixedarray(pixels, duration_ms)` and `finalize()`
+op8FIZ-MYjEP8H7bFuVx-w `AnimDecoder(data, layout?)`: Output `DecodedFrame` objects frame by frame following WebP animation blending and background-erasing semantics, providing `next_frame()`, `reset()`, `width()`, `height()`, `frame_count()`, and `loop_count()`
+y3BqVxVkwVq-Wpc2RD9bEQ # Implementation Mechanism
+1qkuPRn94kNy_xaXTcwVGg The Native backend enables ARM64 NEON and runtime-detected x86_64 AVX2 / SSE4.1 SIMD via C stubs, fusing macroblock encoding, decoding, loop filtering, VP8L prediction transforms, token output, multi-group decoding, and animation difference-region computation
+lxH-AcoaRsU1hBBNREVxcg The Wasm backend enables the SIMD128 `v128` vector path; the Wasm-GC and JS backends use scalar and SWAR paths
+Zhovn24UJ0GkFMJWdVyX3A VP8 entropy coding uses a 64-bit register accumulator, SWAR carry-batch flushing, and `clz` normalization; at low-effort levels, coefficients are written directly in a single pass between frames and the previous frame's probability table is reused
+AhH7Z-66-jRp22JoNe4BUg VP8L encoding and decoding combine block-based predictive transforms, palette color indexing, 2D diagonal-distance matching, and fast root-table Huffman decoding
+hSPAURM6WzjoR7hZLeSyMA # Performance Evaluation
+Gg9tu7ev0fmbvOYk-7djzg ${ ./bench.md }
+-41sltQGDL1iP8BMPfPt2A Benchmark programs and `libwebp` comparison scripts are in [webp/bench](https://github.com/anydb-run/api/tree/main/webp/bench).
+@README.md/eo/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/es/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/et/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/eu/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/fa/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/fi/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/fr/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/ga/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/gd/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/gl/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/gu/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/he/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/hi/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/hr/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/hu/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/hy/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/id/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/is/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/it/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/ja/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/ka/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/kk/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/km/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/kn/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/ko/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/ku/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/ky/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/lo/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/lt/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/lv/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/mk/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/ml/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/mn/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/mr/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/ms/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/my/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/ne/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/nl/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/nn/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/no/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/or/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/pa/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/pl/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/pt/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/ro/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/ru/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/si/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/sk/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/sl/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/sq/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/sr/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/sv/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/sw/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/ta/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/te/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/tg/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/th/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/tl/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/tr/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/tt/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/ug/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/uk/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/ur/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/uz/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/vi/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+@README.md/zh-TW/rV2xdjDGzZESoYep6c7Y0A
+HlCF0yOT64CbmcZa7cLSRg # webp
+$__ax3lAMXxkC9MRYxSkwBQ
+ou2Z6DuSzwYLRp055mftrQ 基于 `photo`、`ui`、`anim_lossy` 与 `anim_lossless` 工作负载，分别在 Apple M2 Max（ARM64 / ARMv8 NEON）与 AMD Ryzen AI Max+ 395（x86_64 / AVX2 + SSE4.1）上测试 Native 与 Wasm-GC 的编码、解码吞吐与压缩表现，并对比纯 MoonBit 生态库 [moonbitstack/moonimage](https://mooncakes.io/docs/#/moonbitstack/moonimage/)、[mizchi/image](https://mooncakes.io/docs/#/mizchi/image/)、[WENwenZU/moon-webp](https://mooncakes.io/docs/#/WENwenZU/moon-webp/) 与 C `libwebp`：
+6ERL7FFfXQ8QracslJ2_tw ![MoonBit webp 与竞品库及 libwebp 编解码吞吐对比](https://x-0.kdns.fr/TB1N55MbtRKodus-1k8D_B-1OYK5-7pF_xIdHUNTXfs)
+DB3p42SB8yvJwPOWSGERhQ ![MoonBit webp 与竞品库输出体积及 PSNR 对比](https://x-0.kdns.fr/hyEzNLbJZEg-upbiHN8o44vEWX4-UfRfQRhL5Jkmx44)
+XDAdf4M6ZfbOpceITBnBZw 测试负载涵盖照片有损（VP8）、照片无损（VP8L）、界面透明有损（VP8X + ALPH + VP8）、界面透明无损以及有损与无损动态图序列
+eqA_3XMxJPeIZAQhrV4VXQ Native 目标下通过 C/SIMD 融合宏块编解码、环路滤波、VP8L 预测与动画差异包围盒计算；Wasm-GC 目标运行纯标量与 SWAR 路径
+oap8yraCE9_wmh06A2H0qQ 格式互通校验确保 `@webp` 与 C `libwebp` 之间的静态图、透明通道及多帧动画双向解码保持通过；竞品库存在部分无损解码报错、`moon-webp` 仅支持解码，以及部分动画路径仅支持无损输出等特性差异
+@bench.md/en/__ax3lAMXxkC9MRYxSkwBQ
+ou2Z6DuSzwYLRp055mftrQ Based on the `photo`, `ui`, `anim_lossy`, and `anim_lossless` workloads, encode and decode throughput and compression performance were benchmarked on both Apple M2 Max (ARM64 / ARMv8 NEON) and AMD Ryzen AI Max+ 395 (x86_64 / AVX2 + SSE4.1) for the Native and Wasm-GC targets, and compared against the pure MoonBit ecosystem libraries [moonbitstack/moonimage](https://mooncakes.io/docs/#/moonbitstack/moonimage/), [mizchi/image](https://mooncakes.io/docs/#/mizchi/image/), [WENwenZU/moon-webp](https://mooncakes.io/docs/#/WENwenZU/moon-webp/), and C `libwebp`:
+6ERL7FFfXQ8QracslJ2_tw ![MoonBit webp vs. competing libraries and libwebp: encode/decode throughput comparison](https://x-0.kdns.fr/TB1N55MbtRKodus-1k8D_B-1OYK5-7pF_xIdHUNTXfs)
+DB3p42SB8yvJwPOWSGERhQ ![MoonBit webp vs. competing libraries: output size and PSNR comparison](https://x-0.kdns.fr/hyEzNLbJZEg-upbiHN8o44vEWX4-UfRfQRhL5Jkmx44)
+XDAdf4M6ZfbOpceITBnBZw Test workloads cover photo lossy (VP8), photo lossless (VP8L), UI transparent lossy (VP8X + ALPH + VP8), UI transparent lossless, and lossy and lossless animated image sequences
+eqA_3XMxJPeIZAQhrV4VXQ The Native target uses C/SIMD-fused macroblock encode/decode, loop filtering, VP8L prediction, and animation diff bounding-box computation; the Wasm-GC target runs pure scalar and SWAR paths
+oap8yraCE9_wmh06A2H0qQ Format interoperability checks ensure that bidirectional decoding between `@webp` and C `libwebp` for static images, alpha channels, and multi-frame animations continues to pass; competing libraries exhibit behavioral differences such as partial lossless decode errors, `moon-webp` supporting decode only, and certain animation paths supporting lossless output only
